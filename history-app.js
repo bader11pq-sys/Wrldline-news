@@ -2,9 +2,26 @@
 (() => {
   "use strict";
   const H = window.WL_HISTORY || {};
+  const research = window.WL_HISTORY_STUDIES || { categories: {}, sources: {}, studies: [] };
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const searchKey = value => String(value ?? "").toLowerCase().normalize("NFKD")
+    .replace(/\p{M}|ـ/gu, "").replace(/ى/g, "ي").replace(/ة/g, "ه")
+    .replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 0x660))
+    .replace(/[۰-۹]/g, d => String(d.charCodeAt(0) - 0x6f0));
+  const matches = (q, ...parts) => {
+    const key = searchKey(parts.flat().filter(Boolean).join(" "));
+    return searchKey(q).trim().split(/\s+/).every(word => key.includes(word));
+  };
+  function updateQuery(changes) {
+    const url = new URL(location.href);
+    Object.entries(changes).forEach(([key, value]) => {
+      if (value && value !== "all") url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
+    });
+    try { history.replaceState(null, "", url); } catch {} // Preview can have an opaque origin.
+  }
 
   const REGIONS = H.regions || [
     { id: "middle-east", name: "الشرق الأوسط", color: "#b98b45" },
@@ -63,15 +80,25 @@
   }
 
   const entities = (H.entities || []).map(normalize);
-  const byId = Object.fromEntries(entities.map(e => [e.id, e]));
+  const byId = Object.assign(Object.create(null), Object.fromEntries(entities.map(e => [e.id, e])));
   const events = (H.events || []).slice().sort((a, b) => (a.year ?? 0) - (b.year ?? 0));
+  const milestones = entities.flatMap(e => e.timeline.map(t => ({ ...t, entity: e.id, region: e.region })));
   const figures = (H.figures && H.figures.length) ? H.figures : entities.flatMap(e => (e.figures || []).map(f => ({ ...f, entity: e.id })));
-  const sources = (H.sources && H.sources.length) ? H.sources : entities.flatMap(e => (e.sources || []).map(x => ({ ...x, entity: e.id })));
+  const sources = [
+    ...Object.entries(research.sources).map(([id, [title, url]]) => ({
+      title, url, type: "مرجع للدراسات", research: research.studies.find(s => s.sections.some(row => row[2].includes(id)))?.id
+    })),
+    ...((H.sources && H.sources.length) ? H.sources : entities.flatMap(e => (e.sources || []).map(x => ({ ...x, entity: e.id }))))
+  ];
   const debates = (H.debates && H.debates.length) ? H.debates : entities.flatMap(e => (e.debates || []).map(d => ({ ...d, entity: e.id })));
   const glossary = (H.glossary && H.glossary.length) ? H.glossary : entities.flatMap(e => (e.glossary || []).map(g => typeof g === "string" ? { term: g, definition: "مصطلح وارد في ملف " + e.name + "." } : g));
   const quizzes = H.quizzes || [];
 
   function dossierHref(e) { return "history-dossier.html?id=" + encodeURIComponent(e.id); }
+  function studyHref(s) { return "history-studies.html#" + encodeURIComponent(s.id); }
+  function studyCard(s) {
+    return '<a class="hx-card hx-study-card" href="' + studyHref(s) + '"><div class="hx-card-top"><span class="hx-type">' + esc(research.categories[s.category]) + '</span></div><h3>' + esc(s.title) + '</h3><p>' + esc(s.intro) + '</p><span class="hx-study-link">اقرأ الدراسة ←</span></a>';
+  }
   function portraitAvatar(f) {
     const name = f.name || "؟";
     return '<div class="hx-person-avatar" data-portrait-name="' + esc(name) + '"><span>' + esc(name.slice(0, 1)) + '</span></div>';
@@ -124,10 +151,10 @@
       if (use) use.setAttribute("href", theme === "dark" ? "#i-sun" : "#i-moon");
       btn?.setAttribute("aria-label", theme === "dark" ? "التبديل إلى المظهر الفاتح" : "التبديل إلى المظهر الداكن");
     };
-    apply(localStorage.getItem("wrldline:theme") || "light");
+    try { apply(localStorage.getItem("wrldline:theme") || "light"); } catch { apply(document.documentElement.dataset.theme || "light"); }
     btn?.addEventListener("click", () => {
       const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-      localStorage.setItem("wrldline:theme", next);
+      try { localStorage.setItem("wrldline:theme", next); } catch {}
       apply(next);
     });
   }
@@ -164,19 +191,18 @@
         sub: "مسار قراءة", href: link.getAttribute("href"), text: link.dataset.historyReading
       })),
       ...entities.map(e => ({ type: "dossier", label: e.name, sub: periodOf(e), href: dossierHref(e), flag: e.flag, text: e.name + " " + (e.en || "") + " " + (e.summary || "") })),
-      ...events.slice(0, 400).map(ev => ({ type: "event", label: ev.title, sub: ev.label || yearLabel(ev.year), href: "history-explore.html?tab=timeline&q=" + encodeURIComponent(ev.title), flag: "🕰️", text: ev.title + " " + (ev.body || "") })),
+      ...research.studies.map(s => ({ label: s.title, sub: "دراسة تاريخية", href: studyHref(s), text: [s.intro, s.era, s.sections.map(x => x.slice(0, 2).join(" ")).join(" ")].join(" ") })),
+      ...events.map(ev => ({ type: "event", label: ev.title, sub: ev.label || yearLabel(ev.year), href: "history-explore.html?tab=timeline&q=" + encodeURIComponent(ev.title), flag: "🕰️", text: [ev.title, ev.label, ev.body].join(" ") })),
+      ...milestones.map(ev => ({ label: ev.title, sub: ev.label, href: "history-explore.html?tab=timeline&collection=dossiers&q=" + encodeURIComponent(ev.title), text: [ev.title, ev.label, byId[ev.entity]?.name].join(" ") })),
       ...figures.map(f => ({ type: "figure", label: f.name, sub: f.role || "", href: "history-library.html?tab=figures&q=" + encodeURIComponent(f.name), flag: "👤", text: f.name + " " + (f.note || "") }))
     ];
-    const searchKey = value => value.toLowerCase().normalize("NFKD")
-      .replace(/\p{M}|ـ/gu, "").replace(/ى/g, "ي").replace(/ة/g, "ه")
-      .replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 0x660))
-      .replace(/[۰-۹]/g, d => String(d.charCodeAt(0) - 0x6f0));
     const index = pool.map(x => ({ ...x, key: searchKey((x.text || "") + " " + (x.label || "")) }));
     function run() {
       const q = searchKey(input.value).trim();
       if (q.length < 2) { results.hidden = true; results.innerHTML = ""; return; }
       const words = q.split(/\s+/);
-      const hits = index.filter(x => words.every(w => x.key.includes(w))).slice(0, 8);
+      const hits = index.filter(x => words.every(w => x.key.includes(w)))
+        .sort((a, b) => Number(searchKey(b.label).includes(q)) - Number(searchKey(a.label).includes(q))).slice(0, 8);
       results.innerHTML = hits.length ? hits.map(x => '<a href="' + esc(x.href) + '"><span class="hx-sr-flag">' + (x.flag || "•") + "</span><span>" + esc(x.label) + "</span><small>" + esc(x.sub) + "</small></a>").join("") : '<div class="hx-search-empty">لا نتائج مطابقة. جرّب اسماً أو سنة أو حدثاً.</div>';
       results.hidden = false;
     }
@@ -193,9 +219,11 @@
 
   /* ---------- Hub ---------- */
   function renderHub() {
+    const feature = $("#historyStudyPreview");
+    if (feature) feature.innerHTML = research.studies.filter(s => ["first-cities", "silk-roads", "printing"].includes(s.id)).map(studyCard).join("");
     const setCount = (id, n) => { const el = document.getElementById(id); if (el) el.textContent = n.toLocaleString("en-US"); };
     setCount("statDossiers", entities.length);
-    setCount("statEvents", events.length);
+    setCount("statEvents", events.length + milestones.length);
     setCount("statFigures", figures.length);
     setCount("statSources", sources.length);
 
@@ -242,7 +270,11 @@
   let exploreState = { q: "", region: "all", type: "all", era: "all", sort: "rich", limit: 24, tab: "atlas" };
   function renderExplore() {
     const params = new URLSearchParams(location.search);
-    ["q", "region", "type", "era", "sort", "tab"].forEach(k => { if (params.get(k)) exploreState[k] = params.get(k); });
+    exploreState.tab = params.get("tab") === "timeline" ? "timeline" : "atlas";
+    ["q", "region", "type", "era", "sort"].forEach(k => {
+      const value = params.get(k === "q" && exploreState.tab === "timeline" ? "atlas-q" : k);
+      if (value) exploreState[k] = value;
+    });
     const qInput = $("#exploreSearch"), regionSel = $("#exploreRegion"), typeSel = $("#exploreType"), eraSel = $("#exploreEra"), sortSel = $("#exploreSort");
     if (qInput) qInput.value = exploreState.q;
     if (regionSel) regionSel.value = exploreState.region;
@@ -259,15 +291,14 @@
       regionsHost.querySelectorAll("[data-region]").forEach(btn => btn.addEventListener("click", () => {
         exploreState.region = exploreState.region === btn.dataset.region ? "all" : btn.dataset.region;
         if (regionSel) regionSel.value = exploreState.region;
-        regionsHost.querySelectorAll("[data-region]").forEach(b => b.classList.toggle("is-active", b.dataset.region === exploreState.region));
+        updateQuery({ region: exploreState.region });
         apply();
       }));
     }
 
     const apply = () => {
       let rows = entities.filter(e => {
-        const text = (e.name + " " + (e.en || "") + " " + (e.summary || "") + " " + (e.aliases || "")).toLowerCase();
-        const qOk = !exploreState.q || exploreState.q.split(/\s+/).every(w => text.includes(w.toLowerCase()));
+        const qOk = matches(exploreState.q, e.name, e.en, e.summary, e.aliases);
         const rOk = exploreState.region === "all" || e.region === exploreState.region;
         const tOk = exploreState.type === "all" || e.type === exploreState.type;
         const y = Number(e.from ?? e.frm);
@@ -285,44 +316,80 @@
       if (grid) grid.innerHTML = rows.length ? rows.slice(0, exploreState.limit).map(e => dossierCard(e)).join("") : '<div class="hx-empty">لا ملفات تطابق هذا التصفية. جرّب توسيع النطاق.</div>';
       const more = $("#exploreMore");
       if (more) more.hidden = rows.length <= exploreState.limit;
+      regionsHost?.querySelectorAll("[data-region]").forEach(b => {
+        const active = b.dataset.region === exploreState.region;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-pressed", active);
+      });
     };
 
     const bind = (el, key, ev = "change") => el?.addEventListener(ev, () => {
       exploreState[key] = el.value;
       exploreState.limit = 24;
-      const url = new URL(location.href);
-      if (exploreState[key] && exploreState[key] !== "all" && exploreState[key] !== "") url.searchParams.set(key, exploreState[key]);
-      else url.searchParams.delete(key);
-      history.replaceState(null, "", url);
+      updateQuery({ [key]: exploreState[key] });
       apply();
     });
     bind(qInput, "q", "input"); bind(regionSel, "region"); bind(typeSel, "type"); bind(eraSel, "era"); bind(sortSel, "sort");
     $("#exploreMore")?.addEventListener("click", () => { exploreState.limit += 24; apply(); });
 
-    $$(".hx-tab[data-explore-tab]").forEach(tab => tab.addEventListener("click", () => {
-      exploreState.tab = tab.dataset.exploreTab;
-      $$(".hx-tab[data-explore-tab]").forEach(t => t.classList.toggle("is-active", t === tab));
+    const eventSearch = $("#eventSearch"), eventRegion = $("#eventRegion"), eventEra = $("#eventEra"), collection = $("#eventCollection");
+    if (eventSearch) eventSearch.value = exploreState.tab === "timeline" ? params.get("q") || "" : params.get("event-q") || "";
+    if (eventRegion) eventRegion.value = params.get("event-region") || "all";
+    if (eventEra) {
+      eventEra.insertAdjacentHTML("beforeend", ERAS.map(e => `<option value="${esc(e.id)}">${esc(e.name)}</option>`).join(""));
+      eventEra.value = params.get("event-era") || "all";
+    }
+    if (collection) collection.value = params.get("collection") === "dossiers" ? "dossiers" : "world";
+    let eventLimit = 30;
+    const tabs = $$(".hx-tab[data-explore-tab]");
+    const drawTab = () => {
+      tabs.forEach(t => {
+        const active = t.dataset.exploreTab === exploreState.tab;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-pressed", active);
+      });
       $("#atlasPanel").hidden = exploreState.tab !== "atlas";
       $("#timelinePanel").hidden = exploreState.tab !== "timeline";
-      if (exploreState.tab === "timeline") renderEventTimeline();
+      if (exploreState.tab === "timeline") renderEventTimeline(eventLimit);
+    };
+    tabs.forEach(tab => tab.addEventListener("click", () => {
+      exploreState.tab = tab.dataset.exploreTab;
+      const timed = exploreState.tab === "timeline";
+      updateQuery({ tab: timed ? "timeline" : "", q: timed ? eventSearch?.value : exploreState.q,
+        "atlas-q": timed ? exploreState.q : "", "event-q": timed ? "" : eventSearch?.value });
+      drawTab();
     }));
     apply();
-    renderEventTimeline();
-    $("#eventSearch")?.addEventListener("input", renderEventTimeline);
-    $("#eventRegion")?.addEventListener("change", renderEventTimeline);
+    drawTab();
+    const filterEvents = () => {
+      updateQuery({ q: eventSearch?.value, "event-region": eventRegion?.value, "event-era": eventEra?.value, collection: collection?.value === "dossiers" ? "dossiers" : "" });
+      eventLimit = 30;
+      renderEventTimeline(eventLimit);
+    };
+    eventSearch?.addEventListener("input", filterEvents);
+    [eventRegion, eventEra, collection].forEach(el => el?.addEventListener("change", filterEvents));
+    $("#eventMore")?.addEventListener("click", () => { eventLimit += 30; renderEventTimeline(eventLimit); });
   }
 
-  function renderEventTimeline() {
+  function renderEventTimeline(limit) {
     const host = $("#eventTimeline");
     if (!host) return;
     const q = ($("#eventSearch")?.value || "").trim();
     const region = $("#eventRegion")?.value || "all";
-    let rows = events.filter(ev => (!q || ev.title.includes(q) || (ev.body || "").includes(q)) && (region === "all" || ev.region === region));
+    const dossiers = $("#eventCollection")?.value === "dossiers";
+    const eraSelect = $("#eventEra");
+    if (eraSelect) eraSelect.disabled = dossiers;
+    const era = !dossiers && ERAS.find(e => e.id === eraSelect?.value);
+    if (eraSelect) eraSelect.title = dossiers ? "تحتفظ محطات الملفات بصياغة التاريخ الأصلية، ومنها فترات غير محددة بسنة واحدة." : "";
+    const rows = (dossiers ? milestones : events).filter(ev =>
+      matches(q, ev.title, ev.body, ev.label, byId[ev.entity]?.name) &&
+      (region === "all" || ev.region === region) && (!era || (ev.year >= era.from && ev.year < era.to)));
     const count = $("#eventCount");
-    if (count) count.textContent = rows.length + " حدثاً";
+    if (count) count.textContent = `عرض ${Math.min(rows.length, limit)} من ${rows.length}`;
+    const more = $("#eventMore");
+    if (more) more.hidden = rows.length <= limit;
     if (!rows.length) { host.innerHTML = '<div class="hx-empty">لا أحداث مطابقة. جرّب كلمة أخرى.</div>'; return; }
-    if (rows.length > 120) rows = rows.filter((_, i) => i % Math.ceil(rows.length / 120) === 0);
-    host.innerHTML = rows.map(ev => '<div class="hx-tl-item"><span class="hx-tl-year">' + esc(ev.label || yearLabel(ev.year)) + '</span><h4>' + esc(ev.title) + '</h4><p>' + esc(ev.body || "") + '</p><span class="hx-tl-region">' + esc(REGION_MAP[ev.region]?.name || "عالمي") + "</span></div>").join("");
+    host.innerHTML = rows.slice(0, limit).map(ev => '<div class="hx-tl-item"><span class="hx-tl-year">' + esc(ev.label || yearLabel(ev.year)) + '</span><h4>' + esc(ev.title) + '</h4><p>' + esc(ev.body || "") + '</p><span class="hx-tl-region">' + esc(REGION_MAP[ev.region]?.name || "عالمي") + "</span>" + (byId[ev.entity] ? '<a class="hx-study-link" href="' + dossierHref(byId[ev.entity]) + '">' + esc(byId[ev.entity].name) + '</a>' : "") + "</div>").join("");
   }
 
   /* ---------- Dossier ---------- */
@@ -345,9 +412,11 @@
     const localDebates = e.debates.length ? e.debates : debates.filter(d => d.entity === e.id);
     const localSources = e.sources.length ? e.sources : sources.filter(x => x.entity === e.id);
     const localConnections = e.connections.length ? e.connections : entities.filter(x => x.id !== e.id && x.region === e.region).slice(0, 4).map(x => ({ id: x.id, note: "تشابه إقليمي وترابط تاريخي" }));
+    const localStudies = research.studies.filter(s => s.entities.includes(e.id));
+    const studiesHtml = localStudies.length ? '<h2 id="studies">دراسات مرتبطة</h2><div class="hx-grid hx-dossier-studies">' + localStudies.map(studyCard).join("") + '</div>' : "";
     const chaptersHtml = e.chapters.map((c, i) => '<section class="hx-chapter' + (i === 0 ? " is-open" : "") + '" id="chapter-' + i + '">' +
-      '<div class="hx-chapter-head" role="button" tabindex="0" data-chapter="' + i + '"><div><div class="hx-chapter-period">' + esc(c.period || "") + '</div><h3>' + esc(c.title) + '</h3><p>' + esc(c.subtitle || "") + '</p></div><span class="hx-chapter-toggle"><svg aria-hidden="true"><use href="#i-chevron"/></svg></span></div>' +
-      '<div class="hx-chapter-body"><p class="hx-chapter-summary">' + esc(c.summary || "") + "</p>" +
+      '<h3 class="hx-chapter-heading"><button type="button" class="hx-chapter-head" data-chapter="' + i + '" aria-expanded="' + (i === 0) + '" aria-controls="chapter-body-' + i + '"><span><span class="hx-chapter-period">' + esc(c.period || "") + '</span><strong>' + esc(c.title) + '</strong><small>' + esc(c.subtitle || "") + '</small></span><span class="hx-chapter-toggle"><svg aria-hidden="true"><use href="#i-chevron"/></svg></span></button></h3>' +
+      '<div class="hx-chapter-body" id="chapter-body-' + i + '"' + (i === 0 ? "" : " hidden") + '><p class="hx-chapter-summary">' + esc(c.summary || "") + "</p>" +
       (c.sections || []).map(s => '<div class="hx-section-block"><h4>' + esc(s[0]) + "</h4><p>" + esc(s[1]) + "</p></div>").join("") + "</div></section>").join("");
 
     const figuresHtml = localFigures.length ? '<div class="hx-people">' + localFigures.map(f => '<div class="hx-person">' + portraitAvatar(f) + '<div><h4>' + esc(f.name) + '</h4><small>' + esc([f.life, f.role].filter(Boolean).join(" · ")) + "</small><p>" + esc(f.note || "") + "</p></div></div>").join("") + "</div>" : '<div class="hx-empty">لم تُضف شخصيات لهذا الملف بعد.</div>';
@@ -358,7 +427,7 @@
 
     const sourcesHtml = localSources.length ? '<div class="hx-sources">' + localSources.map(s => '<div class="hx-source"><div class="hx-source-icon"><svg aria-hidden="true"><use href="#i-book"/></svg></div><div><h4>' + esc(s.title) + "</h4><small>" + esc([s.author, s.year, s.type].filter(Boolean).join(" · ")) + "</small></div>" + (s.url ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">المصدر ↗</a>' : "") + "</div>").join("") + "</div>" : '<div class="hx-empty">لم تُضف مصادر بعد.</div>';
 
-    const legacyHtml = e.legacy.length ? '<div class="hx-grid" style="grid-template-columns:repeat(2,1fr)">' + e.legacy.map(l => '<div class="hx-lib-card"><h4>' + esc(l.domain) + "</h4><p>" + esc(l.text) + "</p></div>").join("") + "</div>" : "";
+    const legacyHtml = e.legacy.length ? '<div class="hx-grid hx-dossier-studies">' + e.legacy.map(l => '<div class="hx-lib-card"><h4>' + esc(l.domain) + "</h4><p>" + esc(l.text) + "</p></div>").join("") + "</div>" : "";
 
     const timelineHtml = e.timeline.length ? '<div class="hx-timeline">' + e.timeline.map(t => '<div class="hx-tl-item"><span class="hx-tl-year">' + esc(t.label || yearLabel(t.year)) + "</span><h4>" + esc(t.title) + "</h4>" + (t.body ? "<p>" + esc(t.body) + "</p>" : "") + "</div>").join("") + "</div>" : '<div class="hx-empty">لا أحداث زمنية بعد.</div>';
 
@@ -366,28 +435,46 @@
       '<div class="hx-dossier-top"><div><div class="hx-dossier-flag">' + esc(e.flag || "🏛️") + '</div><h1>' + esc(e.name) + '</h1><div class="hx-native">' + esc(e.en || "") + '</div><p class="hx-summary">' + esc(e.summary || "") + "</p>" +
       '<div class="hx-dossier-meta"><span>' + esc(periodOf(e)) + "</span><span>" + esc(typeOf(e)) + "</span><span>" + esc(r.name) + "</span><span>" + e.chapters.length + " فصول</span><span>" + e.figures.length + " شخصيات</span></div>" +
       '<div class="hx-dossier-actions"><button type="button" id="bookmarkBtn"><svg aria-hidden="true"><use href="#i-bookmark"/></svg><span>' + (bookmarks().has(e.id) ? "محفوظ" : "احفظ الملف") + '</span></button><button type="button" id="citeBtn"><svg aria-hidden="true"><use href="#i-quote"/></svg>اقتبس</button><button type="button" id="printBtn"><svg aria-hidden="true"><use href="#i-print"/></svg>طباعة</button><button type="button" id="shareBtn"><svg aria-hidden="true"><use href="#i-share"/></svg>شارك</button></div></div>' +
-      '<aside class="hx-facts"><h3>FACT SHEET</h3>' + e.stats.slice(0, 7).map(s => '<div class="hx-fact"><span>' + esc(s.label) + "</span><b>" + esc(s.value) + "</b></div>").join("") + "</aside></div></div></header>" +
+      '<aside class="hx-facts"><h3>بطاقة الملف</h3>' + e.stats.slice(0, 7).map(s => '<div class="hx-fact"><span>' + esc(s.label) + "</span><b>" + esc(s.value) + "</b></div>").join("") + "</aside></div></div></header>" +
       '<div class="hx-wrap hx-dossier-body"><article class="hx-article" id="dossierArticle">' +
         '<h2 id="overview">نظرة عامة</h2><p class="hx-lead">' + esc(e.why || e.summary || "") + "</p>" +
+        (e.chapters.length ? '<nav class="hx-chapter-index" aria-label="فهرس الفصول">' + e.chapters.map((c,i) => '<a href="#chapter-' + i + '">' + esc(c.title) + '</a>').join("") + '</nav>' : "") +
         '<h2 id="chapters">الفصول</h2>' + chaptersHtml +
         '<h2 id="timeline">الخط الزمني</h2>' + timelineHtml +
+        '<p><a class="hx-study-link" href="history-explore.html?tab=timeline&amp;collection=dossiers&amp;q=' + encodeURIComponent(e.name) + '">ابحث في كل محطات هذا الملف ←</a></p>' +
         '<h2 id="figures">شخصيات ومحركون</h2>' + figuresHtml +
         '<h2 id="debates">خلافات تفسيرية</h2>' + debatesHtml +
         '<h2 id="connections">روابط تاريخية</h2>' + connectionsHtml +
+        studiesHtml +
         '<h2 id="sources">المصادر</h2>' + sourcesHtml +
         (legacyHtml ? '<h2 id="legacy">الإرث</h2>' + legacyHtml : "") +
       "</article>" +
-      '<aside class="hx-side"><div class="hx-side-card"><h4>في هذا الملف</h4><nav class="hx-toc"><a href="#overview">نظرة عامة</a><a href="#chapters">الفصول</a><a href="#timeline">الخط الزمني</a><a href="#figures">شخصيات</a><a href="#debates">خلافات</a><a href="#sources">المصادر</a></nav></div>' +
-      '<div class="hx-side-card"><h4>تقدم القراءة</h4><div class="hx-progress"><i id="readingBar"></i></div><small style="font-size:9.5px;color:var(--muted)">يتحدث مع التمرير</small></div>' +
+      '<aside class="hx-side"><div class="hx-side-card"><h4>في هذا الملف</h4><nav class="hx-toc"><a href="#overview">نظرة عامة</a><a href="#chapters">الفصول</a><a href="#timeline">الخط الزمني</a><a href="#figures">شخصيات</a><a href="#debates">خلافات</a>' + (localStudies.length ? '<a href="#studies">دراسات مرتبطة</a>' : '') + '<a href="#sources">المصادر</a></nav></div>' +
+      '<div class="hx-side-card"><h4>تقدم القراءة</h4><div class="hx-progress"><i id="readingBar"></i></div><small style="font-size:9.5px;color:var(--muted)">يتحدّث مع التمرير</small></div>' +
       '<div class="hx-side-card"><h4>اقتباس جاهز</h4><div class="hx-cite" id="citeText">' + esc(citation(e)) + '</div><button class="wl-btn wl-btn--ghost" type="button" id="copyCite" style="width:100%;margin-top:7px;min-height:34px;font-size:10.5px">انسخ الاقتباس</button></div>' +
       '<div class="hx-side-card"><h4>ملفات مرتبطة</h4><div class="hx-related">' + localConnections.slice(0, 4).map(c => { const t = byId[c.id]; return t ? '<a href="' + dossierHref(t) + '"><span>' + esc(t.flag || "🏛️") + "</span>" + esc(t.name) + "</a>" : ""; }).join("") + "</div></div></aside></div>";
 
     hydratePortraits(host);
+    const setChapter = (head, open) => {
+      head.closest(".hx-chapter").classList.toggle("is-open", open);
+      head.setAttribute("aria-expanded", open);
+      document.getElementById(head.getAttribute("aria-controls")).hidden = !open;
+    };
     $$("[data-chapter]").forEach(head => {
-      const toggle = () => head.parentElement.classList.toggle("is-open");
-      head.addEventListener("click", toggle);
-      head.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); toggle(); } });
+      head.addEventListener("click", () => setChapter(head, head.getAttribute("aria-expanded") !== "true"));
     });
+    const openChapterFromHash = () => {
+      const link = location.hash.match(/^#chapter-(\d+)$/);
+      if (!link) return;
+      const chapter = document.getElementById("chapter-" + link[1]);
+      const head = chapter?.querySelector("[data-chapter]");
+      if (head) {
+        setChapter(head, true);
+        chapter.scrollIntoView({ block: "start" });
+      }
+    };
+    window.addEventListener("hashchange", openChapterFromHash);
+    openChapterFromHash();
     $("#bookmarkBtn")?.addEventListener("click", () => {
       const on = toggleBookmark(e.id);
       $("#bookmarkBtn span").textContent = on ? "محفوظ" : "احفظ الملف";
@@ -423,14 +510,16 @@
     let a = byId[params.get("a")] || entities[0];
     let b = byId[params.get("b")] || entities.find(e => e.id !== a?.id);
     if (!a || !b) { host.innerHTML = '<div class="hx-empty">تحتاج ملفين على الأقل للمقارنة.</div>'; return; }
-    const options = sel => entities.map(e => `<option value="${e.id}"${e.id === sel ? " selected" : ""}>${esc(e.name)}</option>`).join("");
+    const options = sel => entities.map(e => `<option value="${esc(e.id)}"${e.id === sel ? " selected" : ""}>${esc(e.name)}</option>`).join("");
     const row = (label, av, bv) => `<tr><th>${label}</th><td>${av}</td><td>${bv}</td></tr>`;
     const draw = () => {
+      const related = research.studies.filter(s => s.entities.includes(a.id) && s.entities.includes(b.id));
       host.innerHTML = `
         <div class="hx-compare-controls">
           <label class="hx-select" style="display:flex;flex-direction:column;gap:4px;height:auto;padding:8px 10px;font-size:10px;color:var(--muted)">الملف الأول<select id="compareA" style="border:0;background:transparent;font-size:12px;color:var(--ink);outline:none">${options(a.id)}</select></label>
           <label class="hx-select" style="display:flex;flex-direction:column;gap:4px;height:auto;padding:8px 10px;font-size:10px;color:var(--muted)">الملف الثاني<select id="compareB" style="border:0;background:transparent;font-size:12px;color:var(--ink);outline:none">${options(b.id)}</select></label>
         </div>
+        <div class="hx-compare-scroll" tabindex="0" role="region" aria-label="جدول المقارنة">
         <table class="hx-compare-table">
           <thead><tr><th></th><th><div class="hx-compare-head"><span>${esc(a.flag || "🏛️")}</span>${esc(a.name)}</div></th><th><div class="hx-compare-head"><span>${esc(b.flag || "🏛️")}</span>${esc(b.name)}</div></th></tr></thead>
           <tbody>
@@ -440,24 +529,28 @@
             ${row("العاصمة", esc(a.capital || "—"), esc(b.capital || "—"))}
             ${row("اللغة", esc(a.languages || "—"), esc(b.languages || "—"))}
             ${row("النظام", esc(a.government || "—"), esc(b.government || "—"))}
-            ${row("ملخص", esc((a.summary || "").slice(0, 260)) + "…", esc((b.summary || "").slice(0, 260)) + "…")}
+            ${row("ملخص", esc(a.summary || "غير متاح"), esc(b.summary || "غير متاح"))}
+            ${row("الفصول الأولى", esc(a.chapters.slice(0, 3).map(c => c.title).join(" · ")), esc(b.chapters.slice(0, 3).map(c => c.title).join(" · ")))}
             ${row("عدد الفصول", a.chapters.length, b.chapters.length)}
             ${row("الشخصيات", a.figures.length, b.figures.length)}
             ${row("المصادر", a.sources.length, b.sources.length)}
             ${row("الإرث", esc((a.legacy || []).map(l => l.domain).join(" · ") || "—"), esc((b.legacy || []).map(l => l.domain).join(" · ") || "—"))}
           </tbody>
-        </table>
+        </table></div>
         <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
           <a class="wl-btn wl-btn--primary" href="${dossierHref(a)}">افتح ${esc(a.name)}</a>
           <a class="wl-btn wl-btn--ghost" href="${dossierHref(b)}">افتح ${esc(b.name)}</a>
-        </div>`;
-      $("#compareA")?.addEventListener("change", ev => { a = byId[ev.target.value]; sync(); draw(); });
-      $("#compareB")?.addEventListener("change", ev => { b = byId[ev.target.value]; sync(); draw(); });
-    };
-    const sync = () => {
-      const url = new URL(location.href);
-      url.searchParams.set("a", a.id); url.searchParams.set("b", b.id);
-      history.replaceState(null, "", url);
+        </div>
+        <aside class="hx-reading-note"><h2>كيف تقارن الملفين؟</h2><p>${a.id === b.id ? "اختر ملفًا مختلفًا في إحدى القائمتين حتى تظهر فروق يمكن دراستها." : "اختر سؤالًا واحدًا ثم قارن الفترتين ونوع المصادر قبل استخلاص نتيجة. عدد الفصول والمراجع يصف الملف، لا حجم التاريخ أو أهميته."}</p>${related.length && a.id !== b.id ? '<ul>' + related.map(s => '<li><a href="' + studyHref(s) + '">' + esc(s.title) + '</a></li>').join("") + '</ul>' : '<a href="history-studies.html">تصفّح دراسات المقارنة</a>'}</aside>`;
+      const change = (ev, left) => {
+        const id = ev.target.id;
+        if (left) a = byId[ev.target.value]; else b = byId[ev.target.value];
+        updateQuery({ a: a.id, b: b.id });
+        draw();
+        document.getElementById(id)?.focus();
+      };
+      $("#compareA")?.addEventListener("change", ev => change(ev, true));
+      $("#compareB")?.addEventListener("change", ev => change(ev, false));
     };
     draw();
   }
@@ -467,24 +560,37 @@
     const host = $("#libraryRoot");
     if (!host) return;
     const params = new URLSearchParams(location.search);
-    let tab = params.get("tab") || "sources";
-    const q = (params.get("q") || "").toLowerCase();
     const tabs = [["sources", "المكتبة"], ["figures", "الشخصيات"], ["glossary", "المصطلحات"], ["debates", "الخلافات"], ["quiz", "الاختبار"]];
+    let tab = tabs.some(([id]) => id === params.get("tab")) ? params.get("tab") : "sources";
+    let limit = 24;
+    const input = $("#librarySearch"), count = $("#libraryCount"), more = $("#libraryMore"), toolbar = $("#libraryToolbar");
+    if (input) input.value = params.get("q") || "";
     const nav = $("#libraryTabs");
-    if (nav) nav.innerHTML = tabs.map(([id, label]) => '<button class="hx-tab' + (id === tab ? " is-active" : "") + '" data-lib-tab="' + id + '">' + label + "</button>").join("");
+    if (nav) nav.innerHTML = tabs.map(([id, label]) => '<button type="button" class="hx-tab" data-lib-tab="' + id + '" aria-controls="libraryRoot">' + label + "</button>").join("") + '<a class="hx-tab" href="history-studies.html">الدراسات</a>';
     const draw = () => {
+      const q = input?.value || "";
+      if (toolbar) toolbar.hidden = tab === "quiz";
+      if (more) more.hidden = true;
+      $$("[data-lib-tab]").forEach(btn => {
+        const active = btn.dataset.libTab === tab;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", active);
+      });
+      const list = (rows, style, markup, empty) => {
+        if (count) count.textContent = `عرض ${Math.min(rows.length, limit)} من ${rows.length}`;
+        if (more) more.hidden = rows.length <= limit;
+        host.innerHTML = rows.length ? `<div class="${style}">${rows.slice(0, limit).map(markup).join("")}</div>` : `<div class="hx-empty">${empty}</div>`;
+      };
       if (tab === "sources") {
-        const rows = sources.filter(s => !q || (s.title + " " + (s.author || "")).toLowerCase().includes(q));
-        host.innerHTML = rows.length ? '<div class="hx-library-grid">' + rows.slice(0, 90).map(s => '<div class="hx-lib-card"><h4>' + esc(s.title) + "</h4><small>" + esc([s.author, s.year, s.type].filter(Boolean).join(" · ")) + "</small><p>" + esc(s.note || "") + "</p>" + (s.url ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer" style="font-size:9.5px;color:var(--gold-strong)">المصدر ↗</a>' : "") + "</div>").join("") + "</div>" : '<div class="hx-empty">لا مصادر مطابقة.</div>';
+        list(sources.filter(s => matches(q, s.title, s.author, s.type, s.note, byId[s.entity]?.name)), "hx-library-grid", s =>
+          '<div class="hx-lib-card"><h4>' + esc(s.title) + "</h4><small>" + esc([s.author, s.year, s.type].filter(Boolean).join(" · ")) + "</small><p>" + esc(s.note || "") + "</p>" + (s.url ? '<a class="hx-study-link" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">افتح المصدر ↗</a>' : "") +
+          (s.research ? '<a class="hx-study-link" href="' + studyHref({ id: s.research }) + '">اقرأ الدراسة</a>' : byId[s.entity] ? '<a class="hx-study-link" href="' + dossierHref(byId[s.entity]) + '">' + esc(byId[s.entity].name) + '</a>' : '') + "</div>", "لا مصادر مطابقة.");
       } else if (tab === "figures") {
-        const rows = figures.filter(f => !q || (f.name + " " + (f.note || "")).toLowerCase().includes(q));
-        host.innerHTML = rows.length ? '<div class="hx-people">' + rows.slice(0, 90).map(f => '<div class="hx-person">' + portraitAvatar(f) + '<div><h4>' + esc(f.name) + "</h4><small>" + esc([f.life, f.role].filter(Boolean).join(" · ")) + "</small><p>" + esc(f.note || "") + "</p></div></div>").join("") + "</div>" : '<div class="hx-empty">لا شخصيات مطابقة.</div>';
+        list(figures.filter(f => matches(q, f.name, f.note, f.role, byId[f.entity]?.name)), "hx-people", f => '<div class="hx-person">' + portraitAvatar(f) + '<div><h4>' + esc(f.name) + "</h4><small>" + esc([f.life, f.role].filter(Boolean).join(" · ")) + "</small><p>" + esc(f.note || "") + "</p></div></div>", "لا شخصيات مطابقة.");
       } else if (tab === "glossary") {
-        const rows = glossary.filter(g => !q || (g.term + " " + (g.definition || "")).toLowerCase().includes(q));
-        host.innerHTML = rows.length ? rows.slice(0, 120).map(g => '<div class="hx-glossary-item"><b>' + esc(g.term) + "</b><span>" + esc(g.en || "") + "</span><p>" + esc(g.definition) + "</p></div>").join("") : '<div class="hx-empty">لا مصطلحات مطابقة.</div>';
+        list(glossary.filter(g => matches(q, g.term, g.definition, g.en)), "hx-glossary-list", g => '<div class="hx-glossary-item"><b>' + esc(g.term) + "</b><span>" + esc(g.en || "") + "</span><p>" + esc(g.definition) + "</p></div>", "لا مصطلحات مطابقة.");
       } else if (tab === "debates") {
-        const rows = debates.filter(d => !q || (d.question + " " + (d.context || "")).toLowerCase().includes(q));
-        host.innerHTML = rows.length ? rows.slice(0, 40).map(d => '<div class="hx-debate"><h3>' + esc(d.question) + "</h3><p style=\"font-size:11px;color:var(--muted);line-height:1.8\">" + esc(d.context || "") + '</p><div class="hx-debate-positions">' + (d.positions || []).map(p => '<div class="hx-position"><b>' + esc(p.view) + "</b><p>" + esc(p.evidence) + "</p></div>").join("") + '</div><div class="hx-debate-note">' + esc(d.verdict || "خلاف تفسيري مفتوح.") + "</div></div>").join("") : '<div class="hx-empty">لا خلافات مطابقة.</div>';
+        list(debates.filter(d => matches(q, d.question, d.context, byId[d.entity]?.name)), "hx-debate-list", d => '<div class="hx-debate"><h3>' + esc(d.question) + "</h3><p>" + esc(d.context || "") + '</p><div class="hx-debate-positions">' + (d.positions || []).map(p => '<div class="hx-position"><b>' + esc(p.view) + "</b><p>" + esc(p.evidence) + "</p></div>").join("") + '</div><div class="hx-debate-note">' + esc(d.verdict || d.note || "خلاف تفسيري مفتوح.") + "</div></div>", "لا خلافات مطابقة.");
       } else {
         drawQuiz();
       }
@@ -493,11 +599,15 @@
     nav?.addEventListener("click", ev => {
       const btn = ev.target.closest("[data-lib-tab]");
       if (!btn) return;
+      if (tab === btn.dataset.libTab) return;
       tab = btn.dataset.libTab;
-      const url = new URL(location.href); url.searchParams.set("tab", tab); history.replaceState(null, "", url);
-      $$(".hx-tab[data-lib-tab]").forEach(t => t.classList.toggle("is-active", t === btn));
+      if (input) input.value = "";
+      updateQuery({ tab, q: "" });
+      limit = 24;
       draw();
     });
+    input?.addEventListener("input", () => { limit = 24; updateQuery({ q: input.value }); draw(); });
+    more?.addEventListener("click", () => { limit += 24; draw(); });
     draw();
   }
 
@@ -532,6 +642,42 @@
     draw();
   }
 
+  function renderStudies() {
+    const input = $("#studySearch"), filter = $("#studyCategory"), count = $("#studyCount"), empty = $("#studyEmpty");
+    const cards = $$("[data-study-card]"), articles = $$("[data-study-article]");
+    if (!input || !filter) return;
+    $("#studyFilters").hidden = false;
+    const params = new URLSearchParams(location.search);
+    input.value = params.get("q") || "";
+    filter.value = [...filter.options].some(o => o.value === params.get("theme")) ? params.get("theme") : "all";
+    const draw = () => {
+      let total = 0;
+      articles.forEach((article, i) => {
+        const ok = (filter.value === "all" || filter.value === article.dataset.category) && matches(input.value, article.textContent);
+        article.hidden = cards[i].hidden = !ok;
+        if (ok) total++;
+      });
+      count.textContent = `${total} من ${cards.length} دراسة`;
+      empty.hidden = total > 0;
+    };
+    const onFilter = () => { updateQuery({ q: input.value, theme: filter.value }); draw(); };
+    const openHash = () => {
+      const article = articles.find(a => "#" + a.id === location.hash);
+      if (!article) return;
+      if (article.hidden) {
+        input.value = "";
+        filter.value = "all";
+        onFilter();
+        article.scrollIntoView({ block: "start" });
+      }
+    };
+    input.addEventListener("input", onFilter);
+    filter.addEventListener("change", onFilter);
+    window.addEventListener("hashchange", openHash);
+    draw();
+    openHash();
+  }
+
   /* ---------- Init ---------- */
   function boot() {
     initTheme(); initNav(); initProgress(); initSearch();
@@ -541,10 +687,11 @@
     else if (page === "dossier") renderDossier();
     else if (page === "compare") renderCompare();
     else if (page === "library") renderLibrary();
-    else if (page !== "reading") renderHub();
+    else if (page === "studies") renderStudies();
+    else if (page !== "reading" && page !== "guide") renderHub();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
 
-  window.WLH = { entities, byId, events, figures, sources, glossary, debates, quizzes, dossierHref, periodOf, regionOf, typeOf };
+  window.WLH = { entities, byId, events, milestones, figures, sources, glossary, debates, quizzes, dossierHref, periodOf, regionOf, typeOf };
 })();

@@ -8,12 +8,14 @@ on:
       - 'supabase/migrations/**'
       - 'supabase/seed/**'
       - 'tests/history-current.test.js'
+      - 'scripts/build-history-studies.mjs'
       - '.github/workflows/history-validation.yml'
   pull_request:
     paths:
       - 'history*.html'
       - 'history*.js'
       - 'tests/history-current.test.js'
+      - 'scripts/build-history-studies.mjs'
       - '.github/workflows/history-validation.yml'
 permissions:
   contents: read

@@ -14,7 +14,7 @@ export function buildJsonLd(file, html) {
   const lang = attr(html, /<html[^>]+lang="([a-z-]+)"/i) || "ar";
   if (!canonical || !title) return null;
   const type = /^about(-en)?\.html$/.test(file) ? "AboutPage" : file === "contact.html" ? "ContactPage"
-    : /^(sections|topics|tags|sources|explainers|history-library|history-explore)\.html$/.test(file) ? "CollectionPage" : "WebPage";
+    : /^(sections|topics|tags|sources|explainers|history-library|history-explore|history-studies|reader-guide)\.html$/.test(file) ? "CollectionPage" : "WebPage";
   const homeName = lang === "en" ? "Home" : "الرئيسية";
   const siteName = "WRLDLINE NEWS";
   const graph = [

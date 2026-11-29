@@ -336,7 +336,8 @@ export const FOOTER_COLUMNS = [
       "analysis",
       "context-room",
       "explainers",
-      "reading"
+      "reading",
+      "reader-guide"
     ]
   },
   {
@@ -348,8 +349,7 @@ export const FOOTER_COLUMNS = [
       "news-map",
       "countries",
       "markets",
-      "sources",
-      "tags"
+      "sources"
     ]
   },
   {

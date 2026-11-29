@@ -135,10 +135,18 @@ test("the sitemap covers the public pages and keeps the retired directory out", 
   assert.equal(new Set(locs).size, locs.length, "no duplicate URLs");
   assert.ok(!locs.some(loc => loc.includes("topics.html")), "the retired directory stays out of the sitemap");
   assert.ok(locs.some(loc => loc.endsWith("/sections.html")), "the canonical directory is indexed");
-  for (const page of ["office-edition.html", "for-you.html", "intelligence.html", "tags.html", "sources.html", "explainers.html", "reading.html"]) {
+  for (const page of ["office-edition.html", "for-you.html", "intelligence.html", "tags.html", "sources.html", "explainers.html", "reading.html", "history-studies.html", "reader-guide.html"]) {
     assert.ok(locs.some(loc => loc.endsWith("/" + page)), `${page} is in the sitemap`);
   }
   assert.ok(!locs.some(loc => loc.endsWith("/account.html")), "account pages stay noindex");
+});
+test("the data directory and its shared footer omit retired entries without breaking direct links", () => {
+  const expected = ["map.html", "news-map.html", "countries.html", "markets.html", "sources.html"];
+  assert.deepEqual(registry.TOOL_GROUP.items.map(item => item.href), expected);
+  assert.deepEqual(registry.pick(registry.FOOTER_COLUMNS.find(col => col.key === "tools").items).map(item => item.href), expected);
+  assert.deepEqual(hrefsIn(read("sections.html").match(/<section[^>]*id="tools"[^>]*>([\s\S]*?)<\/section>/)[1]), expected);
+  assert.ok(fs.existsSync(path.join(root, "tags.html")));
+  assert.ok(fs.existsSync(path.join(root, "intelligence.html")));
 });
 
 test("the old topics directory redirects to the canonical sections directory", () => {

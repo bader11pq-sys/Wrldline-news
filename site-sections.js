@@ -154,7 +154,8 @@
         { key: "claims", kind: "knowledge", href: "dossier/claims.html", ar: "ميزان الادعاءات", en: "Claim ledger", arNote: "ما تقوله المصادر وما لم يثبت بعد.", enNote: "What the sources say and what is not yet established." },
         { key: "explainers", kind: "knowledge", href: "explainers.html", ar: "افهمها في دقيقة", en: "Explained in a minute", arNote: "شرح موجز لقضية معقدة.", enNote: "A short explanation of a complex issue." },
         { key: "promises", kind: "knowledge", href: "promises.html", ar: "ذاكرة الوعود", en: "Promise ledger", arNote: "ما وُعد به وما تحقق.", enNote: "What was promised and what was delivered." },
-        { key: "reading", kind: "knowledge", href: "reading.html", ar: "مسارات القراءة", en: "Reading paths", arNote: "مسارات متتابعة لفهم موضوع.", enNote: "Sequenced paths through a topic." }
+        { key: "reading", kind: "knowledge", href: "reading.html", ar: "مسارات القراءة", en: "Reading paths", arNote: "مسارات متتابعة لفهم موضوع.", enNote: "Sequenced paths through a topic." },
+        { key: "reader-guide", kind: "knowledge", href: "reader-guide.html", ar: "كيف تقرأ الخبر؟", en: "How to read the news", arNote: "دليل عملي للأخبار والخرائط والأرقام والمصادر.", enNote: "Practical reading guides for news, maps, figures and sources." }
       ]
     },
     {
@@ -168,6 +169,7 @@
         { key: "history-explore", kind: "knowledge", href: "history-explore.html", ar: "أطلس الحضارات", en: "Civilisations atlas", arNote: "استكشاف التاريخ بالخرائط والخط الزمني.", enNote: "Explore history through maps and timelines." },
         { key: "history-compare", kind: "knowledge", href: "history-compare.html", ar: "مقارنة تاريخية", en: "Historical comparison", arNote: "قارن ملفين أو عصرين.", enNote: "Compare two dossiers or eras." },
         { key: "history-library", kind: "knowledge", href: "history-library.html", ar: "مكتبة التاريخ", en: "History library", arNote: "الكتب والمراجع والمصادر.", enNote: "Books, references and sources." },
+        { key: "history-studies", kind: "knowledge", href: "history-studies.html", ar: "دراسات تاريخية", en: "Historical studies", arNote: "قراءات موثقة تربط موضوعات التاريخ عبر البلدان والعصور.", enNote: "Sourced readings connecting historical themes across countries and eras." },
         { key: "mirror", kind: "knowledge", href: "mirror.html", ar: "مرآة التاريخ", en: "History mirror", arNote: "سوابق تاريخية تشبه حدث اليوم.", enNote: "Historical precedents for today's events." }
       ]
     },
@@ -189,16 +191,14 @@
     key: "tools",
     ar: "البيانات والخرائط والمراجع",
     en: "Data, maps & reference",
-    arIntro: "خرائط وأسواق ودول ومصادر ووسوم لفهم التغطية بأرقامها.",
-    enIntro: "Maps, markets, countries, sources and tags for reading the coverage with its numbers.",
+    arIntro: "خرائط وأسواق وملفات دول ودليل للمصادر لفهم التغطية في سياقها.",
+    enIntro: "Maps, markets, country profiles and a source directory to put coverage in context.",
     items: [
       { key: "map", kind: "tool", href: "map.html", ar: "مرصد العالم", en: "World monitor", arNote: "خريطة تفاعلية للأحداث والمخاطر.", enNote: "An interactive map of events and risk signals." },
       { key: "news-map", kind: "tool", href: "news-map.html", ar: "خريطة تغطية الأخبار", en: "News coverage map", arNote: "أين تُغطّى الأخبار وأين تغيب.", enNote: "Where stories are covered and where they are not." },
       { key: "countries", kind: "tool", href: "countries.html", ar: "الدول والملفات القطرية", en: "Countries & profiles", arNote: "ملف لكل دولة وتغطيتها.", enNote: "A dossier for each country and its coverage." },
       { key: "markets", kind: "tool", href: "markets.html", ar: "الأسواق العالمية", en: "World markets", arNote: "مؤشرات وأسعار محدّثة مع مصدرها.", enNote: "Live indices and prices with their source." },
-      { key: "sources", kind: "tool", href: "sources.html", ar: "دليل المصادر", en: "Source directory", arNote: "من نقرأ ولماذا.", enNote: "Who we read and why." },
-      { key: "tags", kind: "tool", href: "tags.html", ar: "الوسوم", en: "Tags", arNote: "تصفح دقيق بالموضوع.", enNote: "Fine-grained topic browsing." },
-      { key: "intelligence", kind: "tool", href: "intelligence.html", ar: "WRLDLINE Intelligence", en: "WRLDLINE Intelligence", arNote: "تقارير ورصد للمؤسسات.", enNote: "Monitoring and reports for institutions." }
+      { key: "sources", kind: "tool", href: "sources.html", ar: "دليل المصادر", en: "Source directory", arNote: "من نقرأ ولماذا.", enNote: "Who we read and why." }
     ]
   };
 
@@ -245,8 +245,8 @@
 
   const FOOTER_COLUMNS = [
     { key: "news", ar: "الأقسام الإخبارية", en: "News sections", items: NEWS_SECTIONS.map(section => section.key) },
-    { key: "knowledge", ar: "المعرفة والتحليل", en: "Knowledge & analysis", items: ["daily-briefing", "history", "analysis", "context-room", "explainers", "reading"] },
-    { key: "tools", ar: "الأدوات والبيانات", en: "Tools & data", items: ["map", "news-map", "countries", "markets", "sources", "tags"] },
+    { key: "knowledge", ar: "المعرفة والتحليل", en: "Knowledge & analysis", items: ["daily-briefing", "history", "analysis", "context-room", "explainers", "reading", "reader-guide"] },
+    { key: "tools", ar: "الأدوات والبيانات", en: "Tools & data", items: TOOL_GROUP.items.map(entry => entry.key) },
     { key: "services", ar: "خدمات القارئ", en: "Reader services", items: ["for-you", "saved", "preferences", "account", "newsletter"] },
     { key: "about", ar: "عن الموقع", en: "About", items: ["about", "corrections", "contact", "advertise", "privacy", "terms"] }
   ];
@@ -256,6 +256,8 @@
    * repository to be either in the registry or in this list, so no page can be
    * silently orphaned. */
   const UNLISTED_PAGES = [
+    { path: "tags.html", reason: "Legacy tag landing and article deep links remain available, but are excluded from the data and reference directory." },
+    { path: "intelligence.html", reason: "Direct and existing editorial links remain available outside the data and reference directory." },
     { path: "batch-import.html", reason: "Private noindex admin-only manual batch-import utility; intentionally excluded from public navigation and sitemap." },
     { path: "topics.html", reason: "Permanent redirect to sections.html; the old Topics directory is consolidated." },
     { path: "country.html", reason: "Country profile template; readers reach it from countries.html?iso=…, a bare link would show an empty profile." },
