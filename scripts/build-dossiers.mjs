@@ -339,6 +339,7 @@ function pageShell({ title, description, canonical, body, jsonLd, extraHead = ""
 ${extraHead}
 <script type="application/ld+json">${jsonLd}</script>
   <link rel="stylesheet" href="/quality.css?v=quality-1">
+  <script src="../wl-i18n.js" data-i18n-packs="core"></script>
 </head>
 <body class="dossier-page ${bodyClass}">
 <a class="skip-link" href="#main">تجاوز إلى المحتوى</a>

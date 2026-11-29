@@ -23,7 +23,8 @@ test("dossier outputs are reproducible and fictional example stays out of search
     assert.equal(sitemap.includes(href), row.type !== "example");
     assert.equal(file.includes('content="noindex,follow"'), row.type === "example");
     assert.equal(file.includes('class="hn-source-link"'), row.type !== "example");
-    assert.equal(file.match(/<script\b/gi)?.length, 1);
+    assert.equal(file.match(/<script\b/gi)?.length, 2);
+    assert.ok(file.includes('<script src="../wl-i18n.js" data-i18n-packs="core"></script>'));
     assert.ok(file.includes('<script src="../rights-cases.js?v=premium-1" defer></script>'));
     assert.doesNotMatch(file, /<(iframe|form)\b/i);
   }

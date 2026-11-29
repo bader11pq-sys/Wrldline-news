@@ -73,6 +73,7 @@ const html = `<!doctype html>
   <title>أقسام الصحيفة | WRLDLINE News</title>
   <link rel="stylesheet" href="sections.css?v=20261126-3">
   <link rel="stylesheet" href="/quality.css?v=quality-1">
+  <script src="wl-i18n.js" data-i18n-packs="core" data-i18n-delegate></script>
 </head>
 <body class="sections-page">
   <a class="sec-skip" href="#sectionsMain">${bi("تجاوز إلى المحتوى", "Skip to content")}</a>

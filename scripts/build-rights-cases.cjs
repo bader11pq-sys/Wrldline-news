@@ -95,6 +95,7 @@ function frame(title, description, filename, content, opts = {}) {
   <link rel="stylesheet" href="../human-news.css?v=premium-1">
   <script src="../rights-cases.js?v=premium-1" defer></script>
   <title>${escaped(title)} | WRLDLINE News</title>
+  <script src="../wl-i18n.js" data-i18n-packs="core"></script>
 </head>
 <body class="hn-cases">
   <a class="rd-skip" href="#caseMain">تجاوز إلى المحتوى</a>
