@@ -1,0 +1,25 @@
+name: WRLDLINE scheduled news drafts
+# Runs hourly and saves due drafts as editorial "review" rows. It never publishes.
+on:
+  schedule:
+    - cron: "5 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: wrldline-scheduled-drafts
+  cancel-in-progress: false
+jobs:
+  save-drafts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Save due drafts for editor review
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: node scripts/scheduled-drafts.mjs
