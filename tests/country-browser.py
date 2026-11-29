@@ -79,8 +79,8 @@ def run():
                 check(page.locator("#followBtn").get_attribute("aria-pressed") == "true", "pressed")
                 if lang == "en":
                     page.goto(f"{base}/country.html?c=FRA&lang=en"); page.wait_for_selector("html[data-country-ready]", timeout=20000)
-                    check(page.locator("#overview .wp-footnote", has_text="Arabic only").count() == 1, "untranslated narrative disclosed")
-                    check(page.locator("#overview p[lang=ar][dir=rtl]").count() == 1, "Arabic fallback is marked rtl")
+                    check(page.locator("#overview .wp-footnote", has_text="Arabic only").count() == 0, "atlas narrative now has an English translation")
+                    check(page.locator("#overview p[lang=en]").count() >= 1, "translated atlas narrative is tagged English")
                 # ---- country without atlas profile ----
                 page.goto(f"{base}/country.html?c=CHE&lang={lang}"); page.wait_for_selector("html[data-country-ready]", timeout=20000)
                 check(page.locator("#timeline .wp-notice").count() == 1, "no invented history for countries without profile")

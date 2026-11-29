@@ -113,7 +113,7 @@ async def main():
             await expect(page.locator("#reader-brief time[data-dossier-schedule]")).to_have_attribute("datetime", "2026-11-29")
             await page.clock.set_fixed_time(1796054400000)  # 30 November 2026, after the announced date in Riyadh.
             await page.reload()
-            await expect(page.locator("[data-schedule-label]")).to_contain_text("مرّ تاريخ الموعد")
+            await expect(page.locator("[data-schedule-label]")).to_contain_text("The announced date has passed")
             assert await page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             assert not errors, errors
             await context.close()

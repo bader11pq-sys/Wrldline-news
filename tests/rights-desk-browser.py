@@ -101,7 +101,7 @@ async def main():
             await expect(page.locator("#rightsTitle")).to_be_visible()
             await page.wait_for_function("document.querySelector('.rd-hero img')?.naturalWidth > 0")
             assert await page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-            assert await page.evaluate("document.documentElement.dir === 'rtl'")
+            assert await page.evaluate("document.documentElement.dir === 'ltr'")  # English chosen above; the desk is now translated
             await expect(page.locator('meta[name="referrer"]')).to_have_attribute("content", "no-referrer")
             assert desk_requests and all(urlparse(u).netloc == urlparse(BASE).netloc for u in desk_requests), desk_requests
             await expect(page.locator(".rd-files article")).to_have_count(3)
@@ -110,7 +110,7 @@ async def main():
             await expect(page.locator("#rightsGuides")).to_be_focused()
             await page.locator("#rightsTopic").select_option("political")
             await expect(page.locator(".rd-guide:visible")).to_have_count(2)
-            await expect(page.locator("#rightsCount")).to_have_text("٢ من ٩")
+            await expect(page.locator("#rightsCount")).to_have_text("2 of 9")
             await page.locator("#rightsReset").click()
             await expect(page.locator("#rightsTopic")).to_be_focused()
             await expect(page.locator(".rd-guide:visible")).to_have_count(9)

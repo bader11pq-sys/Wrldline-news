@@ -75,7 +75,7 @@ async def main():
         phone = await mobile.new_page()
         for section in ["history.html", "context.html", "explainers.html", "impact.html", "reading.html#rosetta"]:
             await phone.goto(f"{SITE}/{section}")
-            await expect(phone.locator(".rp-promo, .rp-page")).to_have_attribute("dir", "rtl")
+            await expect(phone.locator(".rp-promo, .rp-page")).to_have_attribute("dir", "ltr")
             assert await phone.evaluate("document.documentElement.scrollWidth === innerWidth"), section
         await expect(phone.locator("html")).to_have_attribute("dir", "ltr")
         await phone.locator("#rosetta summary").tap()

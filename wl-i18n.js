@@ -185,7 +185,7 @@
   }
 
   function toggle() {
-    if (document.getElementById("languageButton") || document.querySelector(".wl-edition-link,[data-lang-toggle]")) return;
+    if (document.querySelector("#languageButton,#shortsLanguage,.wl-edition-link,[data-lang-toggle]")) return;
     var host = document.body;
     if (!host) return;
     var other = lang === "en" ? "ar" : "en";
