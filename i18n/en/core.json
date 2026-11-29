@@ -4100,4 +4100,7 @@
 ["كوبنهاغن {n} / Paris {n}","Copenhagen {n} / Paris {n}"],
 ["كوبنهاغن {n} / باريس {n}","Copenhagen {n} / Paris {n}"],
 ["كوبنهاغن","Copenhagen"],
-["ابدأ القراءة","Start reading"]]
+["ابدأ القراءة","Start reading"],
+["{n} شخصيات","{n} figures"],
+["ابحث في كل محطات هذا الملف","Search every milestone in this dossier"],
+["ابحث في كل محطات هذا الملف ←","Search every milestone in this dossier →"]]

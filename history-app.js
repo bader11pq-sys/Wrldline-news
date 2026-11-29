@@ -394,6 +394,8 @@
 
   /* ---------- Dossier ---------- */
   function citation(e) {
+    const i18n = window.WL_I18N;
+    if (i18n && i18n.lang === "en") return "WRLDLINE History — " + (i18n.lookup(e.name) || e.name) + ". (2026). WRLDLINE. Accessed " + new Date().toLocaleDateString("en-GB") + ". " + location.origin + "/" + dossierHref(e);
     return "WRLDLINE History — " + e.name + ". (2026). WRLDLINE. تاريخ الوصول " + new Date().toLocaleDateString("ar-SA-u-ca-gregory") + ". " + location.origin + "/" + dossierHref(e);
   }
 
@@ -479,6 +481,7 @@
       const on = toggleBookmark(e.id);
       $("#bookmarkBtn span").textContent = on ? "محفوظ" : "احفظ الملف";
     });
+    if (window.WL_I18N && window.WL_I18N.lang === "en") window.WL_I18N.ensure().then(() => { const box = $("#citeText"); if (box) box.textContent = citation(e); });
     $("#citeBtn")?.addEventListener("click", () => $("#citeText").scrollIntoView({ behavior: "smooth", block: "center" }));
     $("#printBtn")?.addEventListener("click", () => window.print());
     $("#shareBtn")?.addEventListener("click", async () => {
