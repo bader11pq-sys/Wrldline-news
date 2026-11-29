@@ -57,6 +57,7 @@
   const realtime={on(_kind,filter,fn){if(filter.table==="breaking_feed_revision")breakingChange=fn;return realtime;},subscribe:()=>realtime};
   const client={
     auth:{getSession:async()=>ok({session:session()}),onAuthStateChange(fn){listeners.add(fn);queueMicrotask(()=>fn("INITIAL_SESSION",session()));return {data:{subscription:{unsubscribe(){listeners.delete(fn);}}}};},signOut:async()=>{role="visitor";for(const fn of listeners)fn("SIGNED_OUT",null);return ok(null);}},
+    storage:{from:()=>({upload:async path=>ok({path}),getPublicUrl:path=>({data:{publicUrl:"https://example.test/"+path}}),remove:async()=>ok([])})},
     rpc:api,from:()=>chain,channel:()=>realtime,removeChannel:async()=>{},functions:{invoke:async()=>ok({})}
   };
   safeStorage.set("sb-vmaxbnogmmfyrcucapnq-auth-token","fixture");
