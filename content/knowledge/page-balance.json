@@ -1,0 +1,252 @@
+{
+  "key": "page-balance",
+  "page": "balance.html",
+  "title": [
+    "لماذا تختلف الروايات؟",
+    "Why do accounts differ?"
+  ],
+  "lead": [
+    "الحدث الواحد يُروى بطرق مختلفة، ليس دائمًا بسبب الكذب. هذا المرجع يشرح التأطير، واختيار الكلمات، وترتيب المعلومات، وكيف تقارن الروايات بإنصاف.",
+    "The same event is told in different ways, not always because of lies. This reference explains framing, word choice, information order and how to compare accounts fairly."
+  ],
+  "overview": [
+    [
+      "حين تنقل وسيلتان الحدث نفسه قد تختلفان في العنوان والصورة والمصادر التي تقتبس منها والمعلومة التي تضعها أولًا. هذه الاختيارات تسمى التأطير، وهي تؤثر في فهم القارئ حتى لو كانت كل المعلومات صحيحة. مثال ذلك الفرق بين عنوان يقول إن الأسعار ارتفعت 3٪ وآخر يقول إن التضخم تباطأ، وكلاهما قد يصف الرقم نفسه.",
+      "When two outlets report the same event they may differ in headline, image, the sources they quote and the fact they put first. These choices are called framing, and they shape understanding even when every fact is correct. Consider the difference between a headline saying prices rose 3% and one saying inflation slowed; both may describe the same figure."
+    ],
+    [
+      "يجمع ميزان الروايات العناوين التي تتقاطع في الحدث الواحد ويعرض مصادرها وتوقيتها. الهدف ليس الحكم على من هو المحق في كل مرة، بل أن يرى القارئ نطاق الروايات المتاحة، ويلاحظ ما تتفق عليه وما تنفرد به كل رواية، ثم يقرر بنفسه.",
+      "The balance of narratives gathers headlines that overlap on one event and shows their sources and timing. The aim is not to rule on who is right every time but to let readers see the range of accounts, notice what they agree on and what each alone reports, and decide for themselves."
+    ]
+  ],
+  "concepts": [
+    {
+      "t": [
+        "التأطير",
+        "Framing"
+      ],
+      "d": [
+        "طريقة عرض الحدث التي تبرز جوانب منه وتخفي أخرى.",
+        "The way an event is presented, highlighting some aspects and hiding others."
+      ]
+    },
+    {
+      "t": [
+        "وضع الأجندة",
+        "Agenda setting"
+      ],
+      "d": [
+        "قدرة الإعلام على تحديد ما يفكر فيه الناس عبر اختيار ما يغطيه.",
+        "The media's ability to shape what people think about by choosing what to cover."
+      ]
+    },
+    {
+      "t": [
+        "الكلمات المحمّلة",
+        "Loaded language"
+      ],
+      "d": [
+        "مفردات تحمل حكمًا ضمنيًا، مثل الفرق بين محتج ومشاغب.",
+        "Words carrying an implicit judgement, such as protester versus rioter."
+      ]
+    },
+    {
+      "t": [
+        "التوازن الزائف",
+        "False balance"
+      ],
+      "d": [
+        "عرض رأي هامشي وكأنه مساوٍ لإجماع علمي أو حقيقة مثبتة.",
+        "Presenting a fringe view as equal to a scientific consensus or established fact."
+      ]
+    },
+    {
+      "t": [
+        "الحذف الانتقائي",
+        "Selective omission"
+      ],
+      "d": [
+        "إسقاط معلومات تغير فهم الحدث دون قول ما هو كاذب.",
+        "Leaving out information that changes understanding without saying anything false."
+      ]
+    },
+    {
+      "t": [
+        "المبني للمجهول",
+        "Passive voice"
+      ],
+      "d": [
+        "صياغة تخفي الفاعل، مثل قُتل متظاهرون بدل أن تذكر من قتلهم.",
+        "Wording that hides the actor, such as protesters were killed instead of naming who killed them."
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "y": "1922",
+      "t": [
+        "والتر ليبمان ينشر الرأي العام ويشرح كيف تصنع الصحافة الصور في أذهاننا.",
+        "Walter Lippmann publishes Public Opinion on how the press creates pictures in our heads."
+      ]
+    },
+    {
+      "y": "1972",
+      "t": [
+        "ماكومبس وشو ينشران دراسة وضع الأجندة.",
+        "McCombs and Shaw publish their agenda-setting study."
+      ]
+    },
+    {
+      "y": "1974",
+      "t": [
+        "إرفنغ غوفمان يطرح تحليل الأطر في علم الاجتماع.",
+        "Erving Goffman sets out frame analysis in sociology."
+      ]
+    },
+    {
+      "y": "1993",
+      "t": [
+        "روبرت إنتمان يعرّف التأطير الإعلامي تعريفًا صار مرجعيًا.",
+        "Robert Entman defines media framing in what became a standard account."
+      ]
+    },
+    {
+      "y": "2016",
+      "t": [
+        "صعود أدوات مقارنة التغطية التي تعرض الحدث من مصادر متعددة جنبًا إلى جنب.",
+        "Tools comparing coverage of one event across many outlets gain ground."
+      ]
+    }
+  ],
+  "tips": [
+    [
+      "اقرأ ما تتفق عليه الروايات أولًا، فهو غالبًا أصلب الوقائع.",
+      "Read what accounts agree on first; it is usually the firmest ground."
+    ],
+    [
+      "لاحظ الفعل المستخدم في العنوان: من فعل ماذا؟",
+      "Notice the verb in the headline: who did what?"
+    ],
+    [
+      "اسأل عن المعلومة الغائبة في كل رواية.",
+      "Ask what is missing from each account."
+    ],
+    [
+      "لاحظ توقيت النشر، فالرواية الأولى قد تتغير مع ظهور الحقائق.",
+      "Note publication time; first accounts may change as facts emerge."
+    ]
+  ],
+  "myths": [
+    {
+      "m": [
+        "اختلاف الروايات يعني أن الحقيقة غير موجودة.",
+        "Different accounts mean there is no truth."
+      ],
+      "f": [
+        "الوقائع موجودة، والاختلاف غالبًا في الاختيار والتفسير لا في الحدث نفسه.",
+        "Facts exist; differences are usually in selection and interpretation, not the event itself."
+      ]
+    },
+    {
+      "m": [
+        "الحل هو قراءة الطرفين فقط.",
+        "The answer is just reading both sides."
+      ],
+      "f": [
+        "قد تكون هناك روايات كثيرة، وبعضها أدق من غيره بحسب الأدلة.",
+        "There may be many accounts, and some are more accurate than others on the evidence."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": [
+        "هل نصنف الوسائل بأنها منحازة؟",
+        "Do we label outlets as biased?"
+      ],
+      "a": [
+        "نعرض المصادر وتوقيتها ونترك للقارئ المقارنة، دون تصنيف سياسي.",
+        "We show sources and timing and leave comparison to the reader, without political labels."
+      ]
+    },
+    {
+      "q": [
+        "كيف تُختار العناوين المتقاطعة؟",
+        "How are overlapping headlines chosen?"
+      ],
+      "a": [
+        "عبر تجميع آلي للأخبار التي تتناول الحدث نفسه، مع مراجعة تحريرية.",
+        "Through automatic grouping of stories on the same event, with editorial review."
+      ]
+    }
+  ],
+  "refs": [
+    {
+      "n": [
+        "مختبر رويترز لدراسة الصحافة",
+        "Reuters Institute for the Study of Journalism"
+      ],
+      "u": "https://reutersinstitute.politics.ox.ac.uk/",
+      "d": [
+        "أبحاث عن الثقة والتغطية والانحياز.",
+        "Research on trust, coverage and bias."
+      ]
+    },
+    {
+      "n": [
+        "مركز بيو للأبحاث: الإعلام",
+        "Pew Research Center: News Media"
+      ],
+      "u": "https://www.pewresearch.org/journalism/",
+      "d": [
+        "دراسات عن الجمهور والتغطية الإخبارية.",
+        "Studies on audiences and news coverage."
+      ]
+    },
+    {
+      "n": [
+        "الرأي العام لوالتر ليبمان",
+        "Public Opinion by Walter Lippmann (Project Gutenberg)"
+      ],
+      "u": "https://www.gutenberg.org/ebooks/6456",
+      "d": [
+        "النص الكامل للكتاب المؤسس.",
+        "Full text of the founding book."
+      ]
+    },
+    {
+      "n": [
+        "اليونسكو: التربية الإعلامية والمعلوماتية",
+        "UNESCO Media and Information Literacy"
+      ],
+      "u": "https://www.unesco.org/en/media-information-literacy",
+      "d": [
+        "أدوات تحليل الرسائل الإعلامية.",
+        "Tools for analysing media messages."
+      ]
+    }
+  ],
+  "related": [
+    {
+      "href": "dossier/claims.html",
+      "t": [
+        "ميزان الادعاءات",
+        "Claims ledger"
+      ]
+    },
+    {
+      "href": "sources.html",
+      "t": [
+        "دليل المصادر",
+        "Source guide"
+      ]
+    },
+    {
+      "href": "context.html",
+      "t": [
+        "غرفة السياق",
+        "Context room"
+      ]
+    }
+  ]
+}

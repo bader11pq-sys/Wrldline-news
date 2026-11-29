@@ -1,0 +1,252 @@
+{
+  "key": "page-daily-briefing",
+  "page": "daily-briefing.html",
+  "title": [
+    "كيف يُصنع الملخص اليومي؟",
+    "How is the daily briefing made?"
+  ],
+  "lead": [
+    "الملخص اليومي يختصر أبرز أخبار اليوم السابق. هذا المرجع يشرح معايير الأهمية الإخبارية، وتاريخ النشرات الصباحية، وكيف تستفيد من الملخص دون أن يغنيك عن التفاصيل.",
+    "The daily briefing condenses the previous day's top news. This reference explains news-value criteria, the history of morning briefings and how to use a summary without losing the detail."
+  ],
+  "overview": [
+    [
+      "يختار المحررون مواد الملخص بحسب معايير الأهمية الإخبارية التي صاغها الباحثان يوهان غالتونغ وماري روغه عام 1965 وطورها غيرهما لاحقًا: حجم الأثر وعدد المتأثرين، والقرب الجغرافي والثقافي، والجدة، والصلة بقرارات كبرى، والاستمرارية في قصص يتابعها القراء. ولا يكفي أن يكون الخبر مثيرًا، بل يجب أن يغير شيئًا في فهم العالم.",
+      "Editors select briefing items using news-value criteria set out by researchers Johan Galtung and Mari Ruge in 1965 and later refined: scale of impact and number affected, geographic and cultural proximity, novelty, links to major decisions and continuity in stories readers follow. Being sensational is not enough; a story must change something in our understanding of the world."
+    ],
+    [
+      "الملخص بوابة لا بديل. كل بند فيه يحيل إلى الخبر الكامل أو ملف السياق، لأن الاختصار يُسقط بالضرورة تفاصيل مهمة. أفضل استخدام له هو قراءته صباحًا لمعرفة ما تغير، ثم التعمق في موضوع أو اثنين يهمانك.",
+      "The briefing is a gateway, not a substitute. Each item links to the full story or context file, because summarising necessarily drops important detail. It works best read in the morning to learn what changed, then going deeper into one or two subjects that matter to you."
+    ]
+  ],
+  "concepts": [
+    {
+      "t": [
+        "القيمة الإخبارية",
+        "News value"
+      ],
+      "d": [
+        "مجموعة معايير تحدد أهمية الحدث للنشر، كالأثر والقرب والجدة.",
+        "Criteria that set how newsworthy an event is, such as impact, proximity and novelty."
+      ]
+    },
+    {
+      "t": [
+        "الهرم المقلوب",
+        "Inverted pyramid"
+      ],
+      "d": [
+        "بناء الخبر بوضع أهم المعلومات أولًا ثم التفاصيل الأقل أهمية.",
+        "Structuring a story with the most important facts first, then lesser detail."
+      ]
+    },
+    {
+      "t": [
+        "الخلاصة",
+        "Lede"
+      ],
+      "d": [
+        "الجملة الأولى التي تجيب عن أهم أسئلة الخبر.",
+        "The opening sentence answering the story's key questions."
+      ]
+    },
+    {
+      "t": [
+        "الأسئلة الخمسة",
+        "Five Ws"
+      ],
+      "d": [
+        "من، وماذا، ومتى، وأين، ولماذا، ويضاف إليها كيف.",
+        "Who, what, when, where and why, plus how."
+      ]
+    },
+    {
+      "t": [
+        "التوقيت المرجعي",
+        "Reference time"
+      ],
+      "d": [
+        "الوقت الذي تُحسب منه أحداث الملخص، ويُذكر بتوقيت محدد.",
+        "The time from which the briefing's events are counted, stated in a set time zone."
+      ]
+    },
+    {
+      "t": [
+        "القصة المستمرة",
+        "Running story"
+      ],
+      "d": [
+        "حدث يتطور على أيام أو أسابيع، يتابعه الملخص بتحديثات قصيرة.",
+        "An event unfolding over days or weeks, tracked in short updates."
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "y": "1861",
+      "t": [
+        "تقارير التلغراف خلال الحرب الأهلية الأمريكية تسهم في ترسيخ أسلوب الهرم المقلوب.",
+        "Telegraph reporting during the American Civil War helps establish the inverted pyramid."
+      ]
+    },
+    {
+      "y": "1922",
+      "t": [
+        "إطلاق مجلة ريدرز دايجست التي جعلت التلخيص صناعة.",
+        "Reader's Digest launches, turning condensation into an industry."
+      ]
+    },
+    {
+      "y": "1965",
+      "t": [
+        "غالتونغ وروغه ينشران دراسة القيم الإخبارية.",
+        "Galtung and Ruge publish their study of news values."
+      ]
+    },
+    {
+      "y": "2010",
+      "t": [
+        "انتشار النشرات البريدية الصباحية الرقمية لدى المؤسسات الكبرى.",
+        "Digital morning email briefings spread across major outlets."
+      ]
+    },
+    {
+      "y": "2014",
+      "t": [
+        "صعود البودكاست الإخباري اليومي كشكل جديد للملخص.",
+        "Daily news podcasts rise as a new form of briefing."
+      ]
+    }
+  ],
+  "tips": [
+    [
+      "اقرأ الملخص كاملًا ثم اختر موضوعًا واحدًا للتعمق.",
+      "Read the whole briefing, then pick one subject to explore."
+    ],
+    [
+      "لاحظ التوقيت المرجعي لتعرف أي فترة يغطيها.",
+      "Note the reference time to know which period it covers."
+    ],
+    [
+      "إذا بدا البند غامضًا، افتح الخبر الكامل قبل الحكم.",
+      "If an item seems unclear, open the full story before judging."
+    ],
+    [
+      "قارن ملخص اليوم بملخص الأسبوع لترى الاتجاهات.",
+      "Compare today's briefing with the weekly digest to see trends."
+    ]
+  ],
+  "myths": [
+    {
+      "m": [
+        "الملخص يكفي لفهم الأخبار.",
+        "A briefing is enough to understand the news."
+      ],
+      "f": [
+        "الملخص يعطي الخريطة، والفهم يحتاج إلى الخبر الكامل والسياق.",
+        "A briefing gives the map; understanding needs the full story and context."
+      ]
+    },
+    {
+      "m": [
+        "الخبر الغائب عن الملخص غير مهم.",
+        "A story missing from the briefing is unimportant."
+      ],
+      "f": [
+        "المساحة محدودة، وقد يكون الخبر مهمًا لك محليًا أو مهنيًا.",
+        "Space is limited; a story may matter to you locally or professionally."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": [
+        "متى يُنشر الملخص؟",
+        "When is the briefing published?"
+      ],
+      "a": [
+        "يوميًا عن أحداث اليوم السابق بتوقيت مرجعي ثابت.",
+        "Daily, covering the previous day at a fixed reference time."
+      ]
+    },
+    {
+      "q": [
+        "هل يمكن تلقيه بالبريد؟",
+        "Can I get it by email?"
+      ],
+      "a": [
+        "نعم، عبر صفحة النشرة البريدية.",
+        "Yes, through the newsletter page."
+      ]
+    }
+  ],
+  "refs": [
+    {
+      "n": [
+        "مختبر رويترز: تقرير الأخبار الرقمية",
+        "Reuters Institute Digital News Report"
+      ],
+      "u": "https://reutersinstitute.politics.ox.ac.uk/digital-news-report",
+      "d": [
+        "كيف يتابع الناس الأخبار يوميًا.",
+        "How people follow news daily."
+      ]
+    },
+    {
+      "n": [
+        "بوينتر: الكتابة الصحفية",
+        "Poynter: Writing"
+      ],
+      "u": "https://www.poynter.org/",
+      "d": [
+        "أدلة الكتابة الإخبارية والهرم المقلوب.",
+        "Guides to news writing and the inverted pyramid."
+      ]
+    },
+    {
+      "n": [
+        "مركز بيو للأبحاث: الإعلام",
+        "Pew Research Center: News Media"
+      ],
+      "u": "https://www.pewresearch.org/journalism/",
+      "d": [
+        "بيانات عن عادات استهلاك الأخبار.",
+        "Data on news consumption habits."
+      ]
+    },
+    {
+      "n": [
+        "نيمان لاب",
+        "Nieman Lab"
+      ],
+      "u": "https://www.niemanlab.org/",
+      "d": [
+        "تجارب غرف الأخبار في النشرات اليومية.",
+        "Newsroom experiments with daily briefings."
+      ]
+    }
+  ],
+  "related": [
+    {
+      "href": "newsletter.html",
+      "t": [
+        "النشرة البريدية",
+        "Newsletter"
+      ]
+    },
+    {
+      "href": "dossier/digest.html",
+      "t": [
+        "موجز الملفات الأسبوعي",
+        "Weekly files digest"
+      ]
+    },
+    {
+      "href": "office-edition.html",
+      "t": [
+        "نشرة غرفة الأخبار",
+        "Newsroom edition"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,266 @@
+{
+  "key": "page-rights",
+  "page": "rights.html",
+  "title": [
+    "منظومة حقوق الإنسان: مدخل مرجعي",
+    "The human rights system: a reference primer"
+  ],
+  "lead": [
+    "مكتب الحقوق والحريات يتابع القضايا والتقارير. هذا المرجع يقدم خريطة للمنظومة الدولية: المعاهدات الأساسية، وهيئات الرقابة، والآليات الإقليمية، وكيف تُقرأ تقارير المنظمات.",
+    "The rights desk follows cases and reports. This reference maps the international system: core treaties, monitoring bodies, regional mechanisms and how to read organisations' reports."
+  ],
+  "overview": [
+    [
+      "تقوم المنظومة الدولية على الشرعة الدولية لحقوق الإنسان: الإعلان العالمي لعام 1948، والعهدان الدوليان للحقوق المدنية والسياسية وللحقوق الاقتصادية والاجتماعية والثقافية لعام 1966. وتضاف إليها سبع معاهدات أساسية أخرى تخص التمييز العنصري، والمرأة، والتعذيب، والطفل، والعمال المهاجرين، والأشخاص ذوي الإعاقة، والاختفاء القسري. ولكل معاهدة لجنة خبراء تراجع تقارير الدول.",
+      "The international system rests on the International Bill of Human Rights: the 1948 Universal Declaration and the two 1966 Covenants on civil and political rights and on economic, social and cultural rights. Seven other core treaties cover racial discrimination, women, torture, children, migrant workers, persons with disabilities and enforced disappearance. Each treaty has an expert committee reviewing state reports."
+    ],
+    [
+      "إلى جانب المعاهدات، يجري مجلس حقوق الإنسان الاستعراض الدوري الشامل لكل الدول، ويعين مقررين خاصين لموضوعات ودول محددة. وعلى المستوى الإقليمي يوجد الميثاق العربي لحقوق الإنسان، والمحكمة الأوروبية، ومحكمة البلدان الأمريكية، والمحكمة الأفريقية. أما المنظمات غير الحكومية فتوثق الانتهاكات وتنشر تقارير، ويجب قراءتها مع معرفة منهجها ومصادرها.",
+      "Alongside treaties, the Human Rights Council conducts the Universal Periodic Review of every state and appoints special rapporteurs on themes and countries. Regionally there are the Arab Charter on Human Rights and the European, Inter-American and African courts. Non-governmental organisations document violations and publish reports, which should be read with knowledge of their method and sources."
+    ]
+  ],
+  "concepts": [
+    {
+      "t": [
+        "الشرعة الدولية",
+        "International Bill of Human Rights"
+      ],
+      "d": [
+        "الإعلان العالمي والعهدان الدوليان معًا.",
+        "The Universal Declaration and the two Covenants together."
+      ]
+    },
+    {
+      "t": [
+        "هيئات المعاهدات",
+        "Treaty bodies"
+      ],
+      "d": [
+        "لجان خبراء مستقلين تراقب تنفيذ كل معاهدة.",
+        "Committees of independent experts monitoring each treaty."
+      ]
+    },
+    {
+      "t": [
+        "الإجراءات الخاصة",
+        "Special procedures"
+      ],
+      "d": [
+        "مقررون وفرق عمل يعينهم مجلس حقوق الإنسان لمتابعة موضوعات أو دول.",
+        "Rapporteurs and working groups appointed by the Human Rights Council for themes or countries."
+      ]
+    },
+    {
+      "t": [
+        "التحفظ",
+        "Reservation"
+      ],
+      "d": [
+        "إعلان الدولة عند التصديق أنها لا تلتزم ببند معين، بشرط ألا يخالف غرض المعاهدة.",
+        "A state's declaration on ratifying that it does not accept a provision, provided it does not defeat the treaty's purpose."
+      ]
+    },
+    {
+      "t": [
+        "استنفاد سبل الانتصاف المحلية",
+        "Exhaustion of domestic remedies"
+      ],
+      "d": [
+        "شرط لقبول الشكاوى الدولية: أن يلجأ الشخص أولًا إلى القضاء الوطني.",
+        "A condition for international complaints: first using national courts."
+      ]
+    },
+    {
+      "t": [
+        "المؤسسة الوطنية لحقوق الإنسان",
+        "National human rights institution"
+      ],
+      "d": [
+        "هيئة رسمية مستقلة تعزز الحقوق داخل الدولة وفق مبادئ باريس.",
+        "An independent official body promoting rights domestically under the Paris Principles."
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "y": "1948",
+      "t": [
+        "اعتماد الإعلان العالمي لحقوق الإنسان.",
+        "The Universal Declaration of Human Rights is adopted."
+      ]
+    },
+    {
+      "y": "1966",
+      "t": [
+        "اعتماد العهدين الدوليين.",
+        "The two International Covenants are adopted."
+      ]
+    },
+    {
+      "y": "1984",
+      "t": [
+        "اعتماد اتفاقية مناهضة التعذيب.",
+        "The Convention against Torture is adopted."
+      ]
+    },
+    {
+      "y": "1989",
+      "t": [
+        "اعتماد اتفاقية حقوق الطفل، الأوسع تصديقًا في التاريخ.",
+        "The Convention on the Rights of the Child is adopted, the most ratified ever."
+      ]
+    },
+    {
+      "y": "1993",
+      "t": [
+        "إعلان فيينا وإنشاء منصب المفوض السامي لحقوق الإنسان.",
+        "The Vienna Declaration and creation of the High Commissioner for Human Rights."
+      ]
+    },
+    {
+      "y": "2006",
+      "t": [
+        "إنشاء مجلس حقوق الإنسان واعتماد اتفاقية حقوق الأشخاص ذوي الإعاقة.",
+        "The Human Rights Council is created and the disability rights convention adopted."
+      ]
+    },
+    {
+      "y": "2008",
+      "t": [
+        "دخول الميثاق العربي لحقوق الإنسان حيز النفاذ.",
+        "The Arab Charter on Human Rights enters into force."
+      ]
+    }
+  ],
+  "tips": [
+    [
+      "تحقق هل الدولة صدقت على المعاهدة المذكورة وهل لديها تحفظات.",
+      "Check whether the state ratified the treaty mentioned and any reservations."
+    ],
+    [
+      "فرّق بين توصية لجنة وحكم محكمة ملزم.",
+      "Separate a committee recommendation from a binding court ruling."
+    ],
+    [
+      "اقرأ منهج التقرير ومصادره قبل نتائجه.",
+      "Read a report's method and sources before its findings."
+    ],
+    [
+      "ابحث عن رد الحكومة المعنية إن وجد.",
+      "Look for the concerned government's response, if any."
+    ]
+  ],
+  "myths": [
+    {
+      "m": [
+        "الإعلان العالمي معاهدة ملزمة.",
+        "The Universal Declaration is a binding treaty."
+      ],
+      "f": [
+        "هو إعلان غير ملزم بذاته، لكن كثيرًا من مبادئه أصبحت جزءًا من القانون الدولي العرفي والمعاهدات.",
+        "It is not binding in itself, but many of its principles became part of customary law and treaties."
+      ]
+    },
+    {
+      "m": [
+        "حقوق الإنسان تخص الحقوق السياسية فقط.",
+        "Human rights are only political rights."
+      ],
+      "f": [
+        "تشمل الحق في التعليم والصحة والسكن والعمل بالقدر نفسه.",
+        "They equally include rights to education, health, housing and work."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": [
+        "كيف نتحقق من تقارير المنظمات؟",
+        "How do we verify NGO reports?"
+      ],
+      "a": [
+        "نقارنها بمصادر أخرى ونذكر الجهة ومنهجها ورد الأطراف.",
+        "We compare them with other sources and cite the body, method and parties' responses."
+      ]
+    },
+    {
+      "q": [
+        "هل يغطي المكتب كل الدول؟",
+        "Does the desk cover every country?"
+      ],
+      "a": [
+        "نعم بالمعايير نفسها، دون استثناء.",
+        "Yes, to the same standards, without exception."
+      ]
+    }
+  ],
+  "refs": [
+    {
+      "n": [
+        "المفوضية السامية لحقوق الإنسان",
+        "OHCHR"
+      ],
+      "u": "https://www.ohchr.org/",
+      "d": [
+        "المعاهدات وهيئات الرقابة والتقارير.",
+        "Treaties, monitoring bodies and reports."
+      ]
+    },
+    {
+      "n": [
+        "قاعدة بيانات هيئات المعاهدات",
+        "UN Treaty Body Database"
+      ],
+      "u": "https://tbinternet.ohchr.org/",
+      "d": [
+        "تقارير الدول وملاحظات اللجان.",
+        "State reports and committee observations."
+      ]
+    },
+    {
+      "n": [
+        "الاستعراض الدوري الشامل",
+        "Universal Periodic Review"
+      ],
+      "u": "https://www.ohchr.org/en/hr-bodies/upr/upr-main",
+      "d": [
+        "توصيات المراجعة لكل دولة.",
+        "Review recommendations for every state."
+      ]
+    },
+    {
+      "n": [
+        "حالة التصديق على المعاهدات",
+        "Status of Ratification Interactive Dashboard"
+      ],
+      "u": "https://indicators.ohchr.org/",
+      "d": [
+        "أي الدول صدقت على أي معاهدة.",
+        "Which states ratified which treaties."
+      ]
+    }
+  ],
+  "related": [
+    {
+      "href": "desk-rights.html",
+      "t": [
+        "دليل الحقوق والحريات",
+        "Rights guide"
+      ]
+    },
+    {
+      "href": "rights-cases/index.html",
+      "t": [
+        "ملفات القضايا الحقوقية",
+        "Rights case files"
+      ]
+    },
+    {
+      "href": "about.html",
+      "t": [
+        "المعايير التحريرية",
+        "Editorial standards"
+      ]
+    }
+  ]
+}

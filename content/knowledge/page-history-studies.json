@@ -1,0 +1,259 @@
+{
+  "key": "page-history-studies",
+  "page": "history-studies.html",
+  "title": [
+    "كيف تُكتب الدراسة التاريخية؟",
+    "How is a historical study written?"
+  ],
+  "lead": [
+    "كل دراسة في هذه الصفحة تبني حجة من أدلة. هذا المرجع يشرح بنية الدراسة التاريخية، وكيف تقيّم حجتها، وأبرز المدارس التي شكلت الكتابة التاريخية الحديثة.",
+    "Each study on this page builds an argument from evidence. This reference explains the structure of a historical study, how to assess its argument and the main schools that shaped modern historical writing."
+  ],
+  "overview": [
+    [
+      "تبدأ الدراسة التاريخية بسؤال لا بموضوع: ليس عن طريق الحرير، بل لماذا انتقل مركز التجارة من البر إلى البحر؟ ثم تعرض ما كتبه الباحثون السابقون، وتقدم أطروحتها، وتدعمها بأدلة من مصادر أولية، وتناقش الاعتراضات المحتملة، وتختم بما تضيفه وما يبقى مفتوحًا.",
+      "A historical study begins with a question, not a topic: not about the Silk Road but why trade shifted from land to sea. It then reviews earlier scholarship, states its thesis, supports it with primary evidence, addresses likely objections and concludes with what it adds and what remains open."
+    ],
+    [
+      "تأثرت الكتابة التاريخية الحديثة بمدارس عدة. ركزت مدرسة الحوليات الفرنسية على البنى الطويلة كالجغرافيا والمناخ والاقتصاد، وصاغ فرنان بروديل فكرة الزمن الطويل في كتابه عن المتوسط. واهتم التاريخ الاجتماعي بحياة العامة، وتاريخ العالم بالروابط بين المناطق، ونقد إدوارد سعيد في الاستشراق عام 1978 الطريقة التي صوّرت بها الكتابات الغربية الشرق.",
+      "Modern historical writing was shaped by several schools. The French Annales focused on long structures such as geography, climate and economy, and Fernand Braudel framed the idea of the longue durée in his book on the Mediterranean. Social history turned to ordinary lives, world history to links between regions, and Edward Said's Orientalism in 1978 criticised how Western writing depicted the East."
+    ]
+  ],
+  "concepts": [
+    {
+      "t": [
+        "الأطروحة",
+        "Thesis"
+      ],
+      "d": [
+        "الحجة المركزية التي تدافع عنها الدراسة.",
+        "The central argument a study defends."
+      ]
+    },
+    {
+      "t": [
+        "مراجعة الأدبيات",
+        "Literature review"
+      ],
+      "d": [
+        "عرض ما قاله الباحثون السابقون لتحديد الإضافة الجديدة.",
+        "Surveying earlier scholarship to locate the new contribution."
+      ]
+    },
+    {
+      "t": [
+        "الزمن الطويل",
+        "Longue durée"
+      ],
+      "d": [
+        "دراسة البنى البطيئة التغير التي تشكل الأحداث على مدى قرون.",
+        "Studying slow-changing structures that shape events over centuries."
+      ]
+    },
+    {
+      "t": [
+        "التاريخ الاجتماعي",
+        "Social history"
+      ],
+      "d": [
+        "تاريخ الناس العاديين وحياتهم اليومية لا الحكام فقط.",
+        "The history of ordinary people and daily life, not only rulers."
+      ]
+    },
+    {
+      "t": [
+        "الاستشراق",
+        "Orientalism"
+      ],
+      "d": [
+        "دراسة الغرب للشرق، ونقد إدوارد سعيد لتحيزاتها وعلاقتها بالسلطة.",
+        "Western study of the East, and Edward Said's critique of its biases and ties to power."
+      ]
+    },
+    {
+      "t": [
+        "تاريخ العالم",
+        "World history"
+      ],
+      "d": [
+        "منهج يدرس التفاعلات والشبكات بين المناطق بدل التاريخ الوطني المنفصل.",
+        "An approach studying interactions and networks between regions instead of separate national histories."
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "y": "1377",
+      "t": [
+        "ابن خلدون يضع في المقدمة أسسًا لتفسير اجتماعي للتاريخ.",
+        "Ibn Khaldun lays foundations for a social explanation of history in the Muqaddimah."
+      ]
+    },
+    {
+      "y": "1824",
+      "t": [
+        "ليوبولد فون رانكه يدعو إلى كتابة التاريخ كما حدث فعلًا اعتمادًا على الأرشيف.",
+        "Leopold von Ranke calls for history as it actually happened, based on archives."
+      ]
+    },
+    {
+      "y": "1949",
+      "t": [
+        "فرنان بروديل ينشر المتوسط والعالم المتوسطي في عصر فيليب الثاني.",
+        "Fernand Braudel publishes The Mediterranean and the Mediterranean World in the Age of Philip II."
+      ]
+    },
+    {
+      "y": "1963",
+      "t": [
+        "إ. ب. تومبسون ينشر تكوين الطبقة العاملة الإنجليزية، علامة في التاريخ الاجتماعي.",
+        "E. P. Thompson publishes The Making of the English Working Class, a landmark of social history."
+      ]
+    },
+    {
+      "y": "1978",
+      "t": [
+        "إدوارد سعيد ينشر الاستشراق.",
+        "Edward Said publishes Orientalism."
+      ]
+    },
+    {
+      "y": "1989",
+      "t": [
+        "جانيت أبو لغد تنشر قبل الهيمنة الأوروبية عن النظام العالمي بين 1250 و1350.",
+        "Janet Abu-Lughod publishes Before European Hegemony on the 1250 to 1350 world system."
+      ]
+    }
+  ],
+  "tips": [
+    [
+      "ابحث عن الأطروحة في المقدمة والخاتمة.",
+      "Find the thesis in the introduction and conclusion."
+    ],
+    [
+      "افحص هل الأدلة أولية أم منقولة.",
+      "Check whether the evidence is primary or secondhand."
+    ],
+    [
+      "انتبه إلى ما تتجاهله الدراسة من أدلة معاكسة.",
+      "Notice what contrary evidence a study ignores."
+    ],
+    [
+      "اقرأ دراستين بأطروحتين مختلفتين عن الموضوع نفسه.",
+      "Read two studies with different theses on the same subject."
+    ]
+  ],
+  "myths": [
+    {
+      "m": [
+        "الدراسة التاريخية تسرد الأحداث فقط.",
+        "A historical study just narrates events."
+      ],
+      "f": [
+        "الدراسة تطرح سؤالًا وتدافع عن تفسير، والسرد أداة لا غاية.",
+        "A study poses a question and defends an interpretation; narrative is a tool, not the goal."
+      ]
+    },
+    {
+      "m": [
+        "الدراسة الأحدث تلغي الأقدم دائمًا.",
+        "Newer studies always cancel older ones."
+      ],
+      "f": [
+        "بعض الدراسات القديمة تبقى مرجعية، والجديد يبني عليها أو يعدلها.",
+        "Some older studies remain standard; new work builds on or revises them."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": [
+        "كيف تختار WRLDLINE موضوعات الدراسات؟",
+        "How does WRLDLINE choose study topics?"
+      ],
+      "a": [
+        "نختار أسئلة تربط التاريخ بفهم الحاضر، ونعتمد على مصادر موثقة.",
+        "We pick questions linking history to understanding the present, using documented sources."
+      ]
+    },
+    {
+      "q": [
+        "هل الدراسات محكمة؟",
+        "Are the studies peer-reviewed?"
+      ],
+      "a": [
+        "هي دراسات تحريرية موثقة بالمصادر، وليست أبحاثًا أكاديمية محكمة، ونرحب بالتصحيحات.",
+        "They are editorial studies documented with sources, not peer-reviewed academic papers; corrections are welcome."
+      ]
+    }
+  ],
+  "refs": [
+    {
+      "n": [
+        "الجمعية التاريخية الأمريكية: ما التاريخ؟",
+        "American Historical Association: Tuning the History Discipline"
+      ],
+      "u": "https://www.historians.org/teaching-and-learning/tuning-the-history-discipline/",
+      "d": [
+        "مهارات التفكير التاريخي.",
+        "Historical thinking skills."
+      ]
+    },
+    {
+      "n": [
+        "موسوعة بريتانيكا: مدرسة الحوليات",
+        "Britannica: Annales school"
+      ],
+      "u": "https://www.britannica.com/topic/Annales-school",
+      "d": [
+        "تاريخ المدرسة وأعلامها.",
+        "History and leading figures of the school."
+      ]
+    },
+    {
+      "n": [
+        "موسوعة بريتانيكا: إدوارد سعيد",
+        "Britannica: Edward Said"
+      ],
+      "u": "https://www.britannica.com/biography/Edward-Said",
+      "d": [
+        "سيرة سعيد وأثر الاستشراق.",
+        "Said's life and the impact of Orientalism."
+      ]
+    },
+    {
+      "n": [
+        "موسوعة تاريخ العالم",
+        "World History Encyclopedia"
+      ],
+      "u": "https://www.worldhistory.org/",
+      "d": [
+        "خلفيات للموضوعات المدروسة.",
+        "Background on studied topics."
+      ]
+    }
+  ],
+  "related": [
+    {
+      "href": "history.html",
+      "t": [
+        "الموسوعة التاريخية",
+        "Historical encyclopedia"
+      ]
+    },
+    {
+      "href": "history-library.html",
+      "t": [
+        "المكتبة والمصادر",
+        "Library and sources"
+      ]
+    },
+    {
+      "href": "reading.html",
+      "t": [
+        "مسارات القراءة",
+        "Reading paths"
+      ]
+    }
+  ]
+}

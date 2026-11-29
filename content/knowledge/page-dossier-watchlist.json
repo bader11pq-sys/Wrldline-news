@@ -1,0 +1,252 @@
+{
+  "key": "page-dossier-watchlist",
+  "page": "dossier/watchlist.html",
+  "title": [
+    "فن المراقبة: ما المؤشرات التي تستحق الانتظار؟",
+    "The art of watching: which indicators are worth waiting for?"
+  ],
+  "lead": [
+    "قائمة المراقبة تجمع المواعيد والمؤشرات والقرارات القادمة. هذا المرجع يشرح أنواع المؤشرات، والفرق بين الموعد المؤكد والمتوقع، وأهم التقاويم الدولية التي تحرك الأخبار.",
+    "The watch list gathers upcoming dates, indicators and decisions. This reference explains kinds of indicators, the difference between confirmed and expected dates, and the main international calendars that drive news."
+  ],
+  "overview": [
+    [
+      "تتحرك أخبار كثيرة وفق تقويم معروف مسبقًا: اجتماعات البنوك المركزية، واجتماعات أوبك بلس، وصدور بيانات التضخم والوظائف، والانتخابات، وقمم المنظمات الدولية، ومؤتمرات المناخ. معرفة هذه المواعيد تساعدك على توقع متى قد يتغير مسار حدث ما، وتحميك من المفاجأة.",
+      "Much news follows a calendar known in advance: central bank meetings, OPEC+ meetings, inflation and jobs data releases, elections, international summits and climate conferences. Knowing these dates helps you anticipate when an event might shift and protects you from surprise."
+    ],
+    [
+      "نميز في القائمة بين موعد مؤكد أعلنته الجهة المعنية، وموعد متوقع بناء على سوابق أو تصريحات، ومؤشر بلا موعد كتحركات عسكرية أو مفاوضات. ولكل بند نوضح لماذا يهم وما الذي قد يتغير إن حدث.",
+      "The list separates a confirmed date announced by the body concerned, an expected date based on precedent or statements, and an undated indicator such as military moves or negotiations. For each item we explain why it matters and what could change if it happens."
+    ]
+  ],
+  "concepts": [
+    {
+      "t": [
+        "المؤشر القائد",
+        "Leading indicator"
+      ],
+      "d": [
+        "رقم يتغير قبل الاقتصاد ككل، كطلبات المصانع ومؤشر مديري المشتريات.",
+        "A figure that moves before the wider economy, such as factory orders or PMI."
+      ]
+    },
+    {
+      "t": [
+        "المؤشر المتأخر",
+        "Lagging indicator"
+      ],
+      "d": [
+        "رقم يتغير بعد تحول الاقتصاد، كالبطالة.",
+        "A figure that changes after the economy turns, such as unemployment."
+      ]
+    },
+    {
+      "t": [
+        "الموعد المؤكد",
+        "Confirmed date"
+      ],
+      "d": [
+        "موعد أعلنته الجهة المختصة رسميًا.",
+        "A date officially announced by the competent body."
+      ]
+    },
+    {
+      "t": [
+        "الموعد المتوقع",
+        "Expected date"
+      ],
+      "d": [
+        "تقدير بناء على سوابق أو تصريحات، قابل للتغير.",
+        "An estimate based on precedent or statements, subject to change."
+      ]
+    },
+    {
+      "t": [
+        "المهلة",
+        "Deadline"
+      ],
+      "d": [
+        "تاريخ نهائي لاتخاذ قرار أو تنفيذ التزام.",
+        "A final date for a decision or commitment."
+      ]
+    },
+    {
+      "t": [
+        "الإجماع",
+        "Consensus forecast"
+      ],
+      "d": [
+        "متوسط توقعات المحللين لرقم سيصدر، وتقاس المفاجأة بالفرق عنه.",
+        "The average of analysts' forecasts for a release; surprise is measured against it."
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "y": "1913",
+      "t": [
+        "تأسيس الاحتياطي الفيدرالي الأمريكي الذي تراقب الأسواق اجتماعاته.",
+        "The US Federal Reserve is founded; markets watch its meetings."
+      ]
+    },
+    {
+      "y": "1948",
+      "t": [
+        "بدء نشر مؤشر مديري المشتريات في الولايات المتحدة.",
+        "The US purchasing managers' survey begins publication."
+      ]
+    },
+    {
+      "y": "1975",
+      "t": [
+        "عقد أول قمة لمجموعة الدول الصناعية الكبرى في رامبوييه.",
+        "The first summit of major industrial nations is held at Rambouillet."
+      ]
+    },
+    {
+      "y": "1995",
+      "t": [
+        "انعقاد أول مؤتمر أطراف للمناخ في برلين.",
+        "The first climate COP is held in Berlin."
+      ]
+    },
+    {
+      "y": "2008",
+      "t": [
+        "عقد أول قمة لقادة مجموعة العشرين في واشنطن.",
+        "The first G20 leaders' summit is held in Washington."
+      ]
+    }
+  ],
+  "tips": [
+    [
+      "ركز على الموعد المؤكد قبل المتوقع.",
+      "Focus on confirmed dates before expected ones."
+    ],
+    [
+      "اقرأ سبب أهمية كل بند لا تاريخه فقط.",
+      "Read why each item matters, not just its date."
+    ],
+    [
+      "قارن الرقم الصادر بالتوقعات لفهم رد فعل السوق.",
+      "Compare a released figure with expectations to understand market reaction."
+    ],
+    [
+      "عد إلى القائمة بعد الموعد لترى ما حدث.",
+      "Return after the date to see what happened."
+    ]
+  ],
+  "myths": [
+    {
+      "m": [
+        "كل موعد في القائمة سيغير الأحداث.",
+        "Every listed date will change events."
+      ],
+      "f": [
+        "بعض المواعيد تمر دون مفاجآت، والقائمة تعرض الاحتمال.",
+        "Some dates pass without surprise; the list shows possibility."
+      ]
+    },
+    {
+      "m": [
+        "الموعد المتوقع مؤكد.",
+        "An expected date is certain."
+      ],
+      "f": [
+        "قد يتأخر أو يُلغى، ونحدّثه عند تغيره.",
+        "It may slip or be cancelled; we update it when it changes."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": [
+        "من أين تأتي المواعيد؟",
+        "Where do dates come from?"
+      ],
+      "a": [
+        "من الجهات الرسمية ووكالات الأنباء والتقاويم الاقتصادية.",
+        "From official bodies, news agencies and economic calendars."
+      ]
+    },
+    {
+      "q": [
+        "هل يمكن تلقي تنبيه بالمواعيد؟",
+        "Can I get alerts for dates?"
+      ],
+      "a": [
+        "يمكنك متابعة النشرة الأسبوعية التي تعرض أبرز المواعيد.",
+        "You can follow the weekly digest, which lists key dates."
+      ]
+    }
+  ],
+  "refs": [
+    {
+      "n": [
+        "الاحتياطي الفيدرالي: تقويم الاجتماعات",
+        "Federal Reserve FOMC calendar"
+      ],
+      "u": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "d": [
+        "مواعيد اجتماعات السياسة النقدية.",
+        "Monetary policy meeting dates."
+      ]
+    },
+    {
+      "n": [
+        "أوبك: الاجتماعات",
+        "OPEC meetings"
+      ],
+      "u": "https://www.opec.org/",
+      "d": [
+        "مواعيد وقرارات اجتماعات أوبك.",
+        "OPEC meeting dates and decisions."
+      ]
+    },
+    {
+      "n": [
+        "اتفاقية الأمم المتحدة الإطارية بشأن تغير المناخ",
+        "UNFCCC"
+      ],
+      "u": "https://unfccc.int/",
+      "d": [
+        "مواعيد مؤتمرات المناخ.",
+        "Climate conference dates."
+      ]
+    },
+    {
+      "n": [
+        "صندوق النقد الدولي: آفاق الاقتصاد العالمي",
+        "IMF World Economic Outlook"
+      ],
+      "u": "https://www.imf.org/en/Publications/WEO",
+      "d": [
+        "مواعيد صدور التوقعات الدورية.",
+        "Release dates of periodic forecasts."
+      ]
+    }
+  ],
+  "related": [
+    {
+      "href": "dossier/index.html",
+      "t": [
+        "ملفات الأحداث",
+        "Event files"
+      ]
+    },
+    {
+      "href": "dossier/digest.html",
+      "t": [
+        "الموجز الأسبوعي",
+        "Weekly digest"
+      ]
+    },
+    {
+      "href": "promises.html",
+      "t": [
+        "ذاكرة الوعود",
+        "Promise memory"
+      ]
+    }
+  ]
+}

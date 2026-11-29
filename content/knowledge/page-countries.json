@@ -1,0 +1,252 @@
+{
+  "key": "page-countries",
+  "page": "countries.html",
+  "title": [
+    "كيف تُقرأ الملفات القطرية؟",
+    "How to read country files"
+  ],
+  "lead": [
+    "كل ملف قطري يجمع الأخبار والتاريخ والمؤشرات. هذا المرجع يشرح المؤشرات الأساسية لفهم أي دولة، ومصادرها الدولية، وحدود المقارنة بين الدول.",
+    "Each country file gathers news, history and indicators. This reference explains the core indicators for understanding any country, their international sources and the limits of cross-country comparison."
+  ],
+  "overview": [
+    [
+      "لفهم دولة ما تحتاج إلى خمس طبقات: الجغرافيا والسكان، ونظام الحكم ومؤسساته، والاقتصاد ومصادر دخله، والعلاقات الخارجية والتحالفات، والتاريخ الذي شكّل هويتها. الملف القطري يقدم مدخلًا مختصرًا إلى كل طبقة، ويربطها بأحدث الأخبار.",
+      "Understanding a country takes five layers: geography and population, system of government and institutions, economy and income sources, foreign relations and alliances, and the history that shaped its identity. The country file offers a short entry into each layer and links it to the latest news."
+    ],
+    [
+      "تأتي المؤشرات من مصادر دولية موحدة كالبنك الدولي وصندوق النقد والأمم المتحدة، ما يسهل المقارنة. لكن الأرقام تختلف في سنة صدورها ودقتها بين الدول، وبعض الدول لا تنشر بيانات حديثة. لذلك نذكر دائمًا سنة الرقم ومصدره.",
+      "Indicators come from standard international sources such as the World Bank, IMF and UN, which eases comparison. But figures vary in year and accuracy between countries, and some countries publish no recent data. So we always give the year and source of each figure."
+    ]
+  ],
+  "concepts": [
+    {
+      "t": [
+        "الناتج المحلي الإجمالي للفرد",
+        "GDP per capita"
+      ],
+      "d": [
+        "قيمة الإنتاج مقسومة على السكان، مقياس تقريبي لمستوى الدخل.",
+        "Output divided by population; a rough gauge of income level."
+      ]
+    },
+    {
+      "t": [
+        "تعادل القوة الشرائية",
+        "Purchasing power parity"
+      ],
+      "d": [
+        "تعديل الأرقام بحسب تكلفة المعيشة لمقارنة أدق بين الدول.",
+        "Adjusting figures for living costs for fairer comparison between countries."
+      ]
+    },
+    {
+      "t": [
+        "رموز الدول",
+        "Country codes"
+      ],
+      "d": [
+        "رموز معيارية مثل SA وAE تحددها المنظمة الدولية للتوحيد القياسي في معيار ISO 3166.",
+        "Standard codes such as SA and AE set by ISO 3166."
+      ]
+    },
+    {
+      "t": [
+        "العمر المتوقع",
+        "Life expectancy"
+      ],
+      "d": [
+        "متوسط عدد السنوات المتوقع أن يعيشها المولود، مؤشر على الصحة العامة.",
+        "The average years a newborn is expected to live; an indicator of public health."
+      ]
+    },
+    {
+      "t": [
+        "الاعتماد على صادر واحد",
+        "Export concentration"
+      ],
+      "d": [
+        "حين تأتي معظم صادرات الدولة من سلعة واحدة كالنفط، ما يجعلها حساسة لأسعارها.",
+        "When most exports come from one good such as oil, leaving a country sensitive to its price."
+      ]
+    },
+    {
+      "t": [
+        "الدولة غير المعترف بها",
+        "Unrecognised state"
+      ],
+      "d": [
+        "كيان يعلن نفسه دولة دون اعتراف دولي واسع، ويُعرض بحذر في الملفات.",
+        "An entity declaring statehood without wide recognition, shown carefully in files."
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "y": "1945",
+      "t": [
+        "51 دولة تؤسس الأمم المتحدة.",
+        "51 states found the United Nations."
+      ]
+    },
+    {
+      "y": "1960",
+      "t": [
+        "عام أفريقيا: 17 دولة أفريقية تنال استقلالها.",
+        "The Year of Africa: 17 African states gain independence."
+      ]
+    },
+    {
+      "y": "1971",
+      "t": [
+        "استقلال الإمارات وقطر والبحرين وانضمامها إلى الأمم المتحدة.",
+        "The UAE, Qatar and Bahrain gain independence and join the UN."
+      ]
+    },
+    {
+      "y": "1974",
+      "t": [
+        "اعتماد معيار ISO 3166 لرموز الدول.",
+        "ISO 3166 country codes are adopted."
+      ]
+    },
+    {
+      "y": "2011",
+      "t": [
+        "جنوب السودان يصبح الدولة 193 في الأمم المتحدة.",
+        "South Sudan becomes the 193rd UN member state."
+      ]
+    }
+  ],
+  "tips": [
+    [
+      "لاحظ سنة كل مؤشر قبل المقارنة.",
+      "Note each indicator's year before comparing."
+    ],
+    [
+      "استخدم تعادل القوة الشرائية عند مقارنة مستويات المعيشة.",
+      "Use purchasing power parity when comparing living standards."
+    ],
+    [
+      "اقرأ القسم التاريخي لفهم جذور الأخبار الحالية.",
+      "Read the history section to understand the roots of current news."
+    ],
+    [
+      "قارن الدولة بجيرانها لا بالعالم فقط.",
+      "Compare a country with its neighbours, not only the world."
+    ]
+  ],
+  "myths": [
+    {
+      "m": [
+        "الناتج المرتفع يعني أن الجميع أغنياء.",
+        "High GDP means everyone is rich."
+      ],
+      "f": [
+        "المتوسط قد يخفي فجوات كبيرة في توزيع الدخل.",
+        "The average can hide large gaps in income distribution."
+      ]
+    },
+    {
+      "m": [
+        "كل الدول تنشر بيانات بالدقة نفسها.",
+        "All countries publish equally accurate data."
+      ],
+      "f": [
+        "تختلف قدرات أجهزة الإحصاء، وبعض البيانات تقديرات دولية.",
+        "Statistical capacity varies, and some figures are international estimates."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": [
+        "لماذا لا يوجد ملف لكل دولة؟",
+        "Why is there not a file for every country?"
+      ],
+      "a": [
+        "نضيف الملفات تدريجيًا بحسب حجم التغطية والاهتمام.",
+        "We add files gradually according to coverage and interest."
+      ]
+    },
+    {
+      "q": [
+        "هل تعكس الخرائط مواقف سياسية؟",
+        "Do the maps reflect political positions?"
+      ],
+      "a": [
+        "نعتمد الحدود المعترف بها في الأمم المتحدة ونشير إلى النزاعات عند الحاجة.",
+        "We use UN-recognised borders and note disputes where needed."
+      ]
+    }
+  ],
+  "refs": [
+    {
+      "n": [
+        "البنك الدولي: البيانات المفتوحة",
+        "World Bank Open Data"
+      ],
+      "u": "https://data.worldbank.org/",
+      "d": [
+        "مؤشرات التنمية لكل الدول.",
+        "Development indicators for every country."
+      ]
+    },
+    {
+      "n": [
+        "صندوق النقد الدولي: بيانات الدول",
+        "IMF DataMapper"
+      ],
+      "u": "https://www.imf.org/external/datamapper/",
+      "d": [
+        "مؤشرات اقتصادية وتوقعات.",
+        "Economic indicators and projections."
+      ]
+    },
+    {
+      "n": [
+        "الأمم المتحدة: الدول الأعضاء",
+        "UN Member States"
+      ],
+      "u": "https://www.un.org/en/about-us/member-states",
+      "d": [
+        "قائمة الدول الأعضاء وتواريخ انضمامها.",
+        "List of member states and accession dates."
+      ]
+    },
+    {
+      "n": [
+        "كتاب حقائق العالم",
+        "CIA World Factbook"
+      ],
+      "u": "https://www.cia.gov/the-world-factbook/",
+      "d": [
+        "ملفات مختصرة عن كل دولة.",
+        "Short profiles of every country."
+      ]
+    }
+  ],
+  "related": [
+    {
+      "href": "news-map.html",
+      "t": [
+        "خريطة الأخبار",
+        "News map"
+      ]
+    },
+    {
+      "href": "history-explore.html",
+      "t": [
+        "أطلس الحضارات",
+        "Civilisations atlas"
+      ]
+    },
+    {
+      "href": "economy.html",
+      "t": [
+        "لوحات الاقتصاد",
+        "Economy dashboards"
+      ]
+    }
+  ]
+}

@@ -278,7 +278,19 @@
     { path: "rights-cases/mena-digital-privacy.html", reason: "Case file, reached from rights-cases/index.html." },
     { path: "rights-cases/qatar-wages.html", reason: "Case file, reached from rights-cases/index.html." },
     { path: "rights-cases/sudan-civilian-drone-attacks-2026-11.html", reason: "Case file, reached from rights-cases/index.html." },
-    { path: "rights-cases/example-detention.html", reason: "Case file, reached from rights-cases/index.html." }
+    { path: "rights-cases/example-detention.html", reason: "Case file, reached from rights-cases/index.html." },
+    { path: "desk-politics.html", reason: "In-depth bilingual desk guide, reached from its section card on sections.html." },
+    { path: "desk-world.html", reason: "In-depth bilingual desk guide, reached from its section card on sections.html." },
+    { path: "desk-security.html", reason: "In-depth bilingual desk guide, reached from its section card on sections.html." },
+    { path: "desk-economy.html", reason: "In-depth bilingual desk guide, reached from its section card on sections.html." },
+    { path: "desk-rights.html", reason: "In-depth bilingual desk guide, reached from its section card on sections.html." },
+    { path: "desk-tech.html", reason: "In-depth bilingual desk guide, reached from its section card on sections.html." },
+    { path: "desk-science.html", reason: "In-depth bilingual desk guide, reached from its section card on sections.html." },
+    { path: "desk-society.html", reason: "In-depth bilingual desk guide, reached from its section card on sections.html." },
+    { path: "desk-culture.html", reason: "In-depth bilingual desk guide, reached from its section card on sections.html." },
+    { path: "desk-sports.html", reason: "In-depth bilingual desk guide, reached from its section card on sections.html." },
+    { path: "desk-health.html", reason: "In-depth bilingual desk guide, reached from its section card on sections.html." },
+    { path: "desk-environment.html", reason: "In-depth bilingual desk guide, reached from its section card on sections.html." }
   ];
 
   /* Everything readers can navigate to, flattened once. */

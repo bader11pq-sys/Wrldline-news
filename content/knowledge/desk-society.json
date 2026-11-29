@@ -1,0 +1,70 @@
+{
+  "key": "desk-society",
+  "page": "desk-society.html",
+  "hero": {
+    "kicker": ["دليل قسم المجتمع والثقافة والرياضة", "Society, Culture & Sport desk guide"],
+    "h1": ["المجتمع: الناس قبل الأرقام", "Society: people before numbers"],
+    "deck": ["مرجع لقراءة أخبار التعليم والسكان والأسرة والمدن والعمل والهجرة، ومعه أدلة الثقافة والرياضة والصحة: كيف تُقاس التحولات الاجتماعية، وكيف تُروى قصص الناس بإنصاف.", "A reference for reading news on education, population, family, cities, work and migration, alongside the culture, sport and health guides: how social change is measured and how people's stories are told fairly."],
+    "links": [
+      { "href": "/section/society", "t": ["آخر أخبار المجتمع", "Latest society news"], "primary": true },
+      { "href": "desk-culture.html", "t": ["دليل الثقافة", "Culture guide"] },
+      { "href": "desk-sports.html", "t": ["دليل الرياضة", "Sport guide"] },
+      { "href": "desk-health.html", "t": ["دليل الصحة", "Health guide"] }
+    ]
+  },
+  "title": ["كيف نفهم التحولات الاجتماعية من الأخبار؟", "How do we understand social change from the news?"],
+  "lead": ["التغير الاجتماعي بطيء وغير مرئي غالبًا: أعمار الزواج، ونسب التعليم، والانتقال إلى المدن، وأنماط العمل. الخبر يلتقط لحظة منه، وهذا المرجع يعطيك الخلفية التي تجعل اللحظة مفهومة.", "Social change is slow and often invisible: marriage ages, education rates, the move to cities, patterns of work. A news story captures a moment of it; this reference supplies the background that makes the moment intelligible."],
+  "overview": [
+    ["تُقاس المجتمعات عبر مصادر رئيسية: التعدادات السكانية التي تجري عادة كل عشر سنوات، والمسوح الأسرية التي تقيس الدخل والإنفاق والعمل، والسجلات الإدارية مثل المواليد والوفيات والتسجيل المدرسي. لكل مصدر نقاط قوة وحدود؛ فالتعداد شامل لكنه متباعد، والمسح متكرر لكنه يعتمد على عينة.", "Societies are measured through key sources: population censuses, usually held every ten years; household surveys measuring income, spending and work; and administrative records such as births, deaths and school enrolment. Each has strengths and limits: a census is comprehensive but infrequent, a survey is frequent but relies on a sample."],
+    ["تعيش المنطقة العربية تحولات سكانية كبيرة. نسبة الشباب مرتفعة في دول كثيرة، ومعدلات الخصوبة تتراجع تدريجيًا، والتوسع الحضري متسارع، والمرأة تزيد حضورها في التعليم الجامعي وسوق العمل وإن بوتيرة مختلفة بين الدول. وفي دول الخليج يشكل العمال الوافدون نسبة كبيرة من السكان، ما يجعل قضايا العمل والإقامة جزءًا من الخبر الاجتماعي.", "The Arab region is going through major population shifts. Young people make up a large share in many countries, fertility rates are gradually falling, urbanisation is accelerating, and women are increasingly present in university education and the labour market, though at different speeds by country. In Gulf states migrant workers form a large share of the population, making labour and residency issues part of social news."],
+    ["يضم هذا القسم ثلاثة أقسام فرعية لها أدلتها الخاصة: الثقافة بفنونها وأدبها وتراثها، والرياضة بمسابقاتها واقتصادها، والصحة بأنظمتها وأوبئتها. وما يجمعها أنها أخبار عن حياة الناس اليومية، لذلك نحرص على سماع أصوات المعنيين أنفسهم لا الحديث عنهم فقط.", "This desk has three subsections with their own guides: culture with its arts, literature and heritage; sport with its competitions and economy; and health with its systems and epidemics. What unites them is that they are news about everyday life, so we make a point of hearing from the people concerned, not only talking about them."]
+  ],
+  "concepts": [
+    { "t": ["التعداد السكاني", "Census"], "d": ["إحصاء شامل لكل السكان في وقت محدد، يجمع بيانات العمر والجنس والتعليم والسكن، ويُجرى عادة كل عشر سنوات.", "A complete count of the population at a point in time, collecting age, sex, education and housing data, usually every ten years."] },
+    { "t": ["معدل الخصوبة الكلي", "Total fertility rate"], "d": ["متوسط عدد المواليد للمرأة خلال حياتها الإنجابية، ونحو 2.1 هو مستوى الإحلال الذي يحافظ على حجم السكان دون هجرة.", "The average number of children per woman over her reproductive life; about 2.1 is the replacement level that keeps population stable without migration."] },
+    { "t": ["الهرم السكاني", "Population pyramid"], "d": ["رسم يوضح توزيع السكان بحسب العمر والجنس، ويكشف هل المجتمع شاب أم يشيخ.", "A chart showing population by age and sex, revealing whether a society is young or ageing."] },
+    { "t": ["التحضر", "Urbanisation"], "d": ["زيادة نسبة السكان الذين يعيشون في المدن، ويرافقه ضغط على السكن والنقل والخدمات.", "The rising share of people living in cities, bringing pressure on housing, transport and services."] },
+    { "t": ["معدل المشاركة في القوى العاملة", "Labour force participation rate"], "d": ["نسبة من هم في سن العمل ويعملون أو يبحثون عن عمل، وتختلف عن معدل البطالة.", "The share of working-age people who are employed or looking for work; distinct from the unemployment rate."] },
+    { "t": ["الفقر متعدد الأبعاد", "Multidimensional poverty"], "d": ["قياس للفقر لا يكتفي بالدخل بل يشمل التعليم والصحة ومستوى المعيشة.", "A poverty measure that goes beyond income to include education, health and living standards."] },
+    { "t": ["مؤشر التنمية البشرية", "Human Development Index"], "d": ["مؤشر يصدره برنامج الأمم المتحدة الإنمائي يجمع العمر المتوقع والتعليم والدخل.", "A UNDP index combining life expectancy, education and income."] },
+    { "t": ["الفجوة بين الجنسين", "Gender gap"], "d": ["الفرق بين النساء والرجال في مؤشرات مثل الأجور والتعليم والتمثيل السياسي والمشاركة الاقتصادية.", "The difference between women and men in measures such as pay, education, political representation and economic participation."] }
+  ],
+  "timeline": [
+    { "y": "1948", "t": ["الإعلان العالمي لحقوق الإنسان يقرر الحق في التعليم والعمل والضمان الاجتماعي.", "The Universal Declaration affirms the rights to education, work and social security."] },
+    { "y": "1990", "t": ["صدور أول تقرير للتنمية البشرية عن برنامج الأمم المتحدة الإنمائي.", "The UNDP publishes the first Human Development Report."] },
+    { "y": "1994", "t": ["المؤتمر الدولي للسكان والتنمية في القاهرة يضع الإنسان وحقوقه في قلب سياسات السكان.", "The International Conference on Population and Development in Cairo places people and their rights at the heart of population policy."] },
+    { "y": "2000", "t": ["اعتماد الأهداف الإنمائية للألفية، ومنها تعميم التعليم الابتدائي.", "The Millennium Development Goals are adopted, including universal primary education."] },
+    { "y": "2007", "t": ["تقديرات الأمم المتحدة تشير إلى أن سكان المدن أصبحوا لأول مرة أكثر من نصف سكان العالم.", "UN estimates indicate that for the first time more than half the world's people live in cities."] },
+    { "y": "2015", "t": ["أهداف التنمية المستدامة تشمل القضاء على الفقر والتعليم الجيد والمساواة بين الجنسين.", "The Sustainable Development Goals include ending poverty, quality education and gender equality."] },
+    { "y": "2022", "t": ["عدد سكان العالم يبلغ ثمانية مليارات نسمة في 15 نوفمبر بحسب تقدير الأمم المتحدة.", "World population reaches eight billion on 15 November, according to the UN estimate."] }
+  ],
+  "tips": [
+    ["اسأل عن مصدر الرقم الاجتماعي: تعداد أم مسح أم سجل إداري؟ ومتى جُمع؟", "Ask about the source of a social figure: census, survey or administrative record, and when was it collected?"],
+    ["احذر المتوسطات: متوسط الدخل قد يخفي فجوات كبيرة بين الفئات والمناطق.", "Beware of averages: an average income can hide big gaps between groups and regions."],
+    ["ابحث عن أصوات المعنيين أنفسهم: الطلاب والعمال والأسر، لا المسؤولين فقط.", "Look for the voices of the people concerned, students, workers and families, not only officials."],
+    ["تجنب التعميم من قصة فردية مؤثرة؛ القصة توضح لكنها لا تثبت اتجاهًا.", "Avoid generalising from one moving story; a story illustrates but does not prove a trend."],
+    ["قارن بين مواطنين ووافدين وريف ومدينة حين تتوفر البيانات، فالصورة تتغير كثيرًا.", "Compare citizens and migrants, rural and urban, where data allows; the picture changes a lot."]
+  ],
+  "myths": [
+    { "m": ["البطالة تعني كل من لا يعمل.", "Unemployment means everyone without a job."], "f": ["العاطل في الإحصاء هو من لا يعمل ويبحث عن عمل ومتاح له، أما من لا يبحث فخارج القوى العاملة.", "Statistically, the unemployed are those without work who are looking and available; those not looking are outside the labour force."] },
+    { "m": ["ارتفاع نسبة الشباب ميزة اقتصادية تلقائية.", "A large youth share is an automatic economic advantage."], "f": ["تصبح فرصة إذا وُجد تعليم جيد ووظائف كافية، وإلا تحولت إلى ضغط على سوق العمل.", "It becomes an opportunity only with good education and enough jobs; otherwise it adds pressure on the labour market."] },
+    { "m": ["عدد سكان العالم سيستمر في النمو بلا توقف.", "World population will keep growing forever."], "f": ["تتوقع الأمم المتحدة أن يبلغ ذروته خلال هذا القرن ثم يستقر أو يتراجع مع انخفاض الخصوبة.", "The UN projects it will peak this century and then level off or decline as fertility falls."] }
+  ],
+  "faq": [
+    { "q": ["لماذا يضم القسم الثقافة والرياضة والصحة معًا؟", "Why does the desk combine culture, sport and health?"], "a": ["لأنها جميعًا أخبار عن الحياة اليومية، ولكل منها قسم فرعي ودليل خاص يمكنك الانتقال إليه مباشرة.", "Because they are all news about everyday life, and each has its own subsection and guide you can go to directly."] },
+    { "q": ["كيف نحمي خصوصية من نروي قصصهم؟", "How do we protect the privacy of people whose stories we tell?"], "a": ["نطلب موافقة واضحة، ونغيّر الأسماء أو نخفي الوجوه حين يكون هناك خطر، ونتجنب نشر تفاصيل تكشف القُصّر.", "We ask for clear consent, change names or hide faces where there is risk, and avoid details that identify minors."] },
+    { "q": ["من أين نأخذ بيانات السكان؟", "Where do we get population data?"], "a": ["من أجهزة الإحصاء الوطنية وإدارة الأمم المتحدة للسكان والبنك الدولي، مع ذكر السنة.", "From national statistics offices, the UN Population Division and the World Bank, with the year."] }
+  ],
+  "refs": [
+    { "n": ["آفاق سكان العالم (الأمم المتحدة)", "UN World Population Prospects"], "u": "https://population.un.org/wpp/", "d": ["تقديرات وتوقعات السكان والخصوبة والأعمار لكل الدول.", "Population, fertility and age estimates and projections for every country."] },
+    { "n": ["تقرير التنمية البشرية", "Human Development Report"], "u": "https://hdr.undp.org/", "d": ["مؤشر التنمية البشرية ومؤشرات الفقر متعدد الأبعاد.", "The Human Development Index and multidimensional poverty measures."] },
+    { "n": ["منظمة العمل الدولية: الإحصاءات", "ILOSTAT"], "u": "https://ilostat.ilo.org/", "d": ["بيانات العمل والبطالة والأجور.", "Data on work, unemployment and wages."] },
+    { "n": ["معهد اليونسكو للإحصاء", "UNESCO Institute for Statistics"], "u": "https://uis.unesco.org/", "d": ["بيانات التعليم ومحو الأمية حول العالم.", "Education and literacy data worldwide."] },
+    { "n": ["الإسكوا: اللجنة الاقتصادية والاجتماعية لغربي آسيا", "UN ESCWA"], "u": "https://www.unescwa.org/", "d": ["تقارير وبيانات اجتماعية واقتصادية عن الدول العربية.", "Social and economic reports and data on Arab states."] }
+  ],
+  "related": [
+    { "href": "/section/society", "t": ["أخبار المجتمع والثقافة والرياضة", "Society, Culture & Sport news"] },
+    { "href": "reader-guide.html#guide-society", "t": ["دليل قراءة خبر المجتمع", "Reading a society story"] },
+    { "href": "impact.html", "t": ["أطلس التأثير", "Impact atlas"] }
+  ]
+}

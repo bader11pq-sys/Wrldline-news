@@ -1,0 +1,71 @@
+{
+  "key": "desk-environment",
+  "page": "desk-environment.html",
+  "hero": {
+    "kicker": ["دليل قسم البيئة والمناخ", "Environment & Climate desk guide"],
+    "h1": ["البيئة والمناخ: أرقام تحدد المستقبل", "Environment and climate: numbers that shape the future"],
+    "deck": ["مرجع لفهم أخبار المناخ والمياه والتصحر والطاقة النظيفة والكوارث: اتفاقيات الأمم المتحدة ومؤتمرات الأطراف، وتقارير الهيئة الحكومية الدولية، وما يعنيه هدف 1.5 درجة.", "A reference for understanding news on climate, water, desertification, clean energy and disasters: UN conventions and COPs, IPCC reports and what the 1.5-degree goal means."],
+    "links": [
+      { "href": "/section/environment", "t": ["آخر أخبار البيئة", "Latest environment news"], "primary": true },
+      { "href": "desk-economy.html", "t": ["دليل الاقتصاد والطاقة", "Economy & Energy guide"] },
+      { "href": "desk-science.html", "t": ["دليل العلوم", "Science guide"] }
+    ]
+  },
+  "title": ["كيف نقرأ أخبار المناخ؟", "How do we read climate news?"],
+  "lead": ["المنطقة العربية من أكثر مناطق العالم تعرضًا لارتفاع الحرارة وشح المياه، وهي في الوقت نفسه منتج رئيسي للطاقة. لذلك خبر المناخ هنا خبر اقتصاد وأمن وحياة يومية معًا.", "The Arab region is among the world's most exposed to rising heat and water scarcity, and also a major energy producer. So climate news here is economic, security and everyday news all at once."],
+  "overview": [
+    ["يقوم فهم المناخ على علم راسخ يلخصه تقرير التقييم الذي تصدره الهيئة الحكومية الدولية المعنية بتغير المناخ، التي تأسست عام 1988. ويؤكد تقريرها السادس أن النشاط البشري، خاصة حرق الوقود الأحفوري، هو السبب الواضح لارتفاع حرارة الأرض بنحو 1.1 درجة مئوية فوق مستويات ما قبل الثورة الصناعية. كل جزء من الدرجة يعني موجات حر أشد، وتغيرًا في الأمطار، وارتفاعًا في مستوى البحر.", "Understanding climate rests on established science summarised in the assessment reports of the Intergovernmental Panel on Climate Change, founded in 1988. Its sixth report affirms that human activity, especially burning fossil fuels, has clearly caused warming of about 1.1°C above pre-industrial levels. Every fraction of a degree means fiercer heatwaves, shifting rainfall and higher seas."],
+    ["تتفاوض الدول على المناخ داخل اتفاقية الأمم المتحدة الإطارية بشأن تغير المناخ لعام 1992، عبر مؤتمر سنوي للأطراف يُعرف باسم COP. أنتج المؤتمر بروتوكول كيوتو عام 1997، ثم اتفاق باريس عام 2015 الذي يهدف إلى إبقاء الاحترار أقل بكثير من درجتين ومواصلة الجهود لحصره في 1.5 درجة، وتقدم بموجبه كل دولة مساهمات محددة وطنيًا تحدّثها كل خمس سنوات. واستضافت المنطقة مؤتمري شرم الشيخ 2022 الذي أنشأ صندوق الخسائر والأضرار، ودبي 2023 الذي دعا إلى التحول بعيدًا عن الوقود الأحفوري في أنظمة الطاقة.", "Countries negotiate climate under the 1992 UN Framework Convention on Climate Change, through an annual Conference of the Parties known as COP. It produced the Kyoto Protocol in 1997, then the 2015 Paris Agreement, which aims to hold warming well below 2°C and pursue efforts to limit it to 1.5°C, with each country submitting nationally determined contributions updated every five years. The region hosted COP27 in Sharm el-Sheikh in 2022, which created the loss and damage fund, and COP28 in Dubai in 2023, which called for transitioning away from fossil fuels in energy systems."],
+    ["إلى جانب المناخ، يغطي القسم المياه والتصحر والتنوع البيولوجي والتلوث والكوارث. تقع معظم الدول العربية تحت خط الشح المائي، وتعتمد دول كثيرة على تحلية مياه البحر، وتثير السدود على الأنهار العابرة للحدود خلافات إقليمية. ونتابع أيضًا مشاريع الطاقة الشمسية والرياح والهيدروجين التي تتوسع بسرعة في المنطقة.", "Beyond climate, the desk covers water, desertification, biodiversity, pollution and disasters. Most Arab states are below the water-scarcity line, many rely on seawater desalination, and dams on transboundary rivers fuel regional disputes. We also follow solar, wind and hydrogen projects expanding fast in the region."]
+  ],
+  "concepts": [
+    { "t": ["مؤتمر الأطراف", "Conference of the Parties (COP)"], "d": ["الاجتماع السنوي للدول الأعضاء في اتفاقية المناخ، تُتخذ فيه القرارات بالتوافق.", "The annual meeting of climate convention member states, where decisions are taken by consensus."] },
+    { "t": ["المساهمات المحددة وطنيًا", "Nationally determined contributions"], "d": ["خطط تقدمها كل دولة بموجب اتفاق باريس لخفض الانبعاثات والتكيف، وتحدّث كل خمس سنوات.", "Plans each country submits under the Paris Agreement to cut emissions and adapt, updated every five years."] },
+    { "t": ["الحياد الكربوني", "Net zero"], "d": ["حالة تتوازن فيها الانبعاثات المتبقية مع ما يُزال من الغلاف الجوي، وتحدد دول كثيرة لها موعدًا مثل 2050 أو 2060.", "A state where remaining emissions are balanced by removals from the atmosphere; many countries set a date such as 2050 or 2060."] },
+    { "t": ["التكيف والتخفيف", "Adaptation and mitigation"], "d": ["التخفيف يقلل الانبعاثات، والتكيف يجهز المجتمعات لآثار لم يعد بالإمكان تجنبها كالحر والفيضانات.", "Mitigation reduces emissions; adaptation prepares societies for impacts that can no longer be avoided, such as heat and floods."] },
+    { "t": ["الخسائر والأضرار", "Loss and damage"], "d": ["الآثار المناخية التي تتجاوز قدرة التكيف، وأُنشئ لها صندوق في مؤتمر شرم الشيخ وفُعّل في دبي.", "Climate impacts beyond the limits of adaptation; a fund for them was created at Sharm el-Sheikh and operationalised in Dubai."] },
+    { "t": ["الشح المائي", "Water scarcity"], "d": ["حين تقل حصة الفرد من المياه العذبة المتجددة عن ألف متر مكعب سنويًا، وتقل عن 500 في الشح المطلق.", "When renewable freshwater per person falls below 1,000 cubic metres a year, and below 500 in absolute scarcity."] },
+    { "t": ["مكافئ ثاني أكسيد الكربون", "CO2 equivalent"], "d": ["وحدة تجمع الغازات الدفيئة المختلفة بحسب قدرتها على الاحترار مقارنة بثاني أكسيد الكربون.", "A unit combining different greenhouse gases by their warming potential relative to carbon dioxide."] },
+    { "t": ["أسواق الكربون", "Carbon markets"], "d": ["أنظمة لتداول أرصدة الانبعاثات، وتنظم المادة السادسة من اتفاق باريس التعاون الدولي فيها.", "Systems for trading emission credits; Article 6 of the Paris Agreement governs international cooperation on them."] }
+  ],
+  "timeline": [
+    { "y": "1972", "t": ["مؤتمر ستوكهولم يطلق العمل البيئي الدولي ويؤسس برنامج الأمم المتحدة للبيئة.", "The Stockholm Conference launches international environmental action and founds UNEP."] },
+    { "y": "1987", "t": ["بروتوكول مونتريال لحماية طبقة الأوزون، من أنجح الاتفاقيات البيئية.", "The Montreal Protocol to protect the ozone layer, one of the most successful environmental treaties."] },
+    { "y": "1988", "t": ["تأسيس الهيئة الحكومية الدولية المعنية بتغير المناخ.", "The Intergovernmental Panel on Climate Change is founded."] },
+    { "y": "1992", "t": ["قمة الأرض في ريو تعتمد اتفاقية المناخ واتفاقية التنوع البيولوجي.", "The Rio Earth Summit adopts the climate and biodiversity conventions."] },
+    { "y": "1997", "t": ["اعتماد بروتوكول كيوتو بالتزامات خفض للدول الصناعية.", "The Kyoto Protocol is adopted with reduction commitments for industrialised countries."] },
+    { "y": "2015", "t": ["اعتماد اتفاق باريس للمناخ.", "The Paris Agreement is adopted."] },
+    { "y": "2021", "t": ["تقرير الهيئة الحكومية الدولية السادس يؤكد الدور البشري الواضح في الاحترار، وإطلاق مبادرة السعودية الخضراء.", "The IPCC's sixth report confirms the unequivocal human role in warming, and the Saudi Green Initiative is launched."] },
+    { "y": "2022", "t": ["مؤتمر شرم الشيخ ينشئ صندوق الخسائر والأضرار.", "COP27 in Sharm el-Sheikh creates the loss and damage fund."] },
+    { "y": "2023", "t": ["مؤتمر دبي يختتم أول تقييم عالمي لاتفاق باريس، وفيضانات درنة في ليبيا تودي بحياة الآلاف.", "COP28 in Dubai concludes the first Paris global stocktake, and floods in Derna, Libya, kill thousands."] },
+    { "y": "2024", "t": ["العام الأشد حرارة في السجلات، ويتجاوز متوسطه 1.5 درجة فوق ما قبل الصناعة بحسب المنظمة العالمية للأرصاد.", "The hottest year on record, averaging over 1.5°C above pre-industrial levels according to the WMO."] }
+  ],
+  "tips": [
+    ["فرّق بين الطقس والمناخ: موجة برد واحدة لا تنفي اتجاه الاحترار الطويل.", "Separate weather from climate: one cold snap does not cancel the long warming trend."],
+    ["تجاوز عام واحد لعتبة 1.5 درجة لا يعني فشل اتفاق باريس، فالهدف يقاس بمتوسط عقدين.", "One year above 1.5°C does not mean the Paris goal has failed; it is measured as a twenty-year average."],
+    ["في وعود الحياد الكربوني، اسأل عن الخطة المرحلية لا الموعد النهائي فقط.", "With net-zero pledges, ask about the interim plan, not only the end date."],
+    ["في أخبار الكوارث، ميّز بين الحدث الطبيعي وأسباب حجم الضرر كالبنية التحتية والتخطيط.", "In disaster stories, separate the natural event from what drove the damage, such as infrastructure and planning."]
+  ],
+  "myths": [
+    { "m": ["المناخ تغير دائمًا، فلا دور للإنسان.", "The climate has always changed, so humans play no role."], "f": ["التغيرات الطبيعية حدثت عبر آلاف السنين، أما الاحترار الحالي فسريع ومرتبط بوضوح بالانبعاثات البشرية.", "Natural changes unfolded over millennia; current warming is rapid and clearly linked to human emissions."] },
+    { "m": ["مؤتمرات المناخ لا تنتج شيئًا.", "Climate conferences achieve nothing."], "f": ["التقدم أبطأ من المطلوب، لكنها أنتجت اتفاقات وصناديق وتوقعات الاحترار انخفضت منذ اتفاق باريس.", "Progress is slower than needed, but they produced treaties and funds, and warming projections have fallen since Paris."] },
+    { "m": ["تحلية المياه تحل مشكلة الشح بالكامل.", "Desalination fully solves water scarcity."], "f": ["تحتاج طاقة كبيرة وتنتج مياهًا مالحة مركزة، لذلك تُكمّل بترشيد الاستهلاك وإعادة الاستخدام.", "It needs a lot of energy and produces concentrated brine, so it is paired with conservation and reuse."] }
+  ],
+  "faq": [
+    { "q": ["لماذا نذكر مصدر بيانات الحرارة؟", "Why do we name the source of temperature data?"], "a": ["لأن الوكالات تختلف قليلًا في طرق الحساب، فنذكر المنظمة العالمية للأرصاد أو كوبرنيكوس أو غيرهما.", "Because agencies differ slightly in method, so we cite the WMO, Copernicus or others."] },
+    { "q": ["هل يغطي القسم مشاريع الطاقة؟", "Does the desk cover energy projects?"], "a": ["نعم، بالتنسيق مع قسم الاقتصاد والطاقة، مع التركيز على أثرها البيئي.", "Yes, together with the Economy & Energy desk, focusing on environmental impact."] },
+    { "q": ["كيف نتعامل مع الادعاءات الخضراء للشركات؟", "How do we handle corporate green claims?"], "a": ["نطلب بيانات قابلة للتحقق ونسأل عن الانبعاثات في سلسلة الإمداد كاملة.", "We ask for verifiable data and about emissions across the whole supply chain."] }
+  ],
+  "refs": [
+    { "n": ["الهيئة الحكومية الدولية المعنية بتغير المناخ", "IPCC"], "u": "https://www.ipcc.ch/", "d": ["تقارير التقييم العلمية وملخصات صناع القرار.", "Scientific assessment reports and summaries for policymakers."] },
+    { "n": ["اتفاقية الأمم المتحدة الإطارية بشأن تغير المناخ", "UNFCCC"], "u": "https://unfccc.int/", "d": ["نصوص الاتفاقات وقرارات مؤتمرات الأطراف والمساهمات الوطنية.", "Treaty texts, COP decisions and national contributions."] },
+    { "n": ["المنظمة العالمية للأرصاد الجوية", "World Meteorological Organization"], "u": "https://wmo.int/", "d": ["تقارير حالة المناخ العالمي.", "State of the Global Climate reports."] },
+    { "n": ["برنامج الأمم المتحدة للبيئة", "UN Environment Programme"], "u": "https://www.unep.org/", "d": ["تقرير فجوة الانبعاثات وتقارير البيئة.", "The Emissions Gap Report and environmental assessments."] },
+    { "n": ["خدمة كوبرنيكوس لتغير المناخ", "Copernicus Climate Change Service"], "u": "https://climate.copernicus.eu/", "d": ["بيانات شهرية عن الحرارة والجليد والمطر.", "Monthly data on temperature, ice and rainfall."] }
+  ],
+  "related": [
+    { "href": "/section/environment", "t": ["أخبار البيئة والمناخ", "Environment & Climate news"] },
+    { "href": "markets.html", "t": ["الأسواق", "Markets"] },
+    { "href": "news-map.html", "t": ["خريطة الأخبار", "News map"] }
+  ]
+}

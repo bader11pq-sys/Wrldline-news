@@ -1,0 +1,78 @@
+{
+  "key": "desk-economy",
+  "page": "desk-economy.html",
+  "hero": {
+    "kicker": ["دليل قسم الاقتصاد والطاقة", "Economy & Energy desk guide"],
+    "h1": ["الاقتصاد والطاقة: من الرقم إلى أثره في حياتك", "Economy & Energy: from the number to its effect on your life"],
+    "deck": ["مرجع يشرح المؤشرات التي تتكرر في الأخبار: التضخم والفائدة والناتج والعملة والنفط والغاز، وكيف ينتقل أثرها من الأسواق إلى الأسعار والأجور.", "A reference explaining the indicators that recur in the news: inflation, interest rates, output, currencies, oil and gas, and how their effects travel from markets to prices and wages."],
+    "links": [
+      { "href": "/section/economy", "t": ["آخر أخبار الاقتصاد والطاقة", "Latest economy & energy"], "primary": true },
+      { "href": "economy.html", "t": ["لوحات الذكاء الاقتصادي", "Economic dashboards"] },
+      { "href": "markets.html", "t": ["الأسواق العالمية", "Global markets"] }
+    ]
+  },
+  "title": ["ما الذي تعنيه أرقام الاقتصاد فعلًا؟", "What do economic numbers actually mean?"],
+  "lead": ["الأخبار الاقتصادية مليئة بالنسب والمؤشرات، وكل رقم منها يجيب عن سؤال محدد. هذا المرجع يربط كل مؤشر بسؤاله، ويشرح لماذا تؤثر قرارات في بلد بعيد على سعر الوقود أو الخبز قربك.", "Economic news is full of percentages and indicators, and each answers a specific question. This reference links each indicator to its question and explains why decisions in a distant country can move the price of fuel or bread near you."],
+  "overview": [
+    ["أهم ما يقيسه الاقتصاديون هو الناتج المحلي الإجمالي، أي قيمة السلع والخدمات النهائية المنتجة داخل البلد خلال فترة. نموه يعني توسع النشاط الاقتصادي، لكنه لا يقول شيئًا مباشرًا عن توزيع الدخل أو مستوى المعيشة؛ لذلك يُقرأ إلى جانب نصيب الفرد والبطالة والأجور الحقيقية ومؤشرات الفقر.", "The main thing economists measure is gross domestic product: the value of final goods and services produced in a country over a period. Its growth means economic activity is expanding, but it says nothing directly about income distribution or living standards, so it is read alongside output per person, unemployment, real wages and poverty measures."],
+    ["التضخم هو الارتفاع العام والمستمر في الأسعار، ويُقاس غالبًا بمؤشر أسعار المستهلك الذي يتتبع كلفة سلة من السلع والخدمات. تستخدم البنوك المركزية سعر الفائدة أداةً رئيسية لضبطه: رفع الفائدة يجعل الاقتراض أغلى ويبطئ الطلب، وخفضها يشجع الاقتراض والإنفاق. ولأن عملات كثيرة في الخليج مربوطة بالدولار، تتبع بنوكها المركزية عادة قرارات مجلس الاحتياطي الفيدرالي الأمريكي.", "Inflation is a general, sustained rise in prices, usually measured by the consumer price index, which tracks the cost of a basket of goods and services. Central banks use the interest rate as their main tool against it: raising rates makes borrowing dearer and slows demand, cutting them encourages borrowing and spending. Because many Gulf currencies are pegged to the dollar, their central banks usually follow the US Federal Reserve's decisions."],
+    ["الطاقة عصب اقتصاد المنطقة. يتحدد سعر النفط في الأسواق العالمية بتفاعل العرض والطلب والمخزونات والتوقعات، ويُسعّر في الغالب بخامات مرجعية مثل برنت وغرب تكساس الوسيط ودبي/عُمان. وتؤثر قرارات تحالف أوبك+ في الإنتاج على الأسعار، كما تؤثر فيها الاضطرابات في الممرات البحرية والعقوبات والطلب الصيني والتحول نحو الطاقة المتجددة.", "Energy is the backbone of the region's economy. Oil prices are set in world markets by supply, demand, inventories and expectations, and are usually quoted through benchmark crudes such as Brent, West Texas Intermediate and Dubai/Oman. OPEC+ production decisions move prices, as do disruptions to sea lanes, sanctions, Chinese demand and the shift to renewables."],
+    ["في تغطيتنا نذكر اسم المؤشر ووحدته وفترته ومصدره، ونفصل بين التغير الشهري والسنوي، وبين الأسعار الفورية والعقود الآجلة، ونسأل دائمًا: كيف يصل هذا الرقم إلى حياة الناس؟", "In our coverage we give each indicator's name, unit, period and source, separate monthly from annual change and spot prices from futures, and always ask: how does this number reach people's lives?"]
+  ],
+  "concepts": [
+    { "t": ["الناتج المحلي الإجمالي", "Gross domestic product"], "d": ["القيمة السوقية للسلع والخدمات النهائية المنتجة داخل البلد في فترة محددة، ويُعرض اسميًا أو حقيقيًا بعد استبعاد أثر التضخم.", "The market value of final goods and services produced in a country in a period, shown in nominal terms or in real terms after removing inflation."] },
+    { "t": ["التضخم الأساسي", "Core inflation"], "d": ["مقياس للتضخم يستبعد عادة الغذاء والطاقة لتقلبهما، ويساعد على رؤية الاتجاه العام للأسعار.", "An inflation measure that usually excludes food and energy because they are volatile, helping to show the underlying price trend."] },
+    { "t": ["سعر الفائدة الأساسي", "Policy rate"], "d": ["السعر الذي يحدده البنك المركزي لإقراض البنوك أو الإيداع لديه، وينعكس على فوائد القروض والودائع.", "The rate a central bank sets for lending to or taking deposits from banks, passed on to loan and deposit rates."] },
+    { "t": ["ربط العملة", "Currency peg"], "d": ["تثبيت سعر صرف العملة مقابل عملة أخرى، كما في ربط الريال السعودي والدرهم الإماراتي بالدولار الأمريكي.", "Fixing a currency's exchange rate to another currency, as with the Saudi riyal and UAE dirham pegged to the US dollar."] },
+    { "t": ["الركود", "Recession"], "d": ["انكماش واسع في النشاط الاقتصادي، ويُعرّف تقنيًا في كثير من الأحيان بربعين متتاليين من تراجع الناتج الحقيقي.", "A broad contraction in economic activity, often defined technically as two consecutive quarters of falling real output."] },
+    { "t": ["الميزان التجاري", "Trade balance"], "d": ["الفرق بين قيمة الصادرات والواردات، والفائض يعني صادرات أكبر من الواردات.", "The difference between the value of exports and imports; a surplus means exports exceed imports."] },
+    { "t": ["خام برنت", "Brent crude"], "d": ["خام مرجعي من بحر الشمال يُستخدم لتسعير جزء كبير من النفط المتداول عالميًا.", "A North Sea benchmark crude used to price much of the oil traded worldwide."] },
+    { "t": ["أوبك+", "OPEC+"], "d": ["تحالف يضم أعضاء منظمة أوبك ودولًا منتجة أخرى أبرزها روسيا، ينسق حصص الإنتاج منذ عام 2016.", "An alliance of OPEC members and other producers, notably Russia, coordinating output quotas since 2016."] },
+    { "t": ["الدين العام", "Public debt"], "d": ["مجموع ما تقترضه الحكومة، ويُقارن عادة بنسبته من الناتج المحلي الإجمالي لقياس القدرة على تحمّله.", "The total the government has borrowed, usually compared as a share of GDP to gauge sustainability."] },
+    { "t": ["الأجر الحقيقي", "Real wage"], "d": ["الأجر بعد تعديله بالتضخم، ويقيس القدرة الشرائية الفعلية للعاملين.", "Wages adjusted for inflation, measuring workers' actual purchasing power."] }
+  ],
+  "timeline": [
+    { "y": "1944", "t": ["اتفاق بريتون وودز يربط العملات بالدولار والدولار بالذهب، ويؤسس صندوق النقد والبنك الدولي.", "The Bretton Woods agreement ties currencies to the dollar and the dollar to gold, creating the IMF and World Bank."] },
+    { "y": "1960", "t": ["تأسيس منظمة البلدان المصدرة للنفط (أوبك) في بغداد.", "The Organization of the Petroleum Exporting Countries (OPEC) is founded in Baghdad."] },
+    { "y": "1971", "t": ["الولايات المتحدة توقف تحويل الدولار إلى ذهب، فينتهي نظام بريتون وودز للصرف الثابت.", "The United States ends dollar convertibility into gold, ending the Bretton Woods fixed exchange system."] },
+    { "y": "1973", "t": ["حظر نفطي عربي خلال حرب أكتوبر يرفع أسعار النفط بشدة ويكشف أهمية الطاقة السياسية.", "An Arab oil embargo during the October War sharply raises oil prices and exposes energy's political weight."] },
+    { "y": "1999", "t": ["إطلاق اليورو عملةً إلكترونية، وتداوله نقدًا من عام 2002.", "The euro is launched as an electronic currency, with notes and coins from 2002."] },
+    { "y": "2008", "t": ["انهيار ليمان براذرز يفجر الأزمة المالية العالمية والركود الكبير.", "The collapse of Lehman Brothers triggers the global financial crisis and the Great Recession."] },
+    { "y": "2016", "t": ["تشكيل تحالف أوبك+ لتنسيق الإنتاج بين أوبك ومنتجين من خارجها.", "OPEC+ forms to coordinate output between OPEC and outside producers."] },
+    { "y": "2020", "t": ["الجائحة تهوي بالطلب على النفط، وسعر عقد غرب تكساس الآجل يهبط لفترة وجيزة دون الصفر في أبريل.", "The pandemic crushes oil demand, and the WTI futures contract briefly falls below zero in April."] },
+    { "y": "2022", "t": ["موجة تضخم عالمية بعد الجائحة والحرب في أوكرانيا، والبنوك المركزية ترفع الفائدة بوتيرة سريعة.", "A global inflation wave after the pandemic and the war in Ukraine; central banks raise rates rapidly."] }
+  ],
+  "tips": [
+    ["اكتب اسم المؤشر ووحدته وعملته وتاريخ قياسه قبل الحكم على أي رقم.", "Note the indicator's name, unit, currency and date before judging any number."],
+    ["قارن فترات متماثلة: التغير الشهري غير السنوي، والربع غير العام.", "Compare like periods: monthly change is not annual change, and a quarter is not a year."],
+    ["اسأل عن الأساس: نمو 10٪ من رقم صغير قد يكون أقل أثرًا من نمو 2٪ من رقم كبير.", "Ask about the base: 10% growth on a small figure may matter less than 2% on a large one."],
+    ["فرّق بين الاسمي والحقيقي؛ ارتفاع الأجور اسميًا قد يخفي تراجعها بعد التضخم.", "Separate nominal from real; wages rising in nominal terms may be falling after inflation."],
+    ["في أخبار النفط، حدد الخام المرجعي ونوع السعر: فوري أم عقد آجل لشهر معين.", "In oil news, identify the benchmark and price type: spot or a futures contract for a given month."],
+    ["تتبّع القناة إلى الناس: الدعم الحكومي، وأسعار الصرف، والعقود، والضرائب.", "Trace the channel to people: subsidies, exchange rates, contracts and taxes."]
+  ],
+  "myths": [
+    { "m": ["تراجع التضخم يعني انخفاض الأسعار.", "Falling inflation means falling prices."], "f": ["تراجع التضخم يعني أن الأسعار ترتفع بوتيرة أبطأ، أما انخفاضها الفعلي فيسمى انكماشًا سعريًا.", "Falling inflation means prices are rising more slowly; an actual fall in prices is deflation."] },
+    { "m": ["ارتفاع سعر النفط مفيد دائمًا للدول المنتجة.", "Higher oil prices always help producers."], "f": ["يزيد الإيرادات عادة، لكنه قد يضعف الطلب ويسرّع التحول إلى بدائل ويرفع كلفة الواردات، وتختلف الحاجة بحسب سعر التعادل في كل موازنة.", "It usually raises revenue, but can weaken demand, speed up substitution and raise import costs; needs differ with each budget's break-even price."] },
+    { "m": ["الناتج المحلي الإجمالي يقيس رفاه الناس.", "GDP measures people's well-being."], "f": ["يقيس حجم الإنتاج لا توزيعه ولا جودة الحياة، ولذلك تُستخدم مؤشرات مكملة مثل التنمية البشرية.", "It measures output, not its distribution or quality of life, so complementary measures such as human development are used."] }
+  ],
+  "faq": [
+    { "q": ["لماذا نذكر مصدر الرقم دائمًا؟", "Why do we always cite the source of a number?"], "a": ["لأن الجهات تختلف في تعريفاتها ومنهجياتها ومواعيد تحديثها، وذكر المصدر يسمح للقارئ بالرجوع إلى الأصل.", "Because bodies differ in definitions, methods and update schedules, and naming the source lets readers check the original."] },
+    { "q": ["ما علاقة قرار الفيدرالي الأمريكي بقروضي؟", "What does a US Federal Reserve decision have to do with my loans?"], "a": ["في الدول التي تربط عملتها بالدولار، تتبع البنوك المركزية غالبًا قرارات الفيدرالي، فتتغير فوائد القروض والودائع المحلية.", "In countries pegged to the dollar, central banks usually follow the Fed, so local loan and deposit rates change."] },
+    { "q": ["هل لوحات الأسواق في الموقع لحظية؟", "Are the site's market dashboards real-time?"], "a": ["تعرض كل لوحة وقت آخر تحديث ومصدر البيانات، وبعض البيانات متأخرة وفق شروط مزوديها.", "Each dashboard shows its last update time and data source; some data is delayed under providers' terms."] }
+  ],
+  "refs": [
+    { "n": ["صندوق النقد الدولي: آفاق الاقتصاد العالمي", "IMF World Economic Outlook"], "u": "https://www.imf.org/en/Publications/WEO", "d": ["توقعات النمو والتضخم لكل الدول مرتين سنويًا.", "Growth and inflation forecasts for every country twice a year."] },
+    { "n": ["بيانات البنك الدولي", "World Bank Open Data"], "u": "https://data.worldbank.org/", "d": ["الناتج والفقر والتجارة وآلاف المؤشرات.", "Output, poverty, trade and thousands of indicators."] },
+    { "n": ["منظمة أوبك", "OPEC"], "u": "https://www.opec.org/", "d": ["التقرير الشهري لسوق النفط وقرارات الاجتماعات.", "Monthly Oil Market Report and meeting decisions."] },
+    { "n": ["وكالة الطاقة الدولية", "International Energy Agency"], "u": "https://www.iea.org/", "d": ["تحليلات العرض والطلب على الطاقة والتحول الطاقي.", "Analysis of energy supply, demand and transitions."] },
+    { "n": ["إدارة معلومات الطاقة الأمريكية", "US Energy Information Administration"], "u": "https://www.eia.gov/", "d": ["بيانات أسعار ومخزونات النفط والغاز.", "Oil and gas price and inventory data."] },
+    { "n": ["بنك التسويات الدولية: البيانات", "BIS Data Portal"], "u": "https://data.bis.org/", "d": ["أسعار الفائدة الأساسية وأسعار الصرف والائتمان.", "Policy rates, exchange rates and credit statistics."] }
+  ],
+  "related": [
+    { "href": "/section/economy", "t": ["أخبار الاقتصاد والطاقة", "Economy & Energy news"] },
+    { "href": "economy.html", "t": ["لوحات الذكاء الاقتصادي", "Economic dashboards"] },
+    { "href": "markets.html", "t": ["الأسواق العالمية", "Global markets"] },
+    { "href": "dossier/opec-plus-december-2026.html", "t": ["ملف أوبك+", "OPEC+ dossier"] },
+    { "href": "reader-guide.html#guide-economy", "t": ["دليل قراءة الخبر الاقتصادي", "Reading an economic story"] }
+  ]
+}

@@ -1,0 +1,252 @@
+{
+  "key": "page-for-you",
+  "page": "for-you.html",
+  "title": [
+    "التخصيص بوعي: كيف تبني صفحتك؟",
+    "Personalisation with awareness: building your page"
+  ],
+  "lead": [
+    "صفحتك الشخصية ترتب الأخبار وفق اهتماماتك. هذا المرجع يشرح كيف يعمل التخصيص، وخطر فقاعة الترشيح، وكيف تحافظ على تنوع ما تقرأ وعلى خصوصيتك.",
+    "Your page arranges news by your interests. This reference explains how personalisation works, the risk of filter bubbles and how to keep your reading diverse and your data private."
+  ],
+  "overview": [
+    [
+      "تعتمد الصفحة على اختياراتك الصريحة: الأقسام والدول والموضوعات التي تتابعها. وتُحفظ هذه الاختيارات في متصفحك، ولا نبني ملفًا خفيًا عن سلوكك. هذا يختلف عن خوارزميات المنصات الكبرى التي تستنتج اهتماماتك من نقراتك ووقت مشاهدتك.",
+      "The page relies on your explicit choices: the sections, countries and topics you follow. These are stored in your browser, and we build no hidden profile of your behaviour. This differs from big-platform algorithms that infer interests from clicks and viewing time."
+    ],
+    [
+      "صاغ الناشط إيلي باريزر عام 2011 مصطلح فقاعة الترشيح لوصف خطر أن يرى الناس فقط ما يوافق اهتماماتهم وآراءهم. لذلك نُبقي في صفحتك مساحة لأبرز أخبار اليوم بغض النظر عن اختياراتك، ونقترح أن تضيف قسمًا أو دولة لا تتابعها عادة.",
+      "In 2011 activist Eli Pariser coined the term filter bubble for the risk that people see only what fits their interests and views. So your page keeps room for the day's top stories regardless of your choices, and we suggest adding a section or country you would not usually follow."
+    ]
+  ],
+  "concepts": [
+    {
+      "t": [
+        "فقاعة الترشيح",
+        "Filter bubble"
+      ],
+      "d": [
+        "عزلة معلوماتية تنتج حين يعرض النظام ما يوافق اهتماماتك فقط.",
+        "Information isolation when a system shows only what fits your interests."
+      ]
+    },
+    {
+      "t": [
+        "غرفة الصدى",
+        "Echo chamber"
+      ],
+      "d": [
+        "بيئة تتردد فيها الآراء نفسها فتتعزز دون اعتراض.",
+        "An environment where the same views echo and reinforce without challenge."
+      ]
+    },
+    {
+      "t": [
+        "التخصيص الصريح",
+        "Explicit personalisation"
+      ],
+      "d": [
+        "ترتيب المحتوى بحسب ما يختاره المستخدم بنفسه.",
+        "Arranging content by what the user chooses themselves."
+      ]
+    },
+    {
+      "t": [
+        "التخصيص الضمني",
+        "Implicit personalisation"
+      ],
+      "d": [
+        "ترتيب المحتوى بحسب سلوك المستخدم الذي يرصده النظام.",
+        "Arranging content by user behaviour the system observes."
+      ]
+    },
+    {
+      "t": [
+        "التخزين المحلي",
+        "Local storage"
+      ],
+      "d": [
+        "حفظ الإعدادات في متصفحك بدل خوادم الموقع.",
+        "Saving settings in your browser rather than on site servers."
+      ]
+    },
+    {
+      "t": [
+        "التنوع المقصود",
+        "Designed serendipity"
+      ],
+      "d": [
+        "إدراج محتوى خارج الاهتمامات عمدًا لتوسيع الأفق.",
+        "Deliberately including content outside your interests to widen horizons."
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "y": "1995",
+      "t": [
+        "نيكولاس نيغروبونتي يتنبأ بصحيفة يومي، صحيفة مخصصة لكل قارئ.",
+        "Nicholas Negroponte predicts the Daily Me, a newspaper tailored to each reader."
+      ]
+    },
+    {
+      "y": "2006",
+      "t": [
+        "منصات التواصل تعتمد التغذية الإخبارية المرتبة خوارزميًا.",
+        "Social platforms adopt algorithmically ranked news feeds."
+      ]
+    },
+    {
+      "y": "2011",
+      "t": [
+        "إيلي باريزر ينشر فقاعة الترشيح.",
+        "Eli Pariser publishes The Filter Bubble."
+      ]
+    },
+    {
+      "y": "2018",
+      "t": [
+        "دخول اللائحة الأوروبية العامة لحماية البيانات حيز التطبيق.",
+        "The EU General Data Protection Regulation takes effect."
+      ]
+    },
+    {
+      "y": "2022",
+      "t": [
+        "قانون الخدمات الرقمية الأوروبي يلزم المنصات الكبرى بتقديم خيار تغذية غير قائم على التنميط.",
+        "The EU Digital Services Act requires large platforms to offer a feed not based on profiling."
+      ]
+    }
+  ],
+  "tips": [
+    [
+      "أضف قسمًا أو دولة خارج اهتماماتك المعتادة.",
+      "Add a section or country outside your usual interests."
+    ],
+    [
+      "راجع اختياراتك كل فترة، فالاهتمامات تتغير.",
+      "Review your choices periodically; interests change."
+    ],
+    [
+      "لا تتجاهل قسم أبرز الأخبار في أعلى الصفحة.",
+      "Do not skip the top stories at the head of the page."
+    ],
+    [
+      "امسح بيانات المتصفح إذا أردت إعادة ضبط الصفحة.",
+      "Clear browser data if you want to reset the page."
+    ]
+  ],
+  "myths": [
+    {
+      "m": [
+        "التخصيص يعني أن الموقع يراقبك.",
+        "Personalisation means the site watches you."
+      ],
+      "f": [
+        "تعتمد صفحتك على اختياراتك المحفوظة في متصفحك فقط.",
+        "Your page relies only on choices saved in your browser."
+      ]
+    },
+    {
+      "m": [
+        "رؤية ما يهمك فقط أفضل دائمًا.",
+        "Seeing only what interests you is always better."
+      ],
+      "f": [
+        "التنوع يحميك من المفاجآت ويوسع فهمك للعالم.",
+        "Variety protects you from surprises and widens understanding."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": [
+        "أين تُحفظ اختياراتي؟",
+        "Where are my choices stored?"
+      ],
+      "a": [
+        "في متصفحك، ويمكنك مسحها في أي وقت.",
+        "In your browser; you can clear them any time."
+      ]
+    },
+    {
+      "q": [
+        "هل تنتقل الاختيارات بين الأجهزة؟",
+        "Do choices sync across devices?"
+      ],
+      "a": [
+        "لا، لأنها محلية في كل متصفح.",
+        "No, because they are local to each browser."
+      ]
+    }
+  ],
+  "refs": [
+    {
+      "n": [
+        "إيلي باريزر: فقاعات الترشيح",
+        "Eli Pariser: Beware online filter bubbles (TED)"
+      ],
+      "u": "https://www.ted.com/talks/eli_pariser_beware_online_filter_bubbles",
+      "d": [
+        "المحاضرة التي عرّفت المفهوم.",
+        "The talk that introduced the concept."
+      ]
+    },
+    {
+      "n": [
+        "مختبر رويترز: تقرير الأخبار الرقمية",
+        "Reuters Institute Digital News Report"
+      ],
+      "u": "https://reutersinstitute.politics.ox.ac.uk/digital-news-report",
+      "d": [
+        "مواقف الجمهور من الخوارزميات والتخصيص.",
+        "Public attitudes to algorithms and personalisation."
+      ]
+    },
+    {
+      "n": [
+        "قانون الخدمات الرقمية الأوروبي",
+        "EU Digital Services Act"
+      ],
+      "u": "https://commission.europa.eu/strategy-and-policy/priorities-2019-2024/europe-fit-digital-age/digital-services-act_en",
+      "d": [
+        "قواعد شفافية الخوارزميات.",
+        "Rules on algorithmic transparency."
+      ]
+    },
+    {
+      "n": [
+        "المنظمة الأوروبية لحماية البيانات",
+        "European Data Protection Board"
+      ],
+      "u": "https://www.edpb.europa.eu/",
+      "d": [
+        "إرشادات حماية البيانات الشخصية.",
+        "Guidance on personal data protection."
+      ]
+    }
+  ],
+  "related": [
+    {
+      "href": "newsletter.html",
+      "t": [
+        "النشرة البريدية",
+        "Newsletter"
+      ]
+    },
+    {
+      "href": "sections.html",
+      "t": [
+        "أقسام الصحيفة",
+        "Sections"
+      ]
+    },
+    {
+      "href": "privacy.html",
+      "t": [
+        "الخصوصية",
+        "Privacy"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "key": "desk-health",
+  "page": "desk-health.html",
+  "hero": {
+    "kicker": ["دليل قسم الصحة", "Health desk guide"],
+    "h1": ["الصحة: معلومة دقيقة قد تنقذ حياة", "Health: accurate information can save a life"],
+    "deck": ["مرجع لقراءة أخبار الصحة العامة والأوبئة والأدوية والأنظمة الصحية: كيف تعلن منظمة الصحة العالمية الطوارئ، وكيف يُعتمد الدواء، وكيف تفهم المخاطر دون ذعر.", "A reference for reading news on public health, epidemics, medicines and health systems: how WHO declares emergencies, how drugs are approved, and how to understand risk without panic."],
+    "links": [
+      { "href": "/section/health", "t": ["آخر أخبار الصحة", "Latest health news"], "primary": true },
+      { "href": "desk-science.html", "t": ["دليل العلوم", "Science guide"] },
+      { "href": "desk-society.html", "t": ["دليل المجتمع", "Society guide"] }
+    ]
+  },
+  "title": ["كيف تقرأ خبرًا صحيًا بثقة؟", "How do you read a health story with confidence?"],
+  "lead": ["الخبر الصحي يمس القرارات الشخصية مباشرة: ماذا نأكل، وهل نأخذ لقاحًا، ومتى نزور الطبيب. لذلك نتعامل معه بحذر مضاعف، ونذكر دائمًا أن المعلومة العامة لا تغني عن استشارة مختص.", "Health news bears directly on personal decisions: what we eat, whether to get vaccinated, when to see a doctor. So we handle it with extra care and always note that general information does not replace professional advice."],
+  "overview": [
+    ["تعمل الصحة العامة على مستوى المجتمع لا الفرد: مراقبة الأمراض، والتطعيم، ومياه الشرب الآمنة، ومكافحة التدخين، والاستعداد للأوبئة. وتنسق منظمة الصحة العالمية، التي تأسست في 7 أبريل 1948، هذا العمل دوليًا عبر اللوائح الصحية الدولية لعام 2005، وهي إطار ملزم يفرض على الدول الإبلاغ عن الأحداث الصحية الخطيرة. وبموجبها يمكن للمدير العام إعلان طارئة صحية عامة تثير قلقًا دوليًا، كما حدث مع كوفيد-19 في 30 يناير 2020.", "Public health works at the level of communities, not individuals: disease surveillance, vaccination, safe drinking water, tobacco control and pandemic preparedness. The World Health Organization, founded on 7 April 1948, coordinates this internationally through the International Health Regulations (2005), a binding framework requiring states to report serious health events. Under them the Director-General can declare a Public Health Emergency of International Concern, as happened with COVID-19 on 30 January 2020."],
+    ["قبل وصول الدواء أو اللقاح إلى الناس يمر بمراحل: أبحاث مخبرية وعلى الحيوانات، ثم تجارب سريرية على البشر في ثلاث مراحل تتسع من عشرات إلى آلاف المشاركين، ثم مراجعة جهة تنظيمية مثل الهيئة العامة للغذاء والدواء في السعودية أو وكالة الأدوية الأوروبية، ثم مراقبة مستمرة بعد الطرح لرصد الآثار النادرة.", "Before a drug or vaccine reaches people it goes through stages: laboratory and animal research, then three phases of human clinical trials widening from dozens to thousands of participants, then review by a regulator such as the Saudi Food and Drug Authority or the European Medicines Agency, then ongoing post-market surveillance for rare effects."],
+    ["تواجه المنطقة العربية تحديات صحية متنوعة: ارتفاع الأمراض غير المعدية كالسكري وأمراض القلب، وأنظمة صحية منهكة في مناطق النزاع، وأمراض معدية تعود مع انهيار الخدمات كالكوليرا. وفي المقابل استثمارات كبيرة في التأمين الصحي والتحول الرقمي. نغطي الأخبار بلغة واضحة، ونشرح المخاطر بالأرقام المطلقة لا النسبية وحدها.", "The Arab region faces varied health challenges: rising non-communicable diseases such as diabetes and heart disease, exhausted health systems in conflict zones, and infectious diseases such as cholera returning as services collapse. At the same time there is heavy investment in health insurance and digital transformation. We report in plain language and explain risk in absolute, not only relative, numbers."]
+  ],
+  "concepts": [
+    { "t": ["الطارئة الصحية الدولية", "Public Health Emergency of International Concern"], "d": ["أعلى مستوى إنذار في اللوائح الصحية الدولية، يُعلن عند حدث استثنائي قد ينتشر دوليًا ويتطلب استجابة منسقة.", "The highest alert under the International Health Regulations, declared for an extraordinary event that may spread internationally and needs a coordinated response."] },
+    { "t": ["الجائحة", "Pandemic"], "d": ["وباء ينتشر عبر قارات كثيرة ويصيب أعدادًا كبيرة، والفرق بينه وبين الوباء المحلي في الامتداد الجغرافي.", "An epidemic spreading across many continents and affecting large numbers; it differs from a local epidemic in geographic reach."] },
+    { "t": ["الخطر النسبي والمطلق", "Relative and absolute risk"], "d": ["زيادة الخطر بنسبة 50٪ قد تعني الانتقال من 2 إلى 3 حالات بين كل ألف شخص، لذلك يجب ذكر الرقمين معًا.", "A 50% rise in risk may mean going from 2 to 3 cases per thousand people, so both numbers should be given."] },
+    { "t": ["التجربة السريرية", "Clinical trial"], "d": ["دراسة على متطوعين لاختبار سلامة الدواء وفعاليته، تمر بمراحل متتالية قبل الاعتماد.", "A study in volunteers testing a drug's safety and efficacy, passing through successive phases before approval."] },
+    { "t": ["الأمراض غير المعدية", "Non-communicable diseases"], "d": ["أمراض لا تنتقل بالعدوى كالسكري والقلب والسرطان، وهي السبب الأكبر للوفيات في العالم.", "Diseases not passed by infection, such as diabetes, heart disease and cancer; the leading cause of death worldwide."] },
+    { "t": ["مناعة القطيع", "Herd immunity"], "d": ["حماية غير مباشرة تحدث حين يكون جزء كبير من المجتمع محصنًا فيصعب انتقال العدوى إلى غير المحصنين.", "Indirect protection when enough of a community is immune that infection struggles to reach those who are not."] },
+    { "t": ["التغطية الصحية الشاملة", "Universal health coverage"], "d": ["حصول الجميع على الخدمات الصحية التي يحتاجونها دون ضائقة مالية، وهو أحد أهداف التنمية المستدامة.", "Everyone getting the health services they need without financial hardship; one of the Sustainable Development Goals."] },
+    { "t": ["مقاومة مضادات الميكروبات", "Antimicrobial resistance"], "d": ["قدرة الجراثيم على مقاومة الأدوية التي كانت تقضي عليها، وتتفاقم مع الإفراط في استخدام المضادات الحيوية.", "Microbes' ability to resist medicines that used to kill them, worsened by overuse of antibiotics."] }
+  ],
+  "timeline": [
+    { "y": "1928", "t": ["ألكسندر فلمنغ يكتشف البنسلين، أول مضاد حيوي.", "Alexander Fleming discovers penicillin, the first antibiotic."] },
+    { "y": "1948", "t": ["تأسيس منظمة الصحة العالمية في 7 أبريل، الذي أصبح يوم الصحة العالمي.", "WHO is founded on 7 April, now World Health Day."] },
+    { "y": "1978", "t": ["إعلان ألما آتا يجعل الرعاية الصحية الأولية أساس الصحة للجميع.", "The Alma-Ata Declaration makes primary health care the basis of health for all."] },
+    { "y": "1980", "t": ["جمعية الصحة العالمية تعلن استئصال الجدري، أول مرض بشري يُقضى عليه.", "The World Health Assembly declares smallpox eradicated, the first human disease wiped out."] },
+    { "y": "2005", "t": ["اعتماد اللوائح الصحية الدولية المعدلة.", "The revised International Health Regulations are adopted."] },
+    { "y": "2012", "t": ["رصد متلازمة الشرق الأوسط التنفسية (ميرس) لأول مرة في السعودية.", "Middle East Respiratory Syndrome (MERS) is first identified in Saudi Arabia."] },
+    { "y": "2020", "t": ["إعلان كوفيد-19 طارئة صحية دولية في 30 يناير ووصفه بالجائحة في 11 مارس.", "COVID-19 is declared an international emergency on 30 January and characterised as a pandemic on 11 March."] },
+    { "y": "2023", "t": ["منظمة الصحة العالمية تعلن في مايو انتهاء حالة الطوارئ الدولية لكوفيد-19.", "In May WHO declares the end of the COVID-19 international emergency."] },
+    { "y": "2025", "t": ["جمعية الصحة العالمية تعتمد اتفاق منظمة الصحة العالمية بشأن الجوائح في مايو.", "The World Health Assembly adopts the WHO Pandemic Agreement in May."] }
+  ],
+  "tips": [
+    ["اطلب الرقم المطلق مع النسبة: كم حالة من كل ألف؟", "Ask for the absolute number with the percentage: how many cases per thousand?"],
+    ["تحقق هل الدراسة على البشر، وفي أي مرحلة من التجارب السريرية.", "Check whether the study was in humans and at which clinical-trial phase."],
+    ["احذر من العلاجات المعجزة والمنتجات التي تعد بالشفاء التام دون أدلة.", "Beware of miracle cures and products promising complete healing without evidence."],
+    ["ارجع إلى وزارة الصحة في بلدك ومنظمة الصحة العالمية في الإرشادات الرسمية.", "Turn to your country's health ministry and WHO for official guidance."],
+    ["المعلومة العامة لا تغني عن استشارة طبيب يعرف حالتك.", "General information does not replace advice from a doctor who knows your case."]
+  ],
+  "myths": [
+    { "m": ["المضادات الحيوية تعالج الزكام والإنفلونزا.", "Antibiotics treat colds and flu."], "f": ["المضادات الحيوية تعمل ضد البكتيريا لا الفيروسات، وسوء استخدامها يزيد مقاومة الميكروبات.", "Antibiotics work against bacteria, not viruses, and misuse increases antimicrobial resistance."] },
+    { "m": ["الطبيعي آمن دائمًا.", "Natural is always safe."], "f": ["بعض المنتجات العشبية لها آثار جانبية وتتداخل مع الأدوية، والأمان يُثبت بالدراسة لا بالمصدر.", "Some herbal products have side effects and interact with medicines; safety is shown by study, not origin."] },
+    { "m": ["إعلان الطوارئ الدولية يعني إغلاق الحدود.", "An international emergency means closing borders."], "f": ["اللوائح الصحية الدولية تصدر توصيات، وغالبًا تنصح بعدم فرض قيود سفر وتجارة غير ضرورية.", "The International Health Regulations issue recommendations and often advise against unnecessary travel and trade restrictions."] }
+  ],
+  "faq": [
+    { "q": ["هل نقدم نصائح طبية؟", "Do we give medical advice?"], "a": ["لا، نقدم معلومات عامة موثقة ونحيل إلى الجهات الصحية والمختصين.", "No. We provide documented general information and refer readers to health authorities and professionals."] },
+    { "q": ["كيف نغطي الأوبئة دون إثارة الذعر؟", "How do we cover outbreaks without causing panic?"], "a": ["نذكر الأرقام بسياقها، ونفرق بين الحالات المؤكدة والمشتبه بها، ونشرح ما يمكن للناس فعله.", "We give numbers in context, separate confirmed from suspected cases, and explain what people can do."] },
+    { "q": ["لماذا تختلف الأرقام بين الجهات؟", "Why do figures differ between bodies?"], "a": ["بسبب اختلاف تعريف الحالة وتوقيت الإبلاغ وطرق التقدير، لذلك نذكر المصدر والتاريخ.", "Because of different case definitions, reporting times and estimation methods, so we cite source and date."] }
+  ],
+  "refs": [
+    { "n": ["منظمة الصحة العالمية", "World Health Organization"], "u": "https://www.who.int/", "d": ["الإرشادات والتقارير وأخبار تفشي الأمراض.", "Guidance, reports and disease outbreak news."] },
+    { "n": ["المكتب الإقليمي لشرق المتوسط", "WHO Eastern Mediterranean Region"], "u": "https://www.emro.who.int/", "d": ["تقارير الصحة في الدول العربية والجوار.", "Health reports for Arab and neighbouring states."] },
+    { "n": ["اللوائح الصحية الدولية", "International Health Regulations"], "u": "https://www.who.int/health-topics/international-health-regulations", "d": ["الإطار القانوني الدولي للاستجابة للأحداث الصحية.", "The international legal framework for responding to health events."] },
+    { "n": ["الهيئة العامة للغذاء والدواء", "Saudi Food and Drug Authority"], "u": "https://www.sfda.gov.sa/", "d": ["اعتماد الأدوية وتحذيرات السلامة في السعودية.", "Drug approvals and safety alerts in Saudi Arabia."] },
+    { "n": ["سجل التجارب السريرية", "ClinicalTrials.gov"], "u": "https://clinicaltrials.gov/", "d": ["قاعدة بيانات التجارب السريرية المسجلة حول العالم.", "Database of registered clinical trials worldwide."] }
+  ],
+  "related": [
+    { "href": "/section/health", "t": ["أخبار الصحة", "Health news"] },
+    { "href": "desk-science.html", "t": ["دليل العلوم", "Science guide"] },
+    { "href": "explainers.html", "t": ["افهمها في دقيقة", "Explained in a minute"] }
+  ]
+}

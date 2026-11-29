@@ -10,7 +10,7 @@
   var AR = /[\u0600-\u06FF]/;
   var me = document.currentScript;
   var base = me && me.src ? me.src.replace(/wl-i18n\.js(?:\?.*)?$/, "") : "";
-  var PACK_VERSION = "ac1925eb17";
+  var PACK_VERSION = "8042e507a3";
   var delegate = Boolean(me && me.hasAttribute("data-i18n-delegate"));
   var requested = (me && me.getAttribute("data-i18n-packs") || "core").split(/\s+/).filter(Boolean);
   var params = new URLSearchParams(location.search);
@@ -106,6 +106,7 @@
     }
   }
   function direction(el) {
+    if (skipped(el)) return;
     if (el.getAttribute("lang") === "ar" && !(el.parentElement && el.parentElement.querySelector(":scope > [lang=en]"))) {
       if (el.closest("[data-nav],.wl-drawer,.sections-page,.reader-start,.front-edition,.rf-view-switch")) return;
       el.setAttribute("lang", "en");

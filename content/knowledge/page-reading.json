@@ -1,0 +1,252 @@
+{
+  "key": "page-reading",
+  "page": "reading.html",
+  "title": [
+    "القراءة المعمقة في زمن السرعة",
+    "Deep reading in an age of speed"
+  ],
+  "lead": [
+    "مسارات القراءة تقودك خطوة بخطوة في موضوع واحد. هذا المرجع يشرح لماذا تهم القراءة المتأنية، وكيف تبني مسار قراءة خاصًا بك، وكيف تتذكر ما تقرأ.",
+    "Reading paths take you step by step through one subject. This reference explains why slow reading matters, how to build your own reading path and how to remember what you read."
+  ],
+  "overview": [
+    [
+      "تشير أبحاث علم الأعصاب، مثل أعمال ماريان وولف، إلى أن القراءة العميقة مهارة تُبنى وتحتاج إلى ممارسة، وأن القراءة السريعة على الشاشات قد تضعف التركيز والفهم إن أصبحت النمط الوحيد. المسار المنظم يعالج ذلك بتقسيم الموضوع إلى خطوات قصيرة، يبني كل منها على ما قبله.",
+      "Neuroscience research, such as Maryanne Wolf's work, suggests deep reading is a built skill needing practice, and that fast screen reading can weaken focus and comprehension if it becomes the only mode. A structured path addresses this by breaking a subject into short steps, each building on the last."
+    ],
+    [
+      "يبدأ المسار الجيد بنص تمهيدي عام، ثم مصدر أولي، ثم تحليل أو دراسة، ثم سؤال مفتوح للتفكير. هذه البنية تنقل القارئ من المعرفة إلى الفهم ثم إلى الحكم المستقل، وتناسب الموضوعات التاريخية والعلمية والسياسية على السواء.",
+      "A good path starts with a general introduction, then a primary source, then an analysis or study, then an open question to reflect on. This structure moves readers from knowledge to understanding to independent judgement, and suits historical, scientific and political subjects alike."
+    ]
+  ],
+  "concepts": [
+    {
+      "t": [
+        "القراءة العميقة",
+        "Deep reading"
+      ],
+      "d": [
+        "قراءة متأنية تشمل الاستنتاج والتحليل النقدي والتأمل.",
+        "Slow reading involving inference, critical analysis and reflection."
+      ]
+    },
+    {
+      "t": [
+        "الاسترجاع النشط",
+        "Active recall"
+      ],
+      "d": [
+        "محاولة تذكر ما قرأت دون النظر إلى النص، وهي أقوى طرق التثبيت.",
+        "Trying to recall what you read without looking; one of the strongest ways to retain it."
+      ]
+    },
+    {
+      "t": [
+        "التكرار المتباعد",
+        "Spaced repetition"
+      ],
+      "d": [
+        "مراجعة المعلومة على فترات متزايدة لتثبيتها في الذاكرة الطويلة.",
+        "Reviewing information at growing intervals to fix it in long-term memory."
+      ]
+    },
+    {
+      "t": [
+        "منحنى النسيان",
+        "Forgetting curve"
+      ],
+      "d": [
+        "انخفاض سريع في تذكر المعلومة بعد التعلم ما لم تُراجع، كما وصفه إبنغهاوس.",
+        "The rapid drop in recall after learning unless reviewed, described by Ebbinghaus."
+      ]
+    },
+    {
+      "t": [
+        "القراءة التصفحية",
+        "Skimming"
+      ],
+      "d": [
+        "قراءة سريعة لالتقاط الفكرة العامة، مفيدة قبل القراءة العميقة لا بديلًا عنها.",
+        "Fast reading for the gist; useful before deep reading, not instead of it."
+      ]
+    },
+    {
+      "t": [
+        "الملاحظات بالهوامش",
+        "Annotation"
+      ],
+      "d": [
+        "كتابة أسئلة وتلخيصات أثناء القراءة لتعميق الفهم.",
+        "Writing questions and summaries while reading to deepen understanding."
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "y": "1885",
+      "t": [
+        "هيرمان إبنغهاوس ينشر بحثه في الذاكرة ويصف منحنى النسيان.",
+        "Hermann Ebbinghaus publishes his memory research and describes the forgetting curve."
+      ]
+    },
+    {
+      "y": "1940",
+      "t": [
+        "مورتيمر أدلر ينشر كيف تقرأ كتابًا.",
+        "Mortimer Adler publishes How to Read a Book."
+      ]
+    },
+    {
+      "y": "1946",
+      "t": [
+        "فرانسيس روبنسون يقترح طريقة SQ3R للقراءة الدراسية.",
+        "Francis Robinson proposes the SQ3R study-reading method."
+      ]
+    },
+    {
+      "y": "2007",
+      "t": [
+        "ماريان وولف تنشر بروست والحبار عن علم الدماغ القارئ.",
+        "Maryanne Wolf publishes Proust and the Squid on the reading brain."
+      ]
+    },
+    {
+      "y": "2019",
+      "t": [
+        "إعلان ستافانجر لأكثر من 130 باحثًا يدعو إلى الحفاظ على القراءة العميقة في العصر الرقمي.",
+        "The Stavanger Declaration by over 130 researchers calls for protecting deep reading in the digital age."
+      ]
+    }
+  ],
+  "tips": [
+    [
+      "خصص وقتًا قصيرًا ثابتًا لكل خطوة بدل جلسة طويلة متقطعة.",
+      "Set a short fixed time for each step rather than one long broken session."
+    ],
+    [
+      "لخص كل خطوة في جملة واحدة قبل الانتقال.",
+      "Sum up each step in one sentence before moving on."
+    ],
+    [
+      "عد بعد أيام وحاول تذكر الفكرة الأساسية دون النظر.",
+      "Come back after days and try to recall the main idea without looking."
+    ],
+    [
+      "اكتب سؤالًا لم يجب عنه المسار وابحث عنه.",
+      "Write one question the path did not answer and look it up."
+    ]
+  ],
+  "myths": [
+    {
+      "m": [
+        "القراءة السريعة جدًا تحافظ على الفهم.",
+        "Speed reading preserves comprehension."
+      ],
+      "f": [
+        "الأبحاث تشير إلى أن زيادة السرعة كثيرًا تقلل الفهم.",
+        "Research indicates large speed gains come at a cost to comprehension."
+      ]
+    },
+    {
+      "m": [
+        "إعادة القراءة أفضل طريقة للتذكر.",
+        "Rereading is the best way to remember."
+      ],
+      "f": [
+        "الاسترجاع النشط والتكرار المتباعد أكثر فعالية من إعادة القراءة.",
+        "Active recall and spaced repetition work better than rereading."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": [
+        "كم يستغرق المسار؟",
+        "How long does a path take?"
+      ],
+      "a": [
+        "معظم المسارات مصممة لجلسات قصيرة يمكن إنهاؤها في أيام قليلة.",
+        "Most paths are designed for short sessions over a few days."
+      ]
+    },
+    {
+      "q": [
+        "هل يمكن اقتراح مسار جديد؟",
+        "Can I suggest a new path?"
+      ],
+      "a": [
+        "نعم عبر صفحة التواصل.",
+        "Yes, through the contact page."
+      ]
+    }
+  ],
+  "refs": [
+    {
+      "n": [
+        "إعلان ستافانجر حول مستقبل القراءة",
+        "Stavanger Declaration on the Future of Reading"
+      ],
+      "u": "https://ereadcost.eu/stavanger-declaration/",
+      "d": [
+        "خلاصة أبحاث القراءة الورقية والرقمية.",
+        "Summary of research on print and digital reading."
+      ]
+    },
+    {
+      "n": [
+        "موسوعة بريتانيكا: هيرمان إبنغهاوس",
+        "Britannica: Hermann Ebbinghaus"
+      ],
+      "u": "https://www.britannica.com/biography/Hermann-Ebbinghaus",
+      "d": [
+        "رائد أبحاث الذاكرة.",
+        "Pioneer of memory research."
+      ]
+    },
+    {
+      "n": [
+        "علماء التعلم",
+        "The Learning Scientists"
+      ],
+      "u": "https://www.learningscientists.org/",
+      "d": [
+        "استراتيجيات تعلم مدعومة بالأبحاث.",
+        "Research-backed learning strategies."
+      ]
+    },
+    {
+      "n": [
+        "مشروع غوتنبرغ",
+        "Project Gutenberg"
+      ],
+      "u": "https://www.gutenberg.org/",
+      "d": [
+        "كتب كلاسيكية مجانية لمسارات القراءة.",
+        "Free classic books for reading paths."
+      ]
+    }
+  ],
+  "related": [
+    {
+      "href": "history-studies.html",
+      "t": [
+        "دراسات تاريخية",
+        "Historical studies"
+      ]
+    },
+    {
+      "href": "explainers.html",
+      "t": [
+        "افهمها في دقيقة",
+        "Explained in a minute"
+      ]
+    },
+    {
+      "href": "reader-guide.html",
+      "t": [
+        "كيف تقرأ الخبر؟",
+        "How to read the news"
+      ]
+    }
+  ]
+}

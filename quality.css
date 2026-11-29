@@ -78,3 +78,19 @@
     margin-inline-end: 4px;
   }
 }
+
+/* 3. Finishing polish ---------------------------------------------------- */
+/* Rendering-only refinements: nothing here changes layout, spacing, colour
+ * of components or the order in which content is shown. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+h1,h2,h3{text-wrap:balance}
+p,li,dd,blockquote,figcaption{text-wrap:pretty}
+::selection{background:rgba(184,146,74,.28);color:inherit}
+a{text-underline-offset:.18em;text-decoration-thickness:from-font}
+:focus-visible{outline:2px solid #b8924a;outline-offset:2px}
+time,table td,table th,.num,[data-num]{font-variant-numeric:tabular-nums}
+img{image-rendering:auto}
+html{scrollbar-color:rgba(120,110,95,.45) transparent}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+}

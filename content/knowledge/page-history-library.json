@@ -1,0 +1,277 @@
+{
+  "key": "page-history-library",
+  "page": "history-library.html",
+  "title": [
+    "كيف تستخدم المكتبة التاريخية؟",
+    "How to use the history library"
+  ],
+  "lead": [
+    "المكتبة تجمع المصادر والشخصيات والمصطلحات والخلافات التفسيرية. هذا المرجع يرشدك إلى أهم المكتبات الرقمية والمخطوطات العربية، وطريقة الاستشهاد بالمصادر.",
+    "The library gathers sources, figures, terms and interpretive debates. This reference points you to major digital libraries and Arabic manuscripts and explains how to cite sources."
+  ],
+  "overview": [
+    [
+      "يُقدر عدد المخطوطات العربية المحفوظة في العالم بمئات الآلاف، موزعة بين مكتبات القاهرة وإسطنبول والرياض والرباط وطهران ولندن وباريس وغيرها. وقد أتاحت مشاريع الرقمنة جزءًا كبيرًا منها للجميع، ما غيّر طريقة البحث التاريخي وجعل المصادر الأصلية في متناول القارئ العام.",
+      "Surviving Arabic manuscripts are estimated in the hundreds of thousands, spread across libraries in Cairo, Istanbul, Riyadh, Rabat, Tehran, London, Paris and elsewhere. Digitisation projects have opened much of this to everyone, changing historical research and putting original sources within reach of general readers."
+    ],
+    [
+      "الاستشهاد الدقيق يتيح لغيرك التحقق مما قرأت. اذكر المؤلف والعنوان والمحقق والناشر وسنة الطبعة والصفحة، وللمخطوطة اذكر المكتبة ورقم الحفظ والورقة. وفي المصادر الرقمية أضف الرابط وتاريخ الاطلاع.",
+      "Precise citation lets others check what you read. Give author, title, editor, publisher, edition year and page; for a manuscript give library, shelfmark and folio. For digital sources add the link and date accessed."
+    ]
+  ],
+  "concepts": [
+    {
+      "t": [
+        "المخطوطة",
+        "Manuscript"
+      ],
+      "d": [
+        "نص مكتوب باليد قبل انتشار الطباعة، وقد توجد منه نسخ متعددة تختلف قليلًا.",
+        "A handwritten text from before print; several copies may exist with small differences."
+      ]
+    },
+    {
+      "t": [
+        "التحقيق",
+        "Critical edition"
+      ],
+      "d": [
+        "مقارنة نسخ المخطوطة لإخراج نص دقيق مع الحواشي، وهو علم عريق في التراث العربي.",
+        "Collating manuscript copies to produce an accurate annotated text; a long tradition in Arabic scholarship."
+      ]
+    },
+    {
+      "t": [
+        "الحولية",
+        "Chronicle"
+      ],
+      "d": [
+        "تاريخ مرتب بحسب السنين، كتاريخ الطبري.",
+        "History arranged year by year, like al-Tabari's."
+      ]
+    },
+    {
+      "t": [
+        "كتب التراجم",
+        "Biographical dictionaries"
+      ],
+      "d": [
+        "موسوعات سير العلماء والأعيان، مثل وفيات الأعيان لابن خلكان.",
+        "Encyclopedias of scholars' and notables' lives, such as Ibn Khallikan's Deaths of Eminent Men."
+      ]
+    },
+    {
+      "t": [
+        "الوثيقة الأرشيفية",
+        "Archival document"
+      ],
+      "d": [
+        "سجل إداري أو قضائي أو تجاري محفوظ، مثل سجلات المحاكم العثمانية.",
+        "A preserved administrative, legal or commercial record, such as Ottoman court registers."
+      ]
+    },
+    {
+      "t": [
+        "وثائق الجنيزة",
+        "Geniza documents"
+      ],
+      "d": [
+        "مئات الآلاف من الأوراق التي حُفظت في كنيس بن عزرا بالفسطاط، وتكشف الحياة اليومية والتجارة في العصر الوسيط.",
+        "Hundreds of thousands of papers kept in Cairo's Ben Ezra synagogue, revealing medieval daily life and trade."
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "y": "794",
+      "t": [
+        "إنشاء أول مصنع للورق في بغداد، ما سرّع إنتاج الكتب.",
+        "The first paper mill is set up in Baghdad, speeding book production."
+      ]
+    },
+    {
+      "y": "830",
+      "t": [
+        "ازدهار بيت الحكمة في بغداد في عهد المأمون.",
+        "The House of Wisdom flourishes in Baghdad under al-Mamun."
+      ]
+    },
+    {
+      "y": "1005",
+      "t": [
+        "الحاكم بأمر الله يؤسس دار العلم في القاهرة.",
+        "Al-Hakim founds the House of Knowledge in Cairo."
+      ]
+    },
+    {
+      "y": "1870",
+      "t": [
+        "تأسيس دار الكتب المصرية.",
+        "The Egyptian National Library is founded."
+      ]
+    },
+    {
+      "y": "1896",
+      "t": [
+        "نقل وثائق جنيزة القاهرة إلى كامبريدج بجهود سولومون شختر.",
+        "Solomon Schechter brings the Cairo Geniza to Cambridge."
+      ]
+    },
+    {
+      "y": "2009",
+      "t": [
+        "إطلاق مكتبة العالم الرقمية بالشراكة مع اليونسكو ومكتبة الكونغرس.",
+        "The World Digital Library launches with UNESCO and the Library of Congress."
+      ]
+    },
+    {
+      "y": "2014",
+      "t": [
+        "إطلاق مكتبة قطر الرقمية بالتعاون مع المكتبة البريطانية.",
+        "The Qatar Digital Library launches with the British Library."
+      ]
+    }
+  ],
+  "tips": [
+    [
+      "ابدأ بالمصدر الثانوي الموثوق ثم انتقل إلى الأصل.",
+      "Start with a reliable secondary source, then move to the original."
+    ],
+    [
+      "اختر الطبعة المحققة للنص التراثي بدل الطبعات التجارية.",
+      "Choose a critical edition of a classical text over commercial printings."
+    ],
+    [
+      "سجل الإحالة كاملة لحظة القراءة كي لا تضيع.",
+      "Record the full citation as you read so it is not lost."
+    ],
+    [
+      "قارن الترجمة بالأصل حين يكون الاقتباس حاسمًا.",
+      "Check a translation against the original when a quote is decisive."
+    ]
+  ],
+  "myths": [
+    {
+      "m": [
+        "كل ما في الكتب القديمة صحيح لأنه قديم.",
+        "Everything in old books is true because it is old."
+      ],
+      "f": [
+        "المصادر القديمة تحتاج إلى نقد كالحديثة، والمؤرخون القدامى أنفسهم نقدوا بعضهم.",
+        "Old sources need criticism like new ones; classical historians criticised one another."
+      ]
+    },
+    {
+      "m": [
+        "المخطوطات العربية ضاعت كلها مع سقوط بغداد.",
+        "All Arabic manuscripts were lost when Baghdad fell."
+      ],
+      "f": [
+        "خسائر 1258 كانت فادحة، لكن مئات الآلاف من المخطوطات بقيت في مكتبات العالم.",
+        "The losses of 1258 were grave, but hundreds of thousands of manuscripts survive in libraries worldwide."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": [
+        "هل يمكن قراءة المخطوطات مجانًا؟",
+        "Can I read manuscripts for free?"
+      ],
+      "a": [
+        "كثير منها متاح رقميًا عبر المكتبات المذكورة في المراجع.",
+        "Many are digitised and free through the libraries listed in the references."
+      ]
+    },
+    {
+      "q": [
+        "ما الفرق بين المصادر والمراجع؟",
+        "What is the difference between sources and references?"
+      ],
+      "a": [
+        "المصادر هي النصوص الأصلية، والمراجع دراسات حديثة عنها.",
+        "Sources are the original texts; references are modern studies of them."
+      ]
+    }
+  ],
+  "refs": [
+    {
+      "n": [
+        "مكتبة قطر الرقمية",
+        "Qatar Digital Library"
+      ],
+      "u": "https://www.qdl.qa/",
+      "d": [
+        "مخطوطات ووثائق عن تاريخ الخليج والعلوم العربية.",
+        "Manuscripts and documents on Gulf history and Arabic science."
+      ]
+    },
+    {
+      "n": [
+        "مكتبة العالم الرقمية",
+        "World Digital Library (Library of Congress)"
+      ],
+      "u": "https://www.loc.gov/collections/world-digital-library/",
+      "d": [
+        "وثائق تاريخية من الحضارات.",
+        "Historical documents from world civilisations."
+      ]
+    },
+    {
+      "n": [
+        "مكتبة كامبريدج الرقمية: جنيزة القاهرة",
+        "Cambridge Digital Library: Cairo Genizah"
+      ],
+      "u": "https://cudl.lib.cam.ac.uk/collections/genizah/1",
+      "d": [
+        "صور وثائق الجنيزة.",
+        "Images of the Geniza documents."
+      ]
+    },
+    {
+      "n": [
+        "المكتبة البريطانية",
+        "British Library"
+      ],
+      "u": "https://www.bl.uk/",
+      "d": [
+        "مجموعات آسيوية وأفريقية تضم مخطوطات عربية بارزة.",
+        "Asian and African collections that include notable Arabic manuscripts."
+      ]
+    },
+    {
+      "n": [
+        "المكتبة الوطنية الفرنسية: غاليكا",
+        "Gallica (BnF)"
+      ],
+      "u": "https://gallica.bnf.fr/",
+      "d": [
+        "مخطوطات ومطبوعات مرقمنة.",
+        "Digitised manuscripts and print."
+      ]
+    }
+  ],
+  "related": [
+    {
+      "href": "history.html",
+      "t": [
+        "الموسوعة التاريخية",
+        "Historical encyclopedia"
+      ]
+    },
+    {
+      "href": "history-studies.html",
+      "t": [
+        "دراسات تاريخية",
+        "Historical studies"
+      ]
+    },
+    {
+      "href": "sources.html",
+      "t": [
+        "دليل المصادر",
+        "Source guide"
+      ]
+    }
+  ]
+}

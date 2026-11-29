@@ -1,0 +1,252 @@
+{
+  "key": "page-dossier-claims",
+  "page": "dossier/claims.html",
+  "title": [
+    "كيف نزن الادعاءات؟",
+    "How do we weigh claims?"
+  ],
+  "lead": [
+    "ميزان الادعاءات يعرض ما تتفق عليه المصادر وما تختلف عليه وما لم يتحقق. هذا المرجع يشرح منهج تدقيق الادعاءات، ودرجات التحقق، وأدوات التحقق في مناطق النزاع.",
+    "The claims ledger shows what sources agree on, what they dispute and what is unverified. This reference explains claim-checking method, verification grades and tools for verification in conflict zones."
+  ],
+  "overview": [
+    [
+      "في الأزمات تتسابق الأطراف لنشر روايتها، وتنتشر أرقام وصور قبل التحقق منها. يسجل الميزان كل ادعاء جوهري مع مصدره وتاريخه، ثم يصنفه: مؤكد من مصادر مستقلة متعددة، أو منسوب إلى طرف واحد، أو متنازع عليه بين روايات متعارضة، أو لم يتحقق بعد، أو ثبت خطؤه.",
+      "In crises, parties race to publish their version, and figures and images spread before verification. The ledger records each material claim with its source and date, then grades it: confirmed by multiple independent sources, attributed to one party, disputed between conflicting accounts, unverified so far, or shown to be false."
+    ],
+    [
+      "يستخدم مدققو الحقائق أدوات متعددة: البحث العكسي عن الصور، وتحديد الموقع الجغرافي من معالم الصورة، وصور الأقمار الصناعية التجارية، وبيانات تتبع السفن والطائرات، ومقارنة التصريحات بالوثائق. ومع ذلك تبقى بعض الادعاءات غير قابلة للتحقق في الوقت الحالي، والصدق يقتضي قول ذلك.",
+      "Fact-checkers use many tools: reverse image search, geolocation from landmarks in an image, commercial satellite imagery, ship and aircraft tracking data, and comparing statements with documents. Even so, some claims cannot be verified for now, and honesty requires saying so."
+    ]
+  ],
+  "concepts": [
+    {
+      "t": [
+        "الادعاء",
+        "Claim"
+      ],
+      "d": [
+        "قول قابل للتحقق عن واقعة أو رقم.",
+        "A checkable statement about a fact or figure."
+      ]
+    },
+    {
+      "t": [
+        "المصادر المستقلة",
+        "Independent sources"
+      ],
+      "d": [
+        "مصادر لا تنقل عن بعضها ولا تتبع الطرف نفسه.",
+        "Sources that do not copy each other or belong to the same party."
+      ]
+    },
+    {
+      "t": [
+        "تحديد الموقع الجغرافي",
+        "Geolocation"
+      ],
+      "d": [
+        "تحديد مكان التقاط الصورة أو الفيديو من معالمه.",
+        "Pinpointing where an image or video was taken from its features."
+      ]
+    },
+    {
+      "t": [
+        "التحديد الزمني",
+        "Chronolocation"
+      ],
+      "d": [
+        "تحديد وقت التقاط الصورة من الظلال والطقس والسياق.",
+        "Determining when an image was taken from shadows, weather and context."
+      ]
+    },
+    {
+      "t": [
+        "المتنازع عليه",
+        "Disputed"
+      ],
+      "d": [
+        "ادعاء تتعارض فيه روايات الأطراف دون حسم.",
+        "A claim where parties' accounts conflict without resolution."
+      ]
+    },
+    {
+      "t": [
+        "تتبع السفن",
+        "Ship tracking (AIS)"
+      ],
+      "d": [
+        "نظام تبث عبره السفن موقعها، ويستخدم للتحقق من حركة الملاحة.",
+        "A system through which ships broadcast position, used to verify shipping movements."
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "y": "1994",
+      "t": [
+        "إطلاق موقع سنوبس لتدقيق الشائعات.",
+        "Snopes launches to check rumours."
+      ]
+    },
+    {
+      "y": "2003",
+      "t": [
+        "تأسيس فاكت تشيك دوت أورغ في الولايات المتحدة.",
+        "FactCheck.org is founded in the US."
+      ]
+    },
+    {
+      "y": "2007",
+      "t": [
+        "تأسيس بوليتيفاكت وإطلاق مقياس الحقيقة.",
+        "PolitiFact is founded with its Truth-O-Meter."
+      ]
+    },
+    {
+      "y": "2014",
+      "t": [
+        "تأسيس بلينغكات للتحقيق مفتوح المصدر.",
+        "Bellingcat is founded for open-source investigation."
+      ]
+    },
+    {
+      "y": "2015",
+      "t": [
+        "تأسيس الشبكة الدولية لتدقيق الحقائق.",
+        "The International Fact-Checking Network is founded."
+      ]
+    }
+  ],
+  "tips": [
+    [
+      "لاحظ درجة التحقق بجانب كل ادعاء.",
+      "Note the verification grade beside each claim."
+    ],
+    [
+      "احذر الأرقام المنسوبة إلى طرف واحد في النزاعات.",
+      "Be cautious with figures from one party in conflicts."
+    ],
+    [
+      "تحقق من تاريخ الصورة قبل ربطها بحدث جديد.",
+      "Check an image's date before linking it to a new event."
+    ],
+    [
+      "عد إلى الميزان لترى هل تغيرت حالة الادعاء.",
+      "Return to the ledger to see if a claim's status changed."
+    ]
+  ],
+  "myths": [
+    {
+      "m": [
+        "غير المؤكد يعني كاذبًا.",
+        "Unverified means false."
+      ],
+      "f": [
+        "يعني أننا لم نجد دليلًا كافيًا بعد، وقد يثبت لاحقًا.",
+        "It means we have not found enough evidence yet; it may be confirmed later."
+      ]
+    },
+    {
+      "m": [
+        "تكرار الادعاء في وسائل كثيرة يثبته.",
+        "Repetition across outlets proves a claim."
+      ],
+      "f": [
+        "قد تنقل كلها عن مصدر واحد.",
+        "They may all copy one source."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": [
+        "هل يمكن اقتراح ادعاء للتدقيق؟",
+        "Can I suggest a claim to check?"
+      ],
+      "a": [
+        "نعم عبر صفحة التواصل مع رابط المصدر.",
+        "Yes, via the contact page with the source link."
+      ]
+    },
+    {
+      "q": [
+        "هل نصحح تصنيف الادعاء؟",
+        "Do we revise a claim's grade?"
+      ],
+      "a": [
+        "نعم كلما ظهرت أدلة جديدة، مع تاريخ التغيير.",
+        "Yes, whenever new evidence emerges, with the change date."
+      ]
+    }
+  ],
+  "refs": [
+    {
+      "n": [
+        "الشبكة الدولية لتدقيق الحقائق",
+        "International Fact-Checking Network"
+      ],
+      "u": "https://www.poynter.org/ifcn/",
+      "d": [
+        "معايير ومبادئ تدقيق الحقائق.",
+        "Fact-checking standards and principles."
+      ]
+    },
+    {
+      "n": [
+        "بلينغكات: أدلة التحقيق",
+        "Bellingcat guides"
+      ],
+      "u": "https://www.bellingcat.com/category/resources/how-tos/",
+      "d": [
+        "دروس تحديد الموقع والتحقق.",
+        "Geolocation and verification tutorials."
+      ]
+    },
+    {
+      "n": [
+        "دليل التحقق",
+        "Verification Handbook"
+      ],
+      "u": "https://datajournalism.com/read/handbook/verification-3",
+      "d": [
+        "تقنيات التحقق في الأزمات.",
+        "Verification techniques in crises."
+      ]
+    },
+    {
+      "n": [
+        "فاكت تشيك دوت أورغ",
+        "FactCheck.org"
+      ],
+      "u": "https://www.factcheck.org/",
+      "d": [
+        "نموذج تدقيق التصريحات.",
+        "A model for checking statements."
+      ]
+    }
+  ],
+  "related": [
+    {
+      "href": "balance.html",
+      "t": [
+        "ميزان الروايات",
+        "Balance of narratives"
+      ]
+    },
+    {
+      "href": "dossier/index.html",
+      "t": [
+        "ملفات الأحداث",
+        "Event files"
+      ]
+    },
+    {
+      "href": "sources.html",
+      "t": [
+        "دليل المصادر",
+        "Source guide"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,270 @@
+{
+  "key": "page-reader-guide",
+  "page": "reader-guide.html",
+  "title": [
+    "مهارات القارئ الناقد",
+    "The critical reader's skills"
+  ],
+  "lead": [
+    "يقدم الدليل طريقة لقراءة كل نوع من الأخبار. وهذا المرجع يضيف أدوات التربية الإعلامية التي تعلمها المؤسسات الدولية: كيف تكتشف التضليل، وكيف تقرأ الأرقام، وكيف تحمي نفسك من الانحياز.",
+    "The guide offers a way to read each type of story. This reference adds the media literacy tools taught by international bodies: how to spot misinformation, read numbers, and guard against bias."
+  ],
+  "overview": [
+    [
+      "تعرّف اليونسكو التربية الإعلامية والمعلوماتية بأنها مجموعة مهارات تمكن الناس من الوصول إلى المعلومات وتقييمها واستخدامها وإنتاجها بمسؤولية. وتحتفل بها في الأسبوع العالمي للتربية الإعلامية والمعلوماتية كل أكتوبر. الفكرة الأساسية أن القارئ ليس متلقيًا سلبيًا، بل شريك في التحقق.",
+      "UNESCO defines media and information literacy as a set of skills enabling people to access, evaluate, use and create information responsibly, marked each October in Global Media and Information Literacy Week. The core idea is that readers are not passive recipients but partners in verification."
+    ],
+    [
+      "يميز الباحثون بين ثلاثة أنواع من اضطراب المعلومات: المعلومات الخاطئة التي تنتشر دون نية الإيذاء، والمعلومات المضللة التي تُصنع عمدًا للخداع، والمعلومات الضارة وهي معلومات صحيحة تُستخدم للإيذاء كتسريب بيانات خاصة. ولكل نوع طريقة مواجهة مختلفة.",
+      "Researchers distinguish three kinds of information disorder: misinformation, false content shared without intent to harm; disinformation, deliberately created to deceive; and malinformation, true information used to harm, such as leaking private data. Each needs a different response."
+    ],
+    [
+      "أكثر ما يخدعنا ليس الكذب الصريح بل انحيازاتنا. نميل إلى تصديق ما يوافق آراءنا، وإلى تذكر آخر ما سمعناه، وإلى الثقة بالعناوين القوية. معرفة هذه الانحيازات خطوة أولى لتجاوزها.",
+      "What fools us most is not outright lies but our own biases. We tend to believe what fits our views, remember what we heard last and trust strong headlines. Knowing these biases is the first step past them."
+    ]
+  ],
+  "concepts": [
+    {
+      "t": [
+        "المعلومات المضللة",
+        "Disinformation"
+      ],
+      "d": [
+        "محتوى كاذب يُصنع وينشر عمدًا لتحقيق هدف سياسي أو مالي.",
+        "False content deliberately created and spread for political or financial ends."
+      ]
+    },
+    {
+      "t": [
+        "المعلومات الخاطئة",
+        "Misinformation"
+      ],
+      "d": [
+        "محتوى غير صحيح ينشره الناس دون قصد الإيذاء.",
+        "Incorrect content people share without intent to harm."
+      ]
+    },
+    {
+      "t": [
+        "الانحياز التأكيدي",
+        "Confirmation bias"
+      ],
+      "d": [
+        "الميل إلى تصديق ما يوافق قناعاتنا المسبقة وتجاهل ما يخالفها.",
+        "The tendency to believe what fits prior beliefs and ignore what contradicts them."
+      ]
+    },
+    {
+      "t": [
+        "العنوان المضلل",
+        "Clickbait"
+      ],
+      "d": [
+        "عنوان يعد بأكثر مما يقدمه النص لجذب النقرات.",
+        "A headline promising more than the text delivers to attract clicks."
+      ]
+    },
+    {
+      "t": [
+        "التزييف العميق",
+        "Deepfake"
+      ],
+      "d": [
+        "صوت أو فيديو مصنوع بالذكاء الاصطناعي يحاكي أشخاصًا حقيقيين.",
+        "AI-made audio or video imitating real people."
+      ]
+    },
+    {
+      "t": [
+        "الصورة خارج السياق",
+        "Out-of-context media"
+      ],
+      "d": [
+        "صورة حقيقية تُنسب إلى حدث أو زمن غير حدثها، وهي أكثر أشكال التضليل البصري شيوعًا.",
+        "A real image attributed to the wrong event or time; the most common form of visual misinformation."
+      ]
+    },
+    {
+      "t": [
+        "التحصين المسبق",
+        "Prebunking"
+      ],
+      "d": [
+        "شرح أساليب التضليل للناس قبل تعرضهم لها لتقوية مناعتهم.",
+        "Explaining misinformation techniques before people meet them to build resistance."
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "y": "1982",
+      "t": [
+        "إعلان غرونفالد لليونسكو حول التربية الإعلامية.",
+        "UNESCO's Grünwald Declaration on media education."
+      ]
+    },
+    {
+      "y": "2007",
+      "t": [
+        "أجندة باريس لليونسكو تدعو إلى دمج التربية الإعلامية في التعليم.",
+        "UNESCO's Paris Agenda calls for media education in schools."
+      ]
+    },
+    {
+      "y": "2011",
+      "t": [
+        "اليونسكو تصدر منهج التربية الإعلامية والمعلوماتية للمعلمين.",
+        "UNESCO publishes its media and information literacy curriculum for teachers."
+      ]
+    },
+    {
+      "y": "2017",
+      "t": [
+        "تقرير مجلس أوروبا يصوغ إطار اضطراب المعلومات بأنواعه الثلاثة.",
+        "A Council of Europe report sets out the three-part information disorder framework."
+      ]
+    },
+    {
+      "y": "2021",
+      "t": [
+        "الجمعية العامة للأمم المتحدة تعلن الأسبوع العالمي للتربية الإعلامية والمعلوماتية.",
+        "The UN General Assembly proclaims Global Media and Information Literacy Week."
+      ]
+    }
+  ],
+  "tips": [
+    [
+      "توقف قبل المشاركة: هل قرأت النص كاملًا أم العنوان فقط؟",
+      "Pause before sharing: did you read the whole text or just the headline?"
+    ],
+    [
+      "ابحث عن المصدر الأصلي للاقتباس أو الرقم.",
+      "Find the original source of a quote or figure."
+    ],
+    [
+      "إذا أثار المحتوى غضبك بشدة، فهذا سبب إضافي للتحقق منه.",
+      "If content makes you very angry, that is an extra reason to check it."
+    ],
+    [
+      "استخدم البحث العكسي عن الصور لمعرفة أول ظهور لها.",
+      "Use reverse image search to find where an image first appeared."
+    ],
+    [
+      "نوّع مصادرك ولا تعتمد على منصة واحدة.",
+      "Diversify your sources rather than relying on one platform."
+    ]
+  ],
+  "myths": [
+    {
+      "m": [
+        "المتعلمون لا يقعون في فخ الأخبار الكاذبة.",
+        "Educated people do not fall for fake news."
+      ],
+      "f": [
+        "الجميع معرض لها، والانحياز التأكيدي يؤثر في أصحاب الشهادات أيضًا.",
+        "Everyone is vulnerable; confirmation bias affects the highly educated too."
+      ]
+    },
+    {
+      "m": [
+        "الفيديو دليل قاطع.",
+        "Video is conclusive proof."
+      ],
+      "f": [
+        "قد يكون مقتطعًا أو قديمًا أو مزيفًا، ويحتاج إلى تحقق من الزمان والمكان.",
+        "It may be clipped, old or fake, and needs checking for time and place."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": [
+        "هل يمكن تعليم الأطفال هذه المهارات؟",
+        "Can children learn these skills?"
+      ],
+      "a": [
+        "نعم، ومناهج اليونسكو مصممة لكل الأعمار.",
+        "Yes; UNESCO's curricula are designed for all ages."
+      ]
+    },
+    {
+      "q": [
+        "ما أسرع اختبار للخبر المشكوك فيه؟",
+        "What is the fastest test for a doubtful story?"
+      ],
+      "a": [
+        "ابحث عن الحدث نفسه في مصدرين معروفين مستقلين.",
+        "Search for the same event in two known, independent outlets."
+      ]
+    }
+  ],
+  "refs": [
+    {
+      "n": [
+        "اليونسكو: التربية الإعلامية والمعلوماتية",
+        "UNESCO Media and Information Literacy"
+      ],
+      "u": "https://www.unesco.org/en/media-information-literacy",
+      "d": [
+        "المناهج والموارد والأسبوع العالمي.",
+        "Curricula, resources and the global week."
+      ]
+    },
+    {
+      "n": [
+        "تقرير اضطراب المعلومات (مجلس أوروبا)",
+        "Information Disorder report (Council of Europe)"
+      ],
+      "u": "https://rm.coe.int/information-disorder-toward-an-interdisciplinary-framework-for-researc/168076277c",
+      "d": [
+        "الإطار المرجعي لأنواع التضليل.",
+        "The reference framework for types of misinformation."
+      ]
+    },
+    {
+      "n": [
+        "مشروع محو الأمية الإخبارية",
+        "News Literacy Project"
+      ],
+      "u": "https://newslit.org/",
+      "d": [
+        "دروس وأدوات للقراء والمعلمين.",
+        "Lessons and tools for readers and teachers."
+      ]
+    },
+    {
+      "n": [
+        "دليل التحقق",
+        "Verification Handbook"
+      ],
+      "u": "https://datajournalism.com/read/handbook/verification-3",
+      "d": [
+        "تقنيات التحقق من الصور والفيديو والحسابات.",
+        "Techniques for verifying images, video and accounts."
+      ]
+    }
+  ],
+  "related": [
+    {
+      "href": "sources.html",
+      "t": [
+        "دليل المصادر",
+        "Source guide"
+      ]
+    },
+    {
+      "href": "balance.html",
+      "t": [
+        "ميزان الروايات",
+        "Balance of narratives"
+      ]
+    },
+    {
+      "href": "explainers.html",
+      "t": [
+        "افهمها في دقيقة",
+        "Explained in a minute"
+      ]
+    }
+  ]
+}

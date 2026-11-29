@@ -1,0 +1,252 @@
+{
+  "key": "page-history-compare",
+  "page": "history-compare.html",
+  "title": [
+    "فن المقارنة التاريخية",
+    "The art of historical comparison"
+  ],
+  "lead": [
+    "المقارنة تكشف ما لا يظهر في دراسة حالة واحدة. هذا المرجع يشرح منهج التاريخ المقارن، ومعايير المقارنة العادلة، وأخطاء شائعة يجب تجنبها.",
+    "Comparison reveals what a single case study hides. This reference explains comparative historical method, the criteria for fair comparison and common mistakes to avoid."
+  ],
+  "overview": [
+    [
+      "يستخدم المؤرخون المقارنة لاختبار التفسيرات. إذا ادعى أحدهم أن عاملًا ما سبب سقوط إمبراطورية، يمكن فحص إمبراطوريات أخرى توفر فيها العامل نفسه: هل سقطت أيضًا؟ هذا المنطق صاغه الفيلسوف جون ستيوارت مل في طريقتي الاتفاق والاختلاف، وطبقه مؤرخون مثل مارك بلوك في دراسة المجتمعات الأوروبية.",
+      "Historians use comparison to test explanations. If someone claims a factor caused an empire's fall, one can examine other empires with the same factor: did they fall too? This logic was set out by philosopher John Stuart Mill in his methods of agreement and difference, and applied by historians such as Marc Bloch to European societies."
+    ],
+    [
+      "تعرض صفحة المقارنة ملفين جنبًا إلى جنب في محاور ثابتة: النطاق الزمني، ونظام الحكم، والاقتصاد، والإرث. المحاور الثابتة تجعل المقارنة منصفة لأنها تسأل الحضارتين الأسئلة نفسها. لكن تذكر أن الأرقام مثل المساحة وعدد السكان تقديرات تقريبية، خاصة للعصور القديمة.",
+      "The compare page shows two files side by side on fixed axes: time span, system of government, economy and legacy. Fixed axes make comparison fair because they ask both the same questions. But remember that figures such as area and population are rough estimates, especially for ancient eras."
+    ]
+  ],
+  "concepts": [
+    {
+      "t": [
+        "التاريخ المقارن",
+        "Comparative history"
+      ],
+      "d": [
+        "دراسة مجتمعين أو أكثر لاكتشاف الأنماط المشتركة والفروق.",
+        "Studying two or more societies to find common patterns and differences."
+      ]
+    },
+    {
+      "t": [
+        "طريقة الاتفاق",
+        "Method of agreement"
+      ],
+      "d": [
+        "البحث عن عامل مشترك بين حالات تشترك في النتيجة.",
+        "Looking for a factor shared by cases with the same outcome."
+      ]
+    },
+    {
+      "t": [
+        "طريقة الاختلاف",
+        "Method of difference"
+      ],
+      "d": [
+        "مقارنة حالات متشابهة اختلفت نتائجها لمعرفة العامل الحاسم.",
+        "Comparing similar cases with different outcomes to find the decisive factor."
+      ]
+    },
+    {
+      "t": [
+        "المفارقة التاريخية",
+        "Anachronism"
+      ],
+      "d": [
+        "نسبة شيء أو مفهوم إلى زمن لم يكن موجودًا فيه.",
+        "Attributing an object or idea to a time when it did not exist."
+      ]
+    },
+    {
+      "t": [
+        "وحدة المقارنة",
+        "Unit of comparison"
+      ],
+      "d": [
+        "ما نقارنه فعلًا: دولة أم مدينة أم مؤسسة أم حقبة.",
+        "What is actually compared: a state, city, institution or era."
+      ]
+    },
+    {
+      "t": [
+        "التاريخ المتشابك",
+        "Entangled history"
+      ],
+      "d": [
+        "منهج يدرس الحضارات من خلال تأثيرها المتبادل لا بوصفها وحدات منفصلة.",
+        "An approach studying civilisations through mutual influence rather than as separate units."
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "y": "1843",
+      "t": [
+        "جون ستيوارت مل ينشر نظام المنطق ويعرض طرق الاستدلال المقارن.",
+        "John Stuart Mill publishes A System of Logic with methods of comparative inference."
+      ]
+    },
+    {
+      "y": "1928",
+      "t": [
+        "مارك بلوك يدعو إلى تاريخ مقارن للمجتمعات الأوروبية.",
+        "Marc Bloch calls for a comparative history of European societies."
+      ]
+    },
+    {
+      "y": "1934",
+      "t": [
+        "أرنولد توينبي يبدأ نشر دراسة للتاريخ، مقارنة واسعة للحضارات.",
+        "Arnold Toynbee begins publishing A Study of History, a broad comparison of civilisations."
+      ]
+    },
+    {
+      "y": "1979",
+      "t": [
+        "ثيدا سكوكبول تنشر الدول والثورات الاجتماعية، مقارنة لثورات فرنسا وروسيا والصين.",
+        "Theda Skocpol publishes States and Social Revolutions comparing France, Russia and China."
+      ]
+    },
+    {
+      "y": "2000",
+      "t": [
+        "كينيث بوميرانز ينشر التباعد الكبير، مقارنة بين أوروبا والصين.",
+        "Kenneth Pomeranz publishes The Great Divergence comparing Europe and China."
+      ]
+    }
+  ],
+  "tips": [
+    [
+      "قارن حضارتين في مرحلة متقاربة من تطورهما لا في عصرين بعيدين فقط.",
+      "Compare civilisations at similar stages, not merely distant eras."
+    ],
+    [
+      "تذكر أن الفروق مهمة بقدر التشابهات.",
+      "Remember differences matter as much as similarities."
+    ],
+    [
+      "تحقق من مصدر الأرقام قبل بناء استنتاج عليها.",
+      "Check where figures come from before drawing conclusions."
+    ],
+    [
+      "ابحث عن صلات مباشرة بين الحضارتين، كالتجارة أو الحرب.",
+      "Look for direct links between the two, such as trade or war."
+    ]
+  ],
+  "myths": [
+    {
+      "m": [
+        "الحضارة الأكبر مساحة هي الأعظم.",
+        "The largest civilisation is the greatest."
+      ],
+      "f": [
+        "المساحة مقياس واحد، والإرث العلمي والثقافي والمؤسسي قد يكون أعمق من حجم الأرض.",
+        "Area is one measure; scientific, cultural and institutional legacy may run deeper than territory."
+      ]
+    },
+    {
+      "m": [
+        "يمكن مقارنة أي حضارتين بلا قيود.",
+        "Any two civilisations compare freely."
+      ],
+      "f": [
+        "المقارنة المفيدة تحتاج إلى أسئلة مشتركة ووحدات متكافئة.",
+        "Useful comparison needs shared questions and equivalent units."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": [
+        "هل يمكن مقارنة أكثر من ملفين؟",
+        "Can I compare more than two files?"
+      ],
+      "a": [
+        "الصفحة تعرض ملفين لوضوح القراءة، ويمكنك تكرار المقارنة بأزواج مختلفة.",
+        "The page shows two for clarity; you can repeat with different pairs."
+      ]
+    },
+    {
+      "q": [
+        "من أين تأتي بيانات المقارنة؟",
+        "Where does comparison data come from?"
+      ],
+      "a": [
+        "من ملفات الموسوعة ومصادرها المذكورة في كل ملف.",
+        "From the encyclopedia files and the sources cited in each."
+      ]
+    }
+  ],
+  "refs": [
+    {
+      "n": [
+        "موسوعة ستانفورد للفلسفة: جون ستيوارت مل",
+        "Stanford Encyclopedia of Philosophy: John Stuart Mill"
+      ],
+      "u": "https://plato.stanford.edu/entries/mill/",
+      "d": [
+        "شرح طرق مل في الاستدلال.",
+        "Explanation of Mill's methods."
+      ]
+    },
+    {
+      "n": [
+        "موسوعة بريتانيكا: مارك بلوك",
+        "Britannica: Marc Bloch"
+      ],
+      "u": "https://www.britannica.com/biography/Marc-Bloch",
+      "d": [
+        "سيرة المؤرخ ودوره في التاريخ المقارن.",
+        "The historian's life and role in comparative history."
+      ]
+    },
+    {
+      "n": [
+        "موسوعة تاريخ العالم",
+        "World History Encyclopedia"
+      ],
+      "u": "https://www.worldhistory.org/",
+      "d": [
+        "ملفات حضارات للمقارنة.",
+        "Civilisation files for comparison."
+      ]
+    },
+    {
+      "n": [
+        "متحف المتروبوليتان: الخط الزمني لتاريخ الفن",
+        "The Met Heilbrunn Timeline of Art History"
+      ],
+      "u": "https://www.metmuseum.org/toah/",
+      "d": [
+        "خطوط زمنية متوازية بحسب المنطقة.",
+        "Parallel timelines by region."
+      ]
+    }
+  ],
+  "related": [
+    {
+      "href": "history-explore.html",
+      "t": [
+        "أطلس الحضارات",
+        "Civilisations atlas"
+      ]
+    },
+    {
+      "href": "mirror.html",
+      "t": [
+        "مرآة التاريخ",
+        "Mirror of history"
+      ]
+    },
+    {
+      "href": "history-studies.html",
+      "t": [
+        "دراسات تاريخية",
+        "Historical studies"
+      ]
+    }
+  ]
+}

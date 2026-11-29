@@ -15,6 +15,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { catalogScript, validateEventDesk, writeEdition } from "./front-page.mjs";
+import { withKnowledge } from "./knowledge-lib.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CONTENT_DIR = path.join(ROOT, "content", "dossiers");
@@ -334,11 +335,11 @@ function pageShell({ title, description, canonical, body, jsonLd, extraHead = ""
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@400;600;700;800&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@400;600;700;800&display=swap"></noscript>
-<link rel="stylesheet" href="/dossier.css?v=20261122-coverage">
+<link rel="stylesheet" href="/dossier.css?v=20261129-polish">
 <link rel="alternate" type="application/rss+xml" title="ملفات WRLDLINE" href="/dossier/feed.xml">
 ${extraHead}
 <script type="application/ld+json">${jsonLd}</script>
-  <link rel="stylesheet" href="/quality.css?v=quality-1">
+  <link rel="stylesheet" href="/quality.css?v=quality-2">
   <script src="../wl-i18n.js" data-i18n-packs="core"></script>
 </head>
 <body class="dossier-page ${bodyClass}">
@@ -1048,14 +1049,14 @@ function build({ quiet = false } = {}) {
   writeEdition(ROOT, eventDesk);
   fs.mkdirSync(OUT_DIR, { recursive: true });
   for (const d of list) fs.writeFileSync(path.join(OUT_DIR, `${d.slug}.html`), renderDossier(d, now, eventDesk), "utf8");
-  fs.writeFileSync(path.join(OUT_DIR, "index.html"), renderIndex(list, now), "utf8");
+  fs.writeFileSync(path.join(OUT_DIR, "index.html"), withKnowledge(renderIndex(list, now), "dossier/index.html"), "utf8");
   fs.writeFileSync(path.join(OUT_DIR, "index.json"), renderIndexJson(list), "utf8");
   fs.writeFileSync(path.join(OUT_DIR, "feed.xml"), renderFeed(list), "utf8");
   fs.writeFileSync(path.join(OUT_DIR, "sitemap.xml"), renderSitemap(list), "utf8");
-  fs.writeFileSync(path.join(OUT_DIR, "watchlist.html"), renderWatchlist(list, watch, now), "utf8");
-  fs.writeFileSync(path.join(OUT_DIR, "claims.html"), renderClaims(list, claims, now), "utf8");
-  fs.writeFileSync(path.join(OUT_DIR, "impact.html"), renderImpact(list, impacts, now), "utf8");
-  fs.writeFileSync(path.join(OUT_DIR, "digest.html"), renderDigest(list, now), "utf8");
+  fs.writeFileSync(path.join(OUT_DIR, "watchlist.html"), withKnowledge(renderWatchlist(list, watch, now), "dossier/watchlist.html"), "utf8");
+  fs.writeFileSync(path.join(OUT_DIR, "claims.html"), withKnowledge(renderClaims(list, claims, now), "dossier/claims.html"), "utf8");
+  fs.writeFileSync(path.join(OUT_DIR, "impact.html"), withKnowledge(renderImpact(list, impacts, now), "dossier/impact.html"), "utf8");
+  fs.writeFileSync(path.join(OUT_DIR, "digest.html"), withKnowledge(renderDigest(list, now), "dossier/digest.html"), "utf8");
   fs.writeFileSync(path.join(OUT_DIR, "review.html"), renderReview(list, now), "utf8");
   fs.writeFileSync(path.join(OUT_DIR, "watchlist.json"), renderWatchlistJson(watch, now), "utf8");
   fs.writeFileSync(path.join(OUT_DIR, "claims.json"), renderClaimsJson(claims, now), "utf8");

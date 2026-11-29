@@ -1,0 +1,252 @@
+{
+  "key": "page-analysis",
+  "page": "analysis.html",
+  "title": [
+    "كيف يُبنى التحليل الجيد؟",
+    "How is good analysis built?"
+  ],
+  "lead": [
+    "التحليل ليس رأيًا مطولًا. هو تفسير مبني على أدلة، يوضح افتراضاته ويختبر بدائله. هذا المرجع يعرض أدوات التحليل التي تستخدمها مراكز الأبحاث وأجهزة الاستشراف.",
+    "Analysis is not long opinion. It is explanation built on evidence that states its assumptions and tests alternatives. This reference sets out the analytic tools used by research centres and foresight units."
+  ],
+  "overview": [
+    [
+      "يبدأ التحليل الجيد من الوثيقة الأصلية: نص القرار أو البيانات أو التصريح الكامل، لا ما نُقل عنه. ثم يضع الحدث في سياقه التاريخي والاقتصادي، ويحدد اللاعبين ومصالحهم، ويطرح أكثر من تفسير محتمل، ثم يقارن بينها بحسب الأدلة. وفي النهاية يقول بوضوح ما الذي قد يغير هذا الاستنتاج.",
+      "Good analysis starts from the original document: the full text of a decision, data or statement, not reports about it. It then places the event in historical and economic context, identifies actors and interests, proposes more than one explanation and weighs them against evidence. Finally it says clearly what could change the conclusion."
+    ],
+    [
+      "تستخدم أجهزة التحليل أدوات منهجية للحد من الانحياز، مثل تحليل الفرضيات المتنافسة الذي طوره ريتشارد هويِر في وكالة الاستخبارات المركزية، والتفكير بالسيناريوهات الذي اشتهرت به شركة شل منذ السبعينيات. وتستخدم أيضًا لغة احتمالية معيارية تميز بين مرجح ومحتمل وغير مرجح، حتى لا تختبئ الأحكام وراء كلمات غامضة.",
+      "Analytic units use structured tools to curb bias, such as the analysis of competing hypotheses developed by Richards Heuer at the CIA, and scenario planning, made famous by Shell from the 1970s. They also use standard probability language distinguishing likely, possible and unlikely, so judgements do not hide behind vague words."
+    ]
+  ],
+  "concepts": [
+    {
+      "t": [
+        "تحليل الفرضيات المتنافسة",
+        "Analysis of competing hypotheses"
+      ],
+      "d": [
+        "وضع كل التفسيرات الممكنة واختبار كل دليل مقابلها، مع التركيز على ما ينفي لا ما يؤكد.",
+        "Listing all plausible explanations and testing each piece of evidence against them, focusing on what disconfirms."
+      ]
+    },
+    {
+      "t": [
+        "السيناريوهات",
+        "Scenarios"
+      ],
+      "d": [
+        "صور متعددة للمستقبل الممكن تساعد على الاستعداد دون ادعاء التنبؤ.",
+        "Multiple pictures of possible futures that aid preparation without claiming prediction."
+      ]
+    },
+    {
+      "t": [
+        "الافتراضات الأساسية",
+        "Key assumptions"
+      ],
+      "d": [
+        "ما يفترضه التحليل دون إثبات، ويجب ذكره صراحة لأنه نقطة الضعف المحتملة.",
+        "What an analysis takes for granted; it must be stated as a potential weak point."
+      ]
+    },
+    {
+      "t": [
+        "المؤشرات المبكرة",
+        "Early indicators"
+      ],
+      "d": [
+        "علامات يمكن رصدها تدل على أن سيناريو ما يتحقق.",
+        "Observable signs that a given scenario is unfolding."
+      ]
+    },
+    {
+      "t": [
+        "اللغة الاحتمالية",
+        "Estimative language"
+      ],
+      "d": [
+        "مصطلحات معيارية للثقة مثل مرجح جدًا أو غير مرجح، ترتبط بنطاقات احتمال تقريبية.",
+        "Standard confidence terms such as very likely or unlikely, tied to rough probability ranges."
+      ]
+    },
+    {
+      "t": [
+        "محامي الشيطان",
+        "Devil's advocate"
+      ],
+      "d": [
+        "تكليف شخص بالدفاع عن التفسير المعاكس لكشف ثغرات التحليل.",
+        "Assigning someone to argue the opposite view to expose gaps."
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "y": "1964",
+      "t": [
+        "شيرمان كنت يقترح ربط الكلمات الاحتمالية بنسب مئوية في التحليل الاستخباري.",
+        "Sherman Kent proposes linking estimative words to percentages in intelligence analysis."
+      ]
+    },
+    {
+      "y": "1973",
+      "t": [
+        "تخطيط السيناريوهات في شركة شل يساعدها على الاستعداد لصدمة النفط.",
+        "Shell's scenario planning helps it prepare for the oil shock."
+      ]
+    },
+    {
+      "y": "1999",
+      "t": [
+        "ريتشارد هويِر ينشر علم نفس التحليل الاستخباري.",
+        "Richards Heuer publishes Psychology of Intelligence Analysis."
+      ]
+    },
+    {
+      "y": "2005",
+      "t": [
+        "فيليب تتلوك ينشر حكم الخبراء السياسي ويقيس دقة توقعات الخبراء.",
+        "Philip Tetlock publishes Expert Political Judgment, measuring expert forecast accuracy."
+      ]
+    },
+    {
+      "y": "2015",
+      "t": [
+        "كتاب التنبؤ الفائق يلخص دروس مشروع الحكم الجيد في التوقع.",
+        "Superforecasting summarises lessons from the Good Judgment Project."
+      ]
+    }
+  ],
+  "tips": [
+    [
+      "ابحث في التحليل عن الأدلة لا عن قوة العبارات.",
+      "Look for evidence in analysis, not forceful phrasing."
+    ],
+    [
+      "اسأل: ما البديل الذي رفضه الكاتب ولماذا؟",
+      "Ask: what alternative did the writer reject, and why?"
+    ],
+    [
+      "احذر من التحليل الذي لا يمكن أن يكون خاطئًا أبدًا.",
+      "Be wary of analysis that could never be wrong."
+    ],
+    [
+      "ارجع إلى الوثيقة الأصلية المرفقة حين تتوفر.",
+      "Go to the attached original document where available."
+    ]
+  ],
+  "myths": [
+    {
+      "m": [
+        "الخبير يعرف ما سيحدث.",
+        "Experts know what will happen."
+      ],
+      "f": [
+        "أبحاث تتلوك أظهرت أن كثيرًا من توقعات الخبراء لم تتفوق كثيرًا على الصدفة، وأن التواضع والتحديث المستمر أدق.",
+        "Tetlock's research showed many expert forecasts barely beat chance; humility and constant updating do better."
+      ]
+    },
+    {
+      "m": [
+        "التحليل والرأي شيء واحد.",
+        "Analysis and opinion are the same."
+      ],
+      "f": [
+        "الرأي يعبر عن موقف، والتحليل يشرح ويقيّم الأدلة ويعرض البدائل.",
+        "Opinion expresses a stance; analysis explains, weighs evidence and shows alternatives."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": [
+        "لماذا لا نتنبأ بالنتائج؟",
+        "Why don't we predict outcomes?"
+      ],
+      "a": [
+        "نعرض السيناريوهات ومؤشراتها لأن المستقبل احتمالات لا يقين.",
+        "We show scenarios and indicators because the future is probabilities, not certainty."
+      ]
+    },
+    {
+      "q": [
+        "هل يكتب التحليل خبراء من خارج الغرفة؟",
+        "Do outside experts write analysis?"
+      ],
+      "a": [
+        "أحيانًا، مع ذكر صفتهم وأي ارتباط لهم بالموضوع.",
+        "Sometimes, with their role and any connection to the subject disclosed."
+      ]
+    }
+  ],
+  "refs": [
+    {
+      "n": [
+        "علم نفس التحليل الاستخباري",
+        "Psychology of Intelligence Analysis (CIA)"
+      ],
+      "u": "https://www.cia.gov/resources/csi/books-monographs/psychology-of-intelligence-analysis-2/",
+      "d": [
+        "كتاب هويِر عن الانحيازات وأدوات التحليل.",
+        "Heuer's book on bias and analytic tools."
+      ]
+    },
+    {
+      "n": [
+        "شيرمان كنت: كلمات الاحتمال التقديري",
+        "Sherman Kent: Words of Estimative Probability"
+      ],
+      "u": "https://www.cia.gov/resources/csi/static/Words-of-Estimative-Probability.pdf",
+      "d": [
+        "المقال المؤسس للغة الاحتمالية.",
+        "The founding essay on estimative language."
+      ]
+    },
+    {
+      "n": [
+        "مشروع الحكم الجيد",
+        "Good Judgment"
+      ],
+      "u": "https://goodjudgment.com/",
+      "d": [
+        "منهجية التنبؤ الفائق.",
+        "The superforecasting methodology."
+      ]
+    },
+    {
+      "n": [
+        "شل: السيناريوهات",
+        "Shell Scenarios"
+      ],
+      "u": "https://www.shell.com/news-and-insights/scenarios.html",
+      "d": [
+        "تاريخ وأمثلة التخطيط بالسيناريوهات.",
+        "History and examples of scenario planning."
+      ]
+    }
+  ],
+  "related": [
+    {
+      "href": "context.html",
+      "t": [
+        "غرفة السياق",
+        "Context room"
+      ]
+    },
+    {
+      "href": "impact.html",
+      "t": [
+        "أطلس التأثير",
+        "Impact atlas"
+      ]
+    },
+    {
+      "href": "dossier/watchlist.html",
+      "t": [
+        "ما نراقبه تاليًا",
+        "What we watch next"
+      ]
+    }
+  ]
+}
