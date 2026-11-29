@@ -1,0 +1,361 @@
+diff --git a/article-editions.js b/article-editions.js
+index 8bf29d1..9adee31 100644
+--- a/article-editions.js
++++ b/article-editions.js
+@@ -11,8 +11,8 @@
+   const apiKey = "sb_publishable_D3c88u75_LcEN460Y3Jcpw__EfqUnBx";
+   const uuid = /^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i;
+   const copy = {
+-    ar: { group: "لغة المقال", original: "النص الأصلي", reviewed: "نسخة تحريرية مراجعة", loading: "جارٍ تحميل النسخة المنشورة…", missing: "لا توجد نسخة تحريرية منشورة بهذه اللغة. نعرض النص الأصلي.", failed: "تعذّر تحميل النسخة. اضغط على اللغة مرة أخرى للمحاولة.", retry: "أعد تحميل النص الكامل" },
+-    en: { group: "Article language", original: "Original text", reviewed: "Reviewed editorial edition", loading: "Loading the published edition…", missing: "No editorial edition is published in this language. The original is shown.", failed: "The edition could not load. Select the language again to retry.", retry: "Retry full article" }
++    ar: { group: "لغة المقال", original: "النص الأصلي", reviewed: "نسخة تحريرية مراجعة", loading: "جارٍ تحميل النسخة المنشورة…", missing: "لا توجد نسخة تحريرية منشورة بهذه اللغة. نعرض النص الأصلي.", failed: "تعذّر تحميل النسخة. اضغط على اللغة مرة أخرى للمحاولة.", machine: "ترجمة آلية لم تُراجع بشرياً. النص الأصلي متاح بزر اللغة الأصلية.", retry: "أعد تحميل النص الكامل" },
++    en: { group: "Article language", original: "Original text", reviewed: "Reviewed editorial edition", loading: "Loading the published edition…", missing: "No editorial edition is published in this language. The original is shown.", failed: "The edition could not load. Select the language again to retry.", machine: "Machine translation, not human-reviewed. The original text is available from the original-language button.", retry: "Retry full article" }
+   };
+   const locale = value => {
+     const code = String(value || "").toLowerCase().split("-")[0];
+@@ -50,9 +50,28 @@
+     const article = await response.json();
+     if (article && article.id !== id) throw new Error("Invalid edition response");
+     const row = article?.reviewed_translation;
+-    if (!row || row.lang !== lang || !reviewed(row)) return null;
+-    if (row.summary.length > 1000000) throw new Error("Edition exceeds the reading limit");
+-    return { lang, title: row.title, body: row.summary, complete: true, editorialEdition: true };
++    if (row && row.lang === lang && reviewed(row)) {
++      if (row.summary.length > 1000000) throw new Error("Edition exceeds the reading limit");
++      return { lang, title: row.title, body: row.summary, complete: true, editorialEdition: true };
++    }
++    return machineDraft(id, lang, signal, fetcher);
++  }
++  // No reviewed edition exists: show the stored machine draft, clearly labelled, instead of
++  // leaving the reader on text in a language they did not choose. Fail-soft: any problem
++  // here falls back to the original text exactly as before.
++  async function machineDraft(id, lang, signal, fetcher) {
++    try {
++      const response = await fetcher(new URL("/rest/v1/rpc/public_article_translation", origin), {
++        method: "POST", headers: { apikey: apiKey, "Content-Type": "application/json" }, cache: "no-store", signal,
++        body: JSON.stringify({ p_article_id: id, p_lang: lang })
++      });
++      if (!response.ok) return null;
++      const rows = await response.json();
++      const row = Array.isArray(rows) ? rows[0] : null;
++      if (!row || row.article_id !== id || row.translation_source !== "machine_draft") return null;
++      if (!row.title?.trim() || !row.summary?.trim() || row.summary.length > 1000000) return null;
++      return { lang, title: row.title, body: row.summary, complete: true, editorialEdition: false, machineEdition: true };
++    } catch { return null; }
+   }
+   function mount({ host, lead, tools, heading, id, title, body, lang, uiLang, preferred, editorial, published = true,
+     clip = false, onView, onSelect, signal: parentSignal }) {
+@@ -145,7 +164,7 @@
+         if (abort.signal.aborted || !host.isConnected || chosen !== key) return;
+         if (result) {
+           draw(result);
+-          status.textContent = result.editorialEdition ? copy[ui].reviewed : (clip && !sourceComplete ? copy[ui].original : "");
++          status.textContent = result.editorialEdition ? copy[ui].reviewed : result.machineEdition ? copy[ui].machine : (clip && !sourceComplete ? copy[ui].original : "");
+         } else {
+           draw(source);
+           status.textContent = copy[ui].missing;
+diff --git a/cloudflare/workers/wrldline-public/worker.js b/cloudflare/workers/wrldline-public/worker.js
+index 14e378f..1287414 100644
+--- a/cloudflare/workers/wrldline-public/worker.js
++++ b/cloudflare/workers/wrldline-public/worker.js
+@@ -112,6 +112,9 @@ function labels(lang) {
+     editorial: en ? "From the WRLDLINE desk" : "من تحرير WRLDLINE",
+     gate: en ? "Every story passes a publication gate before it appears: language, source standing, topic and a supported link to the region. Reaching the database is not enough to be published." : "لا يظهر الخبر لمجرد وصوله إلى قاعدة البيانات؛ تمر كل مادة ببوابة نشر تتحقق من اللغة ومكانة المصدر والموضوع وصلته المدعومة بالمنطقة.",
+     more: en ? "More stories" : "المزيد من الأخبار",
++    machine: en ? "Machine translation · not human-reviewed" : "ترجمة آلية · لم تُراجع بشرياً",
++    reviewedEdition: en ? "Reviewed English edition" : "نسخة عربية مراجعة",
++    originalOnly: en ? "Original Arabic · English edition not available yet" : "النص الأصلي · لا تتوفر نسخة مترجمة بعد",
+     emptySection: en ? "No published story in this section yet. We do not pad sections with unrelated material." : "لا توجد مادة منشورة في هذا القسم بعد. لا نملأ الأقسام بمواد غير ذات صلة.",
+     withdrawn: en ? "This story is no longer published" : "هذا الخبر لم يعد منشوراً",
+     withdrawnBody: en ? "It did not pass, or no longer meets, our publication gate. The archive keeps the permanent record of what was published and corrected." : "لم يجتز بوابة النشر أو لم يعد مطابقاً لها. يحفظ الأرشيف سجل ما نُشر وصُحّح."
+@@ -234,7 +237,7 @@ ${canonical ? `<meta property="og:url" content="${escapeHTML(canonical)}">` : ""
+ ${image ? `<meta property="og:image" content="${escapeHTML(image)}"><meta name="twitter:image" content="${escapeHTML(image)}">` : ""}
+ <meta name="twitter:card" content="${image ? "summary_large_image" : "summary"}"><meta name="twitter:title" content="${escapeHTML(title)}"><meta name="twitter:description" content="${escapeHTML(description)}">
+ ${schema ? `<meta property="article:published_time" content="${escapeHTML(schema.datePublished)}"><script nonce="${nonce}" type="application/ld+json">${jsonLD(schema)}</script>` : ""}
+-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/wrld.css?v=20261123-gate1"><link rel="stylesheet" href="/public-news.css?v=20261123-reading-order"><link rel="stylesheet" href="/quality.css?v=quality-2">
++<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/wrld.css?v=20261123-gate1"><link rel="stylesheet" href="/public-news.css?v=20261129-en-edition"><link rel="stylesheet" href="/quality.css?v=quality-2">
+ <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@500;700&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+ <link rel="alternate" type="application/rss+xml" title="WRLDLINE NEWS RSS" href="${PUBLIC_ORIGIN}/rss.xml"><link rel="alternate" type="application/atom+xml" title="WRLDLINE NEWS Atom" href="${PUBLIC_ORIGIN}/atom.xml">
+@@ -410,12 +413,16 @@ ${relatedBlock(related, lang)}`;
+ function feedItem(article, lang, now) {
+   const s = source(article), originalLang = language(article.source_language || article.lang);
+   const section = sectionOf(article);
+-  const sectionLabel = section ? section.ar : "";
+-  const excerpt = text(article.summary).replace(/^[ \t]*(?:#{2,4}|[•●▪])[ \t]+/gmu, "").replace(/\s+/gu, " ").trim().slice(0, 220);
++  const sectionLabel = section ? (lang === "en" ? section.en : section.ar) : "";
++  // A stored edition (editorial or machine draft) replaces the original text when the
++  // reader chose that language; the original language is never silently relabelled.
++  const edition = article.i18n && typeof article.i18n === "object" ? /** @type {{title: string, summary: string, source: string}} */ (article.i18n) : null;
++  const shownLang = edition ? lang : originalLang;
++  const excerpt = text(edition ? edition.summary || article.summary : article.summary).replace(/^[ \t]*(?:#{2,4}|[•●▪])[ \t]+/gmu, "").replace(/\s+/gu, " ").trim().slice(0, 220);
+   // The hash carries the reader's edition preference to the article page; it is
+   // never sent to the server, so it cannot affect canonicalisation.
+   const link = articleURL(article.id) + (lang === "en" ? "#lang=en" : "");
+-  return `<li class="pn-card"><article data-site-editor-row="${escapeHTML(article.id)}"><p class="pn-card-top">${typeBadge(article, lang)}${sectionLabel ? `<a class="pn-card-section" href="/section/${section.slug}">${escapeHTML(sectionLabel)}</a>` : ""}</p><h2><a href="${link}" lang="${originalLang}" dir="auto">${escapeHTML(text(article.title, 1000) || labels(lang).news)}</a></h2><p class="pn-card-summary" lang="${originalLang}" dir="auto">${escapeHTML(excerpt)}</p><p class="pn-card-meta"><span>${escapeHTML(s.name || (lang === "en" ? "Source unavailable" : "المصدر غير متاح"))}</span><time datetime="${article.published_at}" title="${escapeHTML(dateLabel(article.published_at, lang))}">${escapeHTML(relativeLabel(article.published_at, lang, now))}</time></p></article></li>`;
++  return `<li class="pn-card"><article data-site-editor-row="${escapeHTML(article.id)}"><p class="pn-card-top">${typeBadge(article, lang)}${sectionLabel ? `<a class="pn-card-section" href="/section/${section.slug}">${escapeHTML(sectionLabel)}</a>` : ""}</p><h2><a href="${link}" lang="${shownLang}" dir="auto">${escapeHTML(text(edition ? edition.title : article.title, 1000) || labels(lang).news)}</a></h2><p class="pn-card-summary" lang="${shownLang}" dir="auto">${escapeHTML(excerpt)}</p><p class="pn-card-meta"><span>${escapeHTML(s.name || (lang === "en" ? "Source unavailable" : "المصدر غير متاح"))}</span>${edition ? `<span class="pn-card-edition" data-edition="${edition.source === "editorial" ? "reviewed" : "machine"}">${escapeHTML(edition.source === "editorial" ? labels(lang).reviewedEdition : labels(lang).machine)}</span>` : (lang !== originalLang.split("-")[0] ? `<span class="pn-card-edition" data-edition="original">${escapeHTML(labels(lang).originalOnly)}</span>` : "")}<time datetime="${article.published_at}" title="${escapeHTML(dateLabel(article.published_at, lang))}">${escapeHTML(relativeLabel(article.published_at, lang, now))}</time></p></article></li>`;
+ }
+ 
+ /** @param {PublicArticle[]} articles @param {number} page @param {string} lang @param {string} lane @param {Date} now */
+@@ -614,6 +621,23 @@ export function createWorker({ fetchImpl = globalThis.fetch.bind(globalThis), no
+       const rows = await rpc("public_news_list", { p_limit: limit, p_before: clock.toISOString(), p_since: null, p_offset: offset, p_lane: lane }, limit);
+       return rows.map(row => projectArticle(row, clock)).filter(/** @returns {a is PublicArticle} */ a => Boolean(a)).sort((a, b) => b.published_at.localeCompare(a.published_at) || a.id.localeCompare(b.id));
+     }
++    // Stored translations for the reader's chosen language. Additive and fail-soft:
++    // if the lookup fails the original text is shown, never an error page.
++    /** @param {PublicArticle[]} articles @param {string} lang @returns {Promise<PublicArticle[]>} */
++    async function withEdition(articles, lang) {
++      if (lang !== "en" || !articles.length) return articles;
++      try {
++        /** @type {Record<string, unknown>[]} */
++        const rows = await rpc("public_news_translations", { p_ids: articles.slice(0, 60).map(a => a.id), p_lang: lang }, 60);
++        const byId = new Map();
++        for (const r of rows) if (r && typeof r.article_id === "string" && UUID.test(r.article_id) && text(r.title, 1000)) byId.set(r.article_id.toLowerCase(), r);
++        for (const a of articles) {
++          const r = byId.get(a.id);
++          if (r && language(a.lang) !== lang) a.i18n = { title: text(r.title, 1000), summary: text(r.summary, 700), source: r.translation_source === "editorial" ? "editorial" : "machine_draft" };
++        }
++      } catch { /* keep originals */ }
++      return articles;
++    }
+     try {
+       if (path === "/news") return finish(new Response(null, { status: 308, headers: { Location: `${PUBLIC_ORIGIN}/news/${url.search}`, "Cache-Control": "no-store" } }));
+ 
+@@ -627,7 +651,8 @@ export function createWorker({ fetchImpl = globalThis.fetch.bind(globalThis), no
+         /** @type {Record<string, unknown>[]} */
+         const rows = await rpc("public_section_feed", { p_category: section.key, p_limit: 30, p_before: clock.toISOString(), p_offset: 0 }, 30);
+         const articles = rows.map(row => projectArticle(row, clock)).filter(/** @returns {a is PublicArticle} */ a => Boolean(a)).sort((a, b) => b.published_at.localeCompare(a.published_at) || a.id.localeCompare(b.id));
+-        return finish(renderSection(section, articles, url.searchParams.get("lang") === "en" ? "en" : "ar", clock));
++        const sectionLang = url.searchParams.get("lang") === "en" ? "en" : "ar";
++        return finish(renderSection(section, await withEdition(articles, sectionLang), sectionLang, clock));
+       }
+ 
+       if (path === "/news/") {
+@@ -638,7 +663,7 @@ export function createWorker({ fetchImpl = globalThis.fetch.bind(globalThis), no
+         const page = Number(value), lang = url.searchParams.get("lang") === "en" ? "en" : "ar";
+         const articles = await listFeed(51, (page - 1) * 50, laneParam);
+         if (page > 1 && !articles.length) return finish(errorPage(404));
+-        return finish(renderIndex(articles, page, lang, laneParam, clock));
++        return finish(renderIndex(await withEdition(articles, lang), page, lang, laneParam, clock));
+       }
+ 
+       if (path.startsWith("/news/")) {
+diff --git a/public-news.css b/public-news.css
+index 1d553d2..75c5a38 100644
+--- a/public-news.css
++++ b/public-news.css
+@@ -120,6 +120,8 @@
+ .pn-card-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:2px 0 0;color:var(--muted);font-size:12px}
+ .pn-card-meta span{max-inline-size:22rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .pn-card-meta time{color:var(--muted)}
++.pn-card-edition{border:1px solid currentColor;border-radius:999px;padding:1px 8px;font-size:11px;opacity:.85}
++.pn-card-edition[data-edition="machine"]{color:#d9a441}
+ .pn-card-section{font-size:11.5px;color:var(--gold);text-decoration:none;border-inline-start:1px solid var(--line);padding-inline-start:10px}
+ .pn-card-section:hover{text-decoration:underline}
+ 
+diff --git a/public-news.js b/public-news.js
+index d81ed8b..4c3437e 100644
+--- a/public-news.js
++++ b/public-news.js
+@@ -164,7 +164,7 @@
+   }
+   const prose = import("/reader-prose.js?v=20261123-reading-order");
+   const body = import("/public-article-body.js?v=20261122-longread2");
+-  const editions = import("/article-editions.js?v=20261123-reading-order");
++  const editions = import("/article-editions.js?v=20261129-en-edition");
+   void Promise.all([import("/taxonomy.js"), import("/editorial-display.js?v=20261122-metadata")]).then(localize).catch(() => {});
+   Promise.all([prose, body, editions]).then(() => {
+     const api = window.WLArticleEditions, explicit = api.requested(location.href);
+diff --git a/supabase/migrations/20261129150000_public_translation_projection.sql b/supabase/migrations/20261129150000_public_translation_projection.sql
+new file mode 100644
+index 0000000..50dcf3d
+--- /dev/null
++++ b/supabase/migrations/20261129150000_public_translation_projection.sql
+@@ -0,0 +1,59 @@
++-- Read-only public projection of English/Arabic article translations for the
++-- Worker-rendered pages (/news/, /section/*) and the article reader.
++--
++-- Additive: no existing function, table or policy is changed. Only articles that
++-- are already published are reachable, and only title/summary plus the
++-- provenance fields the page needs to label a machine draft honestly.
++begin;
++
++create or replace function public.public_news_translations(p_ids uuid[], p_lang text default 'en')
++returns table(article_id uuid, title text, summary text, translation_source text, translation_status text)
++language sql stable security definer set search_path = pg_catalog
++as $$
++  select distinct on (t.article_id)
++    t.article_id, left(t.title, 1000), left(coalesce(t.summary, ''), 700),
++    t.translation_source::text, t.translation_status::text
++  from public.article_translations t
++  join public.articles a on a.id = t.article_id
++  where t.article_id = any ((coalesce(p_ids, '{}'::uuid[]))[1:60])
++    and lower(btrim(coalesce(p_lang, ''))) in ('en', 'ar')
++    and t.lang = lower(btrim(p_lang))
++    and t.translation_source in ('editorial', 'machine_draft')
++    and t.translation_status in ('published', 'review')
++    and nullif(btrim(t.title), '') is not null
++    and a.editorial_status = 'published'
++    and a.published_at is not null and a.published_at <= now()
++  order by t.article_id,
++    (t.translation_status = 'published') desc,
++    (t.translation_source = 'editorial') desc,
++    t.created_at desc;
++$$;
++
++create or replace function public.public_article_translation(p_article_id uuid, p_lang text default 'en')
++returns table(article_id uuid, title text, summary text, translation_source text, translation_status text)
++language sql stable security definer set search_path = pg_catalog
++as $$
++  select t.article_id, left(t.title, 1000), left(coalesce(t.summary, ''), 200000),
++    t.translation_source::text, t.translation_status::text
++  from public.article_translations t
++  join public.articles a on a.id = t.article_id
++  where t.article_id = p_article_id
++    and lower(btrim(coalesce(p_lang, ''))) in ('en', 'ar')
++    and t.lang = lower(btrim(p_lang))
++    and t.translation_source in ('editorial', 'machine_draft')
++    and t.translation_status in ('published', 'review')
++    and nullif(btrim(t.title), '') is not null
++    and nullif(btrim(coalesce(t.summary, '')), '') is not null
++    and a.editorial_status = 'published'
++    and a.published_at is not null and a.published_at <= now()
++  order by (t.translation_status = 'published') desc,
++    (t.translation_source = 'editorial') desc, t.created_at desc
++  limit 1;
++$$;
++
++revoke all on function public.public_news_translations(uuid[], text) from public;
++revoke all on function public.public_article_translation(uuid, text) from public;
++grant execute on function public.public_news_translations(uuid[], text) to anon, authenticated;
++grant execute on function public.public_article_translation(uuid, text) to anon, authenticated;
++
++commit;
+diff --git a/supabase/rollbacks/20261129150000_public_translation_projection.down.sql b/supabase/rollbacks/20261129150000_public_translation_projection.down.sql
+new file mode 100644
+index 0000000..f061de3
+--- /dev/null
++++ b/supabase/rollbacks/20261129150000_public_translation_projection.down.sql
+@@ -0,0 +1,2 @@
++drop function if exists public.public_news_translations(uuid[], text);
++drop function if exists public.public_article_translation(uuid, text);
+diff --git a/sw.js b/sw.js
+index 503a5d9..5523adb 100644
+--- a/sw.js
++++ b/sw.js
+@@ -1,4 +1,4 @@
+-const CACHE_NAME = "wrldline-shell-v98-atlas";
++const CACHE_NAME = "wrldline-shell-v99-en-edition";
+ const NEWS_CACHE = "wrldline-public-news-v1";
+ const BRIEFING_CACHE = "wrldline-daily-briefing-v1";
+ const SHELL_URLS = ["/", "/index.html", "/wrld.css", "/site-enhancements.css", "/site-enhancements.js", "/intelligence.css", "/intelligence.js", "/coverage-gap.js", "/sources.html", "/intelligence-sources.js", "/manus-routes.json", "/history.css", "/newsroom.css", "/editorial-rank.js", "/script.js", "/taxonomy.js", "/home.js", "/site-shell.js", "/newsroom.js", "/newsroom-data.js", "/newsroom-data-extra.js", "/newsroom-data-impact.js", "/newsroom-page.js", "/history-app.js", "/history-data.js", "/history-entities-a.js", "/history-entities-b.js", "/history-entities-c.js", "/history-events.js", "/history-learning.js", "/history-portraits.js", "/language.js", "/share.js", "/manifest.json", "/favicon.svg", "/analytics-config.js", "/analytics.js", "/forms.js", "/policy.css", "/about.html", "/contact.html", "/privacy.html", "/terms.html", "/corrections.html", "/newsletter.html", "/history.html", "/history-explore.html", "/history-dossier.html", "/history-compare.html", "/history-library.html", "/context.html", "/balance.html", "/impact.html", "/promises.html", "/mirror.html", "/explainers.html", "/markets.html", "/markets.css", "/markets.js", "/map.html", "/map.js", "/shorts.html", "/shorts.css", "/shorts.js", "/assets/shorts-news-tension-theme.mp3", "/daily-briefing.html", "/daily-briefing.css", "/daily-briefing.js", "/dossier/", "/dossier.css", "/dossier.js", "/dossier/index.json", "/dossier/watchlist.html", "/dossier/claims.html", "/dossier/impact.html", "/dossier/digest.html", "/dossier/watchlist.json", "/dossier/watchlist.ics", "/watch-strip.js", "/sections.html", "/sections.css", "/sections.js", "/site-sections.js"];
+@@ -30,7 +30,7 @@ self.addEventListener("install", event => {
+     const firstVisitShell = ["/assets/brand/wrldline-symbol-small.webp", "/source-directory.css?v=1",
+       ...["home.bundle.css","script.js","home.js","newsroom-edition.js","event-desk.js","coverage-gap.js","analytics.js","intelligence-sources.js"].map(file => "/" + file + "?v=20261123-reader-start")];
+     const prioritiesShell = [...["home.bundle.css","script.js","editorial-desk.css","language.js","wl-modern.js","site-shell.js"].map(file => "/" + file + "?v=20261123-editorial-priorities"),
+-      ...["reader-prose.js","article-editions.js","public-news.js","public-news.css"].map(file => "/" + file + "?v=20261123-reading-order")];
++      ...["reader-prose.js","article-editions.js","public-news.js","public-news.css"].map(file => "/" + file + "?v=20261129-en-edition")];
+     const publicShell = [...SHELL_URLS.filter(url => url !== "/newsletter.html" && !url.endsWith(".mp3")), ...readerShell, ...metadataShell, ...editionShell, ...monitorShell, ...readingShell, ...articleShell, ...coverageShell, ...shortsShell, ...eventShell, ...feedStatusShell, ...standardsShell, ...analysisShell, ...rightsShell, ...firstVisitShell, ...prioritiesShell, "/notification-config.js", "/notification-client.js", "/site-editor.js?v=20261123-media-library-v3-editor-access", "/site-editor.css?v=20261123-media-library-v3-editor-access"];
+     await Promise.allSettled(publicShell.map(async url => {
+       try { const response = await fetch(new Request(url, { cache: "reload" })); if (response.ok) await cache.put(url, response); } catch {}
+diff --git a/tests/article-editions-machine.test.cjs b/tests/article-editions-machine.test.cjs
+new file mode 100644
+index 0000000..0d966cd
+--- /dev/null
++++ b/tests/article-editions-machine.test.cjs
+@@ -0,0 +1,24 @@
++const { test } = require('node:test');
++const assert = require('node:assert/strict');
++const editions = require('../article-editions.js');
++const ID = '00000000-0000-4000-8000-000000000001';
++const reply = (body, ok = true) => ({ ok, json: async () => body });
++const fetcherFor = machineRows => async url => String(url).includes('get_public_article_trust') ? reply({ id: ID, reviewed_translation: null }) : reply(machineRows);
++
++test('falls back to a labelled machine draft when no reviewed edition exists', async () => {
++  const result = await editions.load(ID, 'en', undefined, fetcherFor([{ article_id: ID, title: 'English title', summary: 'English body', translation_source: 'machine_draft', translation_status: 'review' }]));
++  assert.equal(result.title, 'English title');
++  assert.equal(result.editorialEdition, false);
++  assert.equal(result.machineEdition, true);
++});
++
++test('returns null (original text) when there is no stored translation or the lookup fails', async () => {
++  assert.equal(await editions.load(ID, 'en', undefined, fetcherFor([])), null);
++  assert.equal(await editions.load(ID, 'en', undefined, async url => String(url).includes('trust') ? reply({ id: ID }) : reply(null, false)), null);
++  assert.equal(await editions.load(ID, 'en', undefined, async url => { if (String(url).includes('trust')) return reply({ id: ID }); throw new Error('network'); }), null);
++});
++
++test('never treats a different article or a non-machine row as a machine edition', async () => {
++  assert.equal(await editions.load(ID, 'en', undefined, fetcherFor([{ article_id: '00000000-0000-4000-8000-000000000009', title: 'x', summary: 'y', translation_source: 'machine_draft' }])), null);
++  assert.equal(await editions.load(ID, 'en', undefined, fetcherFor([{ article_id: ID, title: 'x', summary: 'y', translation_source: 'other' }])), null);
++});
+diff --git a/tests/news-translation.test.js b/tests/news-translation.test.js
+new file mode 100644
+index 0000000..a55b63e
+--- /dev/null
++++ b/tests/news-translation.test.js
+@@ -0,0 +1,65 @@
++const { test } = require('node:test');
++const assert = require('node:assert/strict');
++const path = require('node:path');
++const { loadWorkerModule } = require('./helpers/load-worker.mjs');
++const ROOT = path.resolve(__dirname, '..');
++const NOW = new Date('2026-11-29T04:00:00.000Z');
++const ENV = { SUPABASE_URL: 'https://fixture.supabase.co', SUPABASE_ANON_KEY: 'sb_publishable_fixture' };
++const modulePromise = loadWorkerModule(path.join(ROOT, 'cloudflare/workers/wrldline-public'));
++const ID1 = '00000000-0000-4000-8000-000000000001', ID2 = '00000000-0000-4000-8000-000000000002';
++const row = (id, title) => ({ id, title, summary: 'ملخص منشور بالعربية.', image_url: null, lang: 'ar', category: 'world', source_name: 'مصدر', source_url: 'https://example.com/a', url: 'https://example.com/a', published_at: '2026-11-28T10:00:00.000Z', content_type: 'news', audience_lane: 'arabic' });
++const json = data => new Response(JSON.stringify(data), { status: 200, headers: { 'Content-Type': 'application/json' } });
++function fixture(translationHandler) {
++  const calls = [];
++  const fetchImpl = async (url, options) => {
++    const name = new URL(url).pathname.split('/').at(-1), args = JSON.parse(options.body);
++    calls.push({ name, args });
++    if (name === 'public_news_list' || name === 'public_section_feed') return json([row(ID1, 'خبر عربي أول'), row(ID2, 'خبر عربي ثان')]);
++    if (name === 'public_news_translations') return translationHandler(args);
++    throw new Error('Unexpected RPC: ' + name);
++  };
++  return { calls, fetchImpl };
++}
++async function page(f, pathname) {
++  const worker = (await modulePromise).createWorker({ fetchImpl: f.fetchImpl, now: () => NOW });
++  const response = await worker.fetch(new Request('https://al-ghaib.us.ci' + pathname), ENV);
++  return { status: response.status, html: await response.text() };
++}
++const machine = (id, title) => ({ article_id: id, title, summary: 'English summary of the story.', translation_source: 'machine_draft', translation_status: 'review' });
++
++test('English archive shows the stored translation with a machine-translation label', async () => {
++  const f = fixture(() => json([machine(ID1, 'First English headline')]));
++  const { status, html } = await page(f, '/news/?lang=en');
++  assert.equal(status, 200);
++  assert.match(html, /First English headline/);
++  assert.match(html, /data-edition="machine"/);
++  assert.match(html, /Machine translation/);
++  assert.doesNotMatch(html, /خبر عربي أول/);
++  // The article without a translation keeps its Arabic original and says so.
++  assert.match(html, /خبر عربي ثان/);
++  assert.match(html, /data-edition="original"/);
++  assert.deepEqual(f.calls.find(c => c.name === 'public_news_translations').args, { p_ids: [ID1, ID2], p_lang: 'en' });
++});
++
++test('English section page uses English section names and translations', async () => {
++  const f = fixture(() => json([machine(ID2, 'Second English headline')]));
++  const { status, html } = await page(f, '/section/world?lang=en');
++  assert.equal(status, 200);
++  assert.match(html, /Second English headline/);
++  assert.match(html, /pn-card-section[^>]*>[A-Za-z]/);
++});
++
++test('a failing translation lookup never breaks the page', async () => {
++  const f = fixture(() => new Response('boom', { status: 500 }));
++  const { status, html } = await page(f, '/news/?lang=en');
++  assert.equal(status, 200);
++  assert.match(html, /خبر عربي أول/);
++});
++
++test('the Arabic edition does not request translations', async () => {
++  const f = fixture(() => json([]));
++  const { status, html } = await page(f, '/news/');
++  assert.equal(status, 200);
++  assert.match(html, /خبر عربي أول/);
++  assert.equal(f.calls.some(c => c.name === 'public_news_translations'), false);
++});
