@@ -1,0 +1,252 @@
+{
+  "key": "page-context",
+  "page": "context.html",
+  "title": [
+    "لماذا يحتاج الخبر إلى سياق؟",
+    "Why does news need context?"
+  ],
+  "lead": [
+    "الخبر العاجل يجيب عن ماذا حدث، والسياق يجيب عن لماذا يهم. هذا المرجع يشرح عناصر ملف السياق الجيد، وكيف نتعامل مع ما لا نعرفه.",
+    "Breaking news answers what happened; context answers why it matters. This reference explains the elements of a good context file and how we handle what we do not know."
+  ],
+  "overview": [
+    [
+      "يتألف ملف السياق من خمسة أسئلة: ما الخلفية التاريخية؟ من اللاعبون ومصالحهم؟ ما الذي نعرفه بثقة؟ ما الذي لا نعرفه بعد؟ وما الذي يجب مراقبته؟ هذه البنية تمنع القارئ من الضياع بين التفاصيل اليومية، وتساعده على فهم كل تطور جديد في موقعه الصحيح.",
+      "A context file answers five questions: what is the history? Who are the players and their interests? What do we know with confidence? What do we not know yet? And what should we watch? This structure keeps readers from getting lost in daily detail and helps them place each new development correctly."
+    ],
+    [
+      "الاعتراف بما لا نعرفه جزء من الدقة. كثير من الأخطاء الصحفية يأتي من سد الفجوات بالتخمين. لذلك نفصل بين الوقائع المؤكدة، والادعاءات المنسوبة إلى أطراف، والأسئلة المفتوحة، ونحدّث الملف كلما أُغلق سؤال أو ظهر آخر.",
+      "Admitting what we do not know is part of accuracy. Many journalistic errors come from filling gaps with guesswork. So we separate confirmed facts, claims attributed to parties and open questions, and update the file as questions close or new ones appear."
+    ]
+  ],
+  "concepts": [
+    {
+      "t": [
+        "الخلفية",
+        "Background"
+      ],
+      "d": [
+        "الأحداث والقرارات السابقة التي تفسر الحدث الحالي.",
+        "Earlier events and decisions that explain the current one."
+      ]
+    },
+    {
+      "t": [
+        "اللاعبون",
+        "Actors"
+      ],
+      "d": [
+        "الأطراف المؤثرة في الحدث ومصالحها وأدوات تأثيرها.",
+        "The parties shaping an event, their interests and their levers."
+      ]
+    },
+    {
+      "t": [
+        "المؤكد والمرجح",
+        "Confirmed and likely"
+      ],
+      "d": [
+        "درجات الثقة في المعلومة بحسب قوة الأدلة وتعدد المصادر.",
+        "Levels of confidence in information depending on evidence and number of sources."
+      ]
+    },
+    {
+      "t": [
+        "السؤال المفتوح",
+        "Open question"
+      ],
+      "d": [
+        "معلومة جوهرية لم تتضح بعد، نذكرها صراحة بدل التخمين.",
+        "A material point still unclear, stated openly rather than guessed."
+      ]
+    },
+    {
+      "t": [
+        "المؤشر",
+        "Indicator"
+      ],
+      "d": [
+        "إشارة قابلة للرصد تدل على اتجاه الحدث، كموعد تصويت أو بيانات شهرية.",
+        "An observable signal of where an event is heading, such as a vote date or monthly data."
+      ]
+    },
+    {
+      "t": [
+        "السابقة",
+        "Precedent"
+      ],
+      "d": [
+        "حدث مشابه في الماضي يساعد على فهم الاحتمالات دون افتراض تكرارها.",
+        "A similar past event that helps understand possibilities without assuming repetition."
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "y": "1920",
+      "t": [
+        "صحف كبرى تبدأ نشر صفحات التحليل الأسبوعية إلى جانب الأخبار اليومية.",
+        "Major papers begin running weekly analysis pages alongside daily news."
+      ]
+    },
+    {
+      "y": "1970",
+      "t": [
+        "انتشار الصحافة التفسيرية التي تشرح الأسباب لا الوقائع فقط.",
+        "Explanatory journalism spreads, explaining causes as well as facts."
+      ]
+    },
+    {
+      "y": "1985",
+      "t": [
+        "جائزة بوليتزر تستحدث فئة الصحافة التفسيرية.",
+        "The Pulitzer Prizes create an explanatory journalism category."
+      ]
+    },
+    {
+      "y": "2014",
+      "t": [
+        "صعود مواقع الشرح الرقمية التي تبني ملفات سياق قابلة للتحديث.",
+        "Digital explainer sites rise, building updatable context files."
+      ]
+    },
+    {
+      "y": "2020",
+      "t": [
+        "غرف أخبار كثيرة تعتمد صفحات ما نعرفه وما لا نعرفه خلال جائحة كوفيد-19.",
+        "Many newsrooms adopt what we know and don't know pages during COVID-19."
+      ]
+    }
+  ],
+  "tips": [
+    [
+      "ابدأ بقسم ما نعرفه قبل قراءة التحليل.",
+      "Start with what we know before reading analysis."
+    ],
+    [
+      "لاحظ تاريخ آخر تحديث للملف.",
+      "Note when the file was last updated."
+    ],
+    [
+      "استخدم قائمة المراقبة لمتابعة التطورات بدل ملاحقة كل خبر.",
+      "Use the watch list to follow developments instead of chasing every story."
+    ],
+    [
+      "قارن السابقة التاريخية بالحاضر بحذر، وانتبه إلى الفروق.",
+      "Compare historical precedent with caution, minding the differences."
+    ]
+  ],
+  "myths": [
+    {
+      "m": [
+        "السياق تبرير.",
+        "Context is justification."
+      ],
+      "f": [
+        "شرح أسباب حدث ما لا يعني تأييده، بل فهمه.",
+        "Explaining why something happened does not mean endorsing it, but understanding it."
+      ]
+    },
+    {
+      "m": [
+        "كلما زادت التفاصيل زاد الفهم.",
+        "More detail means more understanding."
+      ],
+      "f": [
+        "التفاصيل غير المرتبة تربك، والسياق الجيد يختار ما يهم ويرتبه.",
+        "Unordered detail confuses; good context chooses what matters and orders it."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": [
+        "كيف يُختار موضوع ملف السياق؟",
+        "How is a context file topic chosen?"
+      ],
+      "a": [
+        "حين يكون الحدث مستمرًا ومعقدًا ويحتاج القارئ إلى خلفية لفهم أخباره.",
+        "When an event is ongoing and complex and readers need background to follow it."
+      ]
+    },
+    {
+      "q": [
+        "هل تتضمن الملفات آراء؟",
+        "Do files contain opinion?"
+      ],
+      "a": [
+        "لا، تعرض الوقائع ومواقف الأطراف منسوبة إليها.",
+        "No. They present facts and parties' positions, attributed to them."
+      ]
+    }
+  ],
+  "refs": [
+    {
+      "n": [
+        "جوائز بوليتزر: الصحافة التفسيرية",
+        "Pulitzer Prize for Explanatory Reporting"
+      ],
+      "u": "https://www.pulitzer.org/prize-winners-by-category/207",
+      "d": [
+        "نماذج من أفضل الأعمال التفسيرية.",
+        "Examples of outstanding explanatory work."
+      ]
+    },
+    {
+      "n": [
+        "نيمان لاب",
+        "Nieman Lab"
+      ],
+      "u": "https://www.niemanlab.org/",
+      "d": [
+        "أبحاث ومقالات عن مستقبل الصحافة والسياق.",
+        "Research and writing on the future of journalism."
+      ]
+    },
+    {
+      "n": [
+        "مختبر رويترز لدراسة الصحافة",
+        "Reuters Institute for the Study of Journalism"
+      ],
+      "u": "https://reutersinstitute.politics.ox.ac.uk/",
+      "d": [
+        "دراسات عن احتياجات الجمهور من الأخبار.",
+        "Studies on what audiences need from news."
+      ]
+    },
+    {
+      "n": [
+        "مركز بيو للأبحاث: الإعلام",
+        "Pew Research Center: News Media"
+      ],
+      "u": "https://www.pewresearch.org/journalism/",
+      "d": [
+        "بيانات عن كيف يتابع الناس الأخبار.",
+        "Data on how people follow news."
+      ]
+    }
+  ],
+  "related": [
+    {
+      "href": "dossier/index.html",
+      "t": [
+        "ملفات الأحداث الحية",
+        "Live event files"
+      ]
+    },
+    {
+      "href": "mirror.html",
+      "t": [
+        "مرآة التاريخ",
+        "Mirror of history"
+      ]
+    },
+    {
+      "href": "analysis.html",
+      "t": [
+        "الفهم والتحليل",
+        "Understanding and analysis"
+      ]
+    }
+  ]
+}

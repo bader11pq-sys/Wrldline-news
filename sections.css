@@ -88,3 +88,10 @@ html[lang="en"] .sections-page [lang="ar"]{display:none}
 .sec-group-block .sec-section-head{margin-bottom:14px}
 .sec-links--wide{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 @media (max-width:560px){.sec-links--wide{grid-template-columns:1fr}}
+
+/* In-depth desk guides (desk-*.html) */
+.sec-guides{margin:4px 0 0;padding-block-start:12px;border-block-start:1px dashed var(--sec-line);display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:12.5px}
+.sec-guides-label{color:var(--sec-muted);font-weight:600;margin-inline-end:2px}
+.sec-guides a{display:inline-flex;align-items:center;min-height:28px;padding:2px 10px;border:1px solid var(--sec-line);border-radius:999px;color:var(--sec-deep);text-decoration:none;font-weight:600;transition:border-color .15s,color .15s,background-color .15s}
+.sec-guides a:hover{border-color:var(--sec-gold);color:var(--sec-gold)}
+.sec-guides a:focus-visible{outline:2px solid var(--sec-gold);outline-offset:2px}

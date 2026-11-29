@@ -16,7 +16,7 @@ self.addEventListener("install", event => {
     articleShell.push("/script.js?v=20261122-longread2", "/public-article-body.js?v=20261122-longread2");
     articleShell.push("/newsroom.css?v=20261122-reading2", "/public-news.css?v=20261115-1", "/public-news.js?v=20261115-1");
     articleShell.push(...["article-editions.js","script.js","language.js","homepage-polish.css"].map(file=>"/"+file+"?v=20261122-bilingual"));
-    const coverageShell = ["/editorial-launch.css?v=20261122-coverage", "/language.js?v=20261122-coverage", "/dossier.css?v=20261122-coverage"];
+    const coverageShell = ["/editorial-launch.css?v=20261122-coverage", "/language.js?v=20261122-coverage", "/dossier.css?v=20261129-polish"];
     const shortsShell = ["/shorts.css", "/shorts.js", "/shorts-soundtrack.js"].map(file => file + "?v=20261122-soundtrack");
     // Music stays on demand rather than downloading with the site shell.
     const eventShell = ["language.js", "script.js", "event-desk.js", "front-page.css", "dossier.js"].map(file => "/" + file + "?v=20261122-event");

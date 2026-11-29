@@ -10,13 +10,15 @@
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   })[char]);
 
-  const localTime = new Intl.DateTimeFormat("ar-SA-u-ca-gregory", { timeZone: "Asia/Riyadh", hour: "2-digit", minute: "2-digit", hour12: false });
+  const EN = Boolean(window.WL_I18N && window.WL_I18N.lang === "en");
+  const DATE_LOCALE = EN ? "en-GB" : "ar-SA-u-ca-gregory";
+  const localTime = new Intl.DateTimeFormat(DATE_LOCALE, { timeZone: "Asia/Riyadh", hour: "2-digit", minute: "2-digit", hour12: false });
   function formatDate(value) {
-    return new Intl.DateTimeFormat("ar-SA-u-ca-gregory", { timeZone: "UTC", weekday: "long", year: "numeric", month: "long", day: "numeric" }).format(new Date(value + "T12:00:00Z"));
+    return new Intl.DateTimeFormat(DATE_LOCALE, { timeZone: "UTC", weekday: "long", year: "numeric", month: "long", day: "numeric" }).format(new Date(value + "T12:00:00Z"));
   }
   function formatTime(value) {
     if (!Number.isFinite(Date.parse(value))) return "غير متاح";
-    return new Intl.DateTimeFormat("ar-SA", { timeZone: "UTC", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date(value));
+    return new Intl.DateTimeFormat(EN ? "en-GB" : "ar-SA", { timeZone: "UTC", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date(value));
   }
   function setStatus(message, type = "") {
     const host = $("#briefingStatus");
@@ -61,11 +63,11 @@
     const window = M.windowOf(day);
     if (!window) return;
     const end = new Date(window.end).toISOString().slice(0, 10);
-    $("#briefingWindow").textContent = `${formatDate(day)} 00:00 إلى ${formatDate(end)} 00:00 (UTC)`;
+    $("#briefingWindow").textContent = `${formatDate(day)} 00:00 ${EN ? "to" : "إلى"} ${formatDate(end)} 00:00 (UTC)`;
   }
   function renderBriefing(row, stale = false) {
     $("#publicBriefing").hidden = true;
-    $("#utcDateLabel").textContent = "ملخص يوم " + formatDate(row.briefing_date);
+    $("#utcDateLabel").textContent = (EN ? "Summary for " : "ملخص يوم ") + formatDate(row.briefing_date);
     setPeriod(row.briefing_date);
     $("#statArticles").textContent = Number(row.article_count || 0).toLocaleString("en-US");
     $("#statSelected").textContent = Number(row.selected_article_count || 0).toLocaleString("en-US");
@@ -102,8 +104,8 @@
     $("#trendsSection").hidden = !globalTrends.length;
     $("#watchSection").hidden = !watchlist.length;
 
-    const freshness = stale ? "لم تصدر نسخة اليوم؛ هذه أحدث نسخة متاحة للحساب." : "النسخة الكاملة متاحة.";
-    setStatus(freshness + " تاريخ التغطية: " + formatDate(row.briefing_date) + ". وقت الإعداد: " + formatTime(row.generated_at) + " UTC.", stale ? "warning" : "");
+    const freshness = EN ? (stale ? "Today's edition has not been published; this is the latest edition available to your account." : "The full edition is available.") : (stale ? "لم تصدر نسخة اليوم؛ هذه أحدث نسخة متاحة للحساب." : "النسخة الكاملة متاحة.");
+    setStatus(freshness + (EN ? " Coverage date: " : " تاريخ التغطية: ") + formatDate(row.briefing_date) + (EN ? ". Prepared at: " : ". وقت الإعداد: ") + formatTime(row.generated_at) + " UTC.", stale ? "warning" : "");
   }
   function clearEdition() {
     for (const id of ["briefingStats", "executiveSection", "topSection", "coverageSection", "trendsSection", "watchSection", "publicBriefing"]) $("#" + id).hidden = true;
@@ -132,7 +134,7 @@
       state.lastRender = "";
       $("#utcDateLabel").textContent = "النسخة اليومية العالمية";
       setPeriod(day);
-      setStatus("جارٍ تحميل تغطية " + formatDate(day) + "…", "loading");
+      setStatus((EN ? "Loading coverage for " : "جارٍ تحميل تغطية ") + formatDate(day) + "…", "loading");
     }
     let hasToken = false, privateFailed = false, needsLogin = false;
     // The callback never awaits an Auth call: Supabase locks session reads during Auth events.
@@ -170,7 +172,7 @@
       }
       const items = await M.publicEdition(day);
       if (serial !== state.request) return;
-      $("#utcDateLabel").textContent = "تغطية يوم " + formatDate(day);
+      $("#utcDateLabel").textContent = (EN ? "Coverage for " : "تغطية يوم ") + formatDate(day);
       setPeriod(day);
       clearEdition();
       renderPublic(items);

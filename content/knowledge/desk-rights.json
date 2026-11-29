@@ -1,0 +1,73 @@
+{
+  "key": "desk-rights",
+  "page": "desk-rights.html",
+  "hero": {
+    "kicker": ["دليل قسم الحقوق والحريات", "Rights & Freedoms desk guide"],
+    "h1": ["الحقوق والحريات: ما يحميه القانون وكيف يُطالب به", "Rights & Freedoms: what the law protects and how it is claimed"],
+    "deck": ["مرجع يشرح منظومة حقوق الإنسان: المواثيق، وآليات الرقابة، والفرق بين الالتزام الدولي والتطبيق المحلي، وكيف نغطي القضايا بدقة وإنصاف.", "A reference to the human rights system: the treaties, the monitoring mechanisms, the gap between international commitment and local practice, and how we cover cases accurately and fairly."],
+    "links": [
+      { "href": "/section/rights", "t": ["آخر أخبار الحقوق", "Latest rights news"], "primary": true },
+      { "href": "rights.html", "t": ["مكتب الحقوق والحريات", "Rights desk"] },
+      { "href": "rights-cases/index.html", "t": ["ملفات القضايا", "Case files"] }
+    ]
+  },
+  "title": ["كيف تعمل منظومة حقوق الإنسان؟", "How does the human rights system work?"],
+  "lead": ["حقوق الإنسان ليست شعارًا عامًا بل التزامات قانونية محددة قبلتها الدول بالتصديق على معاهدات، ولها آليات رقابة وإجراءات شكوى. فهم هذه المنظومة يساعدك على قراءة أي خبر حقوقي بميزان أدق.", "Human rights are not a general slogan but specific legal obligations states accepted by ratifying treaties, with monitoring bodies and complaint procedures. Understanding this system helps you read any rights story more precisely."],
+  "overview": [
+    ["حجر الأساس هو الإعلان العالمي لحقوق الإنسان الذي اعتمدته الجمعية العامة في 10 ديسمبر 1948. لم يكن معاهدة ملزمة في حد ذاته، لكنه ألهم معاهدتين أساسيتين عام 1966: العهد الدولي الخاص بالحقوق المدنية والسياسية، والعهد الدولي الخاص بالحقوق الاقتصادية والاجتماعية والثقافية، ويشكل الثلاثة معًا ما يسمى الشرعة الدولية لحقوق الإنسان.", "The cornerstone is the Universal Declaration of Human Rights, adopted by the General Assembly on 10 December 1948. It was not itself a binding treaty, but it inspired two core treaties in 1966: the International Covenant on Civil and Political Rights and the International Covenant on Economic, Social and Cultural Rights. Together the three form the International Bill of Human Rights."],
+    ["إلى جانبها توجد معاهدات متخصصة: مناهضة التعذيب، والقضاء على التمييز ضد المرأة، وحقوق الطفل، والقضاء على التمييز العنصري، وحقوق الأشخاص ذوي الإعاقة، وحماية العمال المهاجرين، والحماية من الاختفاء القسري. لكل معاهدة لجنة خبراء تراجع تقارير الدول وتصدر ملاحظات ختامية، وبعضها يقبل شكاوى فردية إذا قبلت الدولة ذلك.", "Alongside them are specialised treaties: against torture, on discrimination against women, the rights of the child, racial discrimination, the rights of persons with disabilities, migrant workers and enforced disappearance. Each has a committee of experts that reviews state reports and issues concluding observations, and some accept individual complaints if the state has agreed."],
+    ["على مستوى الأمم المتحدة يعمل مجلس حقوق الإنسان في جنيف، ومن آلياته الاستعراض الدوري الشامل الذي تمر به كل دولة مرة كل أربع سنوات ونصف تقريبًا، والمقررون الخاصون الذين يتابعون موضوعات أو دولًا. وعلى المستوى الإقليمي توجد منظومات مثل المحكمة الأوروبية لحقوق الإنسان والمحكمة الأفريقية، والميثاق العربي لحقوق الإنسان الذي دخل حيز النفاذ عام 2008.", "At the UN, the Human Rights Council in Geneva runs mechanisms such as the Universal Periodic Review, which every state undergoes roughly every four and a half years, and special rapporteurs who follow themes or countries. Regionally there are systems such as the European Court of Human Rights, the African Court, and the Arab Charter on Human Rights, in force since 2008."],
+    ["في تغطيتنا نذكر الحق المعني والنص الذي يحميه، ونعرض رواية السلطات ورواية المتضررين، ونفصل بين الاتهام والحكم، ونحمي هوية الضحايا والقُصّر، ونتابع القضايا بعد انتهاء الاهتمام الأول بها.", "In our coverage we name the right involved and the text protecting it, present both the authorities' and the affected people's accounts, separate accusation from verdict, protect the identities of victims and minors, and follow cases after the first wave of attention."]
+  ],
+  "concepts": [
+    { "t": ["الحقوق المدنية والسياسية", "Civil and political rights"], "d": ["مثل الحق في الحياة والحرية والمحاكمة العادلة وحرية التعبير والتجمع والمشاركة في الشأن العام.", "Such as the rights to life, liberty, fair trial, freedom of expression and assembly, and taking part in public affairs."] },
+    { "t": ["الحقوق الاقتصادية والاجتماعية", "Economic and social rights"], "d": ["مثل الحق في العمل والأجر العادل والضمان الاجتماعي والصحة والتعليم والسكن، وتُطبّق تدريجيًا بحسب الموارد المتاحة.", "Such as the rights to work, fair pay, social security, health, education and housing, realised progressively according to available resources."] },
+    { "t": ["التحفظ", "Reservation"], "d": ["إعلان تستبعد به الدولة أو تعدّل أثر بند معين في معاهدة عند التصديق، بشرط ألا يتعارض مع موضوع المعاهدة وغرضها.", "A statement by which a state excludes or modifies a treaty provision on ratification, provided it is compatible with the treaty's object and purpose."] },
+    { "t": ["الحقوق غير القابلة للتقييد", "Non-derogable rights"], "d": ["حقوق لا يجوز تعليقها حتى في حالات الطوارئ، مثل الحق في الحياة وحظر التعذيب والعبودية.", "Rights that cannot be suspended even in emergencies, such as the right to life and the bans on torture and slavery."] },
+    { "t": ["الاحتجاز التعسفي", "Arbitrary detention"], "d": ["حرمان من الحرية دون أساس قانوني أو بسبب ممارسة حق محمي أو دون ضمانات المحاكمة العادلة، ويتابعه فريق أممي عامل مختص.", "Deprivation of liberty without legal basis, for exercising a protected right, or without fair trial guarantees; a UN working group monitors it."] },
+    { "t": ["الاستعراض الدوري الشامل", "Universal Periodic Review"], "d": ["آلية في مجلس حقوق الإنسان تراجع فيها الدول سجل كل دولة عضو وتقدم توصيات، وتختار الدولة قبولها أو الإحاطة بها.", "A Human Rights Council process where states review each member's record and make recommendations, which the state accepts or notes."] },
+    { "t": ["عدم الإعادة القسرية", "Non-refoulement"], "d": ["مبدأ يحظر إعادة شخص إلى بلد قد يتعرض فيه للاضطهاد أو التعذيب أو خطر جسيم.", "A principle forbidding the return of a person to a country where they would face persecution, torture or serious harm."] },
+    { "t": ["قرينة البراءة", "Presumption of innocence"], "d": ["حق كل متهم في أن يُعامل بريئًا حتى تثبت إدانته بحكم قضائي، ولذلك نكتب متهمًا لا مجرمًا.", "Every accused person's right to be treated as innocent until proven guilty by a court, which is why we write accused, not criminal."] }
+  ],
+  "timeline": [
+    { "y": "1948", "t": ["اعتماد الإعلان العالمي لحقوق الإنسان، واتفاقية منع جريمة الإبادة الجماعية.", "The Universal Declaration of Human Rights and the Genocide Convention are adopted."] },
+    { "y": "1965", "t": ["اعتماد الاتفاقية الدولية للقضاء على جميع أشكال التمييز العنصري.", "The International Convention on the Elimination of All Forms of Racial Discrimination is adopted."] },
+    { "y": "1966", "t": ["اعتماد العهدين الدوليين للحقوق المدنية والسياسية والاقتصادية والاجتماعية والثقافية، ودخولهما حيز النفاذ عام 1976.", "The two International Covenants are adopted, entering into force in 1976."] },
+    { "y": "1979", "t": ["اعتماد اتفاقية القضاء على جميع أشكال التمييز ضد المرأة (سيداو).", "The Convention on the Elimination of All Forms of Discrimination against Women (CEDAW) is adopted."] },
+    { "y": "1984", "t": ["اعتماد اتفاقية مناهضة التعذيب.", "The Convention against Torture is adopted."] },
+    { "y": "1989", "t": ["اعتماد اتفاقية حقوق الطفل، وهي أوسع معاهدات حقوق الإنسان تصديقًا.", "The Convention on the Rights of the Child is adopted, the most widely ratified human rights treaty."] },
+    { "y": "1993", "t": ["مؤتمر فيينا العالمي لحقوق الإنسان وإنشاء منصب المفوض السامي لحقوق الإنسان.", "The Vienna World Conference on Human Rights and creation of the High Commissioner for Human Rights."] },
+    { "y": "2006", "t": ["إنشاء مجلس حقوق الإنسان خلفًا للجنة حقوق الإنسان، واعتماد اتفاقية حقوق الأشخاص ذوي الإعاقة.", "The Human Rights Council replaces the Commission, and the Convention on the Rights of Persons with Disabilities is adopted."] },
+    { "y": "2008", "t": ["دخول الميثاق العربي لحقوق الإنسان حيز النفاذ.", "The Arab Charter on Human Rights enters into force."] }
+  ],
+  "tips": [
+    ["حدد الحق المعني والمعاهدة أو المادة الدستورية التي تحميه، وتحقق من تصديق الدولة وتحفظاتها.", "Identify the right at stake and the treaty or constitutional article protecting it, and check the state's ratification and reservations."],
+    ["افصل بين الاتهام والحكم القضائي النهائي، وبين الاحتجاز والإدانة.", "Separate accusation from final verdict, and detention from conviction."],
+    ["ابحث عن رد السلطات الرسمي، وعن موقف هيئات مستقلة أو أممية.", "Look for the authorities' official response and the position of independent or UN bodies."],
+    ["لاحظ التواريخ: متى بدأ الاحتجاز؟ ومتى عُرض على قاضٍ؟ ومتى سُمح بمحامٍ؟", "Note the dates: when did detention start, when was the person brought before a judge, when was a lawyer allowed?"],
+    ["احذر من تعميم حالة فردية على بلد كامل، ومن تجاهل نمط متكرر بوصفه حالة فردية.", "Beware of generalising one case to a whole country, and of dismissing a repeated pattern as an isolated case."]
+  ],
+  "myths": [
+    { "m": ["الإعلان العالمي لحقوق الإنسان معاهدة ملزمة.", "The Universal Declaration is a binding treaty."], "f": ["هو إعلان صادر عن الجمعية العامة، لكن كثيرًا من مبادئه أصبح جزءًا من القانون الدولي العرفي ومن المعاهدات الملزمة.", "It is a General Assembly declaration, but many of its principles have become customary international law and part of binding treaties."] },
+    { "m": ["توصيات الاستعراض الدوري ملزمة للدولة.", "Universal Periodic Review recommendations bind the state."], "f": ["الدولة تقبل بعضها وتحيط علمًا ببعضها الآخر، وقيمتها في المتابعة والضغط السياسي لا في الإلزام القانوني.", "The state accepts some and notes others; their value lies in follow-up and political pressure, not legal force."] },
+    { "m": ["حقوق الإنسان تخص السياسيين والصحفيين فقط.", "Human rights concern only politicians and journalists."], "f": ["تشمل الأجور والسكن والصحة والتعليم وحقوق العمال والمهاجرين والأطفال وذوي الإعاقة.", "They cover wages, housing, health, education, and the rights of workers, migrants, children and persons with disabilities."] }
+  ],
+  "faq": [
+    { "q": ["لماذا لا نذكر أسماء بعض الضحايا؟", "Why do we not name some victims?"], "a": ["لحمايتهم أو حماية أسرهم من الانتقام أو الوصم، خصوصًا القُصّر وضحايا العنف الجنسي، إلا إذا طلبوا ذلك بوعي.", "To protect them or their families from reprisals or stigma, especially minors and survivors of sexual violence, unless they knowingly ask to be named."] },
+    { "q": ["هل يملك الموقع موقفًا من القضايا؟", "Does the site take sides in cases?"], "a": ["نلتزم بمعايير حقوق الإنسان المعترف بها دوليًا إطارًا، ونعرض الوقائع وروايات الأطراف، ونترك الحكم القضائي للقضاء.", "We use internationally recognised human rights standards as a framework, present the facts and each party's account, and leave verdicts to the courts."] },
+    { "q": ["كيف أتابع قضية بعينها؟", "How can I follow a particular case?"], "a": ["افتح ملفات القضايا في مكتب الحقوق، فكل ملف يذكر تاريخ آخر تحديث تحريري والمصادر التي اعتمدنا عليها.", "Open the case files in the rights desk; each shows its last editorial update and the sources we relied on."] }
+  ],
+  "refs": [
+    { "n": ["الإعلان العالمي لحقوق الإنسان", "Universal Declaration of Human Rights"], "u": "https://www.un.org/en/about-us/universal-declaration-of-human-rights", "d": ["النص الكامل بالمواد الثلاثين.", "Full text of all thirty articles."] },
+    { "n": ["مفوضية الأمم المتحدة السامية لحقوق الإنسان", "OHCHR"], "u": "https://www.ohchr.org/en", "d": ["المعاهدات الأساسية ولجانها والتقارير القطرية.", "Core treaties, their committees and country reports."] },
+    { "n": ["قاعدة بيانات هيئات المعاهدات", "UN Treaty Body Database"], "u": "https://tbinternet.ohchr.org/", "d": ["تقارير الدول والملاحظات الختامية لكل لجنة.", "State reports and each committee's concluding observations."] },
+    { "n": ["مؤشر التصديق على المعاهدات", "Status of Ratification Interactive Dashboard"], "u": "https://indicators.ohchr.org/", "d": ["خريطة تفاعلية بحالة تصديق كل دولة على المعاهدات الأساسية.", "Interactive map of each state's ratification of the core treaties."] },
+    { "n": ["الاستعراض الدوري الشامل", "Universal Periodic Review"], "u": "https://www.ohchr.org/en/hr-bodies/upr/upr-main", "d": ["جدول الاستعراضات والوثائق والتوصيات لكل دولة.", "Review calendar, documents and recommendations for each state."] }
+  ],
+  "related": [
+    { "href": "/section/rights", "t": ["أخبار الحقوق والحريات", "Rights & Freedoms news"] },
+    { "href": "rights.html", "t": ["مكتب الحقوق والحريات", "Rights desk"] },
+    { "href": "rights-cases/index.html", "t": ["ملفات القضايا", "Case files"] },
+    { "href": "rights.html#rightsGuides", "t": ["الأدلة الحقوقية المبسطة", "Plain-language rights guides"] }
+  ]
+}

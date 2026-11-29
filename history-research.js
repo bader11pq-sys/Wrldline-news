@@ -3,7 +3,7 @@
 if(window.__WRLDLINE_RESEARCH_LAYER__)return;
 const root=document.querySelector("main.container");if(!root)return;window.__WRLDLINE_RESEARCH_LAYER__=true;
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const yl=y=>y<0?Math.abs(y).toLocaleString("en-US")+" ق.م":y.toLocaleString("en-US")+"م";
+const yl=y=>y<0?Math.abs(y).toLocaleString("en-US")+" ق.م":(y>=10000?y.toLocaleString("en-US"):String(y))+"م";
 let axes=["السلطة السياسية","الإدارة والمؤسسات","الاقتصاد والموارد","المجتمع والعمل","البيئة والجغرافيا","المعرفة والتقنية","شبكات الاتصال","الأدلة والمصادر"];
 let sources=[
 ["met","The Metropolitan Museum of Art","مقالات بحثية وخطوط زمنية ومجموعات فنية","https://www.metmuseum.org/toah/"],

@@ -1,0 +1,252 @@
+{
+  "key": "page-newsletter",
+  "page": "newsletter.html",
+  "title": [
+    "النشرة البريدية: تاريخ قصير وطريقة استخدام",
+    "The newsletter: a short history and how to use it"
+  ],
+  "lead": [
+    "النشرة تصلك يوميًا أو أسبوعيًا بالأقسام التي تختارها. هذا المرجع يروي تاريخ النشرات الإخبارية، ويشرح كيف تختار الوتيرة المناسبة، وكيف تحمي بريدك وبياناتك.",
+    "The newsletter reaches you daily or weekly with the sections you choose. This reference tells the history of news letters, explains how to choose the right frequency and how to protect your inbox and data."
+  ],
+  "overview": [
+    [
+      "النشرات الإخبارية أقدم من الصحف. في القرن السادس عشر كان التجار في أوروبا يتبادلون رسائل أخبار مكتوبة باليد عن الأسعار والحروب، ومنها رسائل أسرة فوغر الشهيرة. ومع البريد الإلكتروني عادت النشرة بقوة لأنها تصل مباشرة إلى القارئ دون وسيط خوارزمي، ويقرؤها في الوقت الذي يختاره.",
+      "Newsletters predate newspapers. In the sixteenth century European merchants exchanged handwritten news letters on prices and wars, including the famous Fugger newsletters. With email the format returned strongly because it reaches readers directly, without an algorithmic middleman, at a time they choose."
+    ],
+    [
+      "النشرة اليومية تناسب من يريد متابعة سريعة لما تغير، والأسبوعية تناسب من يفضل الصورة الأوسع والتحليل. والاختيار الدقيق للأقسام والدول يجعل النشرة أقصر وأكثر فائدة. ولا نستخدم بريدك إلا لإرسال النشرة، ويمكنك إلغاء الاشتراك من أي رسالة.",
+      "The daily edition suits those who want a quick view of what changed; the weekly suits those who prefer the wider picture and analysis. Choosing sections and countries carefully makes it shorter and more useful. We use your email only to send the newsletter, and you can unsubscribe from any message."
+    ]
+  ],
+  "concepts": [
+    {
+      "t": [
+        "الاشتراك المزدوج",
+        "Double opt-in"
+      ],
+      "d": [
+        "تأكيد الاشتراك عبر رابط في البريد لضمان أن صاحب العنوان هو من طلبه.",
+        "Confirming a subscription via an emailed link to ensure the owner requested it."
+      ]
+    },
+    {
+      "t": [
+        "إلغاء الاشتراك",
+        "Unsubscribe"
+      ],
+      "d": [
+        "رابط في كل رسالة يوقف الإرسال فورًا.",
+        "A link in every message that stops sending immediately."
+      ]
+    },
+    {
+      "t": [
+        "الوتيرة",
+        "Frequency"
+      ],
+      "d": [
+        "عدد مرات الإرسال، يومية أو أسبوعية.",
+        "How often messages are sent: daily or weekly."
+      ]
+    },
+    {
+      "t": [
+        "التصفية",
+        "Filtering"
+      ],
+      "d": [
+        "اختيار الأقسام والدول التي تريدها فقط.",
+        "Choosing only the sections and countries you want."
+      ]
+    },
+    {
+      "t": [
+        "البريد غير المرغوب",
+        "Spam"
+      ],
+      "d": [
+        "رسائل غير مطلوبة، وقد تصل النشرة إليه خطأ فتحتاج إلى نقلها للوارد.",
+        "Unwanted messages; a newsletter may land there by mistake and need moving to the inbox."
+      ]
+    },
+    {
+      "t": [
+        "التصيد",
+        "Phishing"
+      ],
+      "d": [
+        "رسائل تنتحل جهة موثوقة لسرقة البيانات، ولن نطلب منك كلمة مرور عبر البريد أبدًا.",
+        "Messages impersonating trusted senders to steal data; we will never ask for a password by email."
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "y": "1568",
+      "t": [
+        "بدء رسائل أخبار أسرة فوغر المكتوبة باليد في أوغسبورغ.",
+        "The handwritten Fugger newsletters begin in Augsburg."
+      ]
+    },
+    {
+      "y": "1605",
+      "t": [
+        "صدور ريلاسيون في ستراسبورغ، أول صحيفة مطبوعة دورية معروفة.",
+        "Relation appears in Strasbourg, the first known printed periodical newspaper."
+      ]
+    },
+    {
+      "y": "1971",
+      "t": [
+        "راي توملينسون يرسل أول بريد إلكتروني عبر شبكة أربانت.",
+        "Ray Tomlinson sends the first networked email over ARPANET."
+      ]
+    },
+    {
+      "y": "2003",
+      "t": [
+        "قانون مكافحة البريد غير المرغوب الأمريكي يلزم بوجود رابط إلغاء الاشتراك.",
+        "The US CAN-SPAM Act requires an unsubscribe link."
+      ]
+    },
+    {
+      "y": "2017",
+      "t": [
+        "موجة جديدة من النشرات الإخبارية المستقلة والمتخصصة.",
+        "A new wave of independent and specialist newsletters."
+      ]
+    }
+  ],
+  "tips": [
+    [
+      "ابدأ بأقسام قليلة ثم أضف ما تحتاجه.",
+      "Start with a few sections and add what you need."
+    ],
+    [
+      "أضف عنوان الإرسال إلى جهات الاتصال لتجنب البريد غير المرغوب.",
+      "Add the sender to your contacts to avoid spam folders."
+    ],
+    [
+      "تأكد من عنوان المرسل قبل فتح أي رابط.",
+      "Check the sender's address before opening any link."
+    ],
+    [
+      "جرّب الأسبوعية إذا شعرت بكثرة الرسائل.",
+      "Try the weekly edition if messages feel too many."
+    ]
+  ],
+  "myths": [
+    {
+      "m": [
+        "النشرات البريدية وسيلة قديمة انتهت.",
+        "Newsletters are an outdated medium."
+      ],
+      "f": [
+        "عادت بقوة لأنها مباشرة ومختارة وبعيدة عن الخوارزميات.",
+        "They are thriving because they are direct, curated and free of algorithms."
+      ]
+    },
+    {
+      "m": [
+        "الاشتراك يعني مشاركة بريدي مع آخرين.",
+        "Subscribing means sharing my email with others."
+      ],
+      "f": [
+        "نستخدم البريد لإرسال النشرة فقط ولا نبيعه.",
+        "We use the email only to send the newsletter and do not sell it."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": [
+        "كيف أغير الأقسام لاحقًا؟",
+        "How do I change sections later?"
+      ],
+      "a": [
+        "من صفحة النشرة نفسها أو الرابط في أسفل الرسالة.",
+        "From the newsletter page or the link at the bottom of the message."
+      ]
+    },
+    {
+      "q": [
+        "هل النشرة مجانية؟",
+        "Is the newsletter free?"
+      ],
+      "a": [
+        "نعم.",
+        "Yes."
+      ]
+    }
+  ],
+  "refs": [
+    {
+      "n": [
+        "لجنة التجارة الفيدرالية: قانون مكافحة البريد غير المرغوب",
+        "FTC: CAN-SPAM Act guide"
+      ],
+      "u": "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business",
+      "d": [
+        "قواعد البريد التجاري.",
+        "Rules for commercial email."
+      ]
+    },
+    {
+      "n": [
+        "موسوعة بريتانيكا: الصحيفة",
+        "Britannica: Newspaper history"
+      ],
+      "u": "https://www.britannica.com/topic/newspaper",
+      "d": [
+        "تاريخ الصحافة من رسائل الأخبار إلى المطبوع.",
+        "Press history from news letters to print."
+      ]
+    },
+    {
+      "n": [
+        "مختبر رويترز: تقرير الأخبار الرقمية",
+        "Reuters Institute Digital News Report"
+      ],
+      "u": "https://reutersinstitute.politics.ox.ac.uk/digital-news-report",
+      "d": [
+        "بيانات عن استخدام النشرات البريدية.",
+        "Data on newsletter use."
+      ]
+    },
+    {
+      "n": [
+        "هيئة الاتصالات والفضاء والتقنية",
+        "CST Saudi Arabia"
+      ],
+      "u": "https://www.cst.gov.sa/",
+      "d": [
+        "تنظيم الاتصالات ومكافحة الرسائل الاقتحامية في السعودية.",
+        "Telecom regulation and spam rules in Saudi Arabia."
+      ]
+    }
+  ],
+  "related": [
+    {
+      "href": "daily-briefing.html",
+      "t": [
+        "الملخص اليومي",
+        "Daily briefing"
+      ]
+    },
+    {
+      "href": "for-you.html",
+      "t": [
+        "صفحتك الشخصية",
+        "Your page"
+      ]
+    },
+    {
+      "href": "privacy.html",
+      "t": [
+        "الخصوصية",
+        "Privacy"
+      ]
+    }
+  ]
+}

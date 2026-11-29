@@ -95,6 +95,7 @@ function frame(title, description, filename, content, opts = {}) {
   <link rel="stylesheet" href="../human-news.css?v=premium-1">
   <script src="../rights-cases.js?v=premium-1" defer></script>
   <title>${escaped(title)} | WRLDLINE News</title>
+  <script src="../wl-i18n.js" data-i18n-packs="core"></script>
 </head>
 <body class="hn-cases">
   <a class="rd-skip" href="#caseMain">تجاوز إلى المحتوى</a>
@@ -199,10 +200,23 @@ function index(entries) {
   return frame(title, description, "index.html", content, {index:true});
 }
 
+/* The bilingual reference block (scripts/build-knowledge.mjs) lives between
+ * these markers; carry it over so regenerating the page keeps it in place. */
+const KNOWLEDGE = ["<!-- WL-KNOWLEDGE:START -->", "<!-- WL-KNOWLEDGE:END -->"];
+function withKnowledgeBlock(file, html) {
+  let existing = "";
+  try { existing = readFileSync(file, "utf8"); } catch { return html; }
+  const s = existing.indexOf(KNOWLEDGE[0]), e = existing.indexOf(KNOWLEDGE[1], s);
+  if (s === -1 || e === -1) return html;
+  const at = html.lastIndexOf("</main>");
+  if (at === -1) return html;
+  return `${html.slice(0, at)}${existing.slice(s, e + KNOWLEDGE[1].length)}\n  ${html.slice(at)}`;
+}
+
 function build(checkOnly = false) {
   const entries = validate(JSON.parse(readFileSync(join(ROOT, "editorial-data", "rights-cases.json"), "utf8")));
   const out = join(ROOT, "rights-cases");
-  const files = new Map([["index.html", index(entries)], ...entries.map(e => [`${e.slug}.html`, dossier(e)])]);
+  const files = new Map([["index.html", withKnowledgeBlock(join(out, "index.html"), index(entries))], ...entries.map(e => [`${e.slug}.html`, dossier(e)])]);
   const sitemapPath = join(ROOT, "sitemap.xml");
   const current = readFileSync(sitemapPath, "utf8");
   const start = "  <!-- RIGHTS CASES:START -->", end = "  <!-- RIGHTS CASES:END -->";

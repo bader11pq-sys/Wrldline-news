@@ -199,7 +199,7 @@ const sources=[
 ["World Digital Library Archive","مواد تراثية رقمية من مكتبات ومؤسسات دولية.","https://www.loc.gov/collections/world-digital-library/about-this-collection/"]
 ];
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const yearLabel=y=>y<0?Math.abs(y).toLocaleString("en-US")+" ق.م":y.toLocaleString("en-US")+"م";
+const yearLabel=y=>y<0?Math.abs(y).toLocaleString("en-US")+" ق.م":(y>=10000?y.toLocaleString("en-US"):String(y))+"م";
 const section=document.createElement("section");section.id="historyDeepArchive";
 section.innerHTML=
 '<style>'+

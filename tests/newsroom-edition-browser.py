@@ -138,7 +138,7 @@ async def check_cold_home_and_sources(browser):
             await expect(page.locator("#exclusiveNewsGrid")).to_contain_text(CURRENT_EXCLUSIVE["title"])
             await expect(page.locator("#exclusiveNewsGrid")).not_to_contain_text(OLDER_EXCLUSIVE["title"])
             await expect(page.locator("#popularStoriesGrid")).to_contain_text(FIRST[1]["title"])
-            await expect(page.locator("#coverageGapGrid")).to_contain_text("تعذر تحميل عينة الأخبار")
+            await expect(page.locator("#coverageGapGrid")).to_contain_text("The news sample could not be loaded")
             await expect(starter).to_be_visible()
             assert not state["measurement"], state["measurement"]
             state["main_gate"] = None

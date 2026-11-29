@@ -1,0 +1,71 @@
+{
+  "key": "desk-science",
+  "page": "desk-science.html",
+  "hero": {
+    "kicker": ["دليل قسم العلوم", "Science desk guide"],
+    "h1": ["العلوم: كيف نعرف ما نعرفه", "Science: how we know what we know"],
+    "deck": ["مرجع يشرح طريقة عمل العلم: الفرضية والتجربة والمراجعة، وأنواع الدراسات وقوة أدلتها، وكيف تقرأ خبرًا عن اكتشاف جديد دون مبالغة أو استخفاف.", "A reference on how science works: hypothesis, experiment and review, types of study and the strength of their evidence, and how to read news of a discovery without hype or dismissal."],
+    "links": [
+      { "href": "/section/science", "t": ["آخر أخبار العلوم", "Latest science news"], "primary": true },
+      { "href": "desk-tech.html", "t": ["دليل التقنية والعلوم", "Technology & Science guide"] },
+      { "href": "desk-health.html", "t": ["دليل الصحة", "Health guide"] }
+    ]
+  },
+  "title": ["كيف تقرأ خبر الاكتشاف العلمي؟", "How do you read news of a scientific discovery?"],
+  "lead": ["العلم ليس قائمة حقائق ثابتة، بل طريقة لاختبار الأفكار وتصحيحها. خبر الدراسة الواحدة خطوة في مسار طويل، ومعرفة موقع هذه الخطوة هو ما يفصل الفهم عن الإثارة.", "Science is not a fixed list of facts but a method for testing and correcting ideas. News of a single study is one step on a long path, and knowing where that step sits is what separates understanding from sensation."],
+  "overview": [
+    ["يبدأ البحث العلمي بسؤال وفرضية قابلة للاختبار، ثم تصميم تجربة أو رصد يجمع بيانات، ثم تحليل إحصائي يقيس هل النتيجة أقوى من الصدفة. بعد ذلك يُكتب البحث ويُرسل إلى مجلة علمية تعرضه على باحثين مستقلين في عملية تسمى مراجعة الأقران. النشر لا يعني أن النتيجة نهائية؛ فهي تكتسب قوتها حين تتكرر في دراسات أخرى مستقلة.", "Research begins with a question and a testable hypothesis, then an experiment or observation that gathers data, then statistical analysis to judge whether the result is stronger than chance. The work is written up and sent to a journal, which puts it before independent researchers in a process called peer review. Publication does not make a result final; it gains strength when other independent studies replicate it."],
+    ["تختلف قوة الأدلة بحسب نوع الدراسة. في الطب مثلًا، تأتي في القاعدة دراسات الحالة والآراء، ثم الدراسات الرصدية التي ترصد ارتباطًا بين عاملين، ثم التجارب العشوائية المضبوطة التي توزع المشاركين عشوائيًا بين علاج ومقارنة، وفي القمة المراجعات المنهجية التي تجمع نتائج دراسات كثيرة. الارتباط لا يعني السببية: شرب القهوة قد يرتبط بطول العمر لأن من يشربونها يختلفون في أمور أخرى كثيرة.", "The strength of evidence depends on the study type. In medicine, for example, case reports and opinion sit at the base, then observational studies that detect an association between two factors, then randomised controlled trials that randomly assign participants to treatment or comparison, and at the top systematic reviews that combine many studies. Correlation is not causation: coffee drinking may be linked with longer life because coffee drinkers differ in many other ways."],
+    ["تغطي أخبار العلوم مجالات واسعة: الفضاء واستكشافه، والفيزياء والكيمياء، وعلوم الأرض والزلازل، والأحياء والوراثة، والآثار والحفريات. في كل منها نذكر أين نُشر البحث، وحجم العينة، وهل التجربة على البشر أم الحيوانات أم الخلايا، وما يقوله باحثون لم يشاركوا فيه.", "Science news covers wide fields: space and exploration, physics and chemistry, earth sciences and earthquakes, biology and genetics, archaeology and palaeontology. In each we say where the research was published, the sample size, whether it was in humans, animals or cells, and what researchers not involved in it say."]
+  ],
+  "concepts": [
+    { "t": ["مراجعة الأقران", "Peer review"], "d": ["تقييم البحث من قبل خبراء مستقلين قبل نشره في مجلة علمية، وهي ضمانة أولى للجودة لا ضمانة للصحة المطلقة.", "Evaluation of research by independent experts before journal publication; a first quality check, not a guarantee of truth."] },
+    { "t": ["النسخة الأولية", "Preprint"], "d": ["بحث منشور على منصة عامة قبل مراجعة الأقران، يفيد في تسريع تبادل المعرفة لكنه يحتاج حذرًا عند النقل.", "A paper posted publicly before peer review; it speeds up sharing but needs caution when reported."] },
+    { "t": ["الدلالة الإحصائية", "Statistical significance"], "d": ["مقياس لاحتمال أن تكون النتيجة ناتجة عن الصدفة، ولا يعني بالضرورة أن الأثر كبير أو مهم عمليًا.", "A measure of how likely a result is due to chance; it does not mean the effect is large or practically important."] },
+    { "t": ["حجم العينة", "Sample size"], "d": ["عدد المشاركين أو الملاحظات في الدراسة، وكلما صغر زادت احتمالات النتائج المضللة.", "The number of participants or observations; the smaller it is, the greater the risk of misleading results."] },
+    { "t": ["قابلية التكرار", "Replicability"], "d": ["قدرة باحثين آخرين على الحصول على النتيجة نفسها بطريقة مستقلة، وهي معيار أساسي للثقة بالاكتشاف.", "Other researchers' ability to obtain the same result independently; a key test of trust in a finding."] },
+    { "t": ["المجموعة الضابطة", "Control group"], "d": ["مشاركون لا يتلقون العلاج أو يتلقون بديلًا وهميًا، للمقارنة مع من تلقوه.", "Participants who receive no treatment or a placebo, for comparison with those who do."] },
+    { "t": ["السنة الضوئية", "Light year"], "d": ["مسافة يقطعها الضوء في سنة، نحو 9.46 تريليون كيلومتر، وهي وحدة مسافة لا زمن.", "The distance light travels in a year, about 9.46 trillion kilometres; a unit of distance, not time."] },
+    { "t": ["مقياس العزم الزلزالي", "Moment magnitude scale"], "d": ["المقياس المستخدم اليوم لقوة الزلازل، وكل درجة فيه تعني طاقة أكبر بنحو 32 مرة من الدرجة السابقة.", "The scale used today for earthquake size; each whole step means roughly 32 times more energy."] }
+  ],
+  "timeline": [
+    { "y": "1021", "t": ["ابن الهيثم يكمل كتاب المناظر الذي اعتمد على التجربة في دراسة الضوء والإبصار.", "Ibn al-Haytham completes the Book of Optics, relying on experiment to study light and vision."] },
+    { "y": "1687", "t": ["نيوتن ينشر المبادئ الرياضية للفلسفة الطبيعية وقوانين الحركة والجاذبية.", "Newton publishes the Principia with the laws of motion and gravitation."] },
+    { "y": "1859", "t": ["داروين ينشر أصل الأنواع ونظرية الانتقاء الطبيعي.", "Darwin publishes On the Origin of Species and the theory of natural selection."] },
+    { "y": "1905", "t": ["أينشتاين ينشر النسبية الخاصة وأبحاثًا أسست لفيزياء الكم.", "Einstein publishes special relativity and work laying foundations for quantum physics."] },
+    { "y": "1953", "t": ["وصف البنية الحلزونية المزدوجة للحمض النووي، بالاستناد إلى صور روزاليند فرانكلين.", "The double-helix structure of DNA is described, drawing on Rosalind Franklin's images."] },
+    { "y": "1969", "t": ["هبوط أبولو 11 على القمر.", "Apollo 11 lands on the Moon."] },
+    { "y": "2003", "t": ["اكتمال مشروع الجينوم البشري.", "The Human Genome Project is completed."] },
+    { "y": "2012", "t": ["إعلان رصد بوزون هيغز في مصادم الهادرونات الكبير.", "Discovery of the Higgs boson is announced at the Large Hadron Collider."] },
+    { "y": "2021", "t": ["وصول مسبار الأمل الإماراتي إلى مدار المريخ، وإطلاق تلسكوب جيمس ويب الفضائي.", "The UAE's Hope probe reaches Mars orbit and the James Webb Space Telescope launches."] }
+  ],
+  "tips": [
+    ["ابحث عن مكان النشر: مجلة محكّمة أم نسخة أولية أم بيان صحفي؟", "Check where it was published: a peer-reviewed journal, a preprint or a press release?"],
+    ["اسأل عن الكائن المدروس: البشر أم الفئران أم الخلايا في المختبر؟", "Ask what was studied: humans, mice or cells in a dish?"],
+    ["انتبه إلى حجم العينة ومدة الدراسة قبل تعميم النتيجة.", "Mind the sample size and study length before generalising."],
+    ["فرّق بين الارتباط والسببية، وابحث عن عوامل أخرى قد تفسر النتيجة.", "Separate correlation from causation and look for other factors that might explain the result."],
+    ["اقرأ رأي باحثين مستقلين لم يشاركوا في الدراسة.", "Read what independent researchers not involved in the study say."]
+  ],
+  "myths": [
+    { "m": ["دراسة واحدة تثبت الحقيقة.", "One study proves the truth."], "f": ["الدراسة الواحدة دليل أولي، وتتعزز الثقة بالتكرار والمراجعات المنهجية.", "One study is preliminary evidence; trust grows with replication and systematic reviews."] },
+    { "m": ["النظرية العلمية مجرد تخمين.", "A scientific theory is just a guess."], "f": ["النظرية في العلم إطار تفسيري مدعوم بأدلة واسعة ومختبرة، مثل نظرية التطور والنسبية.", "In science a theory is an explanatory framework backed by broad, tested evidence, such as evolution or relativity."] },
+    { "m": ["تغيّر التوصيات العلمية يعني أن العلم غير موثوق.", "Changing scientific advice means science is unreliable."], "f": ["التحديث عند ظهور أدلة جديدة هو جوهر المنهج العلمي وليس ضعفًا فيه.", "Updating when new evidence emerges is the heart of the scientific method, not a weakness."] }
+  ],
+  "faq": [
+    { "q": ["لماذا ننقل أحيانًا نسخًا أولية غير محكّمة؟", "Why do we sometimes report preprints?"], "a": ["حين يكون الموضوع ملحًا، مع ذكر واضح أنها غير محكّمة بعد، وطلب رأي مختصين مستقلين.", "When the subject is urgent, with a clear note that they are not yet peer-reviewed and comment from independent experts."] },
+    { "q": ["كيف نختار أخبار العلوم؟", "How do we choose science stories?"], "a": ["نفضل ما يغيّر فهمنا أو يمس حياة الناس أو المنطقة، وما نُشر في مصادر موثوقة، ونتجنب العناوين المثيرة غير المدعومة.", "We prefer what changes understanding or affects people's lives or the region, published in reliable venues, avoiding unsupported sensational headlines."] },
+    { "q": ["هل يغطي القسم علوم المنطقة؟", "Does the desk cover science in the region?"], "a": ["نعم، من برامج الفضاء العربية إلى أبحاث الجامعات والآثار والاكتشافات الأحفورية.", "Yes, from Arab space programmes to university research, archaeology and fossil discoveries."] }
+  ],
+  "refs": [
+    { "n": ["مجلة نيتشر", "Nature"], "u": "https://www.nature.com/", "d": ["من أبرز المجلات العلمية المحكمة متعددة التخصصات.", "One of the leading multidisciplinary peer-reviewed journals."] },
+    { "n": ["مجلة ساينس", "Science"], "u": "https://www.science.org/", "d": ["مجلة الجمعية الأمريكية لتقدم العلوم.", "The journal of the American Association for the Advancement of Science."] },
+    { "n": ["وكالة ناسا", "NASA"], "u": "https://www.nasa.gov/", "d": ["المهمات الفضائية وصورها وبياناتها.", "Space missions, images and data."] },
+    { "n": ["هيئة المسح الجيولوجي الأمريكية: الزلازل", "USGS Earthquake Hazards"], "u": "https://earthquake.usgs.gov/", "d": ["رصد الزلازل حول العالم لحظيًا.", "Real-time worldwide earthquake monitoring."] },
+    { "n": ["وكالة الإمارات للفضاء", "UAE Space Agency"], "u": "https://space.gov.ae/", "d": ["برامج الفضاء الإماراتية ومنها مسبار الأمل.", "UAE space programmes including the Hope probe."] }
+  ],
+  "related": [
+    { "href": "/section/science", "t": ["أخبار العلوم", "Science news"] },
+    { "href": "explainers.html", "t": ["افهمها في دقيقة", "Explained in a minute"] },
+    { "href": "history-studies.html", "t": ["دراسات تاريخية", "Historical studies"] }
+  ]
+}

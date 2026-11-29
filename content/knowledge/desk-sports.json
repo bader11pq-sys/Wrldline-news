@@ -1,0 +1,67 @@
+{
+  "key": "desk-sports",
+  "page": "desk-sports.html",
+  "hero": {
+    "kicker": ["دليل قسم الرياضة", "Sport desk guide"],
+    "h1": ["الرياضة: ما وراء النتيجة", "Sport: beyond the score"],
+    "deck": ["مرجع لفهم أخبار الرياضة: من يحكم كرة القدم والألعاب الأولمبية، وكيف تُدار البطولات وحقوق البث والانتقالات، وما دور مكافحة المنشطات ومحكمة التحكيم الرياضي.", "A reference for understanding sport news: who governs football and the Olympics, how tournaments, broadcast rights and transfers work, and the roles of anti-doping and the Court of Arbitration for Sport."],
+    "links": [
+      { "href": "/section/sports", "t": ["آخر أخبار الرياضة", "Latest sport news"], "primary": true },
+      { "href": "desk-society.html", "t": ["دليل المجتمع", "Society guide"] },
+      { "href": "desk-economy.html", "t": ["دليل الاقتصاد", "Economy guide"] }
+    ]
+  },
+  "title": ["كيف تعمل منظومة الرياضة العالمية؟", "How does the global sport system work?"],
+  "lead": ["خلف كل مباراة منظومة من الاتحادات والقوانين والعقود والأموال. فهم هذه المنظومة يفسر لماذا تُنقل بطولة إلى بلد ما، ولماذا يُعاقب نادٍ، وكيف تتحول الرياضة إلى أداة اقتصادية وسياسية.", "Behind every match is a system of federations, rules, contracts and money. Understanding it explains why a tournament goes to a country, why a club is sanctioned and how sport becomes an economic and political tool."],
+  "overview": [
+    ["تقوم الرياضة الدولية على هرم من الهيئات. في القمة اللجنة الأولمبية الدولية التي تأسست عام 1894، والاتحادات الدولية لكل لعبة مثل الاتحاد الدولي لكرة القدم (فيفا) الذي تأسس عام 1904. تحتها اتحادات قارية، مثل الاتحاد الآسيوي والاتحاد الأفريقي، ثم اتحادات وطنية وأندية. القوانين تنتقل من أعلى إلى أسفل، والنزاعات تصل في النهاية إلى محكمة التحكيم الرياضي في لوزان.", "International sport rests on a pyramid of bodies. At the top are the International Olympic Committee, founded in 1894, and the international federation for each sport, such as FIFA, founded in 1904. Below them sit continental confederations such as the Asian and African football confederations, then national federations and clubs. Rules flow downward, and disputes ultimately reach the Court of Arbitration for Sport in Lausanne."],
+    ["أصبحت الرياضة صناعة ضخمة. حقوق البث التلفزيوني والرقمي هي المصدر الأكبر لدخل البطولات الكبرى، تليها الرعاية والتذاكر. وتنظم قواعد الانتقالات حركة اللاعبين بين الأندية، بينما تحاول قواعد الاستدامة المالية الحد من إنفاق الأندية بما يتجاوز دخلها. وقد استثمرت دول الخليج بقوة في الرياضة، من استضافة قطر كأس العالم 2022 إلى اختيار السعودية لاستضافة نسخة 2034.", "Sport has become a vast industry. Television and digital broadcast rights are the largest income source for major competitions, followed by sponsorship and tickets. Transfer rules govern players' movement between clubs, while financial sustainability rules try to limit clubs spending beyond their income. Gulf states have invested heavily in sport, from Qatar hosting the 2022 World Cup to Saudi Arabia's selection to host in 2034."],
+    ["تشمل أخبار الرياضة أيضًا قضايا النزاهة: مكافحة المنشطات عبر الوكالة العالمية لمكافحة المنشطات منذ 1999، والتلاعب بنتائج المباريات، وحقوق العمال في منشآت البطولات، وتمثيل المرأة في الرياضة. نغطي النتائج بدقة وسرعة، ونمنح هذه القضايا المساحة نفسها من التحقق.", "Sport news also covers integrity issues: anti-doping through the World Anti-Doping Agency since 1999, match-fixing, workers' rights at tournament venues, and women's representation in sport. We report results quickly and accurately, and give these issues the same verification."]
+  ],
+  "concepts": [
+    { "t": ["محكمة التحكيم الرياضي", "Court of Arbitration for Sport"], "d": ["هيئة تحكيم مقرها لوزان تأسست عام 1984، تفصل في النزاعات الرياضية ومنها قضايا المنشطات والأهلية.", "An arbitral body in Lausanne founded in 1984 that settles sports disputes, including doping and eligibility cases."] },
+    { "t": ["حقوق البث", "Broadcast rights"], "d": ["عقود تبيع بموجبها البطولات حق نقل المباريات لقنوات ومنصات، وهي أكبر مصدر دخل لكثير من المسابقات.", "Contracts selling the right to show matches to channels and platforms; the largest income source for many competitions."] },
+    { "t": ["سوق الانتقالات", "Transfer window"], "d": ["فترات محددة في السنة يسمح فيها للأندية بتسجيل لاعبين جدد، وتنظمها لوائح فيفا.", "Set periods in the year when clubs may register new players, governed by FIFA regulations."] },
+    { "t": ["الشرط الجزائي", "Release clause"], "d": ["مبلغ محدد في عقد اللاعب يتيح لأي نادٍ ضمه إذا دفعه، وهو شائع في بعض الدوريات.", "A sum set in a player's contract that lets any club sign him if paid; common in some leagues."] },
+    { "t": ["الاستدامة المالية", "Financial sustainability rules"], "d": ["قواعد تفرضها الاتحادات لربط إنفاق الأندية على الأجور والانتقالات بدخلها.", "Rules imposed by governing bodies linking clubs' spending on wages and transfers to their revenue."] },
+    { "t": ["تقنية الفيديو المساعد", "VAR"], "d": ["حكم مساعد يراجع اللقطات في حالات محددة: الأهداف وركلات الجزاء والطرد المباشر وخطأ تحديد اللاعب.", "An assistant referee reviewing footage in set cases: goals, penalties, straight red cards and mistaken identity."] },
+    { "t": ["جواز اللاعب البيولوجي", "Athlete Biological Passport"], "d": ["سجل لمؤشرات دم اللاعب عبر الزمن يكشف التغيرات المشبوهة حتى دون العثور على مادة محظورة.", "A record of an athlete's blood markers over time that reveals suspicious changes even without finding a banned substance."] }
+  ],
+  "timeline": [
+    { "y": "1896", "t": ["أول دورة ألعاب أولمبية حديثة في أثينا.", "The first modern Olympic Games in Athens."] },
+    { "y": "1904", "t": ["تأسيس الاتحاد الدولي لكرة القدم في باريس.", "FIFA is founded in Paris."] },
+    { "y": "1930", "t": ["أول بطولة لكأس العالم لكرة القدم في الأوروغواي.", "The first FIFA World Cup in Uruguay."] },
+    { "y": "1984", "t": ["تأسيس محكمة التحكيم الرياضي، والمغربية نوال المتوكل أول عربية وأفريقية مسلمة تفوز بذهبية أولمبية.", "The Court of Arbitration for Sport is founded, and Morocco's Nawal El Moutawakel becomes the first Arab and African Muslim woman to win Olympic gold."] },
+    { "y": "1999", "t": ["تأسيس الوكالة العالمية لمكافحة المنشطات.", "The World Anti-Doping Agency is founded."] },
+    { "y": "2004", "t": ["هشام الكروج يفوز بذهبيتي 1500 و5000 متر في أولمبياد أثينا.", "Hicham El Guerrouj wins 1,500m and 5,000m gold at the Athens Olympics."] },
+    { "y": "2022", "t": ["قطر تستضيف أول كأس عالم في العالم العربي، والمغرب أول منتخب عربي وأفريقي يبلغ نصف النهائي.", "Qatar hosts the first World Cup in the Arab world, and Morocco becomes the first Arab and African team to reach the semi-finals."] },
+    { "y": "2024", "t": ["فيفا يعلن السعودية مستضيفة لكأس العالم 2034.", "FIFA confirms Saudi Arabia as host of the 2034 World Cup."] }
+  ],
+  "tips": [
+    ["في أخبار الانتقالات، فرّق بين الشائعة والتفاوض والاتفاق والإعلان الرسمي من الناديين.", "In transfer stories, separate rumour, negotiation, agreement and official announcement by both clubs."],
+    ["أرقام الصفقات المعلنة قد تشمل حوافز وإضافات غير مضمونة، فاسأل عن المبلغ الثابت.", "Reported transfer fees may include uncertain add-ons; ask for the guaranteed amount."],
+    ["في قضايا المنشطات، تابع المراحل: الاشتباه ثم العينة الثانية ثم القرار ثم الاستئناف.", "In doping cases, follow the stages: suspicion, B sample, decision, appeal."],
+    ["عند مقارنة الأرقام القياسية، تأكد من تطابق الظروف والقياس الرسمي.", "When comparing records, make sure conditions and official measurement match."]
+  ],
+  "myths": [
+    { "m": ["فيفا يملك الحكومات أو يخضع لها.", "FIFA controls governments or answers to them."], "f": ["فيفا جمعية خاصة وفق القانون السويسري، ويمنع تدخل الحكومات في الاتحادات الوطنية وقد يعلق عضويتها بسبب ذلك.", "FIFA is a private association under Swiss law; it bars government interference in national federations and can suspend them for it."] },
+    { "m": ["كل نتيجة إيجابية في فحص المنشطات تعني الغش المتعمد.", "Every positive test means deliberate cheating."], "f": ["قد تنتج عن تلوث أو دواء مسموح بإعفاء علاجي، ويحق للاعب الدفاع والاستئناف قبل الحكم النهائي.", "It can result from contamination or a permitted therapeutic exemption, and athletes may defend and appeal before a final ruling."] },
+    { "m": ["الرياضة بعيدة عن السياسة.", "Sport is separate from politics."], "f": ["من المقاطعات الأولمبية إلى الاستضافة الدولية، كانت الرياضة دائمًا جزءًا من العلاقات الدولية.", "From Olympic boycotts to international hosting, sport has always been part of international relations."] }
+  ],
+  "faq": [
+    { "q": ["هل نغطي الرياضة النسائية؟", "Do we cover women's sport?"], "a": ["نعم، بالمعايير نفسها، ونتابع نمو الدوريات والمنتخبات النسائية في المنطقة.", "Yes, to the same standards, following the growth of women's leagues and national teams in the region."] },
+    { "q": ["من أين نأخذ النتائج؟", "Where do our results come from?"], "a": ["من الاتحادات المنظمة والمصادر الرسمية للبطولات، ونصحح فورًا أي خطأ.", "From organising federations and official competition sources, correcting any error promptly."] },
+    { "q": ["لماذا نتحدث عن المال في الرياضة؟", "Why talk about money in sport?"], "a": ["لأن العقود والبث والاستثمار تحدد من يفوز ومن يستضيف وكيف تتطور اللعبة.", "Because contracts, broadcasting and investment shape who wins, who hosts and how the game evolves."] }
+  ],
+  "refs": [
+    { "n": ["الاتحاد الدولي لكرة القدم", "FIFA"], "u": "https://www.fifa.com/", "d": ["البطولات واللوائح وتصنيف المنتخبات.", "Competitions, regulations and world rankings."] },
+    { "n": ["اللجنة الأولمبية الدولية", "International Olympic Committee"], "u": "https://www.olympics.com/ioc", "d": ["الميثاق الأولمبي والدورات والقرارات.", "The Olympic Charter, Games and decisions."] },
+    { "n": ["الوكالة العالمية لمكافحة المنشطات", "World Anti-Doping Agency"], "u": "https://www.wada-ama.org/", "d": ["المدونة العالمية وقائمة المواد المحظورة.", "The World Anti-Doping Code and Prohibited List."] },
+    { "n": ["محكمة التحكيم الرياضي", "Court of Arbitration for Sport"], "u": "https://www.tas-cas.org/", "d": ["القرارات والإجراءات في النزاعات الرياضية.", "Awards and procedures in sports disputes."] }
+  ],
+  "related": [
+    { "href": "/section/sports", "t": ["أخبار الرياضة", "Sport news"] },
+    { "href": "desk-economy.html", "t": ["دليل الاقتصاد", "Economy guide"] },
+    { "href": "countries.html", "t": ["أطلس الدول", "Country atlas"] }
+  ]
+}

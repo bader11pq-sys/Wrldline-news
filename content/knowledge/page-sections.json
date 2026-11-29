@@ -1,0 +1,259 @@
+{
+  "key": "page-sections",
+  "page": "sections.html",
+  "title": [
+    "دليل الأقسام: كيف تُنظم الصحيفة؟",
+    "Sections guide: how is the paper organised?"
+  ],
+  "lead": [
+    "هذه الصفحة تعرض كل أقسام WRLDLINE. وهذا المرجع يشرح منطق تقسيم الصحف إلى أقسام، ويقدم لكل قسم دليلًا معمقًا بمفاهيمه ومحطاته ومراجعه.",
+    "This page lists every WRLDLINE section. This reference explains why newspapers divide into sections and offers each one an in-depth guide with concepts, milestones and references."
+  ],
+  "overview": [
+    [
+      "بدأت الصحف تقسيم محتواها إلى أقسام ثابتة في أواخر القرن التاسع عشر وأوائل العشرين، مع تزايد حجمها وتنوع قرائها. القسم يجمع موضوعات متقاربة ويوفر لها محررين متخصصين، ويساعد القارئ على الوصول مباشرة إلى ما يهمه. واليوم تتجاوز الأقسام الرقمية الصفحة المطبوعة لتصبح صفحات تجمع الأخبار والملفات والأدلة.",
+      "Newspapers began dividing content into fixed sections in the late nineteenth and early twentieth centuries as they grew and readerships diversified. A section groups related subjects with specialist editors and lets readers go straight to what interests them. Today digital sections go beyond the printed page to gather news, files and guides."
+    ],
+    [
+      "لكل قسم رئيسي وفرعي في WRLDLINE دليل معمق: السياسة، والعالم، والأمن والدفاع، والاقتصاد والطاقة، والحقوق والحريات، والتقنية والعلوم ومعها العلوم، والمجتمع والثقافة والرياضة ومعها الثقافة والرياضة والصحة، والبيئة والمناخ. يشرح الدليل المفاهيم التي تتكرر في أخبار القسم، والمحطات التاريخية، وكيف تقرأ أخباره، والتباسات شائعة، ومراجع موثوقة. تجد رابط الدليل على بطاقة كل قسم.",
+      "Every main section and subsection at WRLDLINE has an in-depth guide: Politics, World, Security & Defence, Economy & Energy, Rights & Freedoms, Technology & Science with Science, Society, Culture & Sport with Culture, Sport and Health, and Environment & Climate. Each guide explains recurring concepts, historical milestones, how to read the desk's news, common misreadings and reliable references. You will find the guide link on each section card."
+    ]
+  ],
+  "concepts": [
+    {
+      "t": [
+        "القسم الرئيسي",
+        "Main section"
+      ],
+      "d": [
+        "تصنيف واسع يجمع موضوعات كبرى كالسياسة أو الاقتصاد.",
+        "A broad category grouping major subjects such as politics or economy."
+      ]
+    },
+    {
+      "t": [
+        "القسم الفرعي",
+        "Subsection"
+      ],
+      "d": [
+        "تصنيف أدق داخل القسم الرئيسي، كالصحة داخل المجتمع.",
+        "A finer category within a main section, such as health within society."
+      ]
+    },
+    {
+      "t": [
+        "المحرر المتخصص",
+        "Desk editor"
+      ],
+      "d": [
+        "محرر مسؤول عن قسم ويعرف موضوعاته ومصادره.",
+        "An editor responsible for a section who knows its subjects and sources."
+      ]
+    },
+    {
+      "t": [
+        "الوسم",
+        "Tag"
+      ],
+      "d": [
+        "كلمة مفتاحية تربط الأخبار عبر الأقسام.",
+        "A keyword linking stories across sections."
+      ]
+    },
+    {
+      "t": [
+        "دليل القسم",
+        "Desk guide"
+      ],
+      "d": [
+        "صفحة مرجعية ثابتة تشرح خلفية أخبار القسم.",
+        "A permanent reference page explaining the background to a section's news."
+      ]
+    },
+    {
+      "t": [
+        "الصفحة الأولى",
+        "Front page"
+      ],
+      "d": [
+        "واجهة تجمع أبرز ما في كل الأقسام.",
+        "A front that gathers the best of every section."
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "y": "1833",
+      "t": [
+        "صحيفة نيويورك صن تطلق صحافة البنس الشعبية الواسعة الانتشار.",
+        "The New York Sun launches the mass-market penny press."
+      ]
+    },
+    {
+      "y": "1876",
+      "t": [
+        "تأسيس صحيفة الأهرام في الإسكندرية، من أقدم الصحف العربية المستمرة.",
+        "Al-Ahram is founded in Alexandria, among the oldest continuously published Arab papers."
+      ]
+    },
+    {
+      "y": "1890",
+      "t": [
+        "انتشار الأقسام الرياضية والمالية الثابتة في الصحف الكبرى.",
+        "Fixed sports and financial sections spread in major papers."
+      ]
+    },
+    {
+      "y": "1994",
+      "t": [
+        "إطلاق المواقع الإخبارية الأولى على الإنترنت بأقسام رقمية.",
+        "The first news websites launch with digital sections."
+      ]
+    },
+    {
+      "y": "2026",
+      "t": [
+        "WRLDLINE تضيف أدلة معمقة لكل قسم رئيسي وفرعي.",
+        "WRLDLINE adds in-depth guides for every main section and subsection."
+      ]
+    }
+  ],
+  "tips": [
+    [
+      "ابدأ بدليل القسم قبل متابعة أخباره إن كان الموضوع جديدًا عليك.",
+      "Start with a desk guide before following its news if the field is new to you."
+    ],
+    [
+      "استخدم الأقسام الفرعية للوصول إلى موضوع محدد.",
+      "Use subsections to reach a specific subject."
+    ],
+    [
+      "أضف الأقسام المهمة لك إلى صفحتك الشخصية.",
+      "Add sections that matter to you to your personal page."
+    ],
+    [
+      "تذكر أن بعض الأخبار تظهر في أكثر من قسم.",
+      "Remember some stories appear in more than one section."
+    ]
+  ],
+  "myths": [
+    {
+      "m": [
+        "الأقسام تعني موضوعات منفصلة تمامًا.",
+        "Sections mean fully separate subjects."
+      ],
+      "f": [
+        "كثير من الأخبار يتقاطع بين السياسة والاقتصاد والبيئة.",
+        "Many stories cut across politics, economy and environment."
+      ]
+    },
+    {
+      "m": [
+        "القسم الأصغر أقل أهمية.",
+        "A smaller section matters less."
+      ],
+      "f": [
+        "حجم القسم يعكس تدفق الأخبار لا أهمية موضوعه.",
+        "Section size reflects news flow, not the importance of its subject."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": [
+        "أين أجد دليل القسم؟",
+        "Where is a desk guide?"
+      ],
+      "a": [
+        "على بطاقة القسم في هذه الصفحة، ومن روابط المراجع داخل كل دليل.",
+        "On the section card on this page, and via links inside each guide."
+      ]
+    },
+    {
+      "q": [
+        "هل الأدلة متاحة بالإنجليزية؟",
+        "Are the guides in English?"
+      ],
+      "a": [
+        "نعم، كل دليل كامل بالعربية والإنجليزية وتختار اللغة من زر اللغة.",
+        "Yes. Every guide is complete in Arabic and English; choose with the language button."
+      ]
+    }
+  ],
+  "refs": [
+    {
+      "n": [
+        "موسوعة بريتانيكا: الصحيفة",
+        "Britannica: Newspaper"
+      ],
+      "u": "https://www.britannica.com/topic/newspaper",
+      "d": [
+        "تاريخ تطور الصحف وأقسامها.",
+        "History of newspapers and their sections."
+      ]
+    },
+    {
+      "n": [
+        "مختبر رويترز لدراسة الصحافة",
+        "Reuters Institute for the Study of Journalism"
+      ],
+      "u": "https://reutersinstitute.politics.ox.ac.uk/",
+      "d": [
+        "أبحاث عن تنظيم الأخبار الرقمية.",
+        "Research on organising digital news."
+      ]
+    },
+    {
+      "n": [
+        "نيمان لاب",
+        "Nieman Lab"
+      ],
+      "u": "https://www.niemanlab.org/",
+      "d": [
+        "تجارب غرف الأخبار في تنظيم المحتوى.",
+        "Newsroom experiments in organising content."
+      ]
+    },
+    {
+      "n": [
+        "بوينتر",
+        "Poynter Institute"
+      ],
+      "u": "https://www.poynter.org/",
+      "d": [
+        "أدلة العمل التحريري.",
+        "Editorial practice guides."
+      ]
+    }
+  ],
+  "related": [
+    {
+      "href": "desk-politics.html",
+      "t": [
+        "دليل السياسة",
+        "Politics guide"
+      ]
+    },
+    {
+      "href": "desk-economy.html",
+      "t": [
+        "دليل الاقتصاد",
+        "Economy guide"
+      ]
+    },
+    {
+      "href": "desk-environment.html",
+      "t": [
+        "دليل البيئة",
+        "Environment guide"
+      ]
+    },
+    {
+      "href": "desk-health.html",
+      "t": [
+        "دليل الصحة",
+        "Health guide"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,252 @@
+{
+  "key": "page-promises",
+  "page": "promises.html",
+  "title": [
+    "كيف نتابع الوعود؟",
+    "How do we track promises?"
+  ],
+  "lead": [
+    "ذاكرة الوعود تسجل ما وعدت به الحكومات والمؤسسات وما حدث بعده. هذا المرجع يشرح منهج تتبع الوعود، ومعايير الحكم بالوفاء، ومصادر قياس الأداء.",
+    "The promise memory records what governments and institutions pledged and what happened next. This reference explains promise-tracking method, criteria for judging delivery and sources for measuring performance."
+  ],
+  "overview": [
+    [
+      "يبدأ تتبع الوعد بتحديد نصه الأصلي وتاريخه ومن قاله، ثم المعيار القابل للقياس: هل هو رقم، أم موعد، أم إجراء محدد؟ الوعود الغامضة مثل تحسين الخدمات يصعب الحكم عليها، لذلك نسجلها مع ملاحظة غياب المعيار. ثم نتابع مؤشرات التنفيذ من مصادر رسمية ومستقلة.",
+      "Tracking a promise starts with its original wording, date and who made it, then the measurable standard: is it a number, a deadline or a specific action? Vague promises such as improving services are hard to judge, so we record them noting the missing standard. Then we follow delivery indicators from official and independent sources."
+    ],
+    [
+      "نصنف حالة الوعد في درجات: لم يبدأ، قيد التنفيذ، أُنجز جزئيًا، أُنجز، تعثر، أو عُدّل رسميًا. والتصنيف يتغير مع الأدلة، ويُذكر سببه دائمًا. هذا المنهج مستوحى من مشاريع متابعة الوعود التي طورتها مؤسسات تدقيق الحقائق في دول عدة.",
+      "We grade a promise's status: not started, in progress, partly delivered, delivered, stalled or formally revised. The grade changes with the evidence, and its reason is always given. The method draws on promise-tracking projects developed by fact-checking organisations in several countries."
+    ]
+  ],
+  "concepts": [
+    {
+      "t": [
+        "الوعد القابل للقياس",
+        "Measurable promise"
+      ],
+      "d": [
+        "التزام بمعيار محدد كرقم أو موعد يمكن التحقق منه.",
+        "A commitment to a specific standard such as a number or deadline that can be checked."
+      ]
+    },
+    {
+      "t": [
+        "مؤشر الأداء",
+        "Performance indicator"
+      ],
+      "d": [
+        "رقم أو حدث يقيس التقدم نحو الوعد.",
+        "A figure or event measuring progress towards a promise."
+      ]
+    },
+    {
+      "t": [
+        "خط الأساس",
+        "Baseline"
+      ],
+      "d": [
+        "الوضع عند إطلاق الوعد، وتقاس عليه النتيجة.",
+        "The situation when the promise was made, against which results are measured."
+      ]
+    },
+    {
+      "t": [
+        "الوفاء الجزئي",
+        "Partial delivery"
+      ],
+      "d": [
+        "تحقيق بعض الوعد أو تحقيقه بتأخير أو بحجم أقل.",
+        "Delivering part of a promise, or delivering it late or smaller."
+      ]
+    },
+    {
+      "t": [
+        "التعديل الرسمي",
+        "Formal revision"
+      ],
+      "d": [
+        "تغيير معلن للوعد من الجهة نفسها، ويُسجل مع سببه.",
+        "An announced change to a promise by the body itself, recorded with its reason."
+      ]
+    },
+    {
+      "t": [
+        "الرؤى الوطنية",
+        "National visions"
+      ],
+      "d": [
+        "خطط طويلة الأمد بأهداف رقمية، مثل رؤية السعودية 2030.",
+        "Long-term plans with numeric targets, such as Saudi Vision 2030."
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "y": "2000",
+      "t": [
+        "إعلان الألفية يضع أهدافًا إنمائية بمواعيد محددة لعام 2015.",
+        "The Millennium Declaration sets development goals with a 2015 deadline."
+      ]
+    },
+    {
+      "y": "2009",
+      "t": [
+        "إطلاق مقياس أوباما في بوليتيفاكت لتتبع أكثر من 500 وعد انتخابي.",
+        "PolitiFact launches the Obameter to track more than 500 campaign promises."
+      ]
+    },
+    {
+      "y": "2015",
+      "t": [
+        "اعتماد أهداف التنمية المستدامة لعام 2030 بمؤشرات قابلة للقياس.",
+        "The Sustainable Development Goals for 2030 are adopted with measurable indicators."
+      ]
+    },
+    {
+      "y": "2016",
+      "t": [
+        "إطلاق رؤية السعودية 2030 ببرامج ومؤشرات أداء معلنة.",
+        "Saudi Vision 2030 launches with published programmes and indicators."
+      ]
+    },
+    {
+      "y": "2021",
+      "t": [
+        "دول كثيرة تعلن أهداف حياد كربوني بمواعيد محددة.",
+        "Many countries announce net-zero targets with set dates."
+      ]
+    }
+  ],
+  "tips": [
+    [
+      "ابحث عن نص الوعد الأصلي وتاريخه قبل الحكم.",
+      "Find the original wording and date before judging."
+    ],
+    [
+      "اسأل: هل للوعد معيار قابل للقياس؟",
+      "Ask: does the promise have a measurable standard?"
+    ],
+    [
+      "قارن الأرقام الرسمية بمصادر مستقلة حين تتوفر.",
+      "Compare official figures with independent sources where available."
+    ],
+    [
+      "انتبه إلى تغير الظروف التي قد تبرر التعديل.",
+      "Consider changed circumstances that may justify revision."
+    ]
+  ],
+  "myths": [
+    {
+      "m": [
+        "الوعد المتأخر وعد مكسور.",
+        "A late promise is a broken promise."
+      ],
+      "f": [
+        "التأخير يُسجل، لكن التنفيذ اللاحق يغير الحالة إلى أُنجز بتأخير.",
+        "Delay is recorded, but later delivery changes the status to delivered late."
+      ]
+    },
+    {
+      "m": [
+        "كل الوعود متساوية في الأهمية.",
+        "All promises matter equally."
+      ],
+      "f": [
+        "تختلف بحسب الأثر وعدد المتأثرين والتكلفة.",
+        "They differ by impact, number affected and cost."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": [
+        "من يحدد حالة الوعد؟",
+        "Who sets a promise's status?"
+      ],
+      "a": [
+        "المحررون بناء على الأدلة المذكورة، ويمكن الطعن فيها عبر صفحة التصحيحات.",
+        "Editors, based on cited evidence; it can be challenged via the corrections page."
+      ]
+    },
+    {
+      "q": [
+        "هل نتابع وعود الشركات؟",
+        "Do we track corporate promises?"
+      ],
+      "a": [
+        "نعم حين تمس الجمهور، كالتعهدات البيئية والاستثمارية الكبرى.",
+        "Yes, when they affect the public, such as major environmental and investment pledges."
+      ]
+    }
+  ],
+  "refs": [
+    {
+      "n": [
+        "بوليتيفاكت: متتبع الوعود",
+        "PolitiFact promise tracker"
+      ],
+      "u": "https://www.politifact.com/truth-o-meter/promises/biden-promise-tracker/",
+      "d": [
+        "نموذج مرجعي لتتبع الوعود الانتخابية.",
+        "A reference model for tracking campaign promises."
+      ]
+    },
+    {
+      "n": [
+        "رؤية السعودية 2030",
+        "Saudi Vision 2030"
+      ],
+      "u": "https://www.vision2030.gov.sa/",
+      "d": [
+        "البرامج والمستهدفات المعلنة.",
+        "Published programmes and targets."
+      ]
+    },
+    {
+      "n": [
+        "أهداف التنمية المستدامة: المؤشرات",
+        "UN SDG Indicators"
+      ],
+      "u": "https://unstats.un.org/sdgs/",
+      "d": [
+        "قاعدة بيانات تقدم الدول نحو الأهداف.",
+        "Database of country progress towards the goals."
+      ]
+    },
+    {
+      "n": [
+        "متتبع العمل المناخي",
+        "Climate Action Tracker"
+      ],
+      "u": "https://climateactiontracker.org/",
+      "d": [
+        "تقييم مستقل لتعهدات الدول المناخية.",
+        "Independent assessment of national climate pledges."
+      ]
+    }
+  ],
+  "related": [
+    {
+      "href": "dossier/watchlist.html",
+      "t": [
+        "ما نراقبه تاليًا",
+        "What we watch next"
+      ]
+    },
+    {
+      "href": "economy.html",
+      "t": [
+        "لوحات الاقتصاد",
+        "Economy dashboards"
+      ]
+    },
+    {
+      "href": "desk-politics.html",
+      "t": [
+        "دليل السياسة",
+        "Politics guide"
+      ]
+    }
+  ]
+}

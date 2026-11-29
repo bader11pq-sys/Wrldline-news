@@ -1,0 +1,447 @@
+{
+  "key": "desk-politics",
+  "page": "desk-politics.html",
+  "hero": {
+    "kicker": [
+      "دليل قسم السياسة والعالم",
+      "Politics & World desk guide"
+    ],
+    "h1": [
+      "السياسة والعالم: من التصريح إلى القرار",
+      "Politics & World: from statement to decision"
+    ],
+    "deck": [
+      "مرجع ثابت يرافق الأخبار اليومية في القسم: كيف تُصنع القرارات، ومن يملك صلاحيتها، وكيف تقرأ الانتخابات والتحالفات والدبلوماسية دون أن تخلط بين ما قيل وما نُفّذ.",
+      "A standing reference beside the desk's daily news: how decisions are made, who holds the authority, and how to read elections, alliances and diplomacy without confusing what was said with what was done."
+    ],
+    "links": [
+      {
+        "href": "/section/politics",
+        "t": [
+          "آخر أخبار القسم",
+          "Latest from the desk"
+        ],
+        "primary": true
+      },
+      {
+        "href": "desk-world.html",
+        "t": [
+          "دليل حول العالم",
+          "Around the world guide"
+        ]
+      },
+      {
+        "href": "desk-security.html",
+        "t": [
+          "دليل الأمن والدفاع",
+          "Security & defence guide"
+        ]
+      }
+    ]
+  },
+  "title": [
+    "كيف تعمل السياسة التي تصلنا في الأخبار؟",
+    "How does the politics in the news actually work?"
+  ],
+  "lead": [
+    "خبر السياسة نادرًا ما يكون حدثًا واحدًا. هو عادةً سلسلة: تصريح، ثم مقترح، ثم تصويت أو توقيع، ثم تنفيذ يخضع للطعن أو التعديل. هذا المرجع يرتب السلسلة ويضع لكل حلقة سؤالها.",
+    "A political story is rarely a single event. It is usually a chain: a statement, then a proposal, then a vote or signature, then implementation that can be challenged or amended. This reference orders that chain and gives each link its question."
+  ],
+  "overview": [
+    [
+      "تتوزع السلطة في معظم الدول بين ثلاث جهات: تشريعية تسنّ القوانين وتقر الموازنات، وتنفيذية تدير الدولة وتصدر اللوائح، وقضائية تفصل في النزاعات وتراقب دستورية القرارات. تختلف الأنظمة في توزيع الصلاحيات بينها؛ ففي النظام الرئاسي ينتخب الرئيس مباشرة ولا يُسقطه البرلمان بتصويت ثقة، وفي النظام البرلماني تنبثق الحكومة من الأغلبية وتسقط بفقدانها، وفي الأنظمة المختلطة يتقاسم رئيس منتخب ورئيس حكومة السلطة التنفيذية.",
+      "In most states power is shared between three branches: a legislature that passes laws and approves budgets, an executive that runs the state and issues regulations, and a judiciary that settles disputes and reviews whether decisions are constitutional. Systems differ in how they divide these powers. In a presidential system the president is elected directly and cannot be removed by a confidence vote; in a parliamentary system the government comes from the majority and falls if it loses it; in mixed systems an elected president and a prime minister share executive power."
+    ],
+    [
+      "لذلك فإن السؤال الأول أمام أي خبر سياسي هو: من يملك الصلاحية؟ تصريح وزير لا يساوي قرار مجلس الوزراء، ومشروع قانون لا يصبح قانونًا قبل إقراره ونشره في الجريدة الرسمية، والمرسوم قد يحتاج إلى مصادقة برلمانية أو قد يُطعن فيه أمام المحكمة. وفي العلاقات الدولية، توقيع معاهدة لا يعني نفاذها؛ فكثير من الدول تشترط التصديق، وبعض المعاهدات لا تدخل حيز النفاذ إلا بعد عدد محدد من التصديقات.",
+      "So the first question for any political story is: who holds the authority? A minister's statement is not a cabinet decision, a bill is not law until it is passed and published in the official gazette, and a decree may need parliamentary approval or may be challenged in court. In international relations, signing a treaty does not mean it is in force: many states require ratification, and some treaties take effect only after a set number of ratifications."
+    ],
+    [
+      "على المستوى الدولي، لا توجد حكومة عالمية؛ هناك دول ذات سيادة ومنظمات أنشأتها الدول بمعاهدات. ميثاق الأمم المتحدة الموقّع عام 1945 هو الإطار الأوسع: الجمعية العامة تضم كل الأعضاء وقراراتها توصيات في الغالب، بينما يملك مجلس الأمن وحده سلطة إصدار قرارات ملزمة في مسائل السلم والأمن، وللأعضاء الخمسة الدائمين حق النقض. إلى جانبها تعمل منظمات إقليمية مثل الاتحاد الأفريقي وجامعة الدول العربية والاتحاد الأوروبي، ولكل منها قواعد تصويت وصلاحيات مختلفة.",
+      "Internationally there is no world government; there are sovereign states and organisations that states created by treaty. The UN Charter, signed in 1945, is the broadest framework: the General Assembly includes every member and its resolutions are mostly recommendations, while only the Security Council can adopt binding decisions on peace and security, and its five permanent members hold a veto. Alongside it work regional bodies such as the African Union, the League of Arab States and the European Union, each with its own voting rules and powers."
+    ],
+    [
+      "في تغطيتنا نفصل بين ثلاثة مستويات: ما أُعلن رسميًا ومن أعلنه، وما تحقق فعلًا بوثيقة أو تصويت أو إجراء، وما يبقى توقعًا أو موقفًا تفاوضيًا. ونربط الخبر بملفات الأحداث وسجل الادعاءات وذاكرة الوعود حين يكون للقرار تاريخ أو التزامات سابقة.",
+      "In our coverage we separate three levels: what was officially announced and by whom, what actually happened through a document, vote or action, and what remains a forecast or negotiating position. We link stories to event dossiers, the claims ledger and the promise tracker when a decision has a history or earlier commitments."
+    ]
+  ],
+  "concepts": [
+    {
+      "t": [
+        "السيادة",
+        "Sovereignty"
+      ],
+      "d": [
+        "حق الدولة في إدارة شؤونها داخل حدودها دون تدخل خارجي، وهو أساس القانون الدولي كما يكرّسه ميثاق الأمم المتحدة في مبدأ المساواة في السيادة.",
+        "A state's right to run its affairs within its borders without outside interference; the basis of international law, enshrined in the UN Charter's principle of sovereign equality."
+      ]
+    },
+    {
+      "t": [
+        "الفصل بين السلطات",
+        "Separation of powers"
+      ],
+      "d": [
+        "توزيع السلطة بين التشريع والتنفيذ والقضاء بحيث تراقب كل منها الأخرى، وتقاس قوته بمدى استقلال القضاء وقدرة البرلمان على المساءلة.",
+        "Dividing power between legislature, executive and judiciary so each checks the others; its strength is measured by judicial independence and parliament's ability to hold the government to account."
+      ]
+    },
+    {
+      "t": [
+        "التصديق",
+        "Ratification"
+      ],
+      "d": [
+        "الإجراء الداخلي الذي تعبّر به الدولة عن قبولها الالتزام بمعاهدة بعد توقيعها، وغالبًا ما يتطلب موافقة البرلمان. التوقيع وحده لا يُلزم بتنفيذ المعاهدة.",
+        "The domestic step by which a state agrees to be bound by a treaty after signing it, often requiring parliamentary approval. Signature alone does not bind a state to implement the treaty."
+      ]
+    },
+    {
+      "t": [
+        "حق النقض (الفيتو)",
+        "Veto"
+      ],
+      "d": [
+        "صلاحية الأعضاء الخمسة الدائمين في مجلس الأمن (الصين، فرنسا، روسيا، المملكة المتحدة، الولايات المتحدة) لمنع اعتماد أي قرار موضوعي بتصويت واحد ضده.",
+        "The power of the five permanent Security Council members (China, France, Russia, the United Kingdom, the United States) to block any substantive resolution with a single vote against."
+      ]
+    },
+    {
+      "t": [
+        "الائتلاف الحكومي",
+        "Coalition government"
+      ],
+      "d": [
+        "حكومة تتشكل من أكثر من حزب حين لا يحصل حزب واحد على أغلبية، ويحكمها اتفاق يحدد توزيع الحقائب والأولويات، وقد تسقط بانسحاب أحد الشركاء.",
+        "A government formed by more than one party when no single party wins a majority, governed by an agreement on posts and priorities; it can fall if a partner withdraws."
+      ]
+    },
+    {
+      "t": [
+        "حجب الثقة",
+        "No-confidence vote"
+      ],
+      "d": [
+        "تصويت برلماني يسحب الدعم من الحكومة في الأنظمة البرلمانية، فيؤدي إلى استقالتها أو إلى انتخابات مبكرة بحسب الدستور.",
+        "A parliamentary vote withdrawing support from the government in parliamentary systems, leading to its resignation or early elections depending on the constitution."
+      ]
+    },
+    {
+      "t": [
+        "القوة الناعمة",
+        "Soft power"
+      ],
+      "d": [
+        "قدرة الدولة على التأثير عبر الجاذبية الثقافية والقيم والمؤسسات بدل الإكراه أو المال، وهو مصطلح صاغه جوزيف ناي.",
+        "A state's ability to influence others through culture, values and institutions rather than coercion or payment; the term was coined by Joseph Nye."
+      ]
+    },
+    {
+      "t": [
+        "العقوبات",
+        "Sanctions"
+      ],
+      "d": [
+        "إجراءات اقتصادية أو مالية أو دبلوماسية تفرضها دولة أو مجموعة دول أو مجلس الأمن للضغط على طرف ما، وتختلف في نطاقها بين عقوبات شاملة وأخرى موجهة لأفراد أو كيانات.",
+        "Economic, financial or diplomatic measures imposed by a state, a group of states or the Security Council to pressure a party; they range from comprehensive to targeted at individuals or entities."
+      ]
+    },
+    {
+      "t": [
+        "الشرعية الانتخابية",
+        "Electoral legitimacy"
+      ],
+      "d": [
+        "قبول نتائج الانتخابات بوصفها معبّرة عن إرادة الناخبين، وتعتمد على حرية الترشح والتصويت ونزاهة العد وإمكانية الطعن أمام جهة مستقلة.",
+        "Acceptance of election results as reflecting voters' will; it rests on free candidacy and voting, honest counting and the ability to appeal to an independent body."
+      ]
+    },
+    {
+      "t": [
+        "الدبلوماسية متعددة الأطراف",
+        "Multilateral diplomacy"
+      ],
+      "d": [
+        "التفاوض داخل منظمات أو مؤتمرات تضم دولًا كثيرة، حيث تُبنى القرارات بالتوافق أو بالأغلبية، مقابل الدبلوماسية الثنائية بين دولتين.",
+        "Negotiation within organisations or conferences of many states, where decisions are built by consensus or majority, as opposed to bilateral diplomacy between two states."
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "y": "1648",
+      "t": [
+        "صلح وستفاليا ينهي حرب الثلاثين عامًا ويُستشهد به عادة بوصفه بداية رمزية لنظام الدول ذات السيادة في أوروبا.",
+        "The Peace of Westphalia ends the Thirty Years' War and is commonly cited as the symbolic start of the European system of sovereign states."
+      ]
+    },
+    {
+      "y": "1815",
+      "t": [
+        "مؤتمر فيينا يعيد رسم خريطة أوروبا بعد الحروب النابليونية ويؤسس لتقليد المؤتمرات الدبلوماسية بين القوى الكبرى.",
+        "The Congress of Vienna redraws Europe after the Napoleonic Wars and establishes the tradition of great-power diplomatic congresses."
+      ]
+    },
+    {
+      "y": "1920",
+      "t": [
+        "تأسيس عصبة الأمم بعد الحرب العالمية الأولى، أول منظمة دولية عامة للأمن الجماعي.",
+        "The League of Nations is founded after the First World War, the first general international organisation for collective security."
+      ]
+    },
+    {
+      "y": "1945",
+      "t": [
+        "توقيع ميثاق الأمم المتحدة في سان فرانسيسكو في 26 يونيو، ودخوله حيز النفاذ في 24 أكتوبر.",
+        "The UN Charter is signed in San Francisco on 26 June and enters into force on 24 October."
+      ]
+    },
+    {
+      "y": "1945",
+      "t": [
+        "تأسيس جامعة الدول العربية في القاهرة في مارس، قبل الأمم المتحدة بأشهر.",
+        "The League of Arab States is founded in Cairo in March, months before the United Nations."
+      ]
+    },
+    {
+      "y": "1960",
+      "t": [
+        "الجمعية العامة تعتمد إعلان منح الاستقلال للبلدان والشعوب المستعمرة، في عام شهد استقلال سبع عشرة دولة أفريقية.",
+        "The General Assembly adopts the Declaration on the Granting of Independence to Colonial Countries and Peoples, in a year when seventeen African states became independent."
+      ]
+    },
+    {
+      "y": "1969",
+      "t": [
+        "اعتماد اتفاقية فيينا لقانون المعاهدات التي تنظم توقيع المعاهدات وتصديقها وتفسيرها وإنهاءها.",
+        "The Vienna Convention on the Law of Treaties is adopted, governing how treaties are signed, ratified, interpreted and terminated."
+      ]
+    },
+    {
+      "y": "1991",
+      "t": [
+        "تفكك الاتحاد السوفيتي ونهاية الحرب الباردة، وظهور خمس عشرة دولة مستقلة.",
+        "The Soviet Union dissolves, ending the Cold War, and fifteen independent states emerge."
+      ]
+    },
+    {
+      "y": "2002",
+      "t": [
+        "تأسيس الاتحاد الأفريقي خلفًا لمنظمة الوحدة الأفريقية، ودخول نظام روما للمحكمة الجنائية الدولية حيز النفاذ.",
+        "The African Union succeeds the Organisation of African Unity, and the Rome Statute of the International Criminal Court enters into force."
+      ]
+    },
+    {
+      "y": "2011",
+      "t": [
+        "احتجاجات واسعة في عدد من الدول العربية تؤدي إلى تغيّر حكومات وصراعات طويلة، وتعيد قضايا الحكم والتمثيل إلى صدارة النقاش.",
+        "Widespread protests in several Arab states bring down governments and lead to protracted conflicts, putting governance and representation back at the centre of debate."
+      ]
+    }
+  ],
+  "tips": [
+    [
+      "حدّد الفاعل والصلاحية: من أعلن؟ وهل يملك اتخاذ القرار أم يعبّر عن موقف؟",
+      "Identify the actor and the authority: who announced it, and do they have power to decide or are they stating a position?"
+    ],
+    [
+      "ابحث عن الوثيقة: نص القرار أو سجل التصويت أو البيان الرسمي، ولاحظ تاريخ النفاذ والاستثناءات.",
+      "Look for the document: the text of the decision, the voting record or the official statement, and note the date it takes effect and any exceptions."
+    ],
+    [
+      "ميّز بين التوقيع والتصديق والتنفيذ في الاتفاقات الدولية، وبين مشروع القانون والقانون النافذ في الشأن الداخلي.",
+      "Distinguish signature, ratification and implementation in international agreements, and a bill from law in force at home."
+    ],
+    [
+      "عند قراءة نتائج الانتخابات، افصل بين النتائج الأولية والرسمية، وتحقق من نسبة المشاركة وتوزيع المقاعد لا الأصوات وحدها.",
+      "When reading election results, separate preliminary from official results, and check turnout and seat distribution, not vote share alone."
+    ],
+    [
+      "قارن الرواية الرسمية بروايات الأطراف الأخرى، واسأل ما الذي يمكن التحقق منه بشكل مستقل.",
+      "Compare the official account with other parties' accounts, and ask what can be independently verified."
+    ],
+    [
+      "تتبّع الوعود: هل التزم الطرف نفسه بأمر مشابه من قبل؟ وماذا حدث له؟",
+      "Track promises: has the same party committed to something similar before, and what happened to it?"
+    ]
+  ],
+  "myths": [
+    {
+      "m": [
+        "قرارات الجمعية العامة للأمم المتحدة ملزمة لكل الدول.",
+        "UN General Assembly resolutions bind every state."
+      ],
+      "f": [
+        "معظمها توصيات ذات وزن سياسي، أما القرارات الملزمة في مسائل السلم والأمن فتصدر عن مجلس الأمن بموجب الفصل السابع من الميثاق.",
+        "Most are recommendations with political weight; binding decisions on peace and security come from the Security Council under Chapter VII of the Charter."
+      ]
+    },
+    {
+      "m": [
+        "توقيع رئيس الدولة على اتفاقية يعني أنها أصبحت نافذة.",
+        "A head of state signing an agreement means it is now in force."
+      ],
+      "f": [
+        "كثير من الدساتير تشترط تصديق البرلمان، وبعض الاتفاقيات تحتاج عددًا معينًا من التصديقات الدولية قبل نفاذها.",
+        "Many constitutions require parliamentary ratification, and some agreements need a set number of international ratifications before entering into force."
+      ]
+    },
+    {
+      "m": [
+        "الحزب الذي يحصل على أكثر الأصوات يشكّل الحكومة دائمًا.",
+        "The party with the most votes always forms the government."
+      ],
+      "f": [
+        "في الأنظمة البرلمانية تتشكل الحكومة ممن يجمع أغلبية المقاعد، وقد يحكم ائتلاف لا يضم الحزب الأول.",
+        "In parliamentary systems the government is formed by whoever can assemble a majority of seats, and a coalition without the largest party may govern."
+      ]
+    },
+    {
+      "m": [
+        "العقوبات الدولية تعني دائمًا قرارًا من الأمم المتحدة.",
+        "International sanctions always mean a UN decision."
+      ],
+      "f": [
+        "كثير من العقوبات أحادية تفرضها دول أو تكتلات مثل الاتحاد الأوروبي، ونطاقها القانوني يختلف عن عقوبات مجلس الأمن.",
+        "Many sanctions are unilateral, imposed by states or blocs such as the EU, and their legal reach differs from Security Council sanctions."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": [
+        "لماذا نذكر اسم المسؤول ومنصبه في كل خبر؟",
+        "Why do we name the official and their post in every story?"
+      ],
+      "a": [
+        "لأن المنصب يحدد وزن التصريح: رئيس الحكومة غير المتحدث باسم وزارة، والقرار الوزاري غير المرسوم. ذكر المنصب يساعد القارئ على تقدير ما إذا كان الخبر موقفًا أم قرارًا.",
+        "Because the post determines the weight of the statement: a prime minister is not a ministry spokesperson, and a ministerial order is not a decree. Naming the post helps readers judge whether the story is a position or a decision."
+      ]
+    },
+    {
+      "q": [
+        "ما الفرق بين قسم السياسة وقسم حول العالم؟",
+        "What is the difference between Politics and Around the world?"
+      ],
+      "a": [
+        "قسم السياسة يغطي القرار السياسي والانتخابات والدبلوماسية بما يمس المنطقة، بينما يجمع قسم حول العالم أحداثًا دولية تتجاوز دولة واحدة أو تقدم مقارنة مفيدة.",
+        "Politics covers political decisions, elections and diplomacy affecting the region, while Around the world gathers international events that cross borders or offer a useful comparison."
+      ]
+    },
+    {
+      "q": [
+        "كيف نتعامل مع الأخبار غير المؤكدة في الأزمات؟",
+        "How do we handle unconfirmed reports in a crisis?"
+      ],
+      "a": [
+        "نسمّي المصدر ونصف ما لم يتأكد بأنه غير مؤكد، ونحدّث الخبر عند ظهور وثيقة أو تأكيد مستقل، ونسجل التصحيح علنًا إن أخطأنا.",
+        "We name the source, label what is unconfirmed as such, update the story when a document or independent confirmation appears, and record a correction publicly if we got it wrong."
+      ]
+    }
+  ],
+  "refs": [
+    {
+      "n": [
+        "ميثاق الأمم المتحدة",
+        "Charter of the United Nations"
+      ],
+      "u": "https://www.un.org/en/about-us/un-charter",
+      "d": [
+        "النص الكامل للميثاق وفصوله، ومنها الفصل السابع الخاص بمجلس الأمن.",
+        "Full text of the Charter, including Chapter VII on the Security Council."
+      ]
+    },
+    {
+      "n": [
+        "مجلس الأمن الدولي",
+        "UN Security Council"
+      ],
+      "u": "https://main.un.org/securitycouncil/en",
+      "d": [
+        "القرارات والجلسات وأنظمة العقوبات الصادرة عن المجلس.",
+        "Resolutions, meetings and sanctions regimes of the Council."
+      ]
+    },
+    {
+      "n": [
+        "مجموعة معاهدات الأمم المتحدة",
+        "UN Treaty Collection"
+      ],
+      "u": "https://treaties.un.org/",
+      "d": [
+        "حالة التوقيع والتصديق على المعاهدات المودعة لدى الأمين العام.",
+        "Signature and ratification status of treaties deposited with the Secretary-General."
+      ]
+    },
+    {
+      "n": [
+        "الاتحاد البرلماني الدولي: قاعدة Parline",
+        "Inter-Parliamentary Union: Parline"
+      ],
+      "u": "https://data.ipu.org/",
+      "d": [
+        "بيانات مقارنة عن برلمانات العالم وتركيبها وانتخاباتها.",
+        "Comparative data on the world's parliaments, their composition and elections."
+      ]
+    },
+    {
+      "n": [
+        "المعهد الدولي للديمقراطية والمساعدة الانتخابية",
+        "International IDEA"
+      ],
+      "u": "https://www.idea.int/",
+      "d": [
+        "أبحاث وقواعد بيانات عن الأنظمة الانتخابية والدساتير والمشاركة.",
+        "Research and databases on electoral systems, constitutions and turnout."
+      ]
+    },
+    {
+      "n": [
+        "اتفاقية فيينا لقانون المعاهدات (1969)",
+        "Vienna Convention on the Law of Treaties (1969)"
+      ],
+      "u": "https://legal.un.org/ilc/texts/instruments/english/conventions/1_1_1969.pdf",
+      "d": [
+        "النص الرسمي للقواعد التي تحكم إبرام المعاهدات وتصديقها وتفسيرها.",
+        "Official text of the rules on concluding, ratifying and interpreting treaties."
+      ]
+    }
+  ],
+  "related": [
+    {
+      "href": "/section/politics",
+      "t": [
+        "أخبار السياسة والعالم",
+        "Politics & World news"
+      ]
+    },
+    {
+      "href": "dossier/claims.html",
+      "t": [
+        "ميزان الادعاءات",
+        "Claims ledger"
+      ]
+    },
+    {
+      "href": "promises.html",
+      "t": [
+        "ذاكرة الوعود",
+        "Promise tracker"
+      ]
+    },
+    {
+      "href": "balance.html",
+      "t": [
+        "ميزان الروايات",
+        "Balance of narratives"
+      ]
+    },
+    {
+      "href": "reader-guide.html#guide-politics",
+      "t": [
+        "دليل قراءة خبر السياسة",
+        "Reading a political story"
+      ]
+    }
+  ]
+}

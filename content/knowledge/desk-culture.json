@@ -1,0 +1,67 @@
+{
+  "key": "desk-culture",
+  "page": "desk-culture.html",
+  "hero": {
+    "kicker": ["دليل قسم الثقافة", "Culture desk guide"],
+    "h1": ["الثقافة: الذاكرة التي يصنعها الناس", "Culture: the memory people make"],
+    "deck": ["مرجع لأخبار الأدب والفنون والسينما والموسيقى والتراث والمتاحف واللغة العربية: المؤسسات والجوائز والاتفاقيات التي تحمي التراث، وكيف تُقرأ الصناعات الثقافية.", "A reference for news on literature, arts, cinema, music, heritage, museums and the Arabic language: the institutions, prizes and conventions that protect heritage, and how cultural industries are read."],
+    "links": [
+      { "href": "/section/culture", "t": ["آخر أخبار الثقافة", "Latest culture news"], "primary": true },
+      { "href": "desk-society.html", "t": ["دليل المجتمع", "Society guide"] },
+      { "href": "history.html", "t": ["الموسوعة التاريخية", "Historical encyclopedia"] }
+    ]
+  },
+  "title": ["كيف نقرأ أخبار الثقافة والتراث؟", "How do we read culture and heritage news?"],
+  "lead": ["الخبر الثقافي ليس هامشًا لطيفًا بعد السياسة والاقتصاد. فيه تتشكل هوية المجتمعات وذاكرتها، وفيه صناعات توظف الملايين، وفيه تراث يحتاج حماية من الحرب والإهمال والتهريب.", "Culture news is not a pleasant margin after politics and economics. It is where societies' identity and memory are shaped, where industries employ millions, and where heritage needs protection from war, neglect and trafficking."],
+  "overview": [
+    ["تتوزع أخبار الثقافة على مجالات عدة: الأدب والنشر ومعارض الكتاب، والسينما والمهرجانات، والموسيقى والمسرح، والفنون البصرية والمتاحف، والتراث المادي من مواقع أثرية ومبانٍ تاريخية، والتراث غير المادي من حرف وعادات وفنون أداء. ويضاف إليها شأن اللغة العربية نفسها، وهي من اللغات الرسمية الست في الأمم المتحدة منذ عام 1973، ويُحتفى بها في 18 ديسمبر من كل عام.", "Culture news spans several fields: literature, publishing and book fairs; cinema and festivals; music and theatre; visual arts and museums; tangible heritage such as archaeological sites and historic buildings; and intangible heritage such as crafts, customs and performing arts. Add to that the Arabic language itself, one of the six official UN languages since 1973, celebrated every 18 December."],
+    ["تحمي التراث منظومة اتفاقيات تقودها اليونسكو. اتفاقية لاهاي لعام 1954 تحمي الممتلكات الثقافية في النزاعات المسلحة، واتفاقية 1970 تواجه الاتجار غير المشروع بالآثار، واتفاقية التراث العالمي لعام 1972 تنشئ قائمة مواقع التراث العالمي، واتفاقية 2003 تصون التراث غير المادي. وقد أُدرجت مواقع عربية كثيرة على القائمة، من الأهرامات والبتراء إلى الحِجر والدرعية.", "Heritage is protected by a system of conventions led by UNESCO. The 1954 Hague Convention protects cultural property in armed conflict, the 1970 Convention tackles illicit trafficking in antiquities, the 1972 World Heritage Convention creates the World Heritage List, and the 2003 Convention safeguards intangible heritage. Many Arab sites are listed, from the Pyramids and Petra to Hegra and Diriyah."],
+    ["الثقافة أيضًا اقتصاد. صناعات النشر والسينما والموسيقى والألعاب والتصميم تولد دخلًا وتوظف أعدادًا كبيرة، وتستثمر دول المنطقة فيها ضمن خطط التنويع الاقتصادي. لذلك نغطي الجوائز والمهرجانات، ونتابع أيضًا التمويل وحقوق المؤلف وظروف عمل المبدعين.", "Culture is also an economy. Publishing, film, music, games and design generate income and employ many people, and states in the region invest in them as part of economic diversification. So we cover prizes and festivals, and also follow funding, copyright and creators' working conditions."]
+  ],
+  "concepts": [
+    { "t": ["التراث العالمي", "World Heritage"], "d": ["مواقع ذات قيمة عالمية استثنائية تدرجها لجنة التراث العالمي في اليونسكو بموجب اتفاقية 1972.", "Sites of outstanding universal value inscribed by UNESCO's World Heritage Committee under the 1972 Convention."] },
+    { "t": ["التراث غير المادي", "Intangible heritage"], "d": ["الممارسات والمعارف والفنون الحية التي تتوارثها المجتمعات، مثل الخط العربي والنخلة والصقارة المدرجة في قوائم اليونسكو.", "Living practices, knowledge and arts passed down by communities, such as Arabic calligraphy, the date palm and falconry on UNESCO's lists."] },
+    { "t": ["التراث المعرّض للخطر", "Heritage in danger"], "d": ["قائمة خاصة بالمواقع المهددة بالنزاعات أو الكوارث أو التنمية غير المنضبطة، تستدعي إجراءات حماية عاجلة.", "A special list of sites threatened by conflict, disaster or uncontrolled development, calling for urgent protection."] },
+    { "t": ["حقوق المؤلف", "Copyright"], "d": ["حماية قانونية لأصحاب الأعمال الإبداعية تمنحهم حق التحكم في نسخها ونشرها مدة محددة، وتنظمها اتفاقية برن دوليًا.", "Legal protection giving creators control over copying and publishing their work for a set period, governed internationally by the Berne Convention."] },
+    { "t": ["الصناعات الإبداعية", "Creative industries"], "d": ["قطاعات اقتصادية تقوم على الإبداع والملكية الفكرية، كالنشر والأفلام والموسيقى والتصميم والألعاب.", "Economic sectors based on creativity and intellectual property, such as publishing, film, music, design and games."] },
+    { "t": ["الاسترداد الثقافي", "Restitution"], "d": ["إعادة قطع أثرية أو فنية إلى بلدانها الأصلية بعد خروجها بطرق غير مشروعة أو في سياق استعماري.", "Returning artefacts or artworks to their countries of origin after illicit removal or removal in a colonial context."] }
+  ],
+  "timeline": [
+    { "y": "1954", "t": ["اعتماد اتفاقية لاهاي لحماية الممتلكات الثقافية في حالة النزاع المسلح.", "The Hague Convention for the Protection of Cultural Property in the Event of Armed Conflict is adopted."] },
+    { "y": "1960", "t": ["حملة اليونسكو الدولية لإنقاذ آثار النوبة، ومنها نقل معبدي أبو سمبل قبل غمرهما بمياه السد العالي.", "UNESCO's international campaign to save Nubian monuments, including relocating the Abu Simbel temples before the High Dam flooded them."] },
+    { "y": "1972", "t": ["اعتماد اتفاقية التراث العالمي الثقافي والطبيعي.", "The World Heritage Convention is adopted."] },
+    { "y": "1973", "t": ["الجمعية العامة تعتمد العربية لغة رسمية في الأمم المتحدة في 18 ديسمبر.", "The General Assembly adopts Arabic as an official UN language on 18 December."] },
+    { "y": "1988", "t": ["نجيب محفوظ أول كاتب عربي يفوز بجائزة نوبل للآداب.", "Naguib Mahfouz becomes the first Arab writer to win the Nobel Prize in Literature."] },
+    { "y": "2003", "t": ["اعتماد اتفاقية صون التراث الثقافي غير المادي.", "The Convention for the Safeguarding of the Intangible Cultural Heritage is adopted."] },
+    { "y": "2008", "t": ["إطلاق الجائزة العالمية للرواية العربية، والحِجر يصبح أول موقع سعودي على قائمة التراث العالمي.", "The International Prize for Arabic Fiction is launched, and Hegra becomes Saudi Arabia's first World Heritage site."] },
+    { "y": "2021", "t": ["إدراج الخط العربي على القائمة التمثيلية للتراث الثقافي غير المادي بملف مشترك من ست عشرة دولة عربية.", "Arabic calligraphy is inscribed on the intangible heritage Representative List through a joint file from sixteen Arab states."] }
+  ],
+  "tips": [
+    ["اسأل عن المؤسسة: من ينظم المهرجان أو الجائزة؟ ومن يموّلها؟ وما معايير الاختيار؟", "Ask about the institution: who runs the festival or prize, who funds it, and what are the selection criteria?"],
+    ["في أخبار الآثار، تحقق من الجهة الرسمية المختصة ومن نشر الاكتشاف علميًا.", "In archaeology stories, check the competent official body and whether the find was published scientifically."],
+    ["ميّز بين الإدراج على قائمة التراث العالمي والترشيح أو القائمة التمهيدية.", "Distinguish World Heritage inscription from nomination or the tentative list."],
+    ["في أخبار الأرقام القياسية للمبيعات أو الحضور، اسأل عن مصدر الرقم وطريقة حسابه.", "In stories about record sales or attendance, ask about the source and method of the figure."]
+  ],
+  "myths": [
+    { "m": ["الإدراج في التراث العالمي يعني أن اليونسكو تملك الموقع.", "World Heritage listing means UNESCO owns the site."], "f": ["تبقى الملكية والإدارة للدولة، والإدراج التزام بالحماية ورقابة دولية على حالة الموقع.", "Ownership and management stay with the state; listing is a commitment to protection with international monitoring."] },
+    { "m": ["التراث يعني الماضي فقط.", "Heritage means only the past."], "f": ["التراث غير المادي ممارسات حية يعيشها الناس اليوم، كالحرف وفنون الأداء والطقوس الاجتماعية.", "Intangible heritage is living practice today, such as crafts, performing arts and social rituals."] },
+    { "m": ["الثقافة قطاع غير منتج اقتصاديًا.", "Culture is economically unproductive."], "f": ["الصناعات الإبداعية توظف أعدادًا كبيرة وتساهم في الناتج والسياحة والصادرات.", "Creative industries employ many people and contribute to output, tourism and exports."] }
+  ],
+  "faq": [
+    { "q": ["هل نراجع الكتب والأفلام؟", "Do we review books and films?"], "a": ["نقدم قراءات وتغطيات مع فصل واضح بين الخبر والرأي، وذكر اسم الكاتب حين يكون المحتوى نقديًا.", "We publish readings and coverage with a clear line between news and opinion, naming the writer when content is critical."] },
+    { "q": ["كيف نغطي سرقة الآثار؟", "How do we cover antiquities theft?"], "a": ["نعتمد على بيانات الجهات المختصة والإنتربول واليونسكو، ونتجنب نشر صور قد تساعد المهربين أو تحدد مواقع غير محمية.", "We rely on competent authorities, Interpol and UNESCO, and avoid images that could help traffickers or locate unprotected sites."] },
+    { "q": ["ما صلة القسم بالموسوعة التاريخية؟", "How does the desk relate to the historical encyclopedia?"], "a": ["الموسوعة تقدم الخلفية التاريخية للحضارات والمواقع، والقسم يغطي ما يحدث لها اليوم.", "The encyclopedia gives the historical background of civilisations and sites; the desk covers what happens to them today."] }
+  ],
+  "refs": [
+    { "n": ["قائمة التراث العالمي", "UNESCO World Heritage List"], "u": "https://whc.unesco.org/en/list/", "d": ["كل المواقع المدرجة وقيمتها ووضع حفظها.", "Every listed site, its value and state of conservation."] },
+    { "n": ["التراث الثقافي غير المادي", "UNESCO Intangible Cultural Heritage"], "u": "https://ich.unesco.org/en/lists", "d": ["القوائم التمثيلية وقوائم الصون العاجل.", "Representative and urgent safeguarding lists."] },
+    { "n": ["الجائزة العالمية للرواية العربية", "International Prize for Arabic Fiction"], "u": "https://www.arabicfiction.org/", "d": ["القوائم والروايات الفائزة منذ 2008.", "Shortlists and winning novels since 2008."] },
+    { "n": ["المنظمة العالمية للملكية الفكرية: اتفاقية برن", "WIPO: Berne Convention"], "u": "https://www.wipo.int/treaties/en/ip/berne/", "d": ["نص الاتفاقية الدولية لحماية المصنفات الأدبية والفنية.", "Text of the international convention on literary and artistic works."] }
+  ],
+  "related": [
+    { "href": "/section/culture", "t": ["أخبار الثقافة", "Culture news"] },
+    { "href": "history.html", "t": ["الموسوعة التاريخية", "Historical encyclopedia"] },
+    { "href": "mirror.html", "t": ["مرآة التاريخ", "Mirror of history"] },
+    { "href": "originals/index.html", "t": ["إنتاج WRLDLINE الأصلي", "WRLDLINE originals"] }
+  ]
+}

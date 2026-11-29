@@ -218,7 +218,8 @@
     const pNews = P.publicNews(600).then((rows) => (Array.isArray(rows) ? rows : []).map((r) => F.toArticle(r, lang)), () => null);
     const pAtlas = historyId ? loadAtlasScripts().then((H) => H, () => null) : Promise.resolve(null);
 
-    const [meta, atlasData, news] = await Promise.all([pMeta, pAtlas, pNews]);
+    const pPacks = lang === "en" && window.WL_I18N && window.WL_I18N.ensure ? window.WL_I18N.ensure().catch(() => null) : null;
+    const [meta, atlasData, news] = await Promise.all([pMeta, pAtlas, pNews, pPacks]);
     ctx.enMap = lang === "en" ? window.WRLDLINE_HISTORY_EN || {} : null;
     const entity = atlasData && historyId ? atlasData.entities.find((e) => e.id === historyId) : null;
     const atlas = entity ? C.atlasSections(entity, atlasData.events) : null;

@@ -1,0 +1,332 @@
+{
+  "key": "page-history",
+  "page": "history.html",
+  "title": [
+    "علم التاريخ: كيف نعرف الماضي؟",
+    "The discipline of history: how do we know the past?"
+  ],
+  "lead": [
+    "الموسوعة تعرض الحضارات والأحداث والشخصيات. وهذا المرجع يشرح الأدوات التي يستخدمها المؤرخون لبناء هذه المعرفة: المصادر، والتأريخ، والنقد، وتعدد التفسيرات.",
+    "The encyclopedia presents civilisations, events and figures. This reference explains the tools historians use to build that knowledge: sources, dating, criticism and competing interpretations."
+  ],
+  "overview": [
+    [
+      "التاريخ ليس حفظ تواريخ، بل إعادة بناء للماضي من آثار تركها. يعتمد المؤرخ على المصادر المكتوبة كالحوليات والوثائق والرسائل، وعلى الأدلة المادية التي يكشفها علم الآثار، وعلى النقوش والعملات، وعلى الرواية الشفوية. ولكل مصدر قيمة وحدود؛ فالحولية الرسمية تكشف رؤية السلطة، والرسالة الخاصة تكشف تفاصيل الحياة اليومية.",
+      "History is not memorising dates but reconstructing the past from the traces it left. Historians rely on written sources such as chronicles, documents and letters; on material evidence uncovered by archaeology; on inscriptions and coins; and on oral testimony. Each source has value and limits: an official chronicle reveals the view of power, a private letter reveals daily life."
+    ],
+    [
+      "للتراث العربي والإسلامي إسهام كبير في منهج التاريخ. فقد طور المحدثون علم الإسناد ونقد الرجال لتمحيص الروايات، وكتب الطبري تاريخه الكبير بذكر أسانيده، وصاغ ابن خلدون في مقدمته عام 1377 نقدًا منهجيًا للأخبار يدعو إلى عرضها على طبائع العمران والمعقول، ويعد من أوائل من نظروا إلى التاريخ بوصفه علمًا له قوانين اجتماعية.",
+      "The Arab and Islamic tradition contributed much to historical method. Hadith scholars developed chains of transmission and the critique of narrators to test reports, al-Tabari wrote his great history citing his chains, and Ibn Khaldun in his Muqaddimah of 1377 set out a methodical critique of reports, testing them against the nature of society and reason; he is regarded as one of the first to treat history as a science with social laws."
+    ],
+    [
+      "تتبنى هذه الموسوعة مبدأين: أن نذكر مصادر كل معلومة رئيسية، وأن نعرض الخلافات التفسيرية حين توجد. فالمؤرخون قد يتفقون على الوقائع ويختلفون في أسبابها ومعناها، وهذا الاختلاف جزء من المعرفة لا عيب فيها.",
+      "This encyclopedia follows two principles: cite the sources of every key fact, and show interpretive disagreements where they exist. Historians may agree on facts yet differ on causes and meaning, and that disagreement is part of knowledge, not a flaw in it."
+    ]
+  ],
+  "concepts": [
+    {
+      "t": [
+        "المصدر الأولي",
+        "Primary source"
+      ],
+      "d": [
+        "أثر معاصر للحدث، كوثيقة أو نقش أو رسالة أو شهادة.",
+        "A trace contemporary with the event, such as a document, inscription, letter or testimony."
+      ]
+    },
+    {
+      "t": [
+        "المصدر الثانوي",
+        "Secondary source"
+      ],
+      "d": [
+        "دراسة لاحقة تحلل المصادر الأولية وتفسرها.",
+        "A later study analysing and interpreting primary sources."
+      ]
+    },
+    {
+      "t": [
+        "التأريخ بالكربون المشع",
+        "Radiocarbon dating"
+      ],
+      "d": [
+        "قياس تحلل الكربون 14 في المواد العضوية لتقدير عمرها حتى نحو 50 ألف سنة.",
+        "Measuring carbon-14 decay in organic material to estimate age up to about 50,000 years."
+      ]
+    },
+    {
+      "t": [
+        "الإسناد",
+        "Isnad"
+      ],
+      "d": [
+        "سلسلة رواة الخبر التي طورها علماء الحديث لتقييم صحة الرواية.",
+        "The chain of transmitters developed by hadith scholars to assess a report's reliability."
+      ]
+    },
+    {
+      "t": [
+        "التحقيب",
+        "Periodisation"
+      ],
+      "d": [
+        "تقسيم الماضي إلى عصور، وهو أداة تنظيمية تختلف بين المناطق والمدارس.",
+        "Dividing the past into eras; an organising tool that varies by region and school."
+      ]
+    },
+    {
+      "t": [
+        "التأريخ",
+        "Historiography"
+      ],
+      "d": [
+        "دراسة كيف كُتب التاريخ ومن كتبه ولماذا.",
+        "The study of how history was written, by whom and why."
+      ]
+    },
+    {
+      "t": [
+        "الحضارة",
+        "Civilisation"
+      ],
+      "d": [
+        "مجتمع معقد له مدن وكتابة ومؤسسات وتخصص في العمل، وهو مفهوم يستخدمه المؤرخون بحذر.",
+        "A complex society with cities, writing, institutions and specialised labour; a concept historians use carefully."
+      ]
+    },
+    {
+      "t": [
+        "التاريخ الشفوي",
+        "Oral history"
+      ],
+      "d": [
+        "جمع شهادات الأحياء عن الماضي القريب وتوثيقها.",
+        "Collecting and recording living people's testimony about the recent past."
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "y": "c. 430 BCE",
+      "t": [
+        "هيرودوت يكتب التواريخ، ويُلقب بأبي التاريخ في التقليد الغربي.",
+        "Herodotus writes the Histories and is called the father of history in the Western tradition."
+      ]
+    },
+    {
+      "y": "915",
+      "t": [
+        "الطبري يكمل تاريخ الرسل والملوك.",
+        "Al-Tabari completes the History of the Prophets and Kings."
+      ]
+    },
+    {
+      "y": "956",
+      "t": [
+        "المسعودي يكتب مروج الذهب.",
+        "Al-Masudi writes The Meadows of Gold."
+      ]
+    },
+    {
+      "y": "1377",
+      "t": [
+        "ابن خلدون يكمل المقدمة ويطرح نقدًا منهجيًا للأخبار التاريخية.",
+        "Ibn Khaldun completes the Muqaddimah with a methodical critique of historical reports."
+      ]
+    },
+    {
+      "y": "1799",
+      "t": [
+        "اكتشاف حجر رشيد الذي مكّن لاحقًا من فك رموز الهيروغليفية.",
+        "The Rosetta Stone is found, later enabling hieroglyphs to be deciphered."
+      ]
+    },
+    {
+      "y": "1822",
+      "t": [
+        "شامبليون يعلن فك رموز الكتابة الهيروغليفية.",
+        "Champollion announces the decipherment of hieroglyphs."
+      ]
+    },
+    {
+      "y": "1929",
+      "t": [
+        "تأسيس مدرسة الحوليات الفرنسية التي وسعت التاريخ إلى المجتمع والاقتصاد والذهنيات.",
+        "The French Annales school is founded, broadening history to society, economy and mentalities."
+      ]
+    },
+    {
+      "y": "1949",
+      "t": [
+        "ويلارد ليبي يطور التأريخ بالكربون المشع.",
+        "Willard Libby develops radiocarbon dating."
+      ]
+    }
+  ],
+  "tips": [
+    [
+      "اسأل عن كل معلومة تاريخية: من كتبها؟ ومتى؟ ولمن؟",
+      "Ask of every historical claim: who wrote it, when, and for whom?"
+    ],
+    [
+      "فرّق بين الواقعة الثابتة والتفسير المختلف عليه.",
+      "Separate established fact from contested interpretation."
+    ],
+    [
+      "احذر إسقاط مفاهيم الحاضر على الماضي دون شرح.",
+      "Avoid projecting present-day concepts onto the past without explanation."
+    ],
+    [
+      "التواريخ القديمة تقريبية غالبًا، فلاحظ كلمة نحو أو قرابة.",
+      "Ancient dates are often approximate; note words like about or c."
+    ],
+    [
+      "استخدم المكتبة والمصادر للعودة إلى النص الأصلي.",
+      "Use the library and sources to go back to the original text."
+    ]
+  ],
+  "myths": [
+    {
+      "m": [
+        "التاريخ يكتبه المنتصرون فقط.",
+        "History is written only by the victors."
+      ],
+      "f": [
+        "المنتصرون يتركون روايات أكثر، لكن الآثار والوثائق المهزومة وأصوات العامة تكشف صورًا أخرى يعمل المؤرخون على إبرازها.",
+        "Victors leave more accounts, but archaeology, losers' documents and ordinary voices reveal other pictures historians work to recover."
+      ]
+    },
+    {
+      "m": [
+        "العصور الوسطى كانت مظلمة في كل مكان.",
+        "The Middle Ages were dark everywhere."
+      ],
+      "f": [
+        "شهدت هذه الحقبة ازدهارًا علميًا في بغداد وقرطبة والقاهرة وغيرها، وحتى أوروبا عرفت تطورات مهمة.",
+        "This era saw scientific flourishing in Baghdad, Córdoba, Cairo and elsewhere, and Europe too had major developments."
+      ]
+    },
+    {
+      "m": [
+        "التاريخ يعيد نفسه.",
+        "History repeats itself."
+      ],
+      "f": [
+        "قد تتشابه الأنماط، لكن كل حدث يقع في ظروف فريدة، والمقارنة تحتاج إلى حذر.",
+        "Patterns may rhyme, but every event occurs in unique conditions, and comparison needs care."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": [
+        "لماذا تختلف التواريخ بين المراجع؟",
+        "Why do dates differ between references?"
+      ],
+      "a": [
+        "بسبب اختلاف التقاويم والمصادر وطرق التأريخ، ونذكر التقدير الأرجح مع الإشارة إلى الخلاف.",
+        "Because of different calendars, sources and dating methods; we give the likeliest estimate and note disagreement."
+      ]
+    },
+    {
+      "q": [
+        "كيف نتعامل مع الروايات المتعارضة؟",
+        "How do we handle conflicting accounts?"
+      ],
+      "a": [
+        "نعرضها مع مصادرها ونوضح أيها تدعمه الأدلة أكثر.",
+        "We present them with their sources and show which the evidence supports more."
+      ]
+    },
+    {
+      "q": [
+        "هل الموسوعة مخصصة للمتخصصين؟",
+        "Is the encyclopedia for specialists?"
+      ],
+      "a": [
+        "لا، كُتبت لكل قارئ مع إحالات لمن يريد التعمق.",
+        "No. It is written for every reader, with references for those who want depth."
+      ]
+    }
+  ],
+  "refs": [
+    {
+      "n": [
+        "مقدمة ابن خلدون (ترجمة روزنثال)",
+        "Ibn Khaldun, The Muqaddimah (Rosenthal translation)"
+      ],
+      "u": "https://www.muslimphilosophy.com/ik/Muqaddimah/",
+      "d": [
+        "النص الإنجليزي الكامل للمقدمة.",
+        "Full English text of the Muqaddimah."
+      ]
+    },
+    {
+      "n": [
+        "موسوعة بريتانيكا: التأريخ",
+        "Britannica: Historiography"
+      ],
+      "u": "https://www.britannica.com/topic/historiography",
+      "d": [
+        "تاريخ الكتابة التاريخية ومناهجها.",
+        "History and methods of historical writing."
+      ]
+    },
+    {
+      "n": [
+        "المتحف البريطاني: حجر رشيد",
+        "British Museum: The Rosetta Stone"
+      ],
+      "u": "https://www.britishmuseum.org/collection/object/Y_EA24",
+      "d": [
+        "صفحة القطعة ودورها في فك الهيروغليفية.",
+        "Object page and its role in decipherment."
+      ]
+    },
+    {
+      "n": [
+        "قائمة التراث العالمي",
+        "UNESCO World Heritage List"
+      ],
+      "u": "https://whc.unesco.org/en/list/",
+      "d": [
+        "المواقع التاريخية المدرجة حول العالم.",
+        "Listed historic sites worldwide."
+      ]
+    },
+    {
+      "n": [
+        "مكتبة العالم الرقمية",
+        "World Digital Library (Library of Congress)"
+      ],
+      "u": "https://www.loc.gov/collections/world-digital-library/",
+      "d": [
+        "مخطوطات ووثائق تاريخية من حضارات العالم.",
+        "Manuscripts and documents from world civilisations."
+      ]
+    }
+  ],
+  "related": [
+    {
+      "href": "history-explore.html",
+      "t": [
+        "أطلس الحضارات",
+        "Civilisations atlas"
+      ]
+    },
+    {
+      "href": "history-studies.html",
+      "t": [
+        "دراسات تاريخية",
+        "Historical studies"
+      ]
+    },
+    {
+      "href": "history-library.html",
+      "t": [
+        "المكتبة والمصادر",
+        "Library and sources"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,252 @@
+{
+  "key": "page-economy",
+  "page": "economy.html",
+  "title": [
+    "كيف تقرأ المؤشرات الاقتصادية؟",
+    "How to read economic indicators"
+  ],
+  "lead": [
+    "اللوحات تعرض مؤشرات من البنك الدولي مع مقارنات بين الدول. هذا المرجع يشرح أهم المؤشرات، وكيف تُحسب، وما الأخطاء الشائعة في قراءتها.",
+    "The dashboards show World Bank indicators with cross-country comparisons. This reference explains the key indicators, how they are calculated and common mistakes in reading them."
+  ],
+  "overview": [
+    [
+      "يقيس الناتج المحلي الإجمالي قيمة السلع والخدمات المنتجة داخل الدولة في سنة، وهو أشهر المؤشرات لكنه لا يقيس التوزيع ولا الرفاه ولا الأثر البيئي. ويقيس التضخم تغير أسعار سلة من السلع، والبطالة نسبة الباحثين عن عمل من القوى العاملة، والدين العام ما تدين به الحكومة كنسبة من الناتج. كل مؤشر صورة جزئية، وفهم الاقتصاد يحتاج إلى قراءتها معًا.",
+      "GDP measures the value of goods and services produced in a country in a year; it is the best-known indicator but measures neither distribution, welfare nor environmental impact. Inflation measures price change in a basket of goods, unemployment the share of the labour force seeking work, and public debt what the government owes as a share of GDP. Each indicator is a partial picture; understanding the economy means reading them together."
+    ],
+    [
+      "بيانات البنك الدولي سنوية وتصدر عادة بتأخير عام أو أكثر، لأنها تجمع من أجهزة الإحصاء الوطنية وتُوحّد. لذلك تفيد اللوحات في فهم الاتجاهات الطويلة والمقارنة بين الدول، بينما تحتاج الأحداث الجارية إلى بيانات شهرية من البنوك المركزية وأجهزة الإحصاء.",
+      "World Bank data is annual and usually published with a lag of a year or more, because it is gathered from national statistics offices and harmonised. So the dashboards are useful for long trends and cross-country comparison, while current events need monthly data from central banks and statistics agencies."
+    ]
+  ],
+  "concepts": [
+    {
+      "t": [
+        "الناتج الاسمي والحقيقي",
+        "Nominal and real GDP"
+      ],
+      "d": [
+        "الاسمي بالأسعار الجارية، والحقيقي بعد استبعاد أثر التضخم.",
+        "Nominal is at current prices; real removes the effect of inflation."
+      ]
+    },
+    {
+      "t": [
+        "معدل النمو",
+        "Growth rate"
+      ],
+      "d": [
+        "نسبة تغير الناتج الحقيقي من سنة إلى أخرى.",
+        "The percentage change in real GDP from one year to the next."
+      ]
+    },
+    {
+      "t": [
+        "الحساب الجاري",
+        "Current account"
+      ],
+      "d": [
+        "صافي تجارة الدولة في السلع والخدمات والدخل والتحويلات مع العالم.",
+        "A country's net trade in goods, services, income and transfers with the world."
+      ]
+    },
+    {
+      "t": [
+        "معامل جيني",
+        "Gini coefficient"
+      ],
+      "d": [
+        "مقياس لعدم المساواة في الدخل من صفر للمساواة التامة إلى مئة لعدم المساواة التامة.",
+        "A measure of income inequality from 0, full equality, to 100, full inequality."
+      ]
+    },
+    {
+      "t": [
+        "الاستثمار الأجنبي المباشر",
+        "Foreign direct investment"
+      ],
+      "d": [
+        "استثمار طويل الأمد من الخارج في شركات أو مشاريع داخل الدولة.",
+        "Long-term investment from abroad in companies or projects inside a country."
+      ]
+    },
+    {
+      "t": [
+        "الإيرادات غير النفطية",
+        "Non-oil revenue"
+      ],
+      "d": [
+        "دخل الحكومة من غير النفط، مقياس رئيسي للتنويع في دول الخليج.",
+        "Government income from sources other than oil; a key diversification measure in Gulf states."
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "y": "1934",
+      "t": [
+        "سايمون كوزنتس يقدم للكونغرس الأمريكي أول تقديرات للدخل القومي.",
+        "Simon Kuznets presents the US Congress with the first national income estimates."
+      ]
+    },
+    {
+      "y": "1944",
+      "t": [
+        "مؤتمر بريتون وودز يؤسس البنك الدولي وصندوق النقد الدولي.",
+        "The Bretton Woods conference founds the World Bank and IMF."
+      ]
+    },
+    {
+      "y": "1953",
+      "t": [
+        "الأمم المتحدة تصدر أول نظام للحسابات القومية.",
+        "The UN issues the first System of National Accounts."
+      ]
+    },
+    {
+      "y": "2009",
+      "t": [
+        "تقرير لجنة ستيغليتز وسن وفيتوسي يدعو إلى قياس الرفاه بما يتجاوز الناتج.",
+        "The Stiglitz-Sen-Fitoussi report calls for measuring well-being beyond GDP."
+      ]
+    },
+    {
+      "y": "2010",
+      "t": [
+        "البنك الدولي يفتح بياناته مجانًا للجميع.",
+        "The World Bank opens its data free to all."
+      ]
+    }
+  ],
+  "tips": [
+    [
+      "قارن الأرقام الحقيقية لا الاسمية عند قياس النمو.",
+      "Compare real, not nominal, figures when measuring growth."
+    ],
+    [
+      "لاحظ سنة البيانات، فقد تكون قبل حدث كبير.",
+      "Note the data year; it may predate a major event."
+    ],
+    [
+      "استخدم النسبة إلى الناتج عند مقارنة الدين أو الإنفاق بين الدول.",
+      "Use shares of GDP when comparing debt or spending across countries."
+    ],
+    [
+      "اقرأ أكثر من مؤشر معًا لتكوين صورة كاملة.",
+      "Read several indicators together for a full picture."
+    ]
+  ],
+  "myths": [
+    {
+      "m": [
+        "النمو المرتفع يعني تحسن حياة الجميع.",
+        "High growth means everyone's life improves."
+      ],
+      "f": [
+        "قد يتركز النمو في قطاعات أو فئات محددة.",
+        "Growth may concentrate in specific sectors or groups."
+      ]
+    },
+    {
+      "m": [
+        "الدين العام سيئ دائمًا.",
+        "Public debt is always bad."
+      ],
+      "f": [
+        "الدين قد يمول استثمارات منتجة، والمهم قدرة السداد وكلفته.",
+        "Debt can fund productive investment; what matters is repayment capacity and cost."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": [
+        "لماذا لا تظهر بيانات العام الحالي؟",
+        "Why is this year's data missing?"
+      ],
+      "a": [
+        "لأن البنك الدولي يصدر البيانات السنوية بعد اكتمال جمعها.",
+        "Because the World Bank publishes annual data after collection is complete."
+      ]
+    },
+    {
+      "q": [
+        "هل يمكن تحميل البيانات؟",
+        "Can I download the data?"
+      ],
+      "a": [
+        "نعم من موقع البنك الدولي المفتوح مباشرة.",
+        "Yes, directly from the World Bank's open data site."
+      ]
+    }
+  ],
+  "refs": [
+    {
+      "n": [
+        "البنك الدولي: مؤشرات التنمية العالمية",
+        "World Development Indicators"
+      ],
+      "u": "https://datatopics.worldbank.org/world-development-indicators/",
+      "d": [
+        "قاعدة المؤشرات المعتمدة في اللوحات.",
+        "The indicator database used in the dashboards."
+      ]
+    },
+    {
+      "n": [
+        "صندوق النقد الدولي: آفاق الاقتصاد العالمي",
+        "IMF World Economic Outlook"
+      ],
+      "u": "https://www.imf.org/en/Publications/WEO",
+      "d": [
+        "توقعات النمو والتضخم.",
+        "Growth and inflation forecasts."
+      ]
+    },
+    {
+      "n": [
+        "الهيئة العامة للإحصاء",
+        "General Authority for Statistics (Saudi Arabia)"
+      ],
+      "u": "https://www.stats.gov.sa/",
+      "d": [
+        "البيانات الرسمية السعودية.",
+        "Official Saudi statistics."
+      ]
+    },
+    {
+      "n": [
+        "نظام الحسابات القومية",
+        "UN System of National Accounts"
+      ],
+      "u": "https://unstats.un.org/unsd/nationalaccount/sna.asp",
+      "d": [
+        "المعيار الدولي لحساب الناتج.",
+        "The international standard for measuring GDP."
+      ]
+    }
+  ],
+  "related": [
+    {
+      "href": "markets.html",
+      "t": [
+        "الأسواق",
+        "Markets"
+      ]
+    },
+    {
+      "href": "desk-economy.html",
+      "t": [
+        "دليل الاقتصاد",
+        "Economy guide"
+      ]
+    },
+    {
+      "href": "countries.html",
+      "t": [
+        "أطلس الدول",
+        "Country atlas"
+      ]
+    }
+  ]
+}

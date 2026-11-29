@@ -1,0 +1,252 @@
+{
+  "key": "page-explainers",
+  "page": "explainers.html",
+  "title": [
+    "فن الشرح: كيف تُبسط دون أن تُخل؟",
+    "The art of explaining: simplify without distorting"
+  ],
+  "lead": [
+    "الشروحات القصيرة تجيب عن سؤال واحد بوضوح. هذا المرجع يشرح مبادئ الكتابة التفسيرية، وأدوات تبسيط المفاهيم المعقدة، وحدود الاختصار.",
+    "Short explainers answer one question clearly. This reference explains the principles of explanatory writing, tools for simplifying complex ideas and the limits of brevity."
+  ],
+  "overview": [
+    [
+      "يقوم الشرح الجيد على بنية ثابتة: تعريف واضح في جملة، ثم كيف يعمل الشيء، ثم أرقام أساسية، ثم أسئلة شائعة، ثم ما الذي يجب معرفته بعد ذلك. هذه البنية تجعل القارئ يعرف أين يجد ما يحتاجه، وتسمح للشرح بأن يُقرأ في دقيقة أو يُستخدم مرجعًا لاحقًا.",
+      "A good explainer follows a fixed structure: a clear one-sentence definition, then how the thing works, then key numbers, then common questions, then what to know next. This lets readers find what they need and lets an explainer be read in a minute or kept as a reference."
+    ],
+    [
+      "التبسيط فن لا يعني الإخلال. القاعدة أن تحذف التفاصيل لا الدقة، وأن تستخدم أمثلة من الحياة اليومية، وأن تشرح المصطلح عند أول ظهور. وحين يكون الموضوع خلافيًا، يذكر الشرح وجود الخلاف ولا يقدم رأيًا واحدًا كأنه الحقيقة الوحيدة.",
+      "Simplifying is an art that need not distort. The rule is to drop detail, not accuracy; use everyday examples; and define terms on first use. When a subject is contested, the explainer notes the disagreement rather than presenting one view as the only truth."
+    ]
+  ],
+  "concepts": [
+    {
+      "t": [
+        "الشرح التفسيري",
+        "Explainer"
+      ],
+      "d": [
+        "مادة تجيب عن سؤال لماذا أو كيف بدل ماذا حدث.",
+        "A piece answering why or how rather than what happened."
+      ]
+    },
+    {
+      "t": [
+        "لعنة المعرفة",
+        "Curse of knowledge"
+      ],
+      "d": [
+        "صعوبة تخيل الخبير لما لا يعرفه القارئ، فيكتب بغموض دون قصد.",
+        "An expert's difficulty imagining what readers do not know, causing unintended obscurity."
+      ]
+    },
+    {
+      "t": [
+        "التشبيه",
+        "Analogy"
+      ],
+      "d": [
+        "ربط المفهوم الجديد بشيء مألوف، مثل تشبيه التضخم بتقلص قيمة النقود في الجيب.",
+        "Linking a new idea to something familiar, such as inflation as money shrinking in your pocket."
+      ]
+    },
+    {
+      "t": [
+        "اللغة الواضحة",
+        "Plain language"
+      ],
+      "d": [
+        "كتابة بجمل قصيرة وكلمات شائعة دون إخلال بالمعنى.",
+        "Writing in short sentences and common words without losing meaning."
+      ]
+    },
+    {
+      "t": [
+        "الأرقام المقربة",
+        "Rounded numbers"
+      ],
+      "d": [
+        "تقريب الأرقام لتسهيل الفهم مع الحفاظ على دقتها النسبية.",
+        "Rounding figures for clarity while keeping relative accuracy."
+      ]
+    },
+    {
+      "t": [
+        "المستويات المتدرجة",
+        "Layered depth"
+      ],
+      "d": [
+        "تقديم الفكرة الأساسية أولًا ثم طبقات أعمق لمن يريد.",
+        "Giving the core idea first, then deeper layers for those who want them."
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "y": "1946",
+      "t": [
+        "جورج أورويل ينشر السياسة واللغة الإنجليزية داعيًا إلى الوضوح.",
+        "George Orwell publishes Politics and the English Language, urging clarity."
+      ]
+    },
+    {
+      "y": "1985",
+      "t": [
+        "جوائز بوليتزر تستحدث فئة الصحافة التفسيرية.",
+        "The Pulitzer Prizes create an explanatory journalism category."
+      ]
+    },
+    {
+      "y": "2010",
+      "t": [
+        "الولايات المتحدة تصدر قانون الكتابة الواضحة للوثائق الحكومية.",
+        "The US passes the Plain Writing Act for government documents."
+      ]
+    },
+    {
+      "y": "2014",
+      "t": [
+        "إطلاق مواقع متخصصة في الصحافة التفسيرية الرقمية.",
+        "Dedicated digital explanatory journalism sites launch."
+      ]
+    },
+    {
+      "y": "2023",
+      "t": [
+        "المنظمة الدولية للتوحيد القياسي تصدر معيار ISO 24495-1 للغة الواضحة.",
+        "ISO publishes standard 24495-1 on plain language."
+      ]
+    }
+  ],
+  "tips": [
+    [
+      "اقرأ التعريف أولًا، فهو مفتاح كل ما يليه.",
+      "Read the definition first; it unlocks the rest."
+    ],
+    [
+      "إذا احتجت إلى تفصيل أكثر، اتبع روابط ما يجب معرفته بعد ذلك.",
+      "If you need more detail, follow the what to know next links."
+    ],
+    [
+      "احفظ الشروحات التي تعود إليها كثيرًا.",
+      "Save the explainers you return to often."
+    ],
+    [
+      "اقترح سؤالًا لم نشرحه بعد عبر صفحة التواصل.",
+      "Suggest a question we have not explained via the contact page."
+    ]
+  ],
+  "myths": [
+    {
+      "m": [
+        "التبسيط يعني السطحية.",
+        "Simplifying means being shallow."
+      ],
+      "f": [
+        "التبسيط الجيد يتطلب فهمًا أعمق، وأصعب الكتابة أبسطها.",
+        "Good simplification needs deeper understanding; the simplest writing is the hardest."
+      ]
+    },
+    {
+      "m": [
+        "المصطلحات التقنية تجعل الشرح أدق.",
+        "Technical jargon makes explanations more precise."
+      ],
+      "f": [
+        "المصطلح مفيد حين يُشرح، وإلا أصبح حاجزًا أمام الفهم.",
+        "Jargon helps when explained; otherwise it blocks understanding."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": [
+        "كم مرة تُحدّث الشروحات؟",
+        "How often are explainers updated?"
+      ],
+      "a": [
+        "عند تغير الأرقام أو ظهور معلومات جديدة، مع ذكر تاريخ التحديث.",
+        "When figures change or new information emerges, with the update date shown."
+      ]
+    },
+    {
+      "q": [
+        "هل الشروحات بديل عن المصادر المتخصصة؟",
+        "Do explainers replace specialist sources?"
+      ],
+      "a": [
+        "لا، هي مدخل يحيلك إلى المصادر عند الحاجة.",
+        "No. They are an entry point that refers you to sources when needed."
+      ]
+    }
+  ],
+  "refs": [
+    {
+      "n": [
+        "مبادئ اللغة الواضحة (الحكومة الأمريكية)",
+        "PlainLanguage.gov"
+      ],
+      "u": "https://www.plainlanguage.gov/",
+      "d": [
+        "إرشادات الكتابة الواضحة.",
+        "Plain writing guidelines."
+      ]
+    },
+    {
+      "n": [
+        "معيار ISO للغة الواضحة",
+        "ISO 24495-1 Plain language"
+      ],
+      "u": "https://www.iso.org/standard/78907.html",
+      "d": [
+        "المعيار الدولي للغة الواضحة.",
+        "The international plain language standard."
+      ]
+    },
+    {
+      "n": [
+        "جوائز بوليتزر: الصحافة التفسيرية",
+        "Pulitzer Prize for Explanatory Reporting"
+      ],
+      "u": "https://www.pulitzer.org/prize-winners-by-category/207",
+      "d": [
+        "نماذج مميزة من الشرح الصحفي.",
+        "Outstanding examples of explanatory work."
+      ]
+    },
+    {
+      "n": [
+        "أورويل: السياسة واللغة الإنجليزية",
+        "Orwell: Politics and the English Language"
+      ],
+      "u": "https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/politics-and-the-english-language/",
+      "d": [
+        "مقال كلاسيكي عن وضوح اللغة.",
+        "A classic essay on clear language."
+      ]
+    }
+  ],
+  "related": [
+    {
+      "href": "context.html",
+      "t": [
+        "غرفة السياق",
+        "Context room"
+      ]
+    },
+    {
+      "href": "reader-guide.html",
+      "t": [
+        "كيف تقرأ الخبر؟",
+        "How to read the news"
+      ]
+    },
+    {
+      "href": "reading.html",
+      "t": [
+        "مسارات القراءة",
+        "Reading paths"
+      ]
+    }
+  ]
+}

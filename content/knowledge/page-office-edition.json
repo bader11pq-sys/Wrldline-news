@@ -1,0 +1,252 @@
+{
+  "key": "page-office-edition",
+  "page": "office-edition.html",
+  "title": [
+    "داخل غرفة الأخبار: من الخبر إلى النشر",
+    "Inside the newsroom: from story to publication"
+  ],
+  "lead": [
+    "نشرة غرفة الأخبار تعرض مواد اعتمدها رئيس التحرير. هذا المرجع يشرح مسار المادة الصحفية داخل الغرفة، وأدوار المحررين، ونقاط المراجعة قبل النشر.",
+    "The newsroom edition shows items approved by the editor-in-chief. This reference explains a story's path through the newsroom, editors' roles and the review checkpoints before publication."
+  ],
+  "overview": [
+    [
+      "تمر المادة بمراحل: اقتراح الفكرة في اجتماع التحرير، ثم جمع المعلومات والتحقق، ثم الكتابة، ثم التحرير الأول لبنية المادة ودقتها، ثم التدقيق اللغوي ومراجعة العناوين، ثم الاعتماد النهائي. في المواد الحساسة، كالاتهامات أو القضايا القانونية، تضاف مراجعة إضافية قبل النشر.",
+      "A story passes through stages: pitching at the editorial meeting, gathering and verifying information, writing, first edit for structure and accuracy, copy-editing and headline review, then final approval. Sensitive material, such as allegations or legal matters, gets an extra review before publication."
+    ],
+    [
+      "الفصل بين الأدوار يحمي الجودة. من يكتب المادة لا يعتمدها بنفسه، ومن يكتب العنوان يراجعه شخص آخر للتأكد من أنه لا يعد بأكثر مما في النص. ويوثق النظام من اعتمد كل مادة ومتى، ليمكن مراجعة القرار لاحقًا.",
+      "Separating roles protects quality. The writer does not approve their own work, and someone else checks the headline to make sure it promises no more than the text. The system records who approved each item and when, so decisions can be reviewed later."
+    ]
+  ],
+  "concepts": [
+    {
+      "t": [
+        "اجتماع التحرير",
+        "Editorial meeting"
+      ],
+      "d": [
+        "لقاء يومي يقرر فيه المحررون أولويات التغطية.",
+        "A daily meeting where editors set coverage priorities."
+      ]
+    },
+    {
+      "t": [
+        "رئيس التحرير",
+        "Editor-in-chief"
+      ],
+      "d": [
+        "المسؤول الأول عن المحتوى المنشور ومعاييره.",
+        "The person ultimately responsible for published content and its standards."
+      ]
+    },
+    {
+      "t": [
+        "المحرر المكلف",
+        "Assigning editor"
+      ],
+      "d": [
+        "من يوجه المراسل ويتابع المادة من الفكرة إلى التسليم.",
+        "The editor who directs a reporter and follows a story from idea to delivery."
+      ]
+    },
+    {
+      "t": [
+        "المدقق",
+        "Copy editor"
+      ],
+      "d": [
+        "يراجع اللغة والأسلوب والأرقام والأسماء.",
+        "Checks language, style, numbers and names."
+      ]
+    },
+    {
+      "t": [
+        "الحظر الزمني",
+        "Embargo"
+      ],
+      "d": [
+        "اتفاق على عدم نشر معلومة قبل موعد محدد.",
+        "An agreement not to publish information before a set time."
+      ]
+    },
+    {
+      "t": [
+        "دليل الأسلوب",
+        "Style guide"
+      ],
+      "d": [
+        "قواعد موحدة لكتابة الأسماء والأرقام والمصطلحات.",
+        "Uniform rules for writing names, numbers and terms."
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "y": "1906",
+      "t": [
+        "صدور دليل الأسلوب في مطبعة جامعة شيكاغو، من أوائل أدلة الكتابة المعيارية.",
+        "The Chicago Manual of Style is first published, among the first standard writing guides."
+      ]
+    },
+    {
+      "y": "1953",
+      "t": [
+        "أسوشيتد برس تصدر أول دليل أسلوب شامل لها.",
+        "The Associated Press issues its first comprehensive stylebook."
+      ]
+    },
+    {
+      "y": "1990",
+      "t": [
+        "انتشار أنظمة إدارة المحتوى في غرف الأخبار.",
+        "Content management systems spread through newsrooms."
+      ]
+    },
+    {
+      "y": "2010",
+      "t": [
+        "غرف الأخبار تعمل بنموذج الرقمي أولًا مع دورة نشر مستمرة.",
+        "Newsrooms adopt digital-first models with continuous publishing."
+      ]
+    },
+    {
+      "y": "2023",
+      "t": [
+        "غرف أخبار كبرى تصدر سياسات لاستخدام الذكاء الاصطناعي في التحرير.",
+        "Major newsrooms publish policies on using AI in editing."
+      ]
+    }
+  ],
+  "tips": [
+    [
+      "لاحظ وسم الاعتماد وتاريخه على كل مادة.",
+      "Note the approval label and date on each item."
+    ],
+    [
+      "المواد المعتمدة تحمل اسم المحرر المسؤول عند الحاجة.",
+      "Approved items carry the responsible editor's name where needed."
+    ],
+    [
+      "إذا وجدت خطأ في مادة معتمدة، أبلغ عنه عبر صفحة التصحيحات.",
+      "If you find an error in an approved item, report it via the corrections page."
+    ],
+    [
+      "اقرأ صفحة المعايير لتعرف قواعد الاعتماد.",
+      "Read the standards page to learn the approval rules."
+    ]
+  ],
+  "myths": [
+    {
+      "m": [
+        "المادة تُنشر فور كتابتها.",
+        "A story is published as soon as it is written."
+      ],
+      "f": [
+        "تمر بمراحل مراجعة متعددة، خاصة المواد الحساسة.",
+        "It passes several review stages, especially sensitive material."
+      ]
+    },
+    {
+      "m": [
+        "رئيس التحرير يكتب كل شيء.",
+        "The editor-in-chief writes everything."
+      ],
+      "f": [
+        "يضع المعايير ويعتمد المواد، والكتابة لفريق من المراسلين والمحررين.",
+        "They set standards and approve; writing is by a team of reporters and editors."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": [
+        "ما الفرق بين هذه النشرة والأخبار الآلية؟",
+        "How does this differ from automated news?"
+      ],
+      "a": [
+        "هذه مواد راجعها محررون بشر واعتمدوها، بينما الأخبار الآلية تجميع من المصادر.",
+        "These are reviewed and approved by human editors, while automated news is aggregated from sources."
+      ]
+    },
+    {
+      "q": [
+        "هل يستخدم الذكاء الاصطناعي في التحرير؟",
+        "Is AI used in editing?"
+      ],
+      "a": [
+        "قد يُستخدم أداةً مساعدة، والقرار النهائي والمسؤولية للمحررين.",
+        "It may be used as an aid; the final decision and responsibility rest with editors."
+      ]
+    }
+  ],
+  "refs": [
+    {
+      "n": [
+        "دليل أسلوب أسوشيتد برس",
+        "AP Stylebook"
+      ],
+      "u": "https://www.apstylebook.com/",
+      "d": [
+        "المعيار الأشهر لأسلوب الكتابة الإخبارية.",
+        "The best-known news writing standard."
+      ]
+    },
+    {
+      "n": [
+        "دليل شيكاغو للأسلوب",
+        "Chicago Manual of Style"
+      ],
+      "u": "https://www.chicagomanualofstyle.org/",
+      "d": [
+        "قواعد التحرير والاستشهاد.",
+        "Editing and citation rules."
+      ]
+    },
+    {
+      "n": [
+        "ميثاق جمعية الصحفيين المحترفين",
+        "SPJ Code of Ethics"
+      ],
+      "u": "https://www.spj.org/ethicscode.asp",
+      "d": [
+        "مبادئ المسؤولية التحريرية.",
+        "Principles of editorial responsibility."
+      ]
+    },
+    {
+      "n": [
+        "بوينتر",
+        "Poynter Institute"
+      ],
+      "u": "https://www.poynter.org/",
+      "d": [
+        "تدريب وأدلة لغرف الأخبار.",
+        "Training and guides for newsrooms."
+      ]
+    }
+  ],
+  "related": [
+    {
+      "href": "about.html",
+      "t": [
+        "المعايير التحريرية",
+        "Editorial standards"
+      ]
+    },
+    {
+      "href": "daily-briefing.html",
+      "t": [
+        "الملخص اليومي",
+        "Daily briefing"
+      ]
+    },
+    {
+      "href": "corrections.html",
+      "t": [
+        "التصحيحات",
+        "Corrections"
+      ]
+    }
+  ]
+}

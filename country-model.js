@@ -30,7 +30,8 @@
   function localize(text, lang, enMap) {
     const value = String(text == null ? "" : text);
     if (lang !== "en") return { text: value, lang: "ar", translated: true };
-    const hit = enMap && Object.prototype.hasOwnProperty.call(enMap, value) ? enMap[value] : null;
+    const i18n = typeof globalThis !== "undefined" ? globalThis.WL_I18N : null;
+    const hit = (enMap && Object.prototype.hasOwnProperty.call(enMap, value) ? enMap[value] : null) || (i18n && i18n.lang === "en" ? i18n.lookup(value) : null);
     return hit ? { text: String(hit), lang: "en", translated: true } : { text: value, lang: "ar", translated: false };
   }
 

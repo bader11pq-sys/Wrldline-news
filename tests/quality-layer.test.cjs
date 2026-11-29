@@ -62,7 +62,7 @@ test("the quality layer generator is in sync with the pages", async () => {
 test("the dossier generator emits the same quality link", () => {
   const template = read("scripts/build-dossiers.mjs");
   assert.ok(
-    template.includes(`  <link rel="stylesheet" href="/quality.css?v=quality-1">`),
+    template.includes(`  <link rel="stylesheet" href="/quality.css?v=quality-2">`),
     "scripts/build-dossiers.mjs must emit the quality.css link or regeneration deletes it",
   );
   const dir = path.join(ROOT, "dossier");

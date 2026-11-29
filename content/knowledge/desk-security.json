@@ -1,0 +1,377 @@
+{
+  "key": "desk-security",
+  "page": "desk-security.html",
+  "hero": {
+    "kicker": [
+      "دليل قسم الأمن والدفاع",
+      "Security & defence desk guide"
+    ],
+    "h1": [
+      "الأمن والدفاع: الوقائع قبل الضجيج",
+      "Security & defence: facts before noise"
+    ],
+    "deck": [
+      "مرجع لقراءة أخبار النزاعات والدفاع والأمن البحري والسيبراني بهدوء: المصطلحات العسكرية، وقواعد القانون الإنساني، وكيف تتحقق من ادعاءات أطراف الحرب.",
+      "A reference for reading news on conflict, defence, maritime and cyber security calmly: military terms, humanitarian law, and how to check the claims of warring parties."
+    ],
+    "links": [
+      {
+        "href": "/section/security",
+        "t": [
+          "آخر أخبار الأمن والدفاع",
+          "Latest security & defence"
+        ],
+        "primary": true
+      },
+      {
+        "href": "dossier/index.html",
+        "t": [
+          "ملفات الأحداث",
+          "Event dossiers"
+        ]
+      },
+      {
+        "href": "desk-politics.html",
+        "t": [
+          "دليل السياسة والعالم",
+          "Politics & World guide"
+        ]
+      }
+    ]
+  },
+  "title": [
+    "كيف تقرأ أخبار الحرب والأمن دون أن تضيع في الدعاية؟",
+    "How do you read war and security news without getting lost in propaganda?"
+  ],
+  "lead": [
+    "في النزاعات تصبح المعلومة نفسها سلاحًا. كل طرف يملك مصلحة في تضخيم خسائر خصمه وتقليل خسائره. هذا المرجع يعطيك المصطلحات والقواعد والأسئلة التي تفصل الوقائع عن الادعاءات.",
+    "In conflict, information itself becomes a weapon. Every side has an interest in inflating the enemy's losses and minimising its own. This reference gives you the terms, rules and questions that separate facts from claims."
+  ],
+  "overview": [
+    [
+      "تغطية الأمن لا تقتصر على الحروب. تشمل الإنفاق العسكري وصفقات السلاح، والأمن البحري في الممرات الحيوية مثل مضيق هرمز وباب المندب وقناة السويس، والهجمات السيبرانية على البنية التحتية، والإرهاب ومكافحته، وحفظ السلام الأممي. لكل مجال مصادره ومصطلحاته وحدود ما يمكن معرفته علنًا.",
+      "Security coverage is not only about wars. It includes military spending and arms deals, maritime security in vital straits such as Hormuz, Bab al-Mandab and the Suez Canal, cyber attacks on infrastructure, terrorism and counter-terrorism, and UN peacekeeping. Each field has its own sources, terms and limits on what can be known publicly."
+    ],
+    [
+      "في النزاعات المسلحة، يحكم سلوك الأطراف القانون الإنساني الدولي، وأساسه اتفاقيات جنيف الأربع لعام 1949 وبروتوكولاها الإضافيان لعام 1977. مبادئه الأساسية: التمييز بين المقاتلين والمدنيين، والتناسب بين الميزة العسكرية والضرر المتوقع على المدنيين، واتخاذ الاحتياطات الممكنة. خرق هذه القواعد بشكل جسيم قد يشكل جرائم حرب تختص بها محاكم وطنية أو المحكمة الجنائية الدولية.",
+      "In armed conflict, the conduct of parties is governed by international humanitarian law, rooted in the four Geneva Conventions of 1949 and their two Additional Protocols of 1977. Its core principles are distinction between combatants and civilians, proportionality between military advantage and expected civilian harm, and taking feasible precautions. Grave breaches may constitute war crimes under national courts or the International Criminal Court."
+    ],
+    [
+      "أصعب ما في أخبار الأمن هو التحقق. الأرقام المعلنة عن الخسائر غالبًا ما تصدر عن أطراف النزاع، والصور قد تكون قديمة أو من مكان آخر، والمعلومات الاستخباراتية المسربة يصعب تأكيدها. لذلك نعتمد على مصادر مستقلة متعددة، وتحليل صور الأقمار الصناعية المنشورة، وتقارير الأمم المتحدة والمنظمات الإنسانية، ونذكر بوضوح ما لم يتأكد.",
+      "The hardest part of security news is verification. Announced casualty figures usually come from the parties to the conflict, images may be old or from elsewhere, and leaked intelligence is hard to confirm. So we rely on multiple independent sources, published satellite imagery analysis, and reports from the UN and humanitarian organisations, and we state clearly what is unconfirmed."
+    ]
+  ],
+  "concepts": [
+    {
+      "t": [
+        "مبدأ التمييز",
+        "Principle of distinction"
+      ],
+      "d": [
+        "وجوب التفريق في كل وقت بين المقاتلين والمدنيين وبين الأهداف العسكرية والأعيان المدنية، وتوجيه الهجمات إلى الأهداف العسكرية فقط.",
+        "The duty to distinguish at all times between combatants and civilians and between military objectives and civilian objects, directing attacks only at military objectives."
+      ]
+    },
+    {
+      "t": [
+        "مبدأ التناسب",
+        "Proportionality"
+      ],
+      "d": [
+        "حظر الهجوم الذي يُتوقع أن يسبب ضررًا مدنيًا مفرطًا مقارنة بالميزة العسكرية الملموسة والمباشرة المنتظرة منه.",
+        "The prohibition of attacks expected to cause civilian harm excessive in relation to the concrete and direct military advantage anticipated."
+      ]
+    },
+    {
+      "t": [
+        "وقف إطلاق النار والهدنة",
+        "Ceasefire and truce"
+      ],
+      "d": [
+        "وقف إطلاق النار اتفاق على وقف القتال قد يكون مؤقتًا أو محليًا، أما اتفاق السلام فيعالج أسباب النزاع وترتيبات ما بعده.",
+        "A ceasefire is an agreement to stop fighting that may be temporary or local; a peace agreement addresses the causes of the conflict and post-conflict arrangements."
+      ]
+    },
+    {
+      "t": [
+        "الردع",
+        "Deterrence"
+      ],
+      "d": [
+        "إقناع الخصم بأن كلفة الهجوم ستفوق مكاسبه، عبر التهديد بالرد أو بجعل الهجوم غير مجدٍ.",
+        "Persuading an adversary that an attack would cost more than it gains, through the threat of retaliation or by making the attack futile."
+      ]
+    },
+    {
+      "t": [
+        "حرية الملاحة",
+        "Freedom of navigation"
+      ],
+      "d": [
+        "حق السفن في المرور في أعالي البحار والمضائق الدولية وفق اتفاقية الأمم المتحدة لقانون البحار لعام 1982، ومنه حق المرور العابر.",
+        "The right of ships to pass through the high seas and international straits under the 1982 UN Convention on the Law of the Sea, including transit passage."
+      ]
+    },
+    {
+      "t": [
+        "الحرب الهجينة",
+        "Hybrid warfare"
+      ],
+      "d": [
+        "الجمع بين أدوات عسكرية وغير عسكرية مثل الهجمات السيبرانية والتضليل الإعلامي والضغط الاقتصادي، غالبًا دون إعلان حرب.",
+        "Combining military and non-military tools such as cyber attacks, disinformation and economic pressure, often without a declaration of war."
+      ]
+    },
+    {
+      "t": [
+        "الإنفاق العسكري",
+        "Military expenditure"
+      ],
+      "d": [
+        "ما تنفقه الدولة على قواتها وتسليحها، ويُقارن عادة بالقيمة المطلقة وبنسبته من الناتج المحلي الإجمالي.",
+        "What a state spends on its forces and arms, usually compared in absolute terms and as a share of GDP."
+      ]
+    },
+    {
+      "t": [
+        "قوات حفظ السلام",
+        "Peacekeeping forces"
+      ],
+      "d": [
+        "قوات متعددة الجنسيات تعمل بتفويض من مجلس الأمن وبموافقة الأطراف عادة، لمراقبة وقف إطلاق النار وحماية المدنيين.",
+        "Multinational forces deployed under a Security Council mandate, usually with the parties' consent, to monitor ceasefires and protect civilians."
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "y": "1948",
+      "t": [
+        "أول بعثة أممية لمراقبة الهدنة في الشرق الأوسط، تُعد بداية عمليات حفظ السلام.",
+        "The first UN truce supervision mission in the Middle East, regarded as the start of peacekeeping."
+      ]
+    },
+    {
+      "y": "1949",
+      "t": [
+        "اعتماد اتفاقيات جنيف الأربع لحماية الجرحى والأسرى والمدنيين في الحرب.",
+        "The four Geneva Conventions are adopted to protect the wounded, prisoners and civilians in war."
+      ]
+    },
+    {
+      "y": "1968",
+      "t": [
+        "فتح باب التوقيع على معاهدة عدم انتشار الأسلحة النووية، التي دخلت حيز النفاذ عام 1970.",
+        "The Treaty on the Non-Proliferation of Nuclear Weapons opens for signature, entering into force in 1970."
+      ]
+    },
+    {
+      "y": "1977",
+      "t": [
+        "اعتماد البروتوكولين الإضافيين لاتفاقيات جنيف بشأن النزاعات الدولية وغير الدولية.",
+        "The two Additional Protocols to the Geneva Conventions on international and non-international conflicts are adopted."
+      ]
+    },
+    {
+      "y": "1982",
+      "t": [
+        "اعتماد اتفاقية الأمم المتحدة لقانون البحار التي تنظم المرور في المضائق.",
+        "The UN Convention on the Law of the Sea, which regulates passage through straits, is adopted."
+      ]
+    },
+    {
+      "y": "1997",
+      "t": [
+        "دخول اتفاقية حظر الأسلحة الكيميائية حيز النفاذ وتأسيس منظمة حظر الأسلحة الكيميائية.",
+        "The Chemical Weapons Convention enters into force and the OPCW is established."
+      ]
+    },
+    {
+      "y": "2001",
+      "t": [
+        "هجمات 11 سبتمبر في الولايات المتحدة، وبداية ما سُمي الحرب على الإرهاب.",
+        "The 11 September attacks in the United States and the start of the so-called war on terror."
+      ]
+    },
+    {
+      "y": "2010",
+      "t": [
+        "كشف فيروس ستكسنت الذي استهدف منشآت نووية، ويُعد من أوائل الأسلحة السيبرانية المعروفة ذات الأثر المادي.",
+        "The Stuxnet worm targeting nuclear facilities is uncovered, one of the first known cyber weapons with physical effects."
+      ]
+    }
+  ],
+  "tips": [
+    [
+      "اسأل دائمًا: من مصدر رقم الخسائر؟ وهل أكدته جهة مستقلة؟",
+      "Always ask: who is the source of the casualty figure, and has an independent body confirmed it?"
+    ],
+    [
+      "تحقق من تاريخ الصور والفيديو ومكانها قبل اعتبارها دليلًا، فإعادة نشر لقطات قديمة شائعة في كل نزاع.",
+      "Check the date and location of images and video before treating them as evidence; recycled footage appears in every conflict."
+    ],
+    [
+      "ميّز بين الهجوم المعلن والمؤكد والمنسوب: كثير من الهجمات لا يتبناها أحد في البداية.",
+      "Distinguish announced, confirmed and attributed attacks: many attacks are unclaimed at first."
+    ],
+    [
+      "افهم الجغرافيا: المسافات والممرات والمدى العملياتي تغيّر معنى الخبر.",
+      "Understand the geography: distances, corridors and operational range change what a story means."
+    ],
+    [
+      "لاحظ اللغة: كلمات مثل تحييد وعملية خاصة واستهداف دقيق قد تخفي معنى أوضح.",
+      "Watch the language: words like neutralise, special operation and precision strike can hide a plainer meaning."
+    ]
+  ],
+  "myths": [
+    {
+      "m": [
+        "إعلان طرف ما عن تدمير هدف يعني أنه دُمّر فعلًا.",
+        "A party announcing it destroyed a target means it was destroyed."
+      ],
+      "f": [
+        "الإعلان ادعاء حتى تؤكده مصادر مستقلة، وقد يكون مبالغًا فيه أو جزئيًا أو خاطئًا.",
+        "The announcement is a claim until independent sources confirm it; it may be exaggerated, partial or wrong."
+      ]
+    },
+    {
+      "m": [
+        "القانون الإنساني يمنع الحرب.",
+        "Humanitarian law bans war."
+      ],
+      "f": [
+        "القانون الإنساني لا يحكم شرعية الحرب نفسها بل سلوك الأطراف أثناءها، أما اللجوء إلى القوة فيحكمه ميثاق الأمم المتحدة.",
+        "Humanitarian law does not govern whether a war is lawful but how parties behave in it; the use of force itself is governed by the UN Charter."
+      ]
+    },
+    {
+      "m": [
+        "الهجوم السيبراني دائمًا عمل دولة.",
+        "A cyber attack is always a state action."
+      ],
+      "f": [
+        "كثير منها تنفذه عصابات إجرامية لأغراض مالية، وإسناد الهجوم إلى دولة يحتاج أدلة تقنية وسياقية.",
+        "Many are carried out by criminal groups for money, and attributing an attack to a state needs technical and contextual evidence."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": [
+        "لماذا لا ننشر صور الضحايا؟",
+        "Why do we not publish images of victims?"
+      ],
+      "a": [
+        "نحترم كرامة الضحايا وأسرهم، وننشر الصورة فقط حين تكون ضرورية للفهم أو التوثيق، مع تحذير مسبق وتجنب ما يكشف الهوية.",
+        "We respect the dignity of victims and families, publishing an image only when needed to understand or document, with a warning and avoiding identifying details."
+      ]
+    },
+    {
+      "q": [
+        "كيف نتحقق من مواقع الهجمات؟",
+        "How do we verify attack locations?"
+      ],
+      "a": [
+        "نقارن المعالم الظاهرة في الصور مع الخرائط وصور الأقمار الصناعية المتاحة، ونراجع روايات شهود وجهات محلية ودولية.",
+        "We match visible landmarks with maps and available satellite imagery and review accounts from witnesses and local and international bodies."
+      ]
+    },
+    {
+      "q": [
+        "لماذا يتأخر تأكيد بعض الأخبار؟",
+        "Why are some reports confirmed late?"
+      ],
+      "a": [
+        "لأننا نفضل أن نكون دقيقين على أن نكون أول من ينشر، ولأن الوصول إلى مناطق النزاع محدود في الغالب.",
+        "Because we prefer to be accurate rather than first, and access to conflict zones is usually limited."
+      ]
+    }
+  ],
+  "refs": [
+    {
+      "n": [
+        "اللجنة الدولية للصليب الأحمر: قواعد البيانات",
+        "ICRC IHL Databases"
+      ],
+      "u": "https://ihl-databases.icrc.org/",
+      "d": [
+        "نصوص المعاهدات والقانون الإنساني العرفي وتعليقاتها.",
+        "Treaty texts, customary IHL and commentaries."
+      ]
+    },
+    {
+      "n": [
+        "معهد ستوكهولم لأبحاث السلام: الإنفاق العسكري",
+        "SIPRI Military Expenditure Database"
+      ],
+      "u": "https://www.sipri.org/databases/milex",
+      "d": [
+        "بيانات الإنفاق العسكري للدول منذ عقود.",
+        "Decades of data on states' military spending."
+      ]
+    },
+    {
+      "n": [
+        "عمليات حفظ السلام الأممية",
+        "UN Peacekeeping"
+      ],
+      "u": "https://peacekeeping.un.org/en",
+      "d": [
+        "البعثات الحالية وتفويضاتها وأعداد قواتها.",
+        "Current missions, mandates and troop numbers."
+      ]
+    },
+    {
+      "n": [
+        "اتفاقية الأمم المتحدة لقانون البحار",
+        "UN Convention on the Law of the Sea"
+      ],
+      "u": "https://www.un.org/depts/los/convention_agreements/texts/unclos/unclos_e.pdf",
+      "d": [
+        "النص الكامل، ومنه أحكام المرور العابر في المضائق.",
+        "Full text, including the transit passage provisions for straits."
+      ]
+    },
+    {
+      "n": [
+        "منظمة حظر الأسلحة الكيميائية",
+        "OPCW"
+      ],
+      "u": "https://www.opcw.org/",
+      "d": [
+        "تقارير التحقق والتفتيش بموجب اتفاقية الأسلحة الكيميائية.",
+        "Verification and inspection reports under the Chemical Weapons Convention."
+      ]
+    }
+  ],
+  "related": [
+    {
+      "href": "/section/security",
+      "t": [
+        "أخبار الأمن والدفاع",
+        "Security & defence news"
+      ]
+    },
+    {
+      "href": "dossier/hormuz-closure-2026.html",
+      "t": [
+        "ملف مضيق هرمز",
+        "Strait of Hormuz dossier"
+      ]
+    },
+    {
+      "href": "dossier/bab-al-mandab-2026.html",
+      "t": [
+        "ملف باب المندب",
+        "Bab al-Mandab dossier"
+      ]
+    },
+    {
+      "href": "dossier/claims.html",
+      "t": [
+        "ميزان الادعاءات",
+        "Claims ledger"
+      ]
+    }
+  ]
+}

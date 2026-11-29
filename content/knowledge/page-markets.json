@@ -1,0 +1,280 @@
+{
+  "key": "page-markets",
+  "page": "markets.html",
+  "title": [
+    "مدخل إلى قراءة الأسواق",
+    "A primer on reading markets"
+  ],
+  "lead": [
+    "صفحة الأسواق تعرض أسعار النفط والذهب والعملات والأسهم. هذا المرجع يشرح ما الذي يحرك كل سوق، والمصطلحات الأساسية، ولماذا لا يجب بناء قرار مالي على حركة يوم واحد.",
+    "The markets page shows oil, gold, currency and equity prices. This reference explains what drives each market, the key terms and why no financial decision should rest on one day's move."
+  ],
+  "overview": [
+    [
+      "يتحرك سعر النفط بالعرض والطلب، وتؤثر فيه قرارات تحالف أوبك بلس، والمخزونات الأمريكية، والنمو في الصين، والتوترات الجيوسياسية. وخاما برنت وغرب تكساس هما المؤشران الرئيسيان. أما الذهب فيُنظر إليه ملاذًا آمنًا يرتفع عادة في أوقات القلق وانخفاض أسعار الفائدة الحقيقية. وتتأثر العملات بفروق الفائدة والتضخم والتجارة، وكثير من عملات الخليج مربوطة بالدولار.",
+      "Oil prices move with supply and demand, influenced by OPEC+ decisions, US inventories, Chinese growth and geopolitical tension; Brent and WTI are the main benchmarks. Gold is seen as a safe haven that usually rises in times of anxiety and low real interest rates. Currencies respond to interest-rate gaps, inflation and trade, and many Gulf currencies are pegged to the dollar."
+    ],
+    [
+      "تعكس مؤشرات الأسهم مثل تاسي في السعودية وإس آند بي 500 في أمريكا أداء مجموعة من الشركات الكبرى. وتتحرك الأسواق يوميًا بفعل أخبار كثيرة بعضها عابر، لذلك يفيد النظر إلى الاتجاه على أسابيع وشهور. والأرقام في الصفحة للمعلومة العامة وقد تتأخر عن الأسعار اللحظية، ولا تعد نصيحة استثمارية.",
+      "Stock indices such as Saudi Arabia's TASI and the US S&P 500 reflect the performance of groups of large companies. Markets move daily on many stories, some fleeting, so looking at the trend over weeks and months helps. Figures on the page are for general information, may lag live prices and are not investment advice."
+    ]
+  ],
+  "concepts": [
+    {
+      "t": [
+        "خام برنت",
+        "Brent crude"
+      ],
+      "d": [
+        "المؤشر العالمي الرئيسي لأسعار النفط، مرتبط بنفط بحر الشمال.",
+        "The main global oil benchmark, linked to North Sea crude."
+      ]
+    },
+    {
+      "t": [
+        "أوبك بلس",
+        "OPEC+"
+      ],
+      "d": [
+        "تحالف يضم أعضاء أوبك ومنتجين آخرين أبرزهم روسيا، يتفق على مستويات الإنتاج.",
+        "An alliance of OPEC members and other producers, led by Russia among them, agreeing output levels."
+      ]
+    },
+    {
+      "t": [
+        "الربط بالدولار",
+        "Dollar peg"
+      ],
+      "d": [
+        "تثبيت سعر صرف العملة مقابل الدولار، كما في الريال السعودي عند 3.75.",
+        "Fixing a currency against the dollar, as with the Saudi riyal at 3.75."
+      ]
+    },
+    {
+      "t": [
+        "عائد السندات",
+        "Bond yield"
+      ],
+      "d": [
+        "العائد الذي يحصل عليه المستثمر من السند، ويتحرك عكس سعره.",
+        "The return an investor earns on a bond; it moves opposite to price."
+      ]
+    },
+    {
+      "t": [
+        "التقلب",
+        "Volatility"
+      ],
+      "d": [
+        "مقدار تذبذب السعر، وكلما ارتفع زادت المخاطرة.",
+        "How much a price swings; higher means riskier."
+      ]
+    },
+    {
+      "t": [
+        "القيمة السوقية",
+        "Market capitalisation"
+      ],
+      "d": [
+        "سعر السهم مضروبًا في عدد الأسهم، أي قيمة الشركة في السوق.",
+        "Share price times number of shares; a company's market value."
+      ]
+    },
+    {
+      "t": [
+        "العملات المشفرة",
+        "Cryptocurrencies"
+      ],
+      "d": [
+        "أصول رقمية تعمل على سلاسل الكتل، شديدة التقلب وتختلف قواعد تنظيمها بين الدول.",
+        "Digital assets running on blockchains, highly volatile and regulated differently across countries."
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "y": "1960",
+      "t": [
+        "تأسيس أوبك في بغداد.",
+        "OPEC is founded in Baghdad."
+      ]
+    },
+    {
+      "y": "1971",
+      "t": [
+        "نهاية قابلية تحويل الدولار إلى ذهب وبداية تعويم العملات.",
+        "The dollar's gold convertibility ends and currencies begin to float."
+      ]
+    },
+    {
+      "y": "1986",
+      "t": [
+        "اعتماد الريال السعودي مربوطًا بالدولار عند 3.75 رسميًا.",
+        "The Saudi riyal is formally pegged to the dollar at 3.75."
+      ]
+    },
+    {
+      "y": "2009",
+      "t": [
+        "إطلاق بيتكوين أول عملة مشفرة.",
+        "Bitcoin, the first cryptocurrency, launches."
+      ]
+    },
+    {
+      "y": "2016",
+      "t": [
+        "تأسيس تحالف أوبك بلس.",
+        "The OPEC+ alliance is formed."
+      ]
+    },
+    {
+      "y": "2019",
+      "t": [
+        "طرح أرامكو السعودية في السوق المالية السعودية، أكبر طرح عام أولي في التاريخ آنذاك.",
+        "Saudi Aramco lists on the Saudi Exchange, then the largest IPO in history."
+      ]
+    }
+  ],
+  "tips": [
+    [
+      "انظر إلى الاتجاه على فترة أطول قبل الحكم على حركة يوم.",
+      "Look at the longer trend before judging one day's move."
+    ],
+    [
+      "افهم سبب الحركة من الأخبار لا من السعر وحده.",
+      "Understand the reason for a move from news, not price alone."
+    ],
+    [
+      "تذكر أن الأسعار المعروضة قد تتأخر عن السوق اللحظي.",
+      "Remember displayed prices may lag the live market."
+    ],
+    [
+      "لا تبن قرارًا استثماريًا على هذه الصفحة؛ استشر مختصًا مرخصًا.",
+      "Do not base investment decisions on this page; consult a licensed adviser."
+    ]
+  ],
+  "myths": [
+    {
+      "m": [
+        "الذهب يرتفع دائمًا.",
+        "Gold always goes up."
+      ],
+      "f": [
+        "الذهب يمر بفترات تراجع طويلة، ويتأثر بالفائدة والدولار.",
+        "Gold goes through long declines and is affected by interest rates and the dollar."
+      ]
+    },
+    {
+      "m": [
+        "ارتفاع المؤشر يعني أن كل الأسهم ارتفعت.",
+        "A rising index means every stock rose."
+      ],
+      "f": [
+        "المؤشر متوسط مرجح، وقد يرتفع بفعل شركات كبرى قليلة.",
+        "An index is a weighted average and can rise on a few large companies."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": [
+        "من أين تأتي الأسعار؟",
+        "Where do prices come from?"
+      ],
+      "a": [
+        "من مزودي بيانات سوقية، مع ذكر وقت آخر تحديث.",
+        "From market data providers, with the last update time shown."
+      ]
+    },
+    {
+      "q": [
+        "هل الصفحة نصيحة استثمارية؟",
+        "Is the page investment advice?"
+      ],
+      "a": [
+        "لا، هي معلومات عامة فقط.",
+        "No. It is general information only."
+      ]
+    }
+  ],
+  "refs": [
+    {
+      "n": [
+        "أوبك",
+        "OPEC"
+      ],
+      "u": "https://www.opec.org/",
+      "d": [
+        "تقارير سوق النفط الشهرية.",
+        "Monthly oil market reports."
+      ]
+    },
+    {
+      "n": [
+        "وكالة الطاقة الدولية: تقرير سوق النفط",
+        "IEA Oil Market Report"
+      ],
+      "u": "https://www.iea.org/topics/oil-market-report",
+      "d": [
+        "تحليل العرض والطلب على النفط.",
+        "Analysis of oil supply and demand."
+      ]
+    },
+    {
+      "n": [
+        "مجلس الذهب العالمي",
+        "World Gold Council"
+      ],
+      "u": "https://www.gold.org/",
+      "d": [
+        "بيانات الطلب على الذهب واتجاهاته.",
+        "Data on gold demand and trends."
+      ]
+    },
+    {
+      "n": [
+        "تداول السعودية",
+        "Saudi Exchange"
+      ],
+      "u": "https://www.saudiexchange.sa/",
+      "d": [
+        "بيانات السوق المالية السعودية.",
+        "Saudi stock market data."
+      ]
+    },
+    {
+      "n": [
+        "البنك المركزي السعودي",
+        "Saudi Central Bank (SAMA)"
+      ],
+      "u": "https://www.sama.gov.sa/",
+      "d": [
+        "السياسة النقدية وسعر الصرف.",
+        "Monetary policy and exchange rate."
+      ]
+    }
+  ],
+  "related": [
+    {
+      "href": "economy.html",
+      "t": [
+        "لوحات الاقتصاد",
+        "Economy dashboards"
+      ]
+    },
+    {
+      "href": "desk-economy.html",
+      "t": [
+        "دليل الاقتصاد",
+        "Economy guide"
+      ]
+    },
+    {
+      "href": "impact.html",
+      "t": [
+        "أطلس التأثير",
+        "Impact atlas"
+      ]
+    }
+  ]
+}

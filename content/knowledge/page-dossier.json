@@ -1,0 +1,252 @@
+{
+  "key": "page-dossier",
+  "page": "dossier/index.html",
+  "title": [
+    "ملفات الأحداث الحية: منهج المتابعة",
+    "Live event files: the tracking method"
+  ],
+  "lead": [
+    "كل ملف يجمع ما حدث وما تغير والروايات والسياق والأثر. هذا المرجع يشرح لماذا نبني ملفات للأحداث الكبرى، وكيف نحدّثها، وكيف تقرأ مكوناتها.",
+    "Each file gathers what happened, what changed, the narratives, context and impact. This reference explains why we build files for major events, how we update them and how to read their parts."
+  ],
+  "overview": [
+    [
+      "الأحداث الكبرى لا تنتهي في يوم واحد. إغلاق مضيق، أو قرار إنتاج نفطي، أو أزمة إقليمية، يتطور على أسابيع وأشهر. الخبر اليومي يلتقط لحظة، أما الملف فيحفظ القصة كاملة: الخط الزمني، والتغيرات منذ آخر تحديث، والادعاءات وحالتها، والأثر على المنطقة، وما نراقبه بعد ذلك.",
+      "Major events do not end in a day. A strait closure, an oil-output decision or a regional crisis unfolds over weeks and months. A daily story captures a moment; a file keeps the whole story: the timeline, changes since the last update, claims and their status, regional impact and what to watch next."
+    ],
+    [
+      "كل تحديث في الملف يحمل تاريخه، وكل تغير جوهري يظهر في قسم ما الذي تغير. ونفصل بين ما تؤكده مصادر متعددة، وما يدعيه طرف واحد، وما لم يتحقق بعد. هذا يسمح للقارئ بالعودة إلى الملف بعد أيام ومعرفة الجديد بسرعة.",
+      "Every update carries its date, and every material change appears under what changed. We separate what multiple sources confirm, what one party claims and what remains unverified. This lets readers return after days and quickly see what is new."
+    ]
+  ],
+  "concepts": [
+    {
+      "t": [
+        "الملف الحي",
+        "Live file"
+      ],
+      "d": [
+        "صفحة تُحدّث باستمرار لتتبع حدث ممتد.",
+        "A continuously updated page tracking an extended event."
+      ]
+    },
+    {
+      "t": [
+        "ما الذي تغير",
+        "What changed"
+      ],
+      "d": [
+        "قسم يلخص الجديد منذ آخر تحديث.",
+        "A section summarising what is new since the last update."
+      ]
+    },
+    {
+      "t": [
+        "ميزان الادعاءات",
+        "Claims ledger"
+      ],
+      "d": [
+        "جدول للادعاءات وحالة التحقق من كل منها.",
+        "A table of claims and the verification status of each."
+      ]
+    },
+    {
+      "t": [
+        "قائمة المراقبة",
+        "Watch list"
+      ],
+      "d": [
+        "مواعيد ومؤشرات قادمة قد تغير مسار الحدث.",
+        "Upcoming dates and indicators that could change an event's course."
+      ]
+    },
+    {
+      "t": [
+        "الأثر الموثق",
+        "Documented impact"
+      ],
+      "d": [
+        "نتائج وقعت فعلًا ولها بيانات.",
+        "Effects that have happened and have data."
+      ]
+    },
+    {
+      "t": [
+        "الأرشفة",
+        "Archiving"
+      ],
+      "d": [
+        "إغلاق الملف عند انتهاء الحدث مع الحفاظ على سجله كاملًا.",
+        "Closing a file when the event ends while keeping its full record."
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "y": "1990",
+      "t": [
+        "التغطية التلفزيونية المستمرة لحرب الخليج تغير توقعات الجمهور من متابعة الأحداث.",
+        "Continuous TV coverage of the Gulf War changes audience expectations of event tracking."
+      ]
+    },
+    {
+      "y": "2001",
+      "t": [
+        "المواقع الإخبارية تطلق صفحات خاصة للأحداث الكبرى.",
+        "News sites launch special pages for major events."
+      ]
+    },
+    {
+      "y": "2010",
+      "t": [
+        "انتشار المدونات الحية لتغطية الأحداث لحظة بلحظة.",
+        "Live blogs spread for minute-by-minute coverage."
+      ]
+    },
+    {
+      "y": "2020",
+      "t": [
+        "صفحات المتابعة المستمرة لجائحة كوفيد-19 تصبح نموذجًا للملفات الحية.",
+        "Ongoing COVID-19 tracking pages become a model for live files."
+      ]
+    },
+    {
+      "y": "2026",
+      "t": [
+        "WRLDLINE تطلق ملفات الأحداث الحية بأقسامها الموحدة.",
+        "WRLDLINE launches live event files with standard sections."
+      ]
+    }
+  ],
+  "tips": [
+    [
+      "ابدأ بقسم ما الذي تغير إذا كنت قد قرأت الملف سابقًا.",
+      "Start with what changed if you have read the file before."
+    ],
+    [
+      "لاحظ تاريخ كل تحديث.",
+      "Note the date of each update."
+    ],
+    [
+      "افحص ميزان الادعاءات قبل تصديق أي رقم متداول.",
+      "Check the claims ledger before believing any circulating figure."
+    ],
+    [
+      "استخدم قائمة المراقبة لمعرفة موعد التطور التالي.",
+      "Use the watch list to know when the next development is due."
+    ]
+  ],
+  "myths": [
+    {
+      "m": [
+        "الملف الحي يعرض كل خبر عن الحدث.",
+        "A live file shows every story on the event."
+      ],
+      "f": [
+        "يعرض ما يغير الفهم، ويحيل إلى الأخبار المفصلة.",
+        "It shows what changes understanding and links to detailed stories."
+      ]
+    },
+    {
+      "m": [
+        "الملف القديم لا قيمة له.",
+        "An old file has no value."
+      ],
+      "f": [
+        "الملفات المؤرشفة سجل مرجعي يفيد في فهم أحداث لاحقة.",
+        "Archived files are a reference record useful for later events."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": [
+        "متى يُفتح ملف جديد؟",
+        "When is a new file opened?"
+      ],
+      "a": [
+        "حين يكون الحدث ممتدًا وذا أثر واسع على المنطقة أو العالم.",
+        "When an event is extended and has wide impact on the region or world."
+      ]
+    },
+    {
+      "q": [
+        "متى يُغلق الملف؟",
+        "When is a file closed?"
+      ],
+      "a": [
+        "حين يستقر الحدث ولا تعود هناك تطورات جوهرية.",
+        "When the event settles and no material developments remain."
+      ]
+    }
+  ],
+  "refs": [
+    {
+      "n": [
+        "نيمان لاب",
+        "Nieman Lab"
+      ],
+      "u": "https://www.niemanlab.org/",
+      "d": [
+        "تجارب التغطية المستمرة.",
+        "Experiments in ongoing coverage."
+      ]
+    },
+    {
+      "n": [
+        "بوينتر",
+        "Poynter Institute"
+      ],
+      "u": "https://www.poynter.org/",
+      "d": [
+        "أفضل ممارسات التحديث والتصحيح.",
+        "Best practice on updates and corrections."
+      ]
+    },
+    {
+      "n": [
+        "مختبر رويترز لدراسة الصحافة",
+        "Reuters Institute for the Study of Journalism"
+      ],
+      "u": "https://reutersinstitute.politics.ox.ac.uk/",
+      "d": [
+        "أبحاث عن تغطية الأزمات.",
+        "Research on crisis coverage."
+      ]
+    },
+    {
+      "n": [
+        "ريليف ويب",
+        "ReliefWeb"
+      ],
+      "u": "https://reliefweb.int/",
+      "d": [
+        "تقارير الأوضاع الإنسانية المحدثة.",
+        "Updated humanitarian situation reports."
+      ]
+    }
+  ],
+  "related": [
+    {
+      "href": "dossier/watchlist.html",
+      "t": [
+        "ما نراقبه تاليًا",
+        "What we watch next"
+      ]
+    },
+    {
+      "href": "dossier/claims.html",
+      "t": [
+        "ميزان الادعاءات",
+        "Claims ledger"
+      ]
+    },
+    {
+      "href": "context.html",
+      "t": [
+        "غرفة السياق",
+        "Context room"
+      ]
+    }
+  ]
+}

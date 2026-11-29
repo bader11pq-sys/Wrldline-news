@@ -1,0 +1,273 @@
+{
+  "key": "page-about",
+  "page": "about.html",
+  "title": [
+    "المعايير التحريرية في العمق",
+    "Editorial standards in depth"
+  ],
+  "lead": [
+    "هذه الصفحة تشرح كيف نعمل. وهذا المرجع يضعها في سياق تاريخ أخلاقيات الصحافة والمواثيق المهنية التي تستند إليها غرف الأخبار الجادة حول العالم.",
+    "This page explains how we work. This reference places it in the history of journalism ethics and the professional codes serious newsrooms around the world rely on."
+  ],
+  "overview": [
+    [
+      "تطورت أخلاقيات الصحافة الحديثة عبر قرن من المواثيق. أصدرت الجمعية الأمريكية لمحرري الصحف مبادئها عام 1923، ثم صاغ الاتحاد الدولي للصحفيين إعلان بوردو عام 1954 وحدّثه في الميثاق العالمي لأخلاقيات الصحفيين عام 2019. وتشترك هذه المواثيق في أربعة أعمدة: البحث عن الحقيقة ونقلها، والاستقلال عن أصحاب المصالح، وتقليل الضرر، والمساءلة أمام الجمهور.",
+      "Modern journalism ethics developed through a century of codes. The American Society of Newspaper Editors issued its canons in 1923, the International Federation of Journalists drafted the Bordeaux Declaration in 1954 and updated it as the Global Charter of Ethics for Journalists in 2019. These codes share four pillars: seeking and reporting truth, independence from interested parties, minimising harm, and accountability to the public."
+    ],
+    [
+      "تترجم WRLDLINE هذه المبادئ إلى ممارسات يمكن التحقق منها: نفصل بين الخبر والرأي والتحليل بوسوم واضحة، ونذكر مصدر كل معلومة جوهرية، ونعرض ما لا نعرفه بقدر ما نعرض ما نعرفه، وننشر التصحيحات علنًا مع تاريخها. والهدف أن يستطيع القارئ نفسه أن يحكم على جودة عملنا، لا أن يثق بنا دون دليل.",
+      "WRLDLINE turns these principles into checkable practice: we separate news, opinion and analysis with clear labels, cite the source of every material fact, show what we do not know as well as what we do, and publish corrections openly with dates. The aim is that readers can judge the quality of our work themselves, rather than trusting us without evidence."
+    ],
+    [
+      "الاستقلال التحريري يعني أن قرار النشر لا يخضع لمعلن أو ممول أو جهة رسمية. وحين يكون لنا أي ارتباط بموضوع الخبر نفصح عنه. ونطبق القواعد نفسها على كل الأطراف، فالسؤال الذي نطرحه على جهة نطرحه على خصمها.",
+      "Editorial independence means publishing decisions do not answer to an advertiser, funder or official body. Where we have any connection to a story's subject we disclose it. We apply the same rules to all sides: the question we put to one party we put to its rival."
+    ]
+  ],
+  "concepts": [
+    {
+      "t": [
+        "التحقق",
+        "Verification"
+      ],
+      "d": [
+        "التأكد من صحة المعلومة عبر مصدرين مستقلين على الأقل أو وثيقة أصلية قبل النشر.",
+        "Confirming information through at least two independent sources or an original document before publication."
+      ]
+    },
+    {
+      "t": [
+        "الإسناد",
+        "Attribution"
+      ],
+      "d": [
+        "ذكر مصدر المعلومة بوضوح حتى يعرف القارئ من يقول ماذا.",
+        "Clearly naming the source of information so readers know who is saying what."
+      ]
+    },
+    {
+      "t": [
+        "المصدر المجهول",
+        "Anonymous source"
+      ],
+      "d": [
+        "مصدر لا يُذكر اسمه لحمايته، ونلجأ إليه فقط حين لا يتوفر بديل وبعد تقييم دوافعه.",
+        "A source not named for their protection, used only when no alternative exists and after weighing their motives."
+      ]
+    },
+    {
+      "t": [
+        "تضارب المصالح",
+        "Conflict of interest"
+      ],
+      "d": [
+        "أي علاقة مالية أو شخصية قد تؤثر في التغطية، ويُفصح عنها أو يتنحى المحرر.",
+        "Any financial or personal tie that could affect coverage; it is disclosed or the editor steps aside."
+      ]
+    },
+    {
+      "t": [
+        "التوازن",
+        "Fairness"
+      ],
+      "d": [
+        "منح الأطراف المعنية فرصة للرد، دون أن يعني ذلك مساواة الحقيقة بالادعاء غير المثبت.",
+        "Giving affected parties a chance to respond, without treating proven fact and unproven claim as equal."
+      ]
+    },
+    {
+      "t": [
+        "تقليل الضرر",
+        "Minimising harm"
+      ],
+      "d": [
+        "مراعاة أثر النشر على الضحايا والقُصّر والفئات الضعيفة، وتجنب التفاصيل غير الضرورية.",
+        "Weighing the effect of publication on victims, minors and vulnerable groups, avoiding unnecessary detail."
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "y": "1923",
+      "t": [
+        "الجمعية الأمريكية لمحرري الصحف تصدر مبادئ الصحافة.",
+        "The American Society of Newspaper Editors issues its Canons of Journalism."
+      ]
+    },
+    {
+      "y": "1947",
+      "t": [
+        "لجنة هتشنز في الولايات المتحدة تطرح مفهوم المسؤولية الاجتماعية للصحافة.",
+        "The Hutchins Commission in the US sets out the social responsibility of the press."
+      ]
+    },
+    {
+      "y": "1954",
+      "t": [
+        "الاتحاد الدولي للصحفيين يعتمد إعلان بوردو لمبادئ سلوك الصحفيين.",
+        "The International Federation of Journalists adopts the Bordeaux Declaration of principles."
+      ]
+    },
+    {
+      "y": "1996",
+      "t": [
+        "جمعية الصحفيين المحترفين تعتمد ميثاقها: ابحث عن الحقيقة، قلل الضرر، كن مستقلًا، كن مسؤولًا.",
+        "The Society of Professional Journalists adopts its code: seek truth, minimise harm, act independently, be accountable."
+      ]
+    },
+    {
+      "y": "2015",
+      "t": [
+        "إطلاق الشبكة الدولية لتدقيق الحقائق مبادئها لمدققي المعلومات.",
+        "The International Fact-Checking Network launches its code of principles for fact-checkers."
+      ]
+    },
+    {
+      "y": "2019",
+      "t": [
+        "الاتحاد الدولي للصحفيين يعتمد الميثاق العالمي لأخلاقيات الصحفيين في تونس.",
+        "The IFJ adopts the Global Charter of Ethics for Journalists in Tunis."
+      ]
+    }
+  ],
+  "tips": [
+    [
+      "ابحث عن وسم المادة: خبر أم تحليل أم رأي؟ لكل نوع قواعد مختلفة.",
+      "Look for the label: news, analysis or opinion? Each has different rules."
+    ],
+    [
+      "إذا وجدت معلومة دون مصدر واضح، فاسأل عنها أو أبلغنا.",
+      "If you find a fact with no clear source, question it or tell us."
+    ],
+    [
+      "راجع صفحة التصحيحات لترى كيف نتعامل مع أخطائنا.",
+      "Check the corrections page to see how we handle our mistakes."
+    ],
+    [
+      "قارن تغطيتنا بمصادر أخرى، فالقارئ الناقد أفضل ضمانة للجودة.",
+      "Compare our coverage with other sources; a critical reader is the best quality check."
+    ]
+  ],
+  "myths": [
+    {
+      "m": [
+        "الحياد يعني عدم قول ما هو صحيح أو خاطئ.",
+        "Neutrality means never saying what is true or false."
+      ],
+      "f": [
+        "الحياد يعني الإنصاف في المنهج، لكن الصحافة تقرر الحقائق المثبتة بوضوح.",
+        "Neutrality means fairness of method, but journalism states established facts plainly."
+      ]
+    },
+    {
+      "m": [
+        "المصدر المجهول يعني خبرًا مختلقًا.",
+        "An anonymous source means a made-up story."
+      ],
+      "f": [
+        "المصدر المجهول معروف للمحرر ويخضع للتحقق، ونشرح سبب عدم تسميته.",
+        "An anonymous source is known to the editor and vetted, and we explain why they are not named."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": [
+        "من يقرر ما يُنشر؟",
+        "Who decides what is published?"
+      ],
+      "a": [
+        "المحررون وفق معايير مكتوبة، ويراجع رئيس التحرير المواد الحساسة.",
+        "Editors, under written standards, with sensitive material reviewed by the editor-in-chief."
+      ]
+    },
+    {
+      "q": [
+        "هل يؤثر المعلنون في التغطية؟",
+        "Do advertisers influence coverage?"
+      ],
+      "a": [
+        "لا، الإعلان منفصل عن التحرير ويحمل وسمًا واضحًا.",
+        "No. Advertising is separate from editorial and clearly labelled."
+      ]
+    },
+    {
+      "q": [
+        "كيف أبلغ عن خطأ؟",
+        "How do I report an error?"
+      ],
+      "a": [
+        "عبر صفحة التصحيحات وحق الرد، وننظر في كل طلب ونعلن النتيجة.",
+        "Through the corrections and right of reply page; we review every request and publish the outcome."
+      ]
+    }
+  ],
+  "refs": [
+    {
+      "n": [
+        "الميثاق العالمي لأخلاقيات الصحفيين",
+        "IFJ Global Charter of Ethics for Journalists"
+      ],
+      "u": "https://www.ifj.org/who/rules-and-policy/global-charter-of-ethics-for-journalists",
+      "d": [
+        "نص الميثاق المعتمد عام 2019.",
+        "Text of the 2019 charter."
+      ]
+    },
+    {
+      "n": [
+        "ميثاق جمعية الصحفيين المحترفين",
+        "SPJ Code of Ethics"
+      ],
+      "u": "https://www.spj.org/ethicscode.asp",
+      "d": [
+        "المبادئ الأربعة للصحافة المسؤولة.",
+        "The four principles of responsible journalism."
+      ]
+    },
+    {
+      "n": [
+        "مبادئ الشبكة الدولية لتدقيق الحقائق",
+        "IFCN Code of Principles"
+      ],
+      "u": "https://www.ifcncodeofprinciples.poynter.org/",
+      "d": [
+        "التزامات الشفافية والحياد في تدقيق المعلومات.",
+        "Transparency and non-partisanship commitments for fact-checking."
+      ]
+    },
+    {
+      "n": [
+        "مشروع الثقة",
+        "The Trust Project"
+      ],
+      "u": "https://thetrustproject.org/",
+      "d": [
+        "مؤشرات الثقة التي تساعد القراء على تقييم الأخبار.",
+        "Trust indicators that help readers assess news."
+      ]
+    }
+  ],
+  "related": [
+    {
+      "href": "corrections.html",
+      "t": [
+        "التصحيحات وحق الرد",
+        "Corrections and right of reply"
+      ]
+    },
+    {
+      "href": "sources.html",
+      "t": [
+        "دليل المصادر",
+        "Source guide"
+      ]
+    },
+    {
+      "href": "reader-guide.html",
+      "t": [
+        "كيف تقرأ الخبر؟",
+        "How to read the news"
+      ]
+    }
+  ]
+}

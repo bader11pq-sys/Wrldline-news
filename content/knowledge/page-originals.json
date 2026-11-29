@@ -1,0 +1,252 @@
+{
+  "key": "page-originals",
+  "page": "originals/index.html",
+  "title": [
+    "الصحافة الأصلية: ما الذي يجعل القصة أصلية؟",
+    "Original journalism: what makes a story original?"
+  ],
+  "lead": [
+    "القصص الأصلية تنشر نتائج يمكن تتبعها إلى بيانات أو وثائق أو مقابلات. هذا المرجع يشرح أنواع العمل الأصلي، من صحافة البيانات إلى التحقيق مفتوح المصدر، ومعايير الشفافية في المنهج.",
+    "Original stories publish findings traceable to data, documents or interviews. This reference explains kinds of original work, from data journalism to open-source investigation, and standards for methodological transparency."
+  ],
+  "overview": [
+    [
+      "القصة الأصلية لا تعيد صياغة ما نشره الآخرون، بل تضيف معلومة جديدة: تحليل بيانات لم يُحلل، أو وثيقة لم تُنشر، أو شهادة لم تُسمع. وأهم ما يميزها الشفافية في المنهج؛ أي أن نشرح كيف وصلنا إلى النتيجة، وما مصادرها، وما حدودها، حتى يستطيع غيرنا التحقق منها.",
+      "An original story does not repackage what others published; it adds something new: analysis of unexamined data, an unpublished document or testimony not yet heard. Its key feature is methodological transparency: explaining how we reached the finding, its sources and its limits, so others can check it."
+    ],
+    [
+      "من أبرز أشكال العمل الأصلي اليوم صحافة البيانات التي تحلل مجموعات بيانات كبيرة، والتحقيق مفتوح المصدر الذي يستخدم صور الأقمار الصناعية والبيانات العامة للتحقق من الأحداث، والتحقيقات التعاونية العابرة للحدود مثل وثائق بنما التي شارك فيها مئات الصحفيين عام 2016.",
+      "Leading forms of original work today include data journalism analysing large datasets; open-source investigation using satellite imagery and public data to verify events; and cross-border collaborative investigations such as the Panama Papers, involving hundreds of journalists in 2016."
+    ]
+  ],
+  "concepts": [
+    {
+      "t": [
+        "صحافة البيانات",
+        "Data journalism"
+      ],
+      "d": [
+        "استخدام تحليل البيانات لاكتشاف القصص وإثباتها.",
+        "Using data analysis to find and support stories."
+      ]
+    },
+    {
+      "t": [
+        "الاستخبارات مفتوحة المصدر",
+        "Open-source intelligence (OSINT)"
+      ],
+      "d": [
+        "جمع المعلومات من مصادر متاحة علنًا كالصور والخرائط والسجلات.",
+        "Gathering information from public sources such as images, maps and records."
+      ]
+    },
+    {
+      "t": [
+        "ملاحظة المنهج",
+        "Methodology note"
+      ],
+      "d": [
+        "شرح طريقة جمع البيانات وتحليلها وحدودها.",
+        "An explanation of how data was gathered and analysed and its limits."
+      ]
+    },
+    {
+      "t": [
+        "التحقيق التعاوني",
+        "Collaborative investigation"
+      ],
+      "d": [
+        "عمل مشترك بين وسائل إعلام متعددة على قضية واحدة.",
+        "Joint work by several outlets on one story."
+      ]
+    },
+    {
+      "t": [
+        "قابلية التكرار",
+        "Reproducibility"
+      ],
+      "d": [
+        "نشر البيانات أو الشيفرة حتى يتمكن الآخرون من تكرار التحليل.",
+        "Publishing data or code so others can repeat the analysis."
+      ]
+    },
+    {
+      "t": [
+        "حماية المصادر",
+        "Source protection"
+      ],
+      "d": [
+        "إجراءات تقنية وقانونية لحماية هوية من يزودون الصحفيين بالمعلومات.",
+        "Technical and legal steps to protect the identity of those who give journalists information."
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "y": "1967",
+      "t": [
+        "فيليب ماير يستخدم استطلاعًا وتحليلًا حاسوبيًا لتغطية أحداث ديترويت، بداية الصحافة الدقيقة.",
+        "Philip Meyer uses a survey and computer analysis to cover the Detroit riots, starting precision journalism."
+      ]
+    },
+    {
+      "y": "1997",
+      "t": [
+        "تأسيس الاتحاد الدولي للصحفيين الاستقصائيين.",
+        "The International Consortium of Investigative Journalists is founded."
+      ]
+    },
+    {
+      "y": "2005",
+      "t": [
+        "تأسيس شبكة أريج للصحافة الاستقصائية العربية.",
+        "ARIJ, Arab Reporters for Investigative Journalism, is founded."
+      ]
+    },
+    {
+      "y": "2014",
+      "t": [
+        "تأسيس بلينغكات للتحقيق مفتوح المصدر.",
+        "Bellingcat is founded for open-source investigation."
+      ]
+    },
+    {
+      "y": "2016",
+      "t": [
+        "نشر وثائق بنما بمشاركة أكثر من 370 صحفيًا.",
+        "The Panama Papers are published with more than 370 journalists."
+      ]
+    }
+  ],
+  "tips": [
+    [
+      "ابحث عن ملاحظة المنهج في نهاية القصة.",
+      "Look for the methodology note at the end of the story."
+    ],
+    [
+      "افحص هل البيانات متاحة للتحميل.",
+      "Check whether the data is available to download."
+    ],
+    [
+      "لاحظ ما تقول القصة إنها لا تستطيع إثباته.",
+      "Note what the story says it cannot prove."
+    ],
+    [
+      "قارن النتيجة بمصادر رسمية أو مستقلة أخرى.",
+      "Compare the finding with other official or independent sources."
+    ]
+  ],
+  "myths": [
+    {
+      "m": [
+        "البيانات لا تكذب.",
+        "Data does not lie."
+      ],
+      "f": [
+        "البيانات تعتمد على طريقة جمعها وتحليلها، ويمكن أن تُستخدم بشكل مضلل.",
+        "Data depends on how it is collected and analysed, and can be used misleadingly."
+      ]
+    },
+    {
+      "m": [
+        "التحقيق يحتاج إلى مصادر سرية دائمًا.",
+        "Investigation always needs secret sources."
+      ],
+      "f": [
+        "كثير من التحقيقات تعتمد على بيانات عامة متاحة لم يحللها أحد.",
+        "Many investigations rely on public data nobody had analysed."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": [
+        "هل يمكنني الحصول على البيانات؟",
+        "Can I get the data?"
+      ],
+      "a": [
+        "ننشرها حين لا تمس الخصوصية أو سلامة المصادر.",
+        "We publish it where it does not compromise privacy or source safety."
+      ]
+    },
+    {
+      "q": [
+        "كيف أقترح قصة؟",
+        "How do I suggest a story?"
+      ],
+      "a": [
+        "عبر صفحة التواصل، مع أي وثائق أو بيانات متاحة.",
+        "Via the contact page, with any documents or data available."
+      ]
+    }
+  ],
+  "refs": [
+    {
+      "n": [
+        "الاتحاد الدولي للصحفيين الاستقصائيين",
+        "ICIJ"
+      ],
+      "u": "https://www.icij.org/",
+      "d": [
+        "تحقيقات تعاونية عابرة للحدود.",
+        "Cross-border collaborative investigations."
+      ]
+    },
+    {
+      "n": [
+        "أريج",
+        "ARIJ"
+      ],
+      "u": "https://arij.net/",
+      "d": [
+        "الصحافة الاستقصائية في العالم العربي.",
+        "Investigative journalism in the Arab world."
+      ]
+    },
+    {
+      "n": [
+        "بلينغكات",
+        "Bellingcat"
+      ],
+      "u": "https://www.bellingcat.com/",
+      "d": [
+        "تحقيقات وأدلة المصادر المفتوحة.",
+        "Open-source investigations and guides."
+      ]
+    },
+    {
+      "n": [
+        "دليل صحافة البيانات",
+        "Data Journalism Handbook"
+      ],
+      "u": "https://datajournalism.com/read/handbook/two",
+      "d": [
+        "مرجع شامل في صحافة البيانات.",
+        "A comprehensive data journalism reference."
+      ]
+    }
+  ],
+  "related": [
+    {
+      "href": "about.html",
+      "t": [
+        "المعايير التحريرية",
+        "Editorial standards"
+      ]
+    },
+    {
+      "href": "sources.html",
+      "t": [
+        "دليل المصادر",
+        "Source guide"
+      ]
+    },
+    {
+      "href": "analysis.html",
+      "t": [
+        "الفهم والتحليل",
+        "Understanding and analysis"
+      ]
+    }
+  ]
+}

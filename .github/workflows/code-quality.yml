@@ -46,6 +46,9 @@ jobs:
           node scripts/build-dossiers.mjs
           node scripts/build-rights-cases.cjs --check
           node scripts/build-home-css.mjs --check
+          node scripts/build-i18n.mjs --check
+          node scripts/apply-i18n.mjs --check
+          node scripts/build-knowledge.mjs --check
           git diff --exit-code -- index.html dossier/ sitemap.xml home.bundle.css
       - uses: denoland/setup-deno@v2
         with:

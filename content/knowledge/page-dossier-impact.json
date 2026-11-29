@@ -1,0 +1,252 @@
+{
+  "key": "page-dossier-impact",
+  "page": "dossier/impact.html",
+  "title": [
+    "قياس الأثر على السعودية والخليج",
+    "Measuring impact on Saudi Arabia and the Gulf"
+  ],
+  "lead": [
+    "صفحة أثر الملفات تعرض الأثر الموثق والمحتمل للأحداث على المنطقة. هذا المرجع يشرح قنوات الأثر الرئيسية على اقتصادات الخليج، ومصادر البيانات الرسمية، وكيف تقرأ التقديرات.",
+    "The files impact page shows documented and possible effects of events on the region. This reference explains the main impact channels on Gulf economies, official data sources and how to read estimates."
+  ],
+  "overview": [
+    [
+      "تتأثر اقتصادات الخليج بالأحداث العالمية عبر قنوات محددة. أبرزها أسعار النفط والغاز التي تحدد جزءًا كبيرًا من الإيرادات الحكومية، والملاحة في مضيق هرمز وباب المندب وقناة السويس التي تمر عبرها صادرات الطاقة والواردات الغذائية، والاستثمارات السيادية في الأسواق العالمية، وأسعار الفائدة المرتبطة بالدولار بسبب ربط العملات.",
+      "Gulf economies feel world events through specific channels. Chief among them are oil and gas prices, which set much of government revenue; shipping through Hormuz, Bab al-Mandab and Suez, which carries energy exports and food imports; sovereign investments in world markets; and dollar-linked interest rates because of currency pegs."
+    ],
+    [
+      "يمر نحو خُمس استهلاك النفط العالمي عبر مضيق هرمز بحسب إدارة معلومات الطاقة الأمريكية، ما يجعل أي اضطراب فيه حدثًا عالميًا. وفي الوقت نفسه، تقلل خطط التنويع الاقتصادي مثل رؤية السعودية 2030 حساسية الاقتصادات للنفط تدريجيًا. لذلك نقيس الأثر بالأرقام الرسمية، ونوضح متى يكون التقدير مبنيًا على نماذج أو سوابق.",
+      "About a fifth of world oil consumption passes through the Strait of Hormuz, according to the US Energy Information Administration, making any disruption there a global event. At the same time, diversification plans such as Saudi Vision 2030 gradually reduce oil sensitivity. So we measure impact with official figures and say when an estimate rests on models or precedent."
+    ]
+  ],
+  "concepts": [
+    {
+      "t": [
+        "نقاط الاختناق",
+        "Chokepoints"
+      ],
+      "d": [
+        "ممرات بحرية ضيقة يمر عبرها جزء كبير من التجارة، كهرمز وباب المندب.",
+        "Narrow sea lanes carrying much trade, such as Hormuz and Bab al-Mandab."
+      ]
+    },
+    {
+      "t": [
+        "سعر التعادل المالي",
+        "Fiscal breakeven price"
+      ],
+      "d": [
+        "سعر النفط اللازم لتوازن الميزانية الحكومية، ويقدره صندوق النقد لكل دولة.",
+        "The oil price needed to balance the government budget; the IMF estimates it per country."
+      ]
+    },
+    {
+      "t": [
+        "الصناديق السيادية",
+        "Sovereign wealth funds"
+      ],
+      "d": [
+        "صناديق حكومية تستثمر الفوائض، مثل صندوق الاستثمارات العامة.",
+        "State funds investing surpluses, such as the Public Investment Fund."
+      ]
+    },
+    {
+      "t": [
+        "الأمن الغذائي",
+        "Food security"
+      ],
+      "d": [
+        "توفر الغذاء والقدرة على الوصول إليه، وتعتمد دول الخليج على الاستيراد بدرجة كبيرة.",
+        "Availability of and access to food; Gulf states rely heavily on imports."
+      ]
+    },
+    {
+      "t": [
+        "تكاليف التأمين البحري",
+        "Marine insurance costs"
+      ],
+      "d": [
+        "أقساط ترتفع عند المخاطر الأمنية فتزيد تكلفة الشحن.",
+        "Premiums that rise with security risk, increasing shipping costs."
+      ]
+    },
+    {
+      "t": [
+        "التنويع الاقتصادي",
+        "Economic diversification"
+      ],
+      "d": [
+        "توسيع مصادر الدخل بعيدًا عن النفط.",
+        "Broadening income sources away from oil."
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "y": "1981",
+      "t": [
+        "تأسيس مجلس التعاون لدول الخليج العربية.",
+        "The Gulf Cooperation Council is founded."
+      ]
+    },
+    {
+      "y": "1984",
+      "t": [
+        "حرب الناقلات في الخليج ترفع تكاليف الشحن والتأمين.",
+        "The Tanker War in the Gulf raises shipping and insurance costs."
+      ]
+    },
+    {
+      "y": "2014",
+      "t": [
+        "تراجع أسعار النفط بأكثر من النصف يضغط على ميزانيات الخليج.",
+        "Oil prices fall by more than half, squeezing Gulf budgets."
+      ]
+    },
+    {
+      "y": "2016",
+      "t": [
+        "إطلاق رؤية السعودية 2030.",
+        "Saudi Vision 2030 launches."
+      ]
+    },
+    {
+      "y": "2023",
+      "t": [
+        "هجمات في البحر الأحمر تدفع شركات شحن إلى تحويل مساراتها حول رأس الرجاء الصالح.",
+        "Red Sea attacks push shipping lines to reroute around the Cape of Good Hope."
+      ]
+    }
+  ],
+  "tips": [
+    [
+      "ميّز بين الأثر الموثق والتقدير.",
+      "Separate documented impact from estimates."
+    ],
+    [
+      "تابع سعر التعادل المالي لفهم أثر النفط على الميزانية.",
+      "Follow the fiscal breakeven price to see oil's effect on the budget."
+    ],
+    [
+      "قارن الأثر بين دول الخليج، فهو يختلف بحسب الاعتماد على النفط.",
+      "Compare impact across Gulf states; it varies with oil dependence."
+    ],
+    [
+      "ارجع إلى البيانات الرسمية للأرقام النهائية.",
+      "Go to official data for final figures."
+    ]
+  ],
+  "myths": [
+    {
+      "m": [
+        "ارتفاع النفط مفيد للخليج دائمًا.",
+        "High oil is always good for the Gulf."
+      ],
+      "f": [
+        "يزيد الإيرادات لكنه قد يضعف الطلب العالمي ويرفع تكاليف أخرى.",
+        "It raises revenue but can weaken world demand and raise other costs."
+      ]
+    },
+    {
+      "m": [
+        "أي توتر في المضيق يعني إغلاقه.",
+        "Any tension in the strait means closure."
+      ],
+      "f": [
+        "الإغلاق الكامل نادر، والأثر يأتي غالبًا عبر التأمين والتأخير.",
+        "Full closure is rare; impact usually comes via insurance and delays."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": [
+        "لماذا نركز على السعودية والخليج؟",
+        "Why focus on Saudi Arabia and the Gulf?"
+      ],
+      "a": [
+        "لأنها منطقة جمهورنا الأساسي ومحور مهم في أسواق الطاقة.",
+        "Because it is our core audience's region and a key hub in energy markets."
+      ]
+    },
+    {
+      "q": [
+        "من أين تأتي الأرقام؟",
+        "Where do figures come from?"
+      ],
+      "a": [
+        "من الجهات الرسمية وصندوق النقد وإدارة معلومات الطاقة.",
+        "From official bodies, the IMF and the EIA."
+      ]
+    }
+  ],
+  "refs": [
+    {
+      "n": [
+        "إدارة معلومات الطاقة: نقاط الاختناق",
+        "EIA World Oil Transit Chokepoints"
+      ],
+      "u": "https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints",
+      "d": [
+        "بيانات تدفق النفط عبر الممرات.",
+        "Oil flow data through chokepoints."
+      ]
+    },
+    {
+      "n": [
+        "صندوق النقد الدولي: آفاق الشرق الأوسط",
+        "IMF Regional Economic Outlook: Middle East and Central Asia"
+      ],
+      "u": "https://www.imf.org/en/Publications/REO/MECA",
+      "d": [
+        "توقعات وأسعار التعادل.",
+        "Forecasts and breakeven prices."
+      ]
+    },
+    {
+      "n": [
+        "الهيئة العامة للإحصاء",
+        "General Authority for Statistics (Saudi Arabia)"
+      ],
+      "u": "https://www.stats.gov.sa/",
+      "d": [
+        "البيانات الرسمية السعودية.",
+        "Official Saudi statistics."
+      ]
+    },
+    {
+      "n": [
+        "مجلس التعاون لدول الخليج العربية",
+        "Gulf Cooperation Council"
+      ],
+      "u": "https://www.gcc-sg.org/",
+      "d": [
+        "معلومات المجلس ومؤسساته.",
+        "Information on the council and its bodies."
+      ]
+    }
+  ],
+  "related": [
+    {
+      "href": "impact.html",
+      "t": [
+        "أطلس التأثير",
+        "Impact atlas"
+      ]
+    },
+    {
+      "href": "markets.html",
+      "t": [
+        "الأسواق",
+        "Markets"
+      ]
+    },
+    {
+      "href": "desk-economy.html",
+      "t": [
+        "دليل الاقتصاد",
+        "Economy guide"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "key": "page-corrections",
+  "page": "corrections.html",
+  "title": [
+    "التصحيح في العمق: لماذا نعلن أخطاءنا؟",
+    "Corrections in depth: why we publish our mistakes"
+  ],
+  "lead": [
+    "الاعتراف بالخطأ علنًا ليس ضعفًا بل جزء أساسي من الثقة. هذا المرجع يشرح أنواع التعديلات، وحق الرد في القانون الدولي، وكيف تتعامل غرف الأخبار مع الأخطاء.",
+    "Admitting mistakes openly is not weakness but a core part of trust. This reference explains the kinds of amendment, the right of reply in international law, and how newsrooms deal with errors."
+  ],
+  "overview": [
+    [
+      "الأخطاء تحدث في كل غرفة أخبار، والفرق بين وسيلة جادة وأخرى هو طريقة التعامل معها. نحن نفرق بين التصحيح الذي يعالج خطأ في معلومة منشورة، والتحديث الذي يضيف معلومات جديدة ظهرت بعد النشر، والتوضيح الذي يزيل لبسًا في صياغة صحيحة، والسحب في الحالات النادرة التي لا يمكن فيها إصلاح المادة. وكل تعديل جوهري يظهر في نهاية المادة مع تاريخه.",
+      "Mistakes happen in every newsroom; what separates serious outlets is how they handle them. We distinguish a correction, which fixes an error in published information; an update, which adds new information that emerged after publication; a clarification, which removes ambiguity in accurate wording; and a retraction in the rare cases where a piece cannot be fixed. Every material change appears at the end of the piece with its date."
+    ],
+    [
+      "حق الرد مبدأ قديم في قوانين الصحافة، وقد أقرته الأمم المتحدة في اتفاقية الحق الدولي في التصحيح لعام 1952، كما يرد في قوانين المطبوعات في دول عربية عديدة. ونطبقه بمنح الشخص أو الجهة التي تناولها الخبر فرصة عادلة لعرض روايتها، ونشر ردها حين يتعلق بوقائع لا بآراء.",
+      "The right of reply is an old principle of press law; the UN recognised it in the 1952 Convention on the International Right of Correction, and it appears in press laws in many Arab states. We apply it by giving a person or body covered in a story a fair chance to present their account, and publishing their reply where it concerns facts rather than opinions."
+    ]
+  ],
+  "concepts": [
+    {
+      "t": [
+        "التصحيح",
+        "Correction"
+      ],
+      "d": [
+        "إصلاح خطأ في معلومة منشورة مع إشارة واضحة إلى ما تغير ومتى.",
+        "Fixing an error in published information with a clear note of what changed and when."
+      ]
+    },
+    {
+      "t": [
+        "التحديث",
+        "Update"
+      ],
+      "d": [
+        "إضافة معلومات جديدة ظهرت بعد النشر دون أن يكون في الأصل خطأ.",
+        "Adding information that emerged after publication, where the original was not wrong."
+      ]
+    },
+    {
+      "t": [
+        "التوضيح",
+        "Clarification"
+      ],
+      "d": [
+        "إعادة صياغة نص صحيح كان قابلًا لفهم خاطئ.",
+        "Rewording accurate text that could be misunderstood."
+      ]
+    },
+    {
+      "t": [
+        "السحب",
+        "Retraction"
+      ],
+      "d": [
+        "إزالة مادة أو التبرؤ منها حين يثبت أن أساسها غير صحيح، مع بقاء ملاحظة توضح السبب.",
+        "Withdrawing a piece when its basis proves false, leaving a note explaining why."
+      ]
+    },
+    {
+      "t": [
+        "حق الرد",
+        "Right of reply"
+      ],
+      "d": [
+        "حق من تناوله الخبر في عرض روايته للوقائع.",
+        "The right of someone covered in a story to present their account of the facts."
+      ]
+    },
+    {
+      "t": [
+        "سجل التعديلات",
+        "Change log"
+      ],
+      "d": [
+        "قائمة زمنية بكل تعديل جوهري تتيح للقارئ تتبع تطور المادة.",
+        "A dated list of material changes that lets readers trace how a piece evolved."
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "y": "1952",
+      "t": [
+        "الأمم المتحدة تعتمد اتفاقية الحق الدولي في التصحيح.",
+        "The UN adopts the Convention on the International Right of Correction."
+      ]
+    },
+    {
+      "y": "1967",
+      "t": [
+        "صحيفة كوريير جورنال في لويفيل تنشئ أول منصب لمحقق شكاوى القراء.",
+        "The Louisville Courier-Journal creates the first newspaper readers' ombudsman post."
+      ]
+    },
+    {
+      "y": "1970",
+      "t": [
+        "صحيفة واشنطن بوست تعين محررًا لشكاوى القراء، وتنتشر الفكرة في صحف كبرى حول العالم.",
+        "The Washington Post appoints a readers' ombudsman, and the idea spreads to major papers worldwide."
+      ]
+    },
+    {
+      "y": "2004",
+      "t": [
+        "مؤسسات إعلامية كبرى تبدأ نشر سجلات تصحيح دائمة على الإنترنت.",
+        "Major media organisations begin publishing permanent online corrections logs."
+      ]
+    },
+    {
+      "y": "2015",
+      "t": [
+        "مبادئ الشبكة الدولية لتدقيق الحقائق تجعل سياسة التصحيح المفتوحة شرطًا للانضمام.",
+        "The IFCN code makes an open corrections policy a membership condition."
+      ]
+    }
+  ],
+  "tips": [
+    [
+      "حدد الجملة الخاطئة بدقة وأرفق دليلًا أو مصدرًا يوضح الصواب.",
+      "Identify the exact wrong sentence and attach evidence or a source for the correct version."
+    ],
+    [
+      "فرّق بين الخلاف في الرأي والخطأ في الواقعة؛ التصحيح للوقائع.",
+      "Separate disagreement over opinion from factual error; corrections are for facts."
+    ],
+    [
+      "إذا كنت طرفًا في الخبر، اطلب حق الرد واذكر صفتك.",
+      "If you are a party to the story, request a reply and state your role."
+    ]
+  ],
+  "myths": [
+    {
+      "m": [
+        "كثرة التصحيحات تعني وسيلة غير موثوقة.",
+        "Many corrections mean an unreliable outlet."
+      ],
+      "f": [
+        "التصحيح العلني دليل على الشفافية، أما الأخطاء المخفية فهي الخطر الحقيقي.",
+        "Open corrections show transparency; hidden mistakes are the real danger."
+      ]
+    },
+    {
+      "m": [
+        "التعديل الصامت مقبول إن كان بسيطًا.",
+        "Silent edits are fine if minor."
+      ],
+      "f": [
+        "الأخطاء الإملائية تُصلح مباشرة، لكن أي تغيير في المعنى يُعلن.",
+        "Typos are fixed directly, but any change of meaning is disclosed."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": [
+        "كم يستغرق النظر في الطلب؟",
+        "How long does a review take?"
+      ],
+      "a": [
+        "نبدأ المراجعة فور الاستلام، وتختلف المدة بحسب الحاجة إلى التحقق.",
+        "Review starts on receipt; timing depends on the verification needed."
+      ]
+    },
+    {
+      "q": [
+        "هل يُحذف الخبر عند التصحيح؟",
+        "Is a story deleted when corrected?"
+      ],
+      "a": [
+        "لا، نصحح النص ونترك ملاحظة توضح ما تغير.",
+        "No. We fix the text and leave a note explaining the change."
+      ]
+    }
+  ],
+  "refs": [
+    {
+      "n": [
+        "اتفاقية الحق الدولي في التصحيح",
+        "Convention on the International Right of Correction"
+      ],
+      "u": "https://treaties.un.org/pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XVII-1&chapter=17&clang=_en",
+      "d": [
+        "نص الاتفاقية وحالة التصديق.",
+        "Treaty text and ratification status."
+      ]
+    },
+    {
+      "n": [
+        "المنظمة الدولية لمحققي شكاوى الأخبار",
+        "Organization of News Ombudsmen and Standards Editors"
+      ],
+      "u": "https://www.newsombudsmen.org/",
+      "d": [
+        "شبكة محرري المعايير وشكاوى القراء.",
+        "Network of standards editors and ombudsmen."
+      ]
+    },
+    {
+      "n": [
+        "ميثاق جمعية الصحفيين المحترفين",
+        "SPJ Code of Ethics"
+      ],
+      "u": "https://www.spj.org/ethicscode.asp",
+      "d": [
+        "مبدأ المساءلة والاعتراف بالأخطاء.",
+        "The principle of accountability and acknowledging mistakes."
+      ]
+    },
+    {
+      "n": [
+        "مبادئ الشبكة الدولية لتدقيق الحقائق",
+        "IFCN Code of Principles"
+      ],
+      "u": "https://www.ifcncodeofprinciples.poynter.org/",
+      "d": [
+        "التزام سياسة تصحيح مفتوحة وصادقة.",
+        "Commitment to an open and honest corrections policy."
+      ]
+    }
+  ],
+  "related": [
+    {
+      "href": "about.html",
+      "t": [
+        "المعايير التحريرية",
+        "Editorial standards"
+      ]
+    },
+    {
+      "href": "dossier/claims.html",
+      "t": [
+        "ميزان الادعاءات",
+        "Claims ledger"
+      ]
+    },
+    {
+      "href": "contact.html",
+      "t": [
+        "تواصل معنا",
+        "Contact us"
+      ]
+    }
+  ]
+}

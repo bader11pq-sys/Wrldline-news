@@ -1,0 +1,252 @@
+{
+  "key": "page-impact",
+  "page": "impact.html",
+  "title": [
+    "كيف ينتقل أثر الخبر؟",
+    "How does a story's impact travel?"
+  ],
+  "lead": [
+    "أطلس التأثير يتتبع كيف ينتقل الحدث من السوق إلى القطاع إلى حياة الناس. هذا المرجع يشرح مفهوم سلاسل الأثر، وقنوات الانتقال الاقتصادية، والفرق بين الأثر الموثق والمحتمل.",
+    "The impact atlas traces how an event moves from markets to sectors to people's lives. This reference explains impact chains, economic transmission channels and the difference between documented and possible impact."
+  ],
+  "overview": [
+    [
+      "كل حدث كبير يرسل موجات. ارتفاع أسعار النفط مثلًا يرفع تكلفة النقل، ثم أسعار السلع، ثم قد يدفع البنوك المركزية إلى رفع الفائدة، فيتأثر قرض السكن لأسرة في مدينة بعيدة. هذه السلسلة تُرسم في الأطلس حلقة حلقة، مع ذكر الدليل على كل حلقة.",
+      "Every big event sends out waves. A rise in oil prices, for example, raises transport costs, then goods prices, then may push central banks to raise interest rates, affecting a family's mortgage in a distant city. The atlas maps this chain link by link, citing evidence for each."
+    ],
+    [
+      "نفرق بين ثلاثة مستويات: أثر موثق وقع فعلًا وله بيانات، وأثر مرجح تدل عليه السوابق والنماذج، وأثر محتمل يبقى سيناريو. وكلما ابتعدنا عن الحدث في السلسلة زاد عدم اليقين، لأن عوامل أخرى كثيرة تتدخل.",
+      "We separate three levels: documented impact that has happened and has data; likely impact suggested by precedent and models; and possible impact that remains a scenario. The further down the chain from the event, the greater the uncertainty, because many other factors intervene."
+    ]
+  ],
+  "concepts": [
+    {
+      "t": [
+        "سلسلة الأثر",
+        "Impact chain"
+      ],
+      "d": [
+        "تتابع الأسباب والنتائج من الحدث إلى المتأثرين النهائيين.",
+        "The sequence of causes and effects from event to final affected parties."
+      ]
+    },
+    {
+      "t": [
+        "قناة الانتقال",
+        "Transmission channel"
+      ],
+      "d": [
+        "الطريق الذي ينتقل عبره الأثر، كالأسعار أو التجارة أو التحويلات أو الثقة.",
+        "The route impact travels, such as prices, trade, remittances or confidence."
+      ]
+    },
+    {
+      "t": [
+        "سلاسل الإمداد",
+        "Supply chains"
+      ],
+      "d": [
+        "شبكات الإنتاج والنقل التي تربط المواد الخام بالمستهلك.",
+        "Production and transport networks linking raw materials to consumers."
+      ]
+    },
+    {
+      "t": [
+        "الأثر من الدرجة الثانية",
+        "Second-order effect"
+      ],
+      "d": [
+        "نتيجة غير مباشرة تنشأ عن الأثر الأول.",
+        "An indirect result arising from the first effect."
+      ]
+    },
+    {
+      "t": [
+        "المرونة",
+        "Elasticity"
+      ],
+      "d": [
+        "مدى تغير الطلب أو العرض عند تغير السعر.",
+        "How much demand or supply changes when price changes."
+      ]
+    },
+    {
+      "t": [
+        "الصمود",
+        "Resilience"
+      ],
+      "d": [
+        "قدرة الاقتصاد أو المجتمع على امتصاص الصدمة والتعافي منها.",
+        "An economy's or society's ability to absorb a shock and recover."
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "y": "1973",
+      "t": [
+        "حظر النفط يظهر كيف تنتقل صدمة الطاقة إلى التضخم والنمو عالميًا.",
+        "The oil embargo shows how an energy shock spreads to inflation and growth worldwide."
+      ]
+    },
+    {
+      "y": "2008",
+      "t": [
+        "انهيار سوق الرهن العقاري الأمريكي ينتقل إلى الأزمة المالية العالمية.",
+        "The US mortgage collapse spreads into the global financial crisis."
+      ]
+    },
+    {
+      "y": "2011",
+      "t": [
+        "زلزال اليابان وتسونامي يعطلان سلاسل إمداد السيارات والإلكترونيات عالميًا.",
+        "Japan's earthquake and tsunami disrupt global car and electronics supply chains."
+      ]
+    },
+    {
+      "y": "2021",
+      "t": [
+        "جنوح سفينة في قناة السويس يوقف حركة الملاحة ستة أيام.",
+        "A ship grounded in the Suez Canal halts traffic for six days."
+      ]
+    },
+    {
+      "y": "2022",
+      "t": [
+        "الحرب في أوكرانيا ترفع أسعار القمح والطاقة وتؤثر في دول عربية مستوردة.",
+        "The war in Ukraine raises wheat and energy prices, hitting importing Arab states."
+      ]
+    }
+  ],
+  "tips": [
+    [
+      "تتبع السلسلة حلقة حلقة، ولاحظ أين ينتهي الدليل ويبدأ التقدير.",
+      "Follow the chain link by link, noting where evidence ends and estimation begins."
+    ],
+    [
+      "اسأل: ما العوامل الأخرى التي قد تغير الأثر؟",
+      "Ask: what other factors could change the impact?"
+    ],
+    [
+      "قارن الأثر بين دول مصدرة ومستوردة للسلعة نفسها.",
+      "Compare impact between exporters and importers of the same good."
+    ],
+    [
+      "عد إلى الأطلس بعد أسابيع لترى أي توقع تحقق.",
+      "Return to the atlas after weeks to see which expectations held."
+    ]
+  ],
+  "myths": [
+    {
+      "m": [
+        "الأحداث البعيدة لا تؤثر فينا.",
+        "Distant events do not affect us."
+      ],
+      "f": [
+        "الاقتصاد العالمي مترابط، وأثر حدث بعيد قد يصل عبر الأسعار والتجارة.",
+        "The world economy is linked; a distant event can arrive via prices and trade."
+      ]
+    },
+    {
+      "m": [
+        "الأثر يكون فوريًا دائمًا.",
+        "Impact is always immediate."
+      ],
+      "f": [
+        "بعض الآثار تظهر بعد شهور، كأثر الفائدة على الاستثمار.",
+        "Some effects appear months later, such as interest rates on investment."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": [
+        "كيف نحدد الأثر على السعودية والخليج؟",
+        "How do we assess impact on Saudi Arabia and the Gulf?"
+      ],
+      "a": [
+        "عبر قنوات محددة كالنفط والتجارة والاستثمار والعمالة، مع بيانات رسمية.",
+        "Through specific channels such as oil, trade, investment and labour, using official data."
+      ]
+    },
+    {
+      "q": [
+        "هل الأطلس توقع اقتصادي؟",
+        "Is the atlas an economic forecast?"
+      ],
+      "a": [
+        "لا، هو خريطة لقنوات الأثر مع درجات الثقة.",
+        "No. It maps impact channels with confidence levels."
+      ]
+    }
+  ],
+  "refs": [
+    {
+      "n": [
+        "صندوق النقد الدولي: آفاق الاقتصاد العالمي",
+        "IMF World Economic Outlook"
+      ],
+      "u": "https://www.imf.org/en/Publications/WEO",
+      "d": [
+        "تحليلات انتقال الصدمات بين الاقتصادات.",
+        "Analysis of shock transmission between economies."
+      ]
+    },
+    {
+      "n": [
+        "البنك الدولي: الآفاق الاقتصادية العالمية",
+        "World Bank Global Economic Prospects"
+      ],
+      "u": "https://www.worldbank.org/en/publication/global-economic-prospects",
+      "d": [
+        "توقعات وتحليل المخاطر.",
+        "Forecasts and risk analysis."
+      ]
+    },
+    {
+      "n": [
+        "أونكتاد: النقل البحري",
+        "UNCTAD Review of Maritime Transport"
+      ],
+      "u": "https://unctad.org/topic/transport-and-trade-logistics/review-of-maritime-transport",
+      "d": [
+        "بيانات التجارة والملاحة العالمية.",
+        "Global trade and shipping data."
+      ]
+    },
+    {
+      "n": [
+        "منظمة الأغذية والزراعة: مؤشر أسعار الغذاء",
+        "FAO Food Price Index"
+      ],
+      "u": "https://www.fao.org/worldfoodsituation/foodpricesindex/en/",
+      "d": [
+        "تتبع شهري لأسعار الغذاء العالمية.",
+        "Monthly tracking of world food prices."
+      ]
+    }
+  ],
+  "related": [
+    {
+      "href": "dossier/impact.html",
+      "t": [
+        "أثر الملفات",
+        "Files impact"
+      ]
+    },
+    {
+      "href": "markets.html",
+      "t": [
+        "الأسواق",
+        "Markets"
+      ]
+    },
+    {
+      "href": "desk-economy.html",
+      "t": [
+        "دليل الاقتصاد",
+        "Economy guide"
+      ]
+    }
+  ]
+}

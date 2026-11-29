@@ -40,7 +40,7 @@
     const n = Number(y);
     if (!Number.isFinite(n)) return String(y);
     if (n < 0) return Math.abs(n).toLocaleString("en-US") + " ق.م";
-    return n.toLocaleString("en-US");
+    return n >= 10000 ? n.toLocaleString("en-US") : String(n);
   }
   function periodOf(e) {
     const from = e.from ?? e.frm, to = e.to;
@@ -242,7 +242,7 @@
     const tl = $("#timelinePreview");
     if (tl) {
       const pick = events.length ? events.filter((_, i) => i % Math.max(1, Math.floor(events.length / 7)) === 0).slice(0, 7) : [];
-      tl.innerHTML = pick.length ? pick.map(ev => '<div class="hx-tl-item"><span class="hx-tl-year">' + esc(ev.label || yearLabel(ev.year)) + '</span><h4>' + esc(ev.title) + '</h4><p>' + esc((ev.body || "").slice(0, 110)) + '…</p></div>').join("") : '<div class="hx-empty">تُحمّل الأحداث تباعاً.</div>';
+      tl.innerHTML = pick.length ? pick.map(ev => '<div class="hx-tl-item"><span class="hx-tl-year">' + esc(ev.label || yearLabel(ev.year)) + '</span><h4>' + esc(ev.title) + '</h4><p class="wl-clamp">' + esc(ev.body || "") + '</p></div>').join("") : '<div class="hx-empty">تُحمّل الأحداث تباعاً.</div>';
     }
 
     const paths = $("#learningPaths");
@@ -394,6 +394,8 @@
 
   /* ---------- Dossier ---------- */
   function citation(e) {
+    const i18n = window.WL_I18N;
+    if (i18n && i18n.lang === "en") return "WRLDLINE History — " + (i18n.lookup(e.name) || e.name) + ". (2026). WRLDLINE. Accessed " + new Date().toLocaleDateString("en-GB") + ". " + location.origin + "/" + dossierHref(e);
     return "WRLDLINE History — " + e.name + ". (2026). WRLDLINE. تاريخ الوصول " + new Date().toLocaleDateString("ar-SA-u-ca-gregory") + ". " + location.origin + "/" + dossierHref(e);
   }
 
@@ -479,6 +481,7 @@
       const on = toggleBookmark(e.id);
       $("#bookmarkBtn span").textContent = on ? "محفوظ" : "احفظ الملف";
     });
+    if (window.WL_I18N && window.WL_I18N.lang === "en") window.WL_I18N.ensure().then(() => { const box = $("#citeText"); if (box) box.textContent = citation(e); });
     $("#citeBtn")?.addEventListener("click", () => $("#citeText").scrollIntoView({ behavior: "smooth", block: "center" }));
     $("#printBtn")?.addEventListener("click", () => window.print());
     $("#shareBtn")?.addEventListener("click", async () => {

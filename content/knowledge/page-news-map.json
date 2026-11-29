@@ -1,0 +1,252 @@
+{
+  "key": "page-news-map",
+  "page": "news-map.html",
+  "title": [
+    "كيف تقرأ خريطة التغطية؟",
+    "How to read the coverage map"
+  ],
+  "lead": [
+    "الخريطة تعرض توزيع الأخبار المنشورة حسب الدولة والمنطقة. هذا المرجع يشرح ما تقيسه الخريطة وما لا تقيسه، وظاهرة فجوات التغطية، وأدوات الصحافة الجغرافية.",
+    "The map shows published news by country and region. This reference explains what the map measures and what it does not, the phenomenon of coverage gaps and the tools of geographic journalism."
+  ],
+  "overview": [
+    [
+      "حجم التغطية لا يساوي حجم الحدث. دراسات الإعلام تظهر منذ عقود أن بعض المناطق تحظى بتغطية أكبر بكثير من غيرها، بسبب القرب من مراكز الإعلام، أو اللغة، أو المصالح الاقتصادية والسياسية. لذلك قد تبدو دولة هادئة على الخريطة وهي تشهد أزمة لا يغطيها أحد، وتسمى هذه الأزمات المنسية.",
+      "Coverage volume does not equal event size. Media studies have shown for decades that some regions get far more coverage than others, because of proximity to media centres, language, or economic and political interests. So a country may look quiet on the map while living through a crisis nobody covers; these are called forgotten crises."
+    ],
+    [
+      "تعتمد الخريطة على تحديد الموقع الجغرافي لكل خبر من نصه ومصدره. هذه العملية آلية في معظمها، وقد تخطئ أحيانًا حين يذكر الخبر أكثر من دولة أو حين يكون الاسم ملتبسًا. نستخدم الفلاتر لتتيح لك رؤية التغطية حسب الموضوع والفترة، ونعرض الأرقام كمؤشر على الاهتمام الإعلامي لا على أهمية الأحداث.",
+      "The map relies on geolocating each story from its text and source. This is mostly automated and can sometimes err when a story mentions several countries or a name is ambiguous. Filters let you see coverage by topic and period, and figures are shown as an indicator of media attention, not of the importance of events."
+    ]
+  ],
+  "concepts": [
+    {
+      "t": [
+        "فجوة التغطية",
+        "Coverage gap"
+      ],
+      "d": [
+        "الفرق بين أهمية الأحداث في منطقة وحجم تغطيتها الإعلامية.",
+        "The difference between how significant events in a region are and how much they are covered."
+      ]
+    },
+    {
+      "t": [
+        "الأزمة المنسية",
+        "Forgotten crisis"
+      ],
+      "d": [
+        "أزمة إنسانية كبيرة تحظى باهتمام إعلامي ضئيل، وتصدر منظمات إغاثة قوائم سنوية بها.",
+        "A major humanitarian crisis with little media attention; relief agencies publish annual lists of them."
+      ]
+    },
+    {
+      "t": [
+        "الترميز الجغرافي",
+        "Geocoding"
+      ],
+      "d": [
+        "تحويل أسماء الأماكن في النص إلى إحداثيات على الخريطة.",
+        "Turning place names in text into map coordinates."
+      ]
+    },
+    {
+      "t": [
+        "الخريطة الحرارية",
+        "Heat map"
+      ],
+      "d": [
+        "تمثيل الكثافة بالألوان، كلما اشتد اللون زاد عدد الأخبار.",
+        "Showing density with colour; the stronger the colour, the more stories."
+      ]
+    },
+    {
+      "t": [
+        "التطبيع بالسكان",
+        "Per-capita normalisation"
+      ],
+      "d": [
+        "قسمة عدد الأخبار على السكان للمقارنة العادلة بين دول مختلفة الحجم.",
+        "Dividing story counts by population for fair comparison between countries of different size."
+      ]
+    },
+    {
+      "t": [
+        "إسقاط الخريطة",
+        "Map projection"
+      ],
+      "d": [
+        "طريقة تمثيل سطح الأرض الكروي على مستوى، وكل إسقاط يشوه المساحات أو الأشكال بدرجة ما.",
+        "A way of showing the round Earth on a flat surface; every projection distorts area or shape to some degree."
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "y": "1569",
+      "t": [
+        "مركاتور ينشر إسقاطه الذي يكبر المناطق القريبة من القطبين.",
+        "Mercator publishes his projection, which enlarges areas near the poles."
+      ]
+    },
+    {
+      "y": "1980",
+      "t": [
+        "تقرير ماكبرايد لليونسكو ينتقد عدم توازن تدفق الأخبار بين الشمال والجنوب.",
+        "UNESCO's MacBride Report criticises the imbalance in news flow between North and South."
+      ]
+    },
+    {
+      "y": "2005",
+      "t": [
+        "إطلاق خرائط غوغل يجعل الخرائط التفاعلية متاحة لغرف الأخبار.",
+        "Google Maps launches, putting interactive maps within newsrooms' reach."
+      ]
+    },
+    {
+      "y": "2006",
+      "t": [
+        "الأمم المتحدة تطلق الصندوق المركزي لمواجهة الطوارئ، ومنه نافذة لتمويل الأزمات المهملة.",
+        "The UN launches the Central Emergency Response Fund, including a window for neglected crises."
+      ]
+    },
+    {
+      "y": "2013",
+      "t": [
+        "إطلاق مشروع غدلت الذي يرصد أخبار العالم جغرافيًا بلغات عدة.",
+        "The GDELT Project launches, geolocating world news across many languages."
+      ]
+    }
+  ],
+  "tips": [
+    [
+      "لا تقرأ قلة الأخبار على أنها غياب للأحداث.",
+      "Do not read few stories as an absence of events."
+    ],
+    [
+      "قارن الخريطة عبر فترات مختلفة لرؤية تحول الاهتمام.",
+      "Compare the map over different periods to see shifting attention."
+    ],
+    [
+      "استخدم فلتر الموضوع لمعرفة نوع الأخبار في كل دولة.",
+      "Use the topic filter to see what kind of news each country gets."
+    ],
+    [
+      "افتح ملف الدولة لرؤية الأخبار نفسها لا الأرقام فقط.",
+      "Open the country file to see the stories themselves, not just counts."
+    ]
+  ],
+  "myths": [
+    {
+      "m": [
+        "الدولة الأكثر تغطية هي الأهم.",
+        "The most covered country is the most important."
+      ],
+      "f": [
+        "التغطية تتأثر باللغة والمصالح والقرب، لا بالأهمية وحدها.",
+        "Coverage reflects language, interests and proximity, not importance alone."
+      ]
+    },
+    {
+      "m": [
+        "الخرائط تعرض العالم كما هو.",
+        "Maps show the world as it is."
+      ],
+      "f": [
+        "كل خريطة اختيار للإسقاط والبيانات والألوان، وتؤثر هذه الاختيارات في الانطباع.",
+        "Every map chooses projection, data and colours, which shape the impression."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": [
+        "كم مرة تُحدّث الخريطة؟",
+        "How often is the map updated?"
+      ],
+      "a": [
+        "مع تدفق الأخبار من المصادر، ويظهر وقت آخر تحديث.",
+        "As news flows in from sources, with the last update time shown."
+      ]
+    },
+    {
+      "q": [
+        "لماذا تظهر بعض الأخبار في دولة غير متوقعة؟",
+        "Why do some stories appear in an unexpected country?"
+      ],
+      "a": [
+        "قد يذكر الخبر أكثر من دولة، أو يخطئ الترميز الآلي أحيانًا.",
+        "A story may mention several countries, or automatic geocoding may occasionally err."
+      ]
+    }
+  ],
+  "refs": [
+    {
+      "n": [
+        "مشروع غدلت",
+        "The GDELT Project"
+      ],
+      "u": "https://www.gdeltproject.org/",
+      "d": [
+        "رصد جغرافي لأخبار العالم.",
+        "Geographic monitoring of world news."
+      ]
+    },
+    {
+      "n": [
+        "كير: تقرير الأزمات الأقل تغطية",
+        "CARE Crisis Report"
+      ],
+      "u": "https://www.care.org/resources/the-10-most-under-reported-crises-of-2025/",
+      "d": [
+        "التقرير السنوي للأزمات الأقل تغطية.",
+        "Annual report on the least-covered crises."
+      ]
+    },
+    {
+      "n": [
+        "ريليف ويب",
+        "ReliefWeb"
+      ],
+      "u": "https://reliefweb.int/",
+      "d": [
+        "تقارير الأزمات الإنسانية من الأمم المتحدة وشركائها.",
+        "Humanitarian crisis reports from the UN and partners."
+      ]
+    },
+    {
+      "n": [
+        "الخرائط المفتوحة",
+        "OpenStreetMap"
+      ],
+      "u": "https://www.openstreetmap.org/",
+      "d": [
+        "بيانات خرائط مفتوحة يحررها المتطوعون.",
+        "Open map data edited by volunteers."
+      ]
+    }
+  ],
+  "related": [
+    {
+      "href": "countries.html",
+      "t": [
+        "أطلس الدول",
+        "Country atlas"
+      ]
+    },
+    {
+      "href": "map.html",
+      "t": [
+        "مرصد العالم",
+        "World monitor"
+      ]
+    },
+    {
+      "href": "desk-world.html",
+      "t": [
+        "دليل العالم",
+        "World guide"
+      ]
+    }
+  ]
+}

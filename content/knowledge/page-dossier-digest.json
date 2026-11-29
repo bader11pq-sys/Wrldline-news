@@ -1,0 +1,252 @@
+{
+  "key": "page-dossier-digest",
+  "page": "dossier/digest.html",
+  "title": [
+    "لماذا موجز أسبوعي؟",
+    "Why a weekly digest?"
+  ],
+  "lead": [
+    "الموجز يلخص ما تغير في الملفات خلال الأسبوع. هذا المرجع يشرح قيمة الإيقاع الأسبوعي في فهم الأخبار، وكيف يُختار المحتوى، وكيف تستفيد منه.",
+    "The digest sums up what changed in the files over the week. This reference explains the value of a weekly rhythm in understanding news, how content is chosen and how to make use of it."
+  ],
+  "overview": [
+    [
+      "الإيقاع اليومي للأخبار يضخم التفاصيل ويخفي الاتجاهات. ما بدا تصعيدًا خطيرًا يوم الإثنين قد يتراجع يوم الخميس. لذلك تتمتع الصحافة الأسبوعية بتقليد طويل منذ القرن التاسع عشر في تقديم صورة أهدأ وأعمق، والموجز الأسبوعي يتبع هذا التقليد للملفات الحية.",
+      "The daily news rhythm magnifies detail and hides trends. What looked like serious escalation on Monday may fade by Thursday. Weekly journalism has a long tradition since the nineteenth century of offering a calmer, deeper picture, and the weekly digest follows it for the live files."
+    ],
+    [
+      "يتألف الموجز من ثلاثة أجزاء: ما تغير هذا الأسبوع في كل ملف، وما نراقبه في الأسبوع القادم، وما بقي غير مؤكد. هذا الجزء الأخير مهم، لأنه يذكر بأن بعض الأسئلة تبقى مفتوحة رغم كثرة الأخبار.",
+      "The digest has three parts: what changed this week in each file, what we watch next week and what remains unconfirmed. The last part matters, because it reminds readers that some questions stay open despite abundant news."
+    ]
+  ],
+  "concepts": [
+    {
+      "t": [
+        "الاتجاه",
+        "Trend"
+      ],
+      "d": [
+        "حركة مستمرة على فترة، تختلف عن التقلب اليومي.",
+        "Sustained movement over time, distinct from daily noise."
+      ]
+    },
+    {
+      "t": [
+        "الضجيج",
+        "Noise"
+      ],
+      "d": [
+        "تقلبات قصيرة لا تغير الصورة العامة.",
+        "Short-term fluctuations that do not change the overall picture."
+      ]
+    },
+    {
+      "t": [
+        "الإشارة",
+        "Signal"
+      ],
+      "d": [
+        "تطور ذو دلالة يغير الفهم.",
+        "A meaningful development that changes understanding."
+      ]
+    },
+    {
+      "t": [
+        "المراجعة الأسبوعية",
+        "Weekly review"
+      ],
+      "d": [
+        "تقليد صحفي يلخص الأسبوع ويضعه في سياقه.",
+        "A journalistic tradition summing up the week in context."
+      ]
+    },
+    {
+      "t": [
+        "غير المؤكد",
+        "Unconfirmed"
+      ],
+      "d": [
+        "معلومات متداولة لم تتحقق بعد من مصادر مستقلة.",
+        "Circulating information not yet verified by independent sources."
+      ]
+    },
+    {
+      "t": [
+        "الاستمرارية",
+        "Continuity"
+      ],
+      "d": [
+        "ربط أحداث الأسبوع بما قبله لفهم المسار.",
+        "Linking the week's events with what came before to see the path."
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "y": "1843",
+      "t": [
+        "تأسيس مجلة الإيكونوميست الأسبوعية في لندن.",
+        "The weekly Economist is founded in London."
+      ]
+    },
+    {
+      "y": "1923",
+      "t": [
+        "صدور العدد الأول من مجلة تايم الأسبوعية.",
+        "The first issue of the weekly Time magazine."
+      ]
+    },
+    {
+      "y": "1924",
+      "t": [
+        "تأسيس مجلة المصور الأسبوعية في القاهرة، من أقدم المجلات الأسبوعية العربية.",
+        "The weekly Al-Musawwar is founded in Cairo, among the oldest Arab weeklies."
+      ]
+    },
+    {
+      "y": "2010",
+      "t": [
+        "النشرات الأسبوعية الرقمية تصبح أداة رئيسية لغرف الأخبار.",
+        "Digital weekly newsletters become a key newsroom tool."
+      ]
+    },
+    {
+      "y": "2026",
+      "t": [
+        "WRLDLINE تطلق الموجز الأسبوعي لملفات الأحداث.",
+        "WRLDLINE launches the weekly files digest."
+      ]
+    }
+  ],
+  "tips": [
+    [
+      "اقرأ الموجز نهاية الأسبوع لترى الصورة الكاملة.",
+      "Read the digest at week's end to see the full picture."
+    ],
+    [
+      "ركز على قسم ما بقي غير مؤكد قبل مشاركة أي معلومة.",
+      "Check the unconfirmed section before sharing any information."
+    ],
+    [
+      "قارن موجزين متتاليين لرؤية الاتجاه.",
+      "Compare two consecutive digests to see the trend."
+    ],
+    [
+      "افتح الملف الكامل لأي بند يهمك.",
+      "Open the full file for any item that matters to you."
+    ]
+  ],
+  "myths": [
+    {
+      "m": [
+        "الموجز الأسبوعي متأخر عن الأحداث.",
+        "A weekly digest lags events."
+      ],
+      "f": [
+        "هو لا ينافس الخبر العاجل بل يقدم ما يفوته الإيقاع اليومي.",
+        "It does not compete with breaking news but offers what the daily rhythm misses."
+      ]
+    },
+    {
+      "m": [
+        "ما لم يُذكر في الموجز لم يحدث.",
+        "What the digest omits did not happen."
+      ],
+      "f": [
+        "الموجز يختار ما يغير الفهم، والتفاصيل في الملفات.",
+        "The digest selects what changes understanding; detail is in the files."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": [
+        "متى يصدر الموجز؟",
+        "When is the digest published?"
+      ],
+      "a": [
+        "أسبوعيًا مع تاريخ الإصدار في أعلاه.",
+        "Weekly, with the issue date at the top."
+      ]
+    },
+    {
+      "q": [
+        "هل يشمل كل الملفات؟",
+        "Does it include every file?"
+      ],
+      "a": [
+        "يشمل الملفات التي شهدت تغيرًا خلال الأسبوع.",
+        "It includes files that changed during the week."
+      ]
+    }
+  ],
+  "refs": [
+    {
+      "n": [
+        "مختبر رويترز: تقرير الأخبار الرقمية",
+        "Reuters Institute Digital News Report"
+      ],
+      "u": "https://reutersinstitute.politics.ox.ac.uk/digital-news-report",
+      "d": [
+        "ظاهرة تجنب الأخبار والإرهاق منها.",
+        "News avoidance and fatigue."
+      ]
+    },
+    {
+      "n": [
+        "نيمان لاب",
+        "Nieman Lab"
+      ],
+      "u": "https://www.niemanlab.org/",
+      "d": [
+        "تجارب الصحافة البطيئة والأسبوعية.",
+        "Experiments in slow and weekly journalism."
+      ]
+    },
+    {
+      "n": [
+        "موسوعة بريتانيكا: الإيكونوميست",
+        "Britannica: The Economist"
+      ],
+      "u": "https://www.britannica.com/topic/The-Economist",
+      "d": [
+        "تاريخ المجلة الأسبوعية.",
+        "History of the weekly."
+      ]
+    },
+    {
+      "n": [
+        "مركز بيو للأبحاث: الإعلام",
+        "Pew Research Center: News Media"
+      ],
+      "u": "https://www.pewresearch.org/journalism/",
+      "d": [
+        "عادات متابعة الأخبار.",
+        "News-following habits."
+      ]
+    }
+  ],
+  "related": [
+    {
+      "href": "dossier/watchlist.html",
+      "t": [
+        "ما نراقبه تاليًا",
+        "What we watch next"
+      ]
+    },
+    {
+      "href": "daily-briefing.html",
+      "t": [
+        "الملخص اليومي",
+        "Daily briefing"
+      ]
+    },
+    {
+      "href": "newsletter.html",
+      "t": [
+        "النشرة البريدية",
+        "Newsletter"
+      ]
+    }
+  ]
+}

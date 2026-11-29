@@ -1,0 +1,73 @@
+{
+  "key": "desk-tech",
+  "page": "desk-tech.html",
+  "hero": {
+    "kicker": ["دليل قسم التقنية والعلوم", "Technology & Science desk guide"],
+    "h1": ["التقنية والعلوم: ما وراء الإعلان عن الابتكار", "Technology & Science: beyond the launch announcement"],
+    "deck": ["مرجع لقراءة أخبار الذكاء الاصطناعي والإنترنت والاتصالات والفضاء والبحث العلمي: كيف تعمل التقنيات، ومن ينظمها، وكيف تفرّق بين القدرة الفعلية والوعد التسويقي.", "A reference for reading news on AI, the internet, telecoms, space and research: how technologies work, who regulates them, and how to tell real capability from marketing promise."],
+    "links": [
+      { "href": "/section/tech", "t": ["آخر أخبار التقنية", "Latest technology news"], "primary": true },
+      { "href": "desk-science.html", "t": ["دليل العلوم", "Science guide"] },
+      { "href": "context.html#ai-governance", "t": ["خلفية: حوكمة الذكاء الاصطناعي", "Background: AI governance"] }
+    ]
+  },
+  "title": ["كيف تقرأ خبر التقنية بعين ناقدة؟", "How do you read a technology story critically?"],
+  "lead": ["أخبار التقنية تُكتب غالبًا بلغة الشركات: أسرع، أذكى، ثوري. لكن السؤال المهم للقارئ هو: ماذا يستطيع المنتج فعله الآن؟ ومن يتحمل مخاطره؟ ومن يملك بياناته؟", "Tech news is often written in company language: faster, smarter, revolutionary. The useful questions for readers are: what can the product actually do now, who bears its risks, and who owns its data?"],
+  "overview": [
+    ["تتحرك التقنية الحديثة على ثلاث طبقات: البنية التحتية من كابلات بحرية ومراكز بيانات وشبكات اتصال وأشباه موصلات، والمنصات والبرمجيات التي يستخدمها الناس يوميًا، والبيانات التي تولّدها هذه الاستخدامات. كثير من الأخبار المهمة يقع في الطبقة الأولى غير المرئية، مثل انقطاع كابل في البحر الأحمر أو قيود على تصدير الرقائق، وأثره يصل إلى الطبقتين الأخريين.", "Modern technology moves on three layers: infrastructure such as subsea cables, data centres, telecom networks and semiconductors; the platforms and software people use daily; and the data these uses generate. Much important news sits in the invisible first layer, such as a cable cut in the Red Sea or chip export controls, and its effect reaches the other two."],
+    ["الذكاء الاصطناعي هو العنوان الأبرز اليوم. النماذج اللغوية الكبيرة تتعلم أنماطًا إحصائية من كميات ضخمة من النصوص، فتنتج إجابات مقنعة قد تكون صحيحة أو خاطئة. قوتها في الصياغة والتلخيص والبرمجة، وحدودها في الدقة الواقعية والاعتماد على بيانات تدريب قد تحمل تحيزات. لذلك تتجه الحكومات إلى تنظيمها، كما في قانون الذكاء الاصطناعي الأوروبي الذي يصنف الأنظمة بحسب مستوى خطورتها.", "Artificial intelligence is today's headline topic. Large language models learn statistical patterns from huge amounts of text, producing persuasive answers that may be right or wrong. Their strength is drafting, summarising and coding; their limits are factual accuracy and reliance on training data that can carry bias. So governments are moving to regulate them, as in the EU AI Act, which classifies systems by level of risk."],
+    ["الخصوصية وحماية البيانات محور ثانٍ. اللائحة الأوروبية العامة لحماية البيانات منذ 2018 أصبحت نموذجًا لقوانين في دول كثيرة، ومنها نظام حماية البيانات الشخصية في السعودية وقوانين مماثلة في الإمارات ومصر والبحرين وقطر. هذه القوانين تمنح الأفراد حقوقًا في معرفة ما يُجمع عنهم وتصحيحه وحذفه أحيانًا.", "Privacy and data protection are a second axis. The EU General Data Protection Regulation of 2018 became a model for laws in many countries, including Saudi Arabia's Personal Data Protection Law and similar laws in the UAE, Egypt, Bahrain and Qatar. These laws give people rights to know what is collected about them, to correct it, and sometimes to delete it."],
+    ["في تغطيتنا نفصل بين الإعلان والإطلاق الفعلي، ونذكر من اختبر الادعاء، ونسأل عن الكلفة والأمان والخصوصية والأثر على العمل، ونشرح المصطلحات التقنية بلغة واضحة.", "In our coverage we separate announcement from actual release, say who tested the claim, ask about cost, security, privacy and impact on work, and explain technical terms in plain language."]
+  ],
+  "concepts": [
+    { "t": ["النموذج اللغوي الكبير", "Large language model"], "d": ["نظام ذكاء اصطناعي مدرّب على كميات ضخمة من النصوص للتنبؤ بالكلمة التالية، ويُستخدم في المحادثة والتلخيص والترجمة والبرمجة.", "An AI system trained on vast text to predict the next word, used for chat, summarising, translation and coding."] },
+    { "t": ["الهلوسة", "Hallucination"], "d": ["إنتاج نموذج الذكاء الاصطناعي معلومات تبدو مقنعة لكنها غير صحيحة أو مختلقة، مثل مراجع لا وجود لها.", "When an AI model produces convincing but false or invented information, such as references that do not exist."] },
+    { "t": ["أشباه الموصلات", "Semiconductors"], "d": ["مواد مثل السيليكون تُصنع منها الرقائق الإلكترونية، وتتركز صناعة أكثرها تقدمًا في عدد محدود من الشركات والدول.", "Materials such as silicon from which chips are made; the most advanced manufacturing is concentrated in a few companies and countries."] },
+    { "t": ["الكابلات البحرية", "Subsea cables"], "d": ["ألياف ضوئية ممدودة في قاع البحار تنقل الغالبية العظمى من حركة الإنترنت الدولية.", "Fibre-optic lines on the seabed that carry the vast majority of international internet traffic."] },
+    { "t": ["التشفير من طرف إلى طرف", "End-to-end encryption"], "d": ["تشفير يجعل الرسالة مقروءة للمرسل والمستقبل فقط، دون أن يتمكن مزود الخدمة من قراءتها.", "Encryption that lets only sender and recipient read a message, not the service provider."] },
+    { "t": ["برمجيات الفدية", "Ransomware"], "d": ["برمجيات خبيثة تشفّر بيانات الضحية وتطلب فدية لفك التشفير، وتستهدف مستشفيات وشركات وبلديات.", "Malicious software that encrypts a victim's data and demands payment to unlock it, targeting hospitals, companies and municipalities."] },
+    { "t": ["الحوسبة السحابية", "Cloud computing"], "d": ["استئجار قدرات تخزين ومعالجة من مراكز بيانات بعيدة عبر الإنترنت بدل امتلاك الخوادم.", "Renting storage and processing from remote data centres over the internet instead of owning servers."] },
+    { "t": ["سيادة البيانات", "Data sovereignty"], "d": ["فكرة أن البيانات تخضع لقوانين الدولة التي تُجمع أو تُخزن فيها، وتدفع دولًا إلى اشتراط تخزينها محليًا.", "The idea that data is subject to the laws of the country where it is collected or stored, leading some states to require local storage."] }
+  ],
+  "timeline": [
+    { "y": "1947", "t": ["اختراع الترانزستور في مختبرات بل، أساس الإلكترونيات الحديثة.", "The transistor is invented at Bell Labs, the basis of modern electronics."] },
+    { "y": "1969", "t": ["أول اتصال عبر شبكة أربانت، سلف الإنترنت.", "The first connection over ARPANET, forerunner of the internet."] },
+    { "y": "1989", "t": ["تيم بيرنرز-لي يقترح الشبكة العنكبوتية العالمية في مختبر سيرن.", "Tim Berners-Lee proposes the World Wide Web at CERN."] },
+    { "y": "2007", "t": ["إطلاق أول آيفون وبداية عصر الهاتف الذكي الحديث.", "The first iPhone launches the modern smartphone era."] },
+    { "y": "2012", "t": ["نجاح الشبكات العصبية العميقة في مسابقة إيماج نت يطلق موجة التعلم العميق.", "Deep neural networks win the ImageNet challenge, launching the deep learning wave."] },
+    { "y": "2017", "t": ["نشر ورقة بنية المحوّل التي قامت عليها النماذج اللغوية الكبيرة.", "The Transformer architecture paper is published, the foundation of large language models."] },
+    { "y": "2018", "t": ["دخول اللائحة الأوروبية العامة لحماية البيانات حيز التطبيق.", "The EU General Data Protection Regulation takes effect."] },
+    { "y": "2022", "t": ["إطلاق تشات جي بي تي للجمهور، وانتشار أدوات الذكاء الاصطناعي التوليدي.", "ChatGPT is released to the public and generative AI tools spread."] },
+    { "y": "2024", "t": ["دخول قانون الذكاء الاصطناعي الأوروبي حيز النفاذ في أغسطس، مع تطبيق تدريجي لأحكامه.", "The EU AI Act enters into force in August, with its provisions phased in."] }
+  ],
+  "tips": [
+    ["ميّز بين الإعلان والإطلاق والإتاحة العامة؛ كثير من المنتجات يُعلن عنها قبل توفرها بأشهر.", "Separate announcement, launch and general availability; many products are announced months before they ship."],
+    ["اسأل من اختبر الادعاء: الشركة نفسها أم جهة مستقلة؟ وبأي معيار؟", "Ask who tested the claim, the company or an independent party, and against what benchmark?"],
+    ["ابحث عن سياسة الخصوصية: ما البيانات التي تُجمع؟ وأين تُخزن؟ ومن يصل إليها؟", "Check the privacy policy: what data is collected, where is it stored, and who can access it?"],
+    ["في أخبار الاختراقات، فرّق بين تسرب بيانات مؤكد وادعاء من مجموعة قرصنة.", "In breach stories, distinguish a confirmed leak from a hacking group's claim."],
+    ["لاحظ من يموّل الدراسة أو التقرير، خصوصًا في المقارنات بين المنتجات.", "Notice who funded the study or report, especially in product comparisons."]
+  ],
+  "myths": [
+    { "m": ["الذكاء الاصطناعي يفهم كما يفهم الإنسان.", "AI understands the way humans do."], "f": ["النماذج الحالية تتعلم أنماطًا إحصائية، وقد تنتج نصوصًا مقنعة دون معرفة بصحتها، لذلك تحتاج مخرجاتها إلى تحقق.", "Current models learn statistical patterns and can produce convincing text without knowing whether it is true, so their output needs checking."] },
+    { "m": ["الإنترنت يعمل عبر الأقمار الصناعية أساسًا.", "The internet runs mainly over satellites."], "f": ["الغالبية العظمى من حركة الإنترنت الدولية تمر عبر الكابلات البحرية، والأقمار الصناعية مكمّل مهم في المناطق النائية.", "The vast majority of international traffic travels through subsea cables; satellites are an important complement in remote areas."] },
+    { "m": ["وضع التصفح الخفي يجعلك مجهول الهوية.", "Private browsing makes you anonymous."], "f": ["يمنع حفظ السجل على جهازك فقط، لكن المواقع ومزود الخدمة وجهة العمل قد يظلون قادرين على رؤية نشاطك.", "It only stops your device saving history; websites, your provider and your employer may still see your activity."] }
+  ],
+  "faq": [
+    { "q": ["هل يستخدم الموقع الذكاء الاصطناعي في كتابة الأخبار؟", "Does the site use AI to write news?"], "a": ["معاييرنا التحريرية تشرح متى وكيف تُستخدم الأدوات، والقرار التحريري والتحقق يبقيان مسؤولية المحررين.", "Our editorial standards explain when and how tools are used; editorial decisions and verification remain editors' responsibility."] },
+    { "q": ["لماذا نهتم بأخبار الرقائق والكابلات؟", "Why do we care about chips and cables?"], "a": ["لأنها البنية التي تعتمد عليها الخدمات الرقمية والاقتصاد، وأي اضطراب فيها ينعكس على الأسعار والاتصال والأمن.", "Because digital services and the economy depend on them, and any disruption affects prices, connectivity and security."] },
+    { "q": ["كيف أحمي بياناتي ببساطة؟", "How can I protect my data simply?"], "a": ["فعّل التحقق بخطوتين، واستخدم كلمات مرور مختلفة عبر مدير كلمات مرور، وحدّث أجهزتك، وراجع أذونات التطبيقات.", "Turn on two-step verification, use different passwords through a password manager, update your devices and review app permissions."] }
+  ],
+  "refs": [
+    { "n": ["الاتحاد الدولي للاتصالات: الإحصاءات", "ITU Statistics"], "u": "https://www.itu.int/en/ITU-D/Statistics/Pages/default.aspx", "d": ["بيانات انتشار الإنترنت والاتصالات حول العالم.", "Data on internet and telecom penetration worldwide."] },
+    { "n": ["مرصد سياسات الذكاء الاصطناعي في منظمة التعاون الاقتصادي", "OECD.AI Policy Observatory"], "u": "https://oecd.ai/en/", "d": ["سياسات الذكاء الاصطناعي ومبادئه في الدول.", "National AI policies and principles."] },
+    { "n": ["قانون الذكاء الاصطناعي الأوروبي", "EU Artificial Intelligence Act"], "u": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj", "d": ["النص الرسمي للائحة الاتحاد الأوروبي 2024/1689.", "Official text of EU Regulation 2024/1689."] },
+    { "n": ["خريطة الكابلات البحرية", "Submarine Cable Map"], "u": "https://www.submarinecablemap.com/", "d": ["خريطة تفاعلية لمسارات الكابلات ونقاط إنزالها.", "Interactive map of cable routes and landing points."] },
+    { "n": ["الوكالة الأوروبية للأمن السيبراني", "ENISA"], "u": "https://www.enisa.europa.eu/", "d": ["تقارير مشهد التهديدات السيبرانية.", "Cyber threat landscape reports."] }
+  ],
+  "related": [
+    { "href": "/section/tech", "t": ["أخبار التقنية والعلوم", "Technology & Science news"] },
+    { "href": "context.html#ai-governance", "t": ["حوكمة الذكاء الاصطناعي", "AI governance"] },
+    { "href": "reader-guide.html#guide-tech", "t": ["دليل قراءة خبر التقنية", "Reading a tech story"] },
+    { "href": "explainers.html", "t": ["افهمها في دقيقة", "Explained in a minute"] }
+  ]
+}

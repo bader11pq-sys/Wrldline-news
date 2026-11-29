@@ -1,0 +1,252 @@
+{
+  "key": "page-sources",
+  "page": "sources.html",
+  "title": [
+    "كيف نقيّم المصادر؟",
+    "How do we assess sources?"
+  ],
+  "lead": [
+    "ليست كل المصادر متساوية. هذا المرجع يشرح هرم المصادر من الوثيقة الأصلية إلى الشائعة، وأدوات تقييم الموثوقية، وكيف نوازن بين السرعة والدقة.",
+    "Not all sources are equal. This reference explains the source hierarchy from original document to rumour, tools for judging reliability, and how we balance speed and accuracy."
+  ],
+  "overview": [
+    [
+      "نصنف المصادر في ثلاث درجات. المصادر الأولية هي الوثائق الرسمية والبيانات الأصلية وشهود العيان والتسجيلات. المصادر الثانوية هي وسائل الإعلام ومراكز الأبحاث التي تنقل أو تحلل المصادر الأولية. والمصادر الثالثية هي الموسوعات والملخصات. كلما اقتربنا من المصدر الأولي زادت الثقة، مع ضرورة فهم سياقه ومصلحته.",
+      "We grade sources in three tiers. Primary sources are official documents, original data, eyewitnesses and recordings. Secondary sources are media and research centres that report or analyse primary material. Tertiary sources are encyclopedias and summaries. The closer to the primary source, the higher the confidence, though its context and interests must still be understood."
+    ],
+    [
+      "يعرض دليل المصادر بيانات تشغيلية عن الناشرين الذين نجمع منهم الأخبار: اللغة، والنطاق الجغرافي، وحجم التغطية، وحداثة آخر نشر. هذه البيانات لا تحكم على صحة كل خبر، لكنها تساعد القارئ على فهم من أين تأتي الصورة التي يراها، وأين قد تكون فيها فجوات.",
+      "The source guide shows operational data on the publishers we draw news from: language, geographic scope, coverage volume and latest publication. This data does not judge each story's accuracy, but it helps readers understand where the picture they see comes from and where it may have gaps."
+    ]
+  ],
+  "concepts": [
+    {
+      "t": [
+        "المصدر الأولي",
+        "Primary source"
+      ],
+      "d": [
+        "الوثيقة أو البيان أو الشاهد الأقرب إلى الحدث نفسه.",
+        "The document, statement or witness closest to the event itself."
+      ]
+    },
+    {
+      "t": [
+        "المصدر الثانوي",
+        "Secondary source"
+      ],
+      "d": [
+        "جهة تنقل أو تحلل المصدر الأولي، كوكالة أنباء أو صحيفة.",
+        "A body reporting or analysing primary material, such as a news agency or paper."
+      ]
+    },
+    {
+      "t": [
+        "التحقق المتقاطع",
+        "Cross-verification"
+      ],
+      "d": [
+        "مقارنة المعلومة بمصادر مستقلة لا تنقل عن بعضها.",
+        "Checking information against independent sources that do not copy one another."
+      ]
+    },
+    {
+      "t": [
+        "اختبار CRAAP",
+        "CRAAP test"
+      ],
+      "d": [
+        "معيار لتقييم المصدر: الحداثة، والصلة، والسلطة، والدقة، والغرض.",
+        "A source test: currency, relevance, authority, accuracy and purpose."
+      ]
+    },
+    {
+      "t": [
+        "القراءة الجانبية",
+        "Lateral reading"
+      ],
+      "d": [
+        "ترك الصفحة والبحث عما يقوله الآخرون عن مصدرها، وهي طريقة يتبعها مدققو الحقائق المحترفون.",
+        "Leaving a page to check what others say about its source; a method used by professional fact-checkers."
+      ]
+    },
+    {
+      "t": [
+        "الوكالات الدولية",
+        "Wire services"
+      ],
+      "d": [
+        "وكالات أنباء كبرى تزود وسائل الإعلام بالأخبار، ونقلها عن بعضها لا يعني تعدد المصادر.",
+        "Large news agencies supplying media; copies of their reports do not count as multiple sources."
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "y": "1835",
+      "t": [
+        "تأسيس وكالة هافاس في باريس، أول وكالة أنباء حديثة وسلف وكالة الصحافة الفرنسية.",
+        "Havas is founded in Paris, the first modern news agency and forerunner of AFP."
+      ]
+    },
+    {
+      "y": "1846",
+      "t": [
+        "تأسيس وكالة أسوشيتد برس في نيويورك.",
+        "The Associated Press is founded in New York."
+      ]
+    },
+    {
+      "y": "1851",
+      "t": [
+        "بول جوليوس رويتر يؤسس وكالته في لندن.",
+        "Paul Julius Reuter founds his agency in London."
+      ]
+    },
+    {
+      "y": "1955",
+      "t": [
+        "تأسيس وكالة أنباء الشرق الأوسط في القاهرة ضمن موجة وكالات أنباء عربية وطنية.",
+        "The Middle East News Agency is founded in Cairo amid a wave of national Arab news agencies."
+      ]
+    },
+    {
+      "y": "2010",
+      "t": [
+        "الوسائط الاجتماعية تصبح مصدرًا أوليًا للأحداث العاجلة، فتزداد أهمية التحقق من المحتوى المرئي.",
+        "Social media becomes a primary source for breaking events, raising the importance of visual verification."
+      ]
+    }
+  ],
+  "tips": [
+    [
+      "اسأل: من قال هذا أولًا؟ وهل اطلعنا على الأصل؟",
+      "Ask: who said this first, and have we seen the original?"
+    ],
+    [
+      "عشرة مواقع تنقل عن وكالة واحدة تعد مصدرًا واحدًا لا عشرة.",
+      "Ten sites copying one agency count as one source, not ten."
+    ],
+    [
+      "افحص تاريخ الصورة والفيديو بالبحث العكسي قبل تصديق نسبتها لحدث جديد.",
+      "Check a photo or video's date with reverse search before believing it shows a new event."
+    ],
+    [
+      "المصدر الرسمي مهم لكنه طرف له مصلحة، فقارنه بغيره.",
+      "Official sources matter but have interests; compare them with others."
+    ]
+  ],
+  "myths": [
+    {
+      "m": [
+        "المصدر الرسمي دائمًا صحيح.",
+        "Official sources are always right."
+      ],
+      "f": [
+        "البيانات الرسمية تعبر عن موقف الجهة وقد تحتاج إلى تحقق كغيرها.",
+        "Official statements reflect a body's position and may need checking like any other."
+      ]
+    },
+    {
+      "m": [
+        "انتشار الخبر دليل على صحته.",
+        "A widely shared story must be true."
+      ],
+      "f": [
+        "الانتشار يقيس الاهتمام لا الدقة، والأخبار الكاذبة تنتشر أحيانًا أسرع.",
+        "Spread measures interest, not accuracy; false stories sometimes travel faster."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": [
+        "لماذا نعرض حداثة آخر نشر لكل مصدر؟",
+        "Why show each source's latest publication?"
+      ],
+      "a": [
+        "لأن المصدر المتوقف قد يترك فجوة في التغطية يجب أن يعرفها القارئ.",
+        "Because a stalled source can leave a coverage gap readers should know about."
+      ]
+    },
+    {
+      "q": [
+        "هل وجود المصدر في الدليل يعني تأييده؟",
+        "Does listing a source mean endorsing it?"
+      ],
+      "a": [
+        "لا، الدليل وصفي يبين من أين نجمع الأخبار.",
+        "No. The guide is descriptive, showing where we gather news from."
+      ]
+    }
+  ],
+  "refs": [
+    {
+      "n": [
+        "دليل التحقق",
+        "Verification Handbook"
+      ],
+      "u": "https://datajournalism.com/read/handbook/verification-3",
+      "d": [
+        "دليل عملي للتحقق من المحتوى الرقمي.",
+        "A practical guide to verifying digital content."
+      ]
+    },
+    {
+      "n": [
+        "فيرست درافت: أساسيات التحقق",
+        "First Draft verification resources"
+      ],
+      "u": "https://firstdraftnews.org/",
+      "d": [
+        "أرشيف أدوات وأدلة التحقق من المعلومات المضللة.",
+        "Archive of verification tools and guides on misinformation."
+      ]
+    },
+    {
+      "n": [
+        "بلينغكات: أدلة التحقيق مفتوح المصدر",
+        "Bellingcat guides"
+      ],
+      "u": "https://www.bellingcat.com/category/resources/how-tos/",
+      "d": [
+        "دروس في التحقيق باستخدام المصادر المفتوحة.",
+        "Tutorials on open-source investigation."
+      ]
+    },
+    {
+      "n": [
+        "مختبر رويترز: تقرير الأخبار الرقمية",
+        "Reuters Institute Digital News Report"
+      ],
+      "u": "https://reutersinstitute.politics.ox.ac.uk/digital-news-report",
+      "d": [
+        "بيانات سنوية عن ثقة الجمهور بالأخبار ومصادرها.",
+        "Annual data on public trust in news and its sources."
+      ]
+    }
+  ],
+  "related": [
+    {
+      "href": "about.html",
+      "t": [
+        "المعايير التحريرية",
+        "Editorial standards"
+      ]
+    },
+    {
+      "href": "balance.html",
+      "t": [
+        "ميزان الروايات",
+        "Balance of narratives"
+      ]
+    },
+    {
+      "href": "reader-guide.html",
+      "t": [
+        "كيف تقرأ الخبر؟",
+        "How to read the news"
+      ]
+    }
+  ]
+}

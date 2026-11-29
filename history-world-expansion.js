@@ -78,7 +78,7 @@ function draw(){
   const article=document.createElement("article");
   article.className="wl-card";article.tabIndex=0;article.dataset.country=c.id;
   article.setAttribute("role","button");
-  article.innerHTML="<small>"+esc(c.flag+" · "+c.region)+"</small><h3>"+esc(c.name)+"</h3><p>"+esc(c.summary.slice(0,170))+"…</p><small>"+c.eras.length+" عصور · "+c.eras.reduce((n,e)=>n+e[4].length,0)+" فصول</small>";
+  article.innerHTML="<small>"+esc(c.flag+" · "+c.region)+"</small><h3>"+esc(c.name)+"</h3><p class=\"wl-clamp\">"+esc(c.summary)+"</p><small>"+c.eras.length+" عصور · "+c.eras.reduce((n,e)=>n+e[4].length,0)+" فصول</small>";
   return article;
  });
  $("wlCountries").replaceChildren(...cards);

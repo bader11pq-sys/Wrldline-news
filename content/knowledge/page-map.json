@@ -1,0 +1,252 @@
+{
+  "key": "page-map",
+  "page": "map.html",
+  "title": [
+    "كيف تُقرأ إشارات المرصد؟",
+    "How to read the signals on this page"
+  ],
+  "lead": [
+    "المرصد يعرض إشارات خطورة الأحداث الواردة في الأخبار. هذا المرجع يشرح كيف تُصنف الإشارات، والفرق بين الإشارة الإعلامية والتقييم الميداني، ومصادر الإنذار المبكر الدولية.",
+    "The monitor shows severity signals from events in the news. This reference explains how signals are classified, the difference between a media signal and a field assessment, and international early-warning sources."
+  ],
+  "overview": [
+    [
+      "كل إشارة في المرصد مستمدة من خبر منشور، وتصنف بحسب نوع الحدث كالنزاع أو الكارثة أو الأزمة السياسية، وبحسب مؤشرات الخطورة في النص كعدد الضحايا أو حجم النزوح. هذا التصنيف آلي في أساسه، ويعطي صورة سريعة عما تتحدث عنه الأخبار، لكنه لا يعادل تقييمًا ميدانيًا تجريه وكالات متخصصة.",
+      "Each signal in the monitor comes from a published story and is classified by event type, such as conflict, disaster or political crisis, and by severity markers in the text, such as casualties or displacement. The classification is essentially automated and gives a quick view of what the news is discussing, but it is no substitute for a field assessment by specialist agencies."
+    ],
+    [
+      "تعتمد المنظمات الدولية على أنظمة إنذار مبكر أكثر تفصيلًا. يرصد مشروع أكليد أحداث العنف السياسي حول العالم أسبوعيًا، ويصدر نظام الإنذار العالمي للكوارث جيداكس تنبيهات للزلازل والأعاصير والفيضانات، وتصنف مبادرة التصنيف المرحلي المتكامل حالات انعدام الأمن الغذائي في خمس مراحل. يحيلك المرصد إلى هذه المصادر حين تريد التعمق.",
+      "International organisations rely on more detailed early-warning systems. ACLED tracks political violence worldwide every week, the Global Disaster Alert and Coordination System (GDACS) issues alerts for earthquakes, cyclones and floods, and the Integrated Food Security Phase Classification grades food insecurity in five phases. The monitor points you to these sources when you want depth."
+    ]
+  ],
+  "concepts": [
+    {
+      "t": [
+        "إشارة الخطورة",
+        "Severity signal"
+      ],
+      "d": [
+        "مؤشر مستخرج من نص الخبر يدل على حجم الحدث وتأثيره.",
+        "An indicator drawn from story text showing an event's scale and impact."
+      ]
+    },
+    {
+      "t": [
+        "الإنذار المبكر",
+        "Early warning"
+      ],
+      "d": [
+        "رصد العلامات الأولى لأزمة قبل تفاقمها لتمكين الاستجابة.",
+        "Spotting the first signs of a crisis before it worsens, to enable response."
+      ]
+    },
+    {
+      "t": [
+        "التصنيف المرحلي المتكامل",
+        "IPC phases"
+      ],
+      "d": [
+        "مقياس من خمس مراحل لانعدام الأمن الغذائي، أشدها المجاعة.",
+        "A five-phase scale of food insecurity, the most severe being famine."
+      ]
+    },
+    {
+      "t": [
+        "النازحون داخليًا",
+        "Internally displaced people"
+      ],
+      "d": [
+        "من أجبروا على ترك منازلهم دون عبور حدود دولية.",
+        "People forced from home without crossing an international border."
+      ]
+    },
+    {
+      "t": [
+        "الحدث الجيوسياسي",
+        "Geopolitical event"
+      ],
+      "d": [
+        "تطور يمس العلاقات بين الدول أو توازن القوى.",
+        "A development affecting relations between states or the balance of power."
+      ]
+    },
+    {
+      "t": [
+        "الثقة في الإشارة",
+        "Signal confidence"
+      ],
+      "d": [
+        "درجة اعتماد الإشارة على مصادر متعددة ومؤكدة.",
+        "How far a signal rests on multiple confirmed sources."
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "y": "1975",
+      "t": [
+        "منظمة الأغذية والزراعة تنشئ النظام العالمي للمعلومات والإنذار المبكر عن الأغذية.",
+        "FAO sets up the Global Information and Early Warning System on food."
+      ]
+    },
+    {
+      "y": "1985",
+      "t": [
+        "إنشاء شبكة أنظمة الإنذار المبكر من المجاعة فيوز نت.",
+        "The Famine Early Warning Systems Network (FEWS NET) is created."
+      ]
+    },
+    {
+      "y": "2004",
+      "t": [
+        "إطلاق التصنيف المرحلي المتكامل للأمن الغذائي في الصومال.",
+        "The Integrated Food Security Phase Classification launches in Somalia."
+      ]
+    },
+    {
+      "y": "2004",
+      "t": [
+        "إطلاق نظام الإنذار العالمي للكوارث جيداكس.",
+        "The Global Disaster Alert and Coordination System (GDACS) launches."
+      ]
+    },
+    {
+      "y": "2010",
+      "t": [
+        "نشر الورقة المنهجية المؤسسة لمشروع أكليد لبيانات النزاعات، الذي بدأ بأفريقيا ثم توسع عالميًا.",
+        "The founding methodology paper of ACLED is published; the conflict dataset began with Africa and later went global."
+      ]
+    }
+  ],
+  "tips": [
+    [
+      "تعامل مع الإشارة كدعوة للقراءة لا كتقييم نهائي.",
+      "Treat a signal as an invitation to read, not a final assessment."
+    ],
+    [
+      "افتح الخبر المصدر لرؤية التفاصيل.",
+      "Open the source story to see the details."
+    ],
+    [
+      "قارن الإشارة بتقارير الوكالات المتخصصة.",
+      "Compare the signal with specialist agency reports."
+    ],
+    [
+      "لاحظ تاريخ الإشارة، فالأحداث تتطور بسرعة.",
+      "Note the signal's date; events evolve fast."
+    ]
+  ],
+  "myths": [
+    {
+      "m": [
+        "كثرة الإشارات تعني خطرًا أكبر.",
+        "More signals mean greater danger."
+      ],
+      "f": [
+        "قد تعكس كثرة التغطية لا شدة الحدث.",
+        "They may reflect heavy coverage rather than severity."
+      ]
+    },
+    {
+      "m": [
+        "غياب الإشارة يعني الأمان.",
+        "No signal means safety."
+      ],
+      "f": [
+        "بعض المناطق قليلة التغطية رغم وجود أزمات.",
+        "Some regions are under-covered despite crises."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": [
+        "هل المرصد مناسب لقرارات السفر؟",
+        "Is the monitor suitable for travel decisions?"
+      ],
+      "a": [
+        "لا، ارجع إلى إرشادات السفر الرسمية في بلدك.",
+        "No. Refer to your country's official travel advice."
+      ]
+    },
+    {
+      "q": [
+        "كيف تُحدّث الإشارات؟",
+        "How are signals updated?"
+      ],
+      "a": [
+        "مع تدفق الأخبار الجديدة من المصادر.",
+        "As new stories flow in from sources."
+      ]
+    }
+  ],
+  "refs": [
+    {
+      "n": [
+        "أكليد: بيانات النزاعات",
+        "ACLED"
+      ],
+      "u": "https://acleddata.com/",
+      "d": [
+        "رصد أسبوعي للعنف السياسي.",
+        "Weekly tracking of political violence."
+      ]
+    },
+    {
+      "n": [
+        "جيداكس: الإنذار العالمي للكوارث",
+        "GDACS"
+      ],
+      "u": "https://www.gdacs.org/",
+      "d": [
+        "تنبيهات الكوارث الطبيعية الفورية.",
+        "Real-time natural disaster alerts."
+      ]
+    },
+    {
+      "n": [
+        "التصنيف المرحلي المتكامل",
+        "IPC"
+      ],
+      "u": "https://www.ipcinfo.org/",
+      "d": [
+        "تحليلات الأمن الغذائي.",
+        "Food security analyses."
+      ]
+    },
+    {
+      "n": [
+        "ريليف ويب",
+        "ReliefWeb"
+      ],
+      "u": "https://reliefweb.int/",
+      "d": [
+        "تقارير الأزمات الإنسانية.",
+        "Humanitarian crisis reports."
+      ]
+    }
+  ],
+  "related": [
+    {
+      "href": "news-map.html",
+      "t": [
+        "خريطة الأخبار",
+        "News map"
+      ]
+    },
+    {
+      "href": "desk-security.html",
+      "t": [
+        "دليل الأمن والدفاع",
+        "Security guide"
+      ]
+    },
+    {
+      "href": "dossier/index.html",
+      "t": [
+        "ملفات الأحداث",
+        "Event files"
+      ]
+    }
+  ]
+}
