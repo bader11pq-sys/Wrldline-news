@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Kufi+Arabic:wght@400;500;600;700;800&family=Amiri:wght@400;700&family=Manrope:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Kufi+Arabic:wght@400;500;600;700;800&family=Amiri:wght@400;700&family=Manrope:wght@400;500;600;700;800&display=swap"></noscript>
 <link rel="stylesheet" href="wrld.css?v=20261119-brand1">
-<link rel="stylesheet" href="history.css?v=20261114-1">
+<link rel="stylesheet" href="history.css?v=atlas-studies-1">
 <link rel="stylesheet" href="reading.css?v=20261122-paths">
 <link rel="stylesheet" href="editorial-desk.css?v=20261123">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -103,7 +103,7 @@
         <div>
           <div class="hx-hero-stats">
             <div class="hx-stat"><b id="statDossiers">0</b><span>ملفاً تاريخياً</span><small>دول وحضارات</small></div>
-            <div class="hx-stat"><b id="statEvents">0</b><span>حدثاً زمنياً</span><small>من 10000 ق.م</small></div>
+            <div class="hx-stat"><b id="statEvents">0</b><span>مدخلًا زمنيًا</span><small>الخط العالمي ومحطات الملفات</small></div>
             <div class="hx-stat"><b id="statFigures">0</b><span>شخصية</span><small>محركون ومفكرون</small></div>
             <div class="hx-stat"><b id="statSources">0</b><span>مصدراً</span><small>أولية وثانوية</small></div>
           </div>
@@ -131,11 +131,22 @@
   <section class="hx-section">
     <div class="hx-wrap">
       <div class="hx-section-head">
-        <div><span class="hx-kicker">ATLAS</span><h2>أطلس الحضارات والدول</h2><p>ستّ مناطق، وأكثر من أربعين ملفاً. ابدأ من الجغرافيا أو من السؤال الذي يشغلك.</p></div>
+        <div><span class="hx-kicker">ATLAS</span><h2>أطلس الحضارات والدول</h2><p>ستّ مناطق. ابدأ من الجغرافيا، أو اتبع سؤالًا عبر أكثر من حضارة.</p></div>
         <a class="hx-link" href="history-explore.html">كل الملفات <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
       <div class="hx-regions" id="regionAtlas"></div>
       <div class="hx-grid" id="featuredGrid"></div>
+    </div>
+  </section>
+
+  <section class="hx-section hx-study-feature" aria-labelledby="studyFeatureTitle" data-no-reveal>
+    <div class="hx-wrap">
+      <div class="hx-section-head">
+        <div><span class="hx-kicker">قراءات موثّقة</span><h2 id="studyFeatureTitle">دراسات تعبر الحدود</h2><p>من ألواح الطين إلى شبكة الويب: ماذا تثبت الآثار والوثائق، وأين يصبح التشابه مضلّلًا؟</p></div>
+        <a class="hx-link" href="history-studies.html">كل الدراسات</a>
+      </div>
+      <div class="hx-grid" id="historyStudyPreview"></div>
+      <noscript><a href="history-studies.html">افتح دليل الدراسات التاريخية</a></noscript>
     </div>
   </section>
 
@@ -188,7 +199,8 @@
 <script src="history-events.js"></script>
 <script src="history-learning.js"></script>
 <script src="history-portraits.js"></script>
-<script src="history-app.js?v=20261122-paths"></script>
+<script src="history-studies-data.js?v=atlas-studies-1"></script>
+<script src="history-app.js?v=atlas-studies-1"></script>
 <script>
 if (location.hash.length > 2 && window.WLH && window.WLH.byId[location.hash.slice(1)]) {
   location.replace("history-dossier.html?id=" + encodeURIComponent(location.hash.slice(1)));
