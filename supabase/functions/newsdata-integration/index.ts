@@ -100,7 +100,8 @@ async function syncNews() {
       source_name:String(item.source_name||"NewsData.io").slice(0,180),
       source_url:publisherUrl||"https://newsdata.io",
       verification:"unconfirmed",published_at:validRecentDate(item.pubDate),
-      editorial_status:promotion?"review":"published",
+      // Editorial policy: provider stories are never auto-published; an editor approves them.
+      editorial_status:"review",
       // A provider headline alone is not enough for an urgent alert, especially
       // when the timestamp shows that the story arrived after the news window.
       is_breaking:false
