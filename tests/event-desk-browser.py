@@ -9,6 +9,7 @@ SITE = os.environ.get("WRLDLINE_TEST_SITE", "http://127.0.0.1:4173")
 OPEC = "/dossier/opec-plus-december-2026.html"
 BAB = "/dossier/bab-al-mandab-2026.html"
 QUESTIONS = ["ما الجديد منذ آخر تحديث؟", "ما الذي تأكد؟", "متى نعرف التطور التالي؟"]
+QUESTIONS_EN = ["What is new since the last update?", "What has been confirmed?", "When will we know the next development?"]
 
 
 def row(i, title, **overrides):
@@ -107,7 +108,7 @@ async def main():
             await expect(picks.first).to_have_attribute("href", OPEC)
             feed["fail"] = False
             await picks.first.click()
-            await expect(page.locator("#reader-brief dt")).to_have_text(QUESTIONS)
+            await expect(page.locator("#reader-brief dt")).to_have_text(QUESTIONS_EN)  # English edition chosen above
             await expect(page.locator("#relatedGrid a")).to_have_count(2)
             await expect(page.locator("#relatedGrid a").first).to_have_attribute("href", f"/news/{FIRST[0]['id']}")
             await expect(page.locator("#reader-brief time[data-dossier-schedule]")).to_have_attribute("datetime", "2026-11-29")
