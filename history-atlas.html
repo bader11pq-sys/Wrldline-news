@@ -3,6 +3,7 @@
 <title>أطلس الخريطة الزمنية — WRLDLINE</title>
 <meta name="description" content="أطلس زمني تفاعلي لتتبع ظهور الدول والإمبراطوريات عبر التاريخ، مع تنبيه إلى تقريبية الحدود التاريخية."
 ><link rel="canonical" href="https://al-ghaib.us.ci/history-atlas.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="robots" content="index,follow">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","@id":"https://al-ghaib.us.ci/history-atlas.html#webpage","url":"https://al-ghaib.us.ci/history-atlas.html","name":"أطلس الخريطة الزمنية — WRLDLINE","description":"أطلس زمني تفاعلي لتتبع ظهور الدول والإمبراطوريات عبر التاريخ، مع تنبيه إلى تقريبية الحدود التاريخية.","inLanguage":"ar","isPartOf":{"@type":"WebSite","url":"https://al-ghaib.us.ci/","name":"WRLDLINE NEWS"}}</script>
 <style>.za{--za-bg:#080f1b;--za-panel:#101d2f;--za-ink:#f3efe6;--za-mut:#93a3b7;--za-line:#26394f;--za-gold:#d6b06a;direction:rtl;background:var(--za-bg);color:var(--za-ink);font-family:"IBM Plex Sans Arabic","Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:18px;box-sizing:border-box}
@@ -14,10 +15,11 @@
 .za-search{position:relative;flex:0 1 320px;min-width:0}.za-search input{width:100%}
 .za-results{position:absolute;inset:calc(100% + 4px) 0 auto;z-index:5;background:var(--za-panel);border:1px solid var(--za-line);border-radius:10px;max-height:280px;overflow:auto}
 .za-results button{display:block;width:100%;border:0;border-radius:0;text-align:right}
-.za-stage{position:relative;height:clamp(320px,62vh,640px);overflow:hidden}
-.za-stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
-.za-labels{position:absolute;inset:0;pointer-events:none}
-.za-labels span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-size:12px;font-weight:600;color:#fff;text-shadow:0 0 4px #000,0 0 2px #000}
+.za-stage{position:relative;height:clamp(320px,62vh,640px);overflow:hidden;isolation:isolate}
+.za-stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;contain:strict}.za-stage canvas.is-dragging{cursor:grabbing}
+.za-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.za-labels span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;max-width:min(42vw,190px);overflow:hidden;text-overflow:ellipsis;padding:3px 8px;border:1px solid #ffffff38;border-radius:999px;background:#07111dcc;color:#fff;font-size:12px;font-weight:700;line-height:1.35;letter-spacing:0;text-shadow:0 1px 2px #000;box-shadow:0 2px 8px #0008;backdrop-filter:blur(3px);transition:transform .16s ease,background .16s ease,border-color .16s ease}
+.za-labels span:hover{background:#182c47e8}.za-labels span.on{transform:translate(-50%,-50%) scale(1.08);background:#d6b06a;color:#101b2b;border-color:#fff3c4;box-shadow:0 0 0 3px #d6b06a55,0 4px 14px #000b;text-shadow:none}
 .za-zoom{position:absolute;left:0;bottom:0;display:flex;gap:6px}.za-zoom button{min-width:40px}
 .za-card{background:var(--za-panel);border:1px solid var(--za-line);border-radius:14px;padding:12px 16px}
 .za-card h2{margin:0 0 4px;font-size:20px;color:var(--za-gold)}.za-card p{margin:4px 0;color:var(--za-mut)}
@@ -30,8 +32,9 @@
 .za-note{font-size:12px;color:var(--za-mut);line-height:1.8;margin:0}.za-note a{color:var(--za-gold)}
 
 .za-stage{border-radius:14px;background:radial-gradient(1px 1px at 20px 30px,#fff9,#0000),radial-gradient(1px 1px at 130px 90px,#fff6,#0000),radial-gradient(1.4px 1.4px at 210px 170px,#cfe0ffaa,#0000),radial-gradient(1px 1px at 70px 200px,#fff5,#0000),radial-gradient(1px 1px at 250px 40px,#fff7,#0000),radial-gradient(ellipse at 50% 45%,#12243f 0%,#080f1b 62%,#050a13 100%);background-size:277px 233px,277px 233px,277px 233px,277px 233px,277px 233px,100% 100%}
-.za-labels span{letter-spacing:0}.za-labels span.on{color:#fff3c4;font-size:17px!important;z-index:2}
-.za-tools{position:absolute;right:8px;bottom:8px;display:flex;gap:6px}.za .za-tools button{font-size:13px;padding:6px 10px;background:#101d2fcc}.za .za-tools button[aria-pressed=true]{border-color:var(--za-gold);color:var(--za-gold)}
+.za-labels span{letter-spacing:0}.za-labels span.on{z-index:2}
+.za-tools{position:absolute;right:8px;bottom:8px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.za .za-tools button{font-size:13px;padding:6px 10px;background:#101d2fcc}.za .za-tools button[aria-pressed=true]{border-color:var(--za-gold);color:var(--za-gold)}
+.za-status{position:absolute;top:8px;right:8px;z-index:3;padding:5px 10px;border:1px solid #ffffff24;border-radius:999px;background:#07111dcc;color:#dbe8f7;font-size:12px;box-shadow:0 2px 8px #0006}.za-status[aria-busy=true]{color:#ffe7a3;border-color:#d6b06a88}.za-legend{display:flex;flex-wrap:wrap;gap:6px;align-items:center;color:var(--za-mut);font-size:12px}.za-legend span{display:inline-flex;align-items:center;gap:5px}.za-swatch{width:20px;height:0;border-top:3px solid #cde4ff;display:inline-block}.za-swatch.dashed{border-top-style:dashed;border-color:#d6b06a}
 .za-zoom{left:8px;bottom:8px}.za-zoom button{background:#101d2fcc!important}
 .za:fullscreen{border-radius:0;overflow:auto}.za:fullscreen .za-stage{height:72vh;flex:0 0 auto}
 .za[dir=ltr]{direction:ltr}.za[dir=ltr] .za-time{direction:ltr}.za[dir=ltr] .za-results button{text-align:left}
@@ -44,9 +47,10 @@
     <div class="za-search"><input id="zaSearch" type="search" placeholder="ابحث عن دولة أو إمبراطورية" aria-label="ابحث عن دولة أو إمبراطورية" autocomplete="off"><div class="za-results" hidden></div></div>
   </div>
   <div class="za-stage"><canvas tabindex="0" aria-label="كرة أرضية تاريخية، تدار بالسحب أو الأسهم"></canvas><div class="za-labels"></div>
-    <div class="za-tools"><button type="button" id="zaSpin" aria-pressed="false">دوران</button><button type="button" id="zaFull">ملء الشاشة</button></div>
+    <div class="za-status" id="zaStatus" role="status" aria-live="polite" aria-busy="true">جارٍ تحميل الأطلس…</div><div class="za-tools"><button type="button" id="zaSpin" aria-pressed="false">دوران</button><button type="button" id="zaReset">إعادة الضبط</button><button type="button" id="zaFull">ملء الشاشة</button></div>
     <div class="za-zoom"><button type="button" id="zaIn" aria-label="تقريب">+</button><button type="button" id="zaOut" aria-label="إبعاد">−</button></div></div>
   <div class="za-time">
+    <div class="za-legend"><span><i class="za-swatch"></i>حدود أوضح</span><span><i class="za-swatch dashed"></i>حدود تقريبية</span><span id="zaMapCount"></span></div>
     <div class="za-eras"></div>
     <input id="zaRange" type="range" min="0" max="0" value="0" aria-label="الخط الزمني">
     <div class="za-ctl"><button type="button" id="zaPrev">السابق</button><button type="button" id="zaPlay">تشغيل</button><button type="button" id="zaNext">التالي</button></div>
@@ -59,7 +63,7 @@
 const root=document.getElementById('timeAtlas');if(!root)return;
 const $=s=>root.querySelector(s);
 const base=root.dataset.base||'atlas-data/';
-const cv=$('canvas'),labels=$('.za-labels'),slider=$('#zaRange'),card=$('.za-card'),q=$('#zaSearch'),results=$('.za-results');
+const cv=$('canvas'),labels=$('.za-labels'),slider=$('#zaRange'),card=$('.za-card'),q=$('#zaSearch'),results=$('.za-results'),status=$('#zaStatus'),mapCount=$('#zaMapCount');
 const ERAS=[['العالم القديم','Ancient',-3000,'#b58b45'],['العصر الكلاسيكي','Classical',-500,'#a65b40'],['العصور الوسطى','Medieval',500,'#468a8f'],['بدايات العصر الحديث','Early modern',1492,'#5b67ad'],['العصر الحديث','Modern',1800,'#82569f']];
 let en=document.documentElement.lang==='en';
 const S={
@@ -68,7 +72,7 @@ const S={
  hint:['اضغط على أي دولة أو إمبراطورية لعرض ظهورها عبر الزمن. اسحب لتدوير الكرة.','Tap any state or empire to follow it through time. Drag to rotate the globe.'],
  span:['تظهر في خرائط الأطلس من {a} إلى {b}','Appears on atlas maps from {a} to {b}'],absent:['لا تظهر في خريطة السنة المعروضة.','Not on the map for this year.'],
  part:['تتبع: ','Part of: '],prec:['دقة الحدود: ','Border precision: '],p3:['محددة بموجب قانون دولي','set by international law'],p2:['متوسطة','moderate'],p1:['تقريبية','approximate'],
- clear:['إلغاء التحديد','Clear selection'],none:['لا توجد نتيجة بهذا الاسم','No match for that name'],
+ clear:['إلغاء التحديد','Clear selection'],reset:['إعادة الضبط','Reset view'],loading:['جارٍ تحميل الخريطة…','Loading map…'],ready:['الخريطة جاهزة','Map ready'],maps:['كياناً ظاهراً','entities shown'],none:['لا توجد نتيجة بهذا الاسم','No match for that name'],
  errYear:['تعذّر تحميل خريطة هذه السنة. تحقق من الاتصال ثم أعد المحاولة.','This year could not load. Check your connection and try again.'],
  errData:['تعذّر تحميل بيانات الأطلس.','The atlas data could not load.'],noGl:['متصفحك لا يدعم العرض ثلاثي الأبعاد (WebGL).','Your browser does not support 3D (WebGL).'],
  note:['الخرائط لقطات لسنوات محددة، والحدود القديمة تقريبية ومحل خلاف بين المؤرخين، والخط المتقطع يعني حدوداً غير دقيقة. البيانات برخصة GPL-3.0 مع تبسيط الأشكال وإضافة أسماء عربية:','Maps are snapshots of specific years. Early borders are approximate and debated; dashed lines mark imprecise borders. GPL-3.0 data, simplified, with Arabic names added:']};
@@ -76,7 +80,7 @@ const tr=k=>S[k][en?1:0];
 const DEG=Math.PI/180;
 const num=n=>en?String(n):String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const yl=y=>y<0?num(-y)+(en?' BC':' ق.م'):num(y)+(en?' AD':' م');
-let idx,data=[],year,sel=null,lon0=45,lat0=25,zoom=1,timer=null,token=0;
+let idx,data=[],year,sel=null,lon0=45,lat0=25,zoom=1,timer=null,token=0,dragging=false,momentumLon=0,momentumLat=0;
 const cache=new Map();
 const name=n=>en?n:idx.names[n]?.[0]||n;
 const PAL=['#c8695a','#d9915a','#d6b45c','#a9b565','#6faa72','#52a596','#5499b5','#6a82bd','#8d77b8','#b36f9f','#c9737e','#a88a68','#7f9a8c','#b9a06f'];
@@ -141,8 +145,9 @@ function paint(change){
  t.strokeStyle='rgba(205,228,255,.6)';t.lineWidth=3*u;t.stroke();
  t.fillStyle='#5d6357';t.fill();t.strokeStyle='#5d6357';t.lineWidth=.8*u;
  for(const r of land){t.beginPath();trace([r]);t.fill()}
- for(const f of data){path(f);t.globalAlpha=sel&&sel!==f.n?.45:.93;t.fillStyle=color(f.s);t.fill('evenodd');
-  t.globalAlpha=1;t.setLineDash(f.q<2?[7*u,6*u]:[]);t.strokeStyle='rgba(20,24,30,.55)';t.lineWidth=1.6*u;t.stroke()}
+ for(const f of data){path(f);t.globalAlpha=sel&&sel!==f.n?.42:.94;t.fillStyle=color(f.s);t.fill('evenodd');
+  t.globalAlpha=1;t.setLineDash(f.q<2?[8*u,6*u]:[]);t.strokeStyle=f.q<2?'rgba(245,215,133,.9)':'rgba(8,18,29,.9)';t.lineWidth=(f.q<2?2.1:2.6)*u;t.stroke();
+  if(f.q>=2){t.setLineDash([]);t.strokeStyle='rgba(220,239,255,.28)';t.lineWidth=.75*u;t.stroke()}}
  t.setLineDash([]);
  const s=data.find(f=>f.n===sel);if(s){path(s);t.shadowColor='#ffe9a0';t.shadowBlur=38*u;t.fillStyle='#f6da78';t.fill('evenodd');t.fill('evenodd');t.shadowBlur=0;t.strokeStyle='#fffbe8';t.lineWidth=3.5*u;t.stroke()}
  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texNew);
@@ -161,12 +166,13 @@ function project(l,a){const d=(l-lon0)*DEG,f=a*DEG,f0=lat0*DEG;
  const z=Math.sin(f0)*Math.sin(f)+Math.cos(f0)*Math.cos(f)*Math.cos(d);
  return[W/2+R*Math.cos(f)*Math.sin(d),H/2-R*(Math.cos(f0)*Math.sin(f)-Math.sin(f0)*Math.cos(f)*Math.cos(d)),z]}
 function place(){
- const boxes=[],frag=document.createDocumentFragment();
+ const boxes=[],frag=document.createDocumentFragment(),maxLabels=W<480?7:W<800?12:20;
  const order=[...data].sort((a,b)=>(b.n===sel)-(a.n===sel)||b.a-a.a);
- for(const f of order){if(boxes.length>=(W<600?9:18))break;
-  const[x,y,z]=project(...f.c);if(z<.35&&f.n!==sel||z<0||x<30||x>W-30||y<10||y>H-10)continue;
-  const w=name(f.n).length*7+8;if(boxes.some(b=>Math.abs(b[0]-x)<(b[2]+w)/2&&Math.abs(b[1]-y)<18))continue;
-  boxes.push([x,y,w]);const e=document.createElement('span');e.textContent=name(f.n);e.dir='auto';e.style.fontSize=Math.max(11,Math.min(16,10+Math.sqrt(f.a)/9))+'px';if(f.n===sel)e.className='on';e.style.left=x+'px';e.style.top=y+'px';frag.append(e)}
+ for(const f of order){if(boxes.length>=maxLabels)break;
+  const[x,y,z]=project(...f.c);if((z<.2&&f.n!==sel)||z<=0||x<24||x>W-24||y<20||y>H-20)continue;
+  const label=name(f.n),w=Math.min(Math.max(48,label.length*7+22),W*.42),h=25;
+  if(boxes.some(b=>Math.abs(b[0]-x)<(b[2]+w)/2+4&&Math.abs(b[1]-y)<(b[3]+h)/2+4))continue;
+  boxes.push([x,y,w,h]);const e=document.createElement('span');e.textContent=label;e.title=label;e.dir='auto';e.setAttribute('aria-hidden','true');e.style.fontSize=Math.max(11,Math.min(16,10+Math.sqrt(Math.max(1,f.a))/9))+'px';if(f.n===sel)e.className='on';e.style.left=x+'px';e.style.top=y+'px';frag.append(e)}
  labels.replaceChildren(frag)}
 
 function unproject(x,y){const px=(x-W/2)/R,py=(H/2-y)/R,r2=px*px+py*py;if(r2>1)return null;
@@ -193,29 +199,32 @@ function choose(n,move){sel=n;if(n)setSpin(false);if(move)fly();paint();info()}
 
 async function go(i,move){
  i=Math.max(0,Math.min(idx.years.length-1,i));const y=idx.years[i],mine=++token;
- slider.value=i;
+ slider.value=i;status.textContent=tr('loading');status.setAttribute('aria-busy','true');
  try{if(!cache.has(y)){const r=await fetch(base+y+'.json');if(!r.ok)throw 0;cache.set(y,await r.json())}}
- catch{card.textContent=tr('errYear');stop();return}
+ catch{card.textContent=tr('errYear');status.textContent=tr('errYear');status.setAttribute('aria-busy','false');stop();return}
  if(mine!==token)return;
- const change=year!==y;year=y;data=cache.get(y);$('.za-year').textContent=yl(y);slider.setAttribute('aria-valuetext',yl(y));
+ const change=year!==y;year=y;data=cache.get(y);$('.za-year').textContent=yl(y);slider.setAttribute('aria-valuetext',yl(y));status.textContent=tr('ready');status.setAttribute('aria-busy','false');mapCount.textContent=`${data.length} ${tr('maps')}`;
  const era=ERAS.filter(e=>y>=e[2]).length-1;root.querySelectorAll('.za-eras button').forEach((b,k)=>b.setAttribute('aria-pressed',k===era));
  if(move)fly();paint(change);info();
+ const next=idx.years[i+1];if(next&&!cache.has(next)){const warm=()=>fetch(base+next+'.json').then(r=>r.ok?r.json():null).then(v=>{if(v)cache.set(next,v)}).catch(()=>{});if(window.requestIdleCallback)window.requestIdleCallback(warm,{timeout:500});else window.setTimeout(warm,120)}
 }
 function stop(){clearInterval(timer);timer=null;$('#zaPlay').textContent=tr('play')}
+function resetView(){lon0=45;lat0=25;zoom=1;momentumLon=momentumLat=0;setSpin(false);draw()}
 $('#zaPlay').onclick=()=>{if(timer)return stop();if(+slider.value>=idx.years.length-1)go(0);$('#zaPlay').textContent=tr('pause');
  timer=setInterval(()=>{const i=+slider.value+1;if(i>=idx.years.length)return stop();go(i)},1500)};
 $('#zaPrev').onclick=()=>{stop();go(+slider.value-1)};$('#zaNext').onclick=()=>{stop();go(+slider.value+1)};
 slider.oninput=()=>{stop();go(+slider.value)};
 const setZoom=z=>{zoom=Math.max(.8,Math.min(6,z));draw()};
+$('#zaReset').onclick=resetView;
 $('#zaIn').onclick=()=>setZoom(zoom*1.3);$('#zaOut').onclick=()=>setZoom(zoom/1.3);
 const pts=new Map();let moved=0;
-cv.onpointerdown=e=>{setSpin(false);cv.setPointerCapture(e.pointerId);if(!pts.size)moved=0;pts.set(e.pointerId,[e.clientX,e.clientY])};
+cv.onpointerdown=e=>{setSpin(false);dragging=true;momentumLon=momentumLat=0;cv.classList.add('is-dragging');cv.setPointerCapture(e.pointerId);if(!pts.size)moved=0;pts.set(e.pointerId,[e.clientX,e.clientY])};
 cv.onpointermove=e=>{const p=pts.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];
  if(pts.size===2){const o=[...pts].find(([k])=>k!==e.pointerId)[1],a=Math.hypot(p[0]-o[0],p[1]-o[1]),b=Math.hypot(e.clientX-o[0],e.clientY-o[1]);if(a)setZoom(zoom*b/a);moved=99}
- else{moved+=Math.abs(dx)+Math.abs(dy);lon0-=dx/R/DEG;lat0=Math.max(-85,Math.min(85,lat0+dy/R/DEG));draw()}
+ else{moved+=Math.abs(dx)+Math.abs(dy);const ddx=dx/R/DEG,ddy=dy/R/DEG;lon0-=ddx;lat0=Math.max(-85,Math.min(85,lat0+ddy));momentumLon=-ddx*.12;momentumLat=ddy*.12;draw()}
  pts.set(e.pointerId,[e.clientX,e.clientY])};
-cv.onpointerup=e=>{pts.delete(e.pointerId);if(moved<6){const b=cv.getBoundingClientRect(),g=unproject(e.clientX-b.left,e.clientY-b.top);choose(g&&hit(...g)?.n||null)}};
-cv.onpointercancel=e=>pts.delete(e.pointerId);
+cv.onpointerup=e=>{pts.delete(e.pointerId);if(!pts.size){dragging=false;cv.classList.remove('is-dragging')}if(moved<6){const b=cv.getBoundingClientRect(),g=unproject(e.clientX-b.left,e.clientY-b.top);choose(g&&hit(...g)?.n||null)}};
+cv.onpointercancel=e=>{pts.delete(e.pointerId);if(!pts.size){dragging=false;cv.classList.remove('is-dragging')}};
 cv.addEventListener('wheel',e=>{e.preventDefault();setZoom(zoom*Math.exp(-e.deltaY*.0012))},{passive:false});
 cv.onkeydown=e=>{const k={ArrowLeft:[-8,0],ArrowRight:[8,0],ArrowUp:[0,8],ArrowDown:[0,-8]}[e.key];if(k){e.preventDefault();lon0+=k[0];lat0=Math.max(-85,Math.min(85,lat0+k[1]));draw()}};
 const norm=s=>s.toLowerCase().replace(/[ً-ْ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
@@ -226,14 +235,14 @@ q.oninput=()=>{const v=norm(q.value.trim());results.replaceChildren();results.hi
  if(!m.length)results.append(el('button',tr('none')))};
 function setSpin(v){spin=v;$('#zaSpin').setAttribute('aria-pressed',v)}
 $('#zaSpin').onclick=()=>setSpin(!spin);
-let last=0;(function turn(now){const dt=Math.min(50,now-last||0);last=now;if(spin&&!document.hidden){lon0+=dt*.004;draw()}requestAnimationFrame(turn)})(0);
+let last=0;(function turn(now){const dt=Math.min(50,now-last||0);last=now;if(spin&&!document.hidden){lon0+=dt*.004;draw()}else if(!dragging&&!document.hidden&&(Math.abs(momentumLon)+Math.abs(momentumLat)>.0001)){lon0+=momentumLon*dt/16.7;lat0=Math.max(-85,Math.min(85,lat0+momentumLat*dt/16.7));momentumLon*=.92;momentumLat*=.92;draw()}requestAnimationFrame(turn)})(0);
 const full=$('#zaFull');if(!root.requestFullscreen)full.hidden=true;
 full.onclick=()=>document.fullscreenElement?document.exitFullscreen():root.requestFullscreen().catch(()=>{});
 function eras(){const box=$('.za-eras');box.replaceChildren();
  ERAS.forEach(([ar,english,from,c])=>{const b=el('button',en?english:ar);b.type='button';b.style.borderBottomColor=c;b.setAttribute('aria-pressed',year!==undefined&&ERAS.filter(e=>year>=e[2]).at(-1)[2]===from);b.onclick=()=>{stop();go(idx.years.findIndex(y=>y>=from))};box.append(b)})}
 function localize(){root.dir=en?'ltr':'rtl';root.lang=en?'en':'ar';
  q.placeholder=tr('search');q.setAttribute('aria-label',tr('search'));
- for(const[id,k]of[['#zaPrev','prev'],['#zaNext','next'],['#zaFull','full'],['#zaSpin','spin']])$(id).textContent=tr(k);
+ for(const[id,k]of[['#zaPrev','prev'],['#zaNext','next'],['#zaFull','full'],['#zaSpin','spin'],['#zaReset','reset']])$(id).textContent=tr(k);
  $('#zaPlay').textContent=tr(timer?'pause':'play');$('#zaNote').textContent=tr('note')+' ';
  const h=document.getElementById('zaTitle');if(h)h.textContent=tr('title')}
 new MutationObserver(()=>{const v=document.documentElement.lang==='en';if(v===en)return;en=v;localize();if(!idx||year===undefined)return;eras();$('.za-year').textContent=yl(year);info();draw()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
