@@ -23,6 +23,7 @@
 .za-zoom{position:absolute;left:0;bottom:0;display:flex;gap:6px}.za-zoom button{min-width:40px}
 .za-card{background:var(--za-panel);border:1px solid var(--za-line);border-radius:14px;padding:12px 16px}
 .za-card h2{margin:0 0 4px;font-size:20px;color:var(--za-gold)}.za-card p{margin:4px 0;color:var(--za-mut)}
+.za-ency{margin-top:14px;padding-top:12px;border-top:1px solid var(--za-line);display:grid;gap:8px}.za-ency h3{margin:0;color:var(--za-gold);font-size:16px}.za-ency .lead{color:var(--za-ink);font-weight:600}.za-ency .extract{color:#dbe5f2;line-height:1.9}.za-ency img{width:min(260px,100%);max-height:170px;object-fit:cover;border-radius:10px;border:1px solid var(--za-line)}.za-ency a{color:var(--za-gold)}.za-ency .source{font-size:12px;color:var(--za-mut)}.za-ency .loading{color:#ffe7a3}
 .za-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.za .za-chips button{padding:3px 10px;font-size:13px}.za .za-chips button[aria-pressed=true]{background:var(--za-gold);color:#101b2b}
 .za-time{display:grid;gap:8px}
 .za-time input[type=range]{width:100%;padding:0;border:0;background:none;accent-color:var(--za-gold)}
@@ -75,13 +76,13 @@ const S={
  clear:['إلغاء التحديد','Clear selection'],reset:['إعادة الضبط','Reset view'],loading:['جارٍ تحميل الخريطة…','Loading map…'],ready:['الخريطة جاهزة','Map ready'],maps:['كياناً ظاهراً','entities shown'],none:['لا توجد نتيجة بهذا الاسم','No match for that name'],
  errYear:['تعذّر تحميل خريطة هذه السنة. تحقق من الاتصال ثم أعد المحاولة.','This year could not load. Check your connection and try again.'],
  errData:['تعذّر تحميل بيانات الأطلس.','The atlas data could not load.'],noGl:['متصفحك لا يدعم العرض ثلاثي الأبعاد (WebGL).','Your browser does not support 3D (WebGL).'],
- note:['الخرائط لقطات لسنوات محددة، والحدود القديمة تقريبية ومحل خلاف بين المؤرخين، والخط المتقطع يعني حدوداً غير دقيقة. البيانات برخصة GPL-3.0 مع تبسيط الأشكال وإضافة أسماء عربية:','Maps are snapshots of specific years. Early borders are approximate and debated; dashed lines mark imprecise borders. GPL-3.0 data, simplified, with Arabic names added:']};
+ note:['الخرائط لقطات لسنوات محددة، والحدود القديمة تقريبية ومحل خلاف بين المؤرخين، والخط المتقطع يعني حدوداً غير دقيقة. البيانات برخصة GPL-3.0 مع تبسيط الأشكال وإضافة أسماء عربية:','Maps are snapshots of specific years. Early borders are approximate and debated; dashed lines mark imprecise borders. GPL-3.0 data, simplified, with Arabic names added:'],ency:['الموسوعة والمراجع','Encyclopedia and references'],encyLoading:['جارٍ جلب الملخص والمراجع…','Loading summary and references…'],encyFail:['لم يُعثر على صفحة موسوعية مطابقة. استخدم روابط البحث للتحقق.','No matching encyclopedia page was found. Use the search links to verify.'],wiki:['قراءة المقالة في ويكيبيديا','Read the Wikipedia article'],wd:['فتح الكيان في Wikidata','Open the Wikidata item'],summary:['ملخص المصدر','Source summary'],source:['المصدر: Wikipedia · يُعرض الملخص عند الطلب','Source: Wikipedia · loaded on request']};
 const tr=k=>S[k][en?1:0];
 const DEG=Math.PI/180;
 const num=n=>en?String(n):String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const yl=y=>y<0?num(-y)+(en?' BC':' ق.م'):num(y)+(en?' AD':' م');
 let idx,data=[],year,sel=null,lon0=45,lat0=25,zoom=1,timer=null,token=0,dragging=false,momentumLon=0,momentumLat=0;
-const cache=new Map();
+const cache=new Map(),wikiCache=new Map();let wikiToken=0;
 const name=n=>en?n:idx.names[n]?.[0]||n;
 const PAL=['#c8695a','#d9915a','#d6b45c','#a9b565','#6faa72','#52a596','#5499b5','#6a82bd','#8d77b8','#b36f9f','#c9737e','#a88a68','#7f9a8c','#b9a06f'];
 const color=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;return PAL[h%PAL.length]};
@@ -182,7 +183,27 @@ function inRing(r,x,y){let c=false;for(let i=0,j=r.length-1;i<r.length;j=i++){co
 function hit(l,a){for(let i=data.length-1;i>=0;i--)if(data[i].p.some(p=>inRing(p[0],l,a)&&!p.slice(1).some(h=>inRing(h,l,a))))return data[i];return null}
 
 function el(tag,text){const e=document.createElement(tag);if(text)e.textContent=text;return e}
-function info(){
+function linkButton(text,url){const a=el('a',text);a.href=url;a.target='_blank';a.rel='noopener';a.dir='auto';return a}
+ async function loadEncyclopedia(n,box){
+  const mine=++wikiToken;if(!n||!box)return;
+  if(wikiCache.has(n)){renderEncyclopedia(wikiCache.get(n),box);return}
+  box.replaceChildren(el('span',tr('encyLoading')));box.classList.add('loading');
+  const queries=[name(n),n].filter((v,i,a)=>v&&a.indexOf(v)===i);let meta=null;
+  for(const query of queries){for(const lang of ['ar','en']){
+   const api=`https://${lang}.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(query)}&gsrlimit=1&prop=extracts|info|pageimages|pageprops&exintro=1&explaintext=1&inprop=url&piprop=thumbnail&pithumbsize=640&ppprop=wikibase_item&format=json&origin=*`;
+   try{const r=await fetch(api,{headers:{accept:'application/json'}});if(!r.ok)continue;const v=await r.json(),page=Object.values(v.query?.pages||{})[0];if(page&&!page.missing){meta={title:page.title,description:page.description||'',extract:page.extract||'',thumbnail:page.thumbnail,content_urls:{desktop:{page:page.fullurl}},wikibase_item:page.pageprops?.wikibase_item,lang};break}}catch{}
+  }if(meta)break}
+  if(mine!==wikiToken)return;wikiCache.set(n,meta);renderEncyclopedia(meta,box);
+ }
+ function renderEncyclopedia(meta,box){
+  box.classList.remove('loading');box.replaceChildren();const h=el('h3',tr('ency'));box.append(h);
+  if(!meta){box.append(el('p',tr('encyFail')));const links=el('div');links.className='za-chips';links.append(linkButton('Wikipedia · '+name(sel),`https://ar.wikipedia.org/wiki/Special:Search?search=${encodeURIComponent(name(sel))}`));links.append(linkButton('Wikidata',`https://www.wikidata.org/w/index.php?search=${encodeURIComponent(sel||name(sel))}`));box.append(links);return}
+  if(meta.thumbnail?.source){const im=document.createElement('img');im.src=meta.thumbnail.source;im.alt=meta.title||name(sel);im.loading='lazy';box.append(im)}
+  if(meta.description){const d=el('p',meta.description);d.className='lead';box.append(d)}
+  if(meta.extract){const x=el('p',meta.extract);x.className='extract';box.append(x)}
+  const links=el('div');links.className='za-chips';links.append(linkButton(tr('wiki'),meta.content_urls?.desktop?.page||`https://${meta.lang}.wikipedia.org/wiki/${encodeURIComponent(meta.title)}`));if(meta.wikibase_item)links.append(linkButton(tr('wd'),`https://www.wikidata.org/wiki/${meta.wikibase_item}`));box.append(links);const src=el('p',tr('source'));src.className='source';box.append(src);
+ }
+ function info(){
  card.replaceChildren();
  if(!sel){card.append(el('p',tr('hint')));
   const big=el('div');big.className='za-chips';for(const f of data.slice(0,10)){const b=el('button',name(f.n));b.onclick=()=>choose(f.n,true);big.append(b)}card.append(big);return}
@@ -193,7 +214,7 @@ function info(){
  if(!f)card.append(el('p',tr('absent')));
  else{if(f.s!==f.n)card.append(el('p',tr('part')+name(f.s)));card.append(el('p',tr('prec')+tr(f.q>=3?'p3':f.q==2?'p2':'p1')))}
  const c=el('div');c.className='za-chips';for(const y of ys){const b=el('button',yl(y));b.setAttribute('aria-pressed',y===year);b.onclick=()=>go(idx.years.indexOf(y));c.append(b)}
- const x=el('button',tr('clear'));x.onclick=()=>choose(null);c.append(x);card.append(c)}
+ const x=el('button',tr('clear'));x.onclick=()=>choose(null);c.append(x);card.append(c);const box=el('div');box.className='za-ency';card.append(box);loadEncyclopedia(sel,box)}
 function fly(){const f=data.find(d=>d.n===sel);if(f){lon0=f.c[0];lat0=Math.max(-70,Math.min(70,f.c[1]))}}
 function choose(n,move){sel=n;if(n)setSpin(false);if(move)fly();paint();info()}
 
