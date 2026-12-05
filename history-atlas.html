@@ -22,7 +22,7 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Kufi+Arabic:wght@400;500;600;700;800&family=Amiri:wght@400;700&family=Manrope:wght@400;500;600;700;800&display=swap"></noscript>
 <link rel="stylesheet" href="wrld.css?v=20261119-brand1">
 <link rel="stylesheet" href="history.css?v=atlas-studies-1">
-<link rel="stylesheet" href="history-atlas.css?v=atlas-1">
+<link rel="stylesheet" href="history-atlas.css?v=atlas-2">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="site-enhancements.css">
   <script type="application/ld+json">
@@ -82,13 +82,14 @@
 <header id="siteHeader"></header>
 <main id="main">
   <div class="hx-wrap">
-    <h1 style="font-size:clamp(24px,3.4vw,38px);margin-block:24px 0">أطلس الخريطة الزمنية</h1>
+    <h1 id="zaTitle" data-i18n-skip style="font-size:clamp(24px,3.4vw,38px);margin-block:24px 0">أطلس الخريطة الزمنية</h1>
 <section class="za" id="timeAtlas" data-base="atlas-data/" data-i18n-skip lang="ar" dir="rtl">
   <div class="za-top">
     <div class="za-year" aria-live="polite">…</div>
     <div class="za-search"><input id="zaSearch" type="search" placeholder="ابحث عن دولة أو إمبراطورية" aria-label="ابحث عن دولة أو إمبراطورية" autocomplete="off"><div class="za-results" hidden></div></div>
   </div>
   <div class="za-stage"><canvas tabindex="0" aria-label="كرة أرضية تاريخية، تدار بالسحب أو الأسهم"></canvas><div class="za-labels"></div>
+    <div class="za-tools"><button type="button" id="zaSpin" aria-pressed="false">دوران</button><button type="button" id="zaFull">ملء الشاشة</button></div>
     <div class="za-zoom"><button type="button" id="zaIn" aria-label="تقريب">+</button><button type="button" id="zaOut" aria-label="إبعاد">−</button></div></div>
   <div class="za-time">
     <div class="za-eras"></div>
@@ -96,7 +97,7 @@
     <div class="za-ctl"><button type="button" id="zaPrev">السابق</button><button type="button" id="zaPlay">تشغيل</button><button type="button" id="zaNext">التالي</button></div>
   </div>
   <div class="za-card"></div>
-  <p class="za-note">الخرائط لقطات لسنوات محددة، والحدود القديمة تقريبية ومحل خلاف بين المؤرخين، والخط المتقطع يعني حدوداً غير دقيقة. البيانات: <a href="https://github.com/aourednik/historical-basemaps" target="_blank" rel="noopener">historical-basemaps</a> (André Ourednik) برخصة GPL-3.0، مع تبسيط الأشكال وإضافة أسماء عربية.</p>
+  <p class="za-note"><span id="zaNote"></span><a href="https://github.com/aourednik/historical-basemaps" target="_blank" rel="noopener" dir="ltr">historical-basemaps · André Ourednik</a> · <a href="atlas-data/LICENSE.txt" target="_blank" rel="noopener">GPL-3.0</a></p>
 </section>
   </div>
 </main>
@@ -104,7 +105,7 @@
 <script src="site-sections.js?v=nav-3" defer></script>
 <script src="site-nav.js?v=nav-3" defer></script>
 <script src="site-shell.js?v=20261123-editorial-priorities"></script>
-<script src="history-atlas.js?v=atlas-1"></script>
+<script src="history-atlas.js?v=atlas-2"></script>
   <script src="site-enhancements.js?v=20261122-reader" defer></script>
 </body>
 </html>

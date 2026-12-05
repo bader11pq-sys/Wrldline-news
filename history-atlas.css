@@ -15,10 +15,18 @@
 .za-card{background:var(--za-panel);border:1px solid var(--za-line);border-radius:14px;padding:12px 16px}
 .za-card h2{margin:0 0 4px;font-size:20px;color:var(--za-gold)}.za-card p{margin:4px 0;color:var(--za-mut)}
 .za-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.za .za-chips button{padding:3px 10px;font-size:13px}.za .za-chips button[aria-pressed=true]{background:var(--za-gold);color:#101b2b}
-.za-time{direction:rtl;display:grid;gap:8px}
+.za-time{display:grid;gap:8px}
 .za-time input[type=range]{width:100%;padding:0;border:0;background:none;accent-color:var(--za-gold)}
 .za-eras{display:flex;flex-wrap:wrap;gap:6px}.za .za-eras button{font-size:13px;padding:5px 10px;border-bottom-width:3px}
 .za .za-eras button[aria-pressed=true]{background:#1b2f47}
 .za-ctl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .za-note{font-size:12px;color:var(--za-mut);line-height:1.8;margin:0}.za-note a{color:var(--za-gold)}
-.za [hidden]{display:none}.hx-wrap>.za{margin-block:24px}
+
+.za-stage{border-radius:14px;background:radial-gradient(1px 1px at 20px 30px,#fff9,#0000),radial-gradient(1px 1px at 130px 90px,#fff6,#0000),radial-gradient(1.4px 1.4px at 210px 170px,#cfe0ffaa,#0000),radial-gradient(1px 1px at 70px 200px,#fff5,#0000),radial-gradient(1px 1px at 250px 40px,#fff7,#0000),radial-gradient(ellipse at 50% 45%,#12243f 0%,#080f1b 62%,#050a13 100%);background-size:277px 233px,277px 233px,277px 233px,277px 233px,277px 233px,100% 100%}
+.za-labels span{letter-spacing:0}.za-labels span.on{color:#fff3c4;font-size:17px!important;z-index:2}
+.za-tools{position:absolute;right:8px;bottom:8px;display:flex;gap:6px}.za .za-tools button{font-size:13px;padding:6px 10px;background:#101d2fcc}.za .za-tools button[aria-pressed=true]{border-color:var(--za-gold);color:var(--za-gold)}
+.za-zoom{left:8px;bottom:8px}.za-zoom button{background:#101d2fcc!important}
+.za:fullscreen{border-radius:0;overflow:auto}.za:fullscreen .za-stage{height:72vh;flex:0 0 auto}
+.za[dir=ltr]{direction:ltr}.za[dir=ltr] .za-time{direction:ltr}.za[dir=ltr] .za-results button{text-align:left}
+.za [hidden]{display:none}
+.hx-wrap>.za{margin-block:24px}
