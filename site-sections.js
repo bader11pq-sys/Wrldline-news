@@ -167,6 +167,7 @@
       items: [
         { key: "history", kind: "knowledge", href: "history.html", ar: "الموسوعة التاريخية", en: "Historical Encyclopedia", arNote: "الدول والعصور والفصول والمصادر.", enNote: "Countries, eras, chapters and sources." },
         { key: "history-explore", kind: "knowledge", href: "history-explore.html", ar: "أطلس الحضارات", en: "Civilisations atlas", arNote: "استكشاف التاريخ بالخرائط والخط الزمني.", enNote: "Explore history through maps and timelines." },
+        { key: "history-atlas", kind: "knowledge", href: "history-atlas.html", ar: "أطلس الخريطة الزمنية", en: "Time map atlas", arNote: "خرائط الدول والإمبراطوريات على كرة ثلاثية الأبعاد.", enNote: "States and empires over time on a 3D globe." },
         { key: "history-compare", kind: "knowledge", href: "history-compare.html", ar: "مقارنة تاريخية", en: "Historical comparison", arNote: "قارن ملفين أو عصرين.", enNote: "Compare two dossiers or eras." },
         { key: "history-library", kind: "knowledge", href: "history-library.html", ar: "مكتبة التاريخ", en: "History library", arNote: "الكتب والمراجع والمصادر.", enNote: "Books, references and sources." },
         { key: "history-studies", kind: "knowledge", href: "history-studies.html", ar: "دراسات تاريخية", en: "Historical studies", arNote: "قراءات موثقة تربط موضوعات التاريخ عبر البلدان والعصور.", enNote: "Sourced readings connecting historical themes across countries and eras." },

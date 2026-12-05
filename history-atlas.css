@@ -1,0 +1,24 @@
+.za{--za-bg:#080f1b;--za-panel:#101d2f;--za-ink:#f3efe6;--za-mut:#93a3b7;--za-line:#26394f;--za-gold:#d6b06a;direction:rtl;background:var(--za-bg);color:var(--za-ink);font-family:"IBM Plex Sans Arabic","Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:18px;box-sizing:border-box}
+.za *{box-sizing:border-box}
+.za button,.za input{font:inherit;color:inherit;background:var(--za-panel);border:1px solid var(--za-line);border-radius:10px;padding:8px 14px}
+.za button{cursor:pointer}.za button:focus-visible,.za input:focus-visible,.za canvas:focus-visible{outline:2px solid var(--za-gold);outline-offset:2px}
+.za-top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+.za-year{font:700 clamp(30px,6vw,52px)/1.1 "Noto Kufi Arabic",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.za-search{position:relative;flex:0 1 320px;min-width:0}.za-search input{width:100%}
+.za-results{position:absolute;inset:calc(100% + 4px) 0 auto;z-index:5;background:var(--za-panel);border:1px solid var(--za-line);border-radius:10px;max-height:280px;overflow:auto}
+.za-results button{display:block;width:100%;border:0;border-radius:0;text-align:right}
+.za-stage{position:relative;height:clamp(320px,62vh,640px);overflow:hidden}
+.za-stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.za-labels{position:absolute;inset:0;pointer-events:none}
+.za-labels span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-size:12px;font-weight:600;color:#fff;text-shadow:0 0 4px #000,0 0 2px #000}
+.za-zoom{position:absolute;left:0;bottom:0;display:flex;gap:6px}.za-zoom button{min-width:40px}
+.za-card{background:var(--za-panel);border:1px solid var(--za-line);border-radius:14px;padding:12px 16px}
+.za-card h2{margin:0 0 4px;font-size:20px;color:var(--za-gold)}.za-card p{margin:4px 0;color:var(--za-mut)}
+.za-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.za .za-chips button{padding:3px 10px;font-size:13px}.za .za-chips button[aria-pressed=true]{background:var(--za-gold);color:#101b2b}
+.za-time{direction:rtl;display:grid;gap:8px}
+.za-time input[type=range]{width:100%;padding:0;border:0;background:none;accent-color:var(--za-gold)}
+.za-eras{display:flex;flex-wrap:wrap;gap:6px}.za .za-eras button{font-size:13px;padding:5px 10px;border-bottom-width:3px}
+.za .za-eras button[aria-pressed=true]{background:#1b2f47}
+.za-ctl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.za-note{font-size:12px;color:var(--za-mut);line-height:1.8;margin:0}.za-note a{color:var(--za-gold)}
+.za [hidden]{display:none}.hx-wrap>.za{margin-block:24px}
