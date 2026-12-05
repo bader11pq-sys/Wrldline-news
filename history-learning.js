@@ -110,4 +110,13 @@
     { q: "ما الذي يفسر صعود الاستعمار الأوروبي في القرن 19؟", options: ["التفوق الصناعي والعسكري والتنافس بين الدول", "ضعف أوروبا", "انتهاء التجارة البحرية", "تحالف مع الصين"], answer: 0, explain: "الثورة الصناعية والتفوق البحري مكّنا التوسع.", level: "متوسط", entity: "gb" },
     { q: "ما الذي يعنيه «الهبوط الناعم» اقتصادياً؟", options: ["خفض التضخم دون ركود حاد", "رفع الفائدة فجأة", "انهيار الأسواق", "زيادة البطالة"], answer: 0, explain: "مسار مثالي يتراجع فيه التضخم مع نمو ضعيف لكن إيجابي.", level: "متوسط", entity: null }
   );
+  // لا تجعل ترتيب الخيارات مفتاحاً للإجابة: ندوّر الخيارات دورياً ونحدّث الفهرس معاً.
+  H.quizzes.forEach((quiz, index) => {
+    const options = Array.isArray(quiz.options) ? quiz.options : [];
+    if (options.length < 2) return;
+    const shift = index % options.length;
+    if (!shift) return;
+    quiz.options = options.slice(shift).concat(options.slice(0, shift));
+    quiz.answer = ((quiz.answer ?? quiz.correct ?? 0) - shift + options.length) % options.length;
+  });
 })();

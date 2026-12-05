@@ -8,6 +8,11 @@ on:
       - 'supabase/migrations/**'
       - 'supabase/seed/**'
       - 'tests/history-current.test.js'
+      - 'tests/history-entities-*.test.js'
+      - 'tests/dossier-*.test.*'
+      - 'tests/history-atlas.test.js'
+      - 'scripts/validate-history.mjs'
+      - 'atlas-data/**'
       - 'scripts/build-history-studies.mjs'
       - '.github/workflows/history-validation.yml'
   pull_request:
@@ -15,6 +20,11 @@ on:
       - 'history*.html'
       - 'history*.js'
       - 'tests/history-current.test.js'
+      - 'tests/history-entities-*.test.js'
+      - 'tests/dossier-*.test.*'
+      - 'tests/history-atlas.test.js'
+      - 'scripts/validate-history.mjs'
+      - 'atlas-data/**'
       - 'scripts/build-history-studies.mjs'
       - '.github/workflows/history-validation.yml'
 permissions:
@@ -31,5 +41,7 @@ jobs:
           node-version: '22.23.0'
       - name: Check current and retained history module syntax
         run: for file in history*.js; do node --check "$file"; done
-      - name: Verify current page assets, initialization order, and retained research schema
-        run: node --test tests/history-current.test.js
+      - name: Validate complete history dataset and page assets
+        run: node scripts/validate-history.mjs
+      - name: Verify history, dossier, and atlas tests
+        run: node --test tests/history-current.test.js tests/history-entities-e.test.js tests/history-entities-f.test.js tests/dossier-build.test.mjs tests/dossier-head.test.cjs tests/history-atlas.test.js
