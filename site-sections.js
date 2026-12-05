@@ -262,6 +262,7 @@
     { path: "topics.html", reason: "Permanent redirect to sections.html; the old Topics directory is consolidated." },
     { path: "country.html", reason: "Country profile template; readers reach it from countries.html?iso=…, a bare link would show an empty profile." },
     { path: "history-dossier.html", reason: "Historical dossier template rendered from history-dossier.html?id=…; reached from the encyclopedia." },
+    { path: "history-atlas.html", reason: "Standalone interactive time-map atlas; linked from history-explore.html and intentionally kept outside the shared shell." },
     { path: "about-en.html", reason: "English edition of about.html, served through the language switch." },
     { path: "corrections-en.html", reason: "English edition of corrections.html, served through the language switch." },
     { path: "admin.html", reason: "Editorial administration, authenticated; deliberately outside reader navigation." },
