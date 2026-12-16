@@ -1,4 +1,4 @@
-/* GENERATED FILE - do not edit. Source: site-sections.js (wrldline-sections-3).
+/* GENERATED FILE - do not edit. Source: site-sections.js (wrldline-sections-4).
  * Regenerate with: node scripts/build-sections.mjs */
 export const SECTION_ROUTES = [
   {
@@ -123,6 +123,259 @@ export const PRIMARY_NAV = [
     "children": []
   },
   {
+    "key": "map",
+    "kind": "tool",
+    "href": "map.html",
+    "ar": "غرفة الحرب الحية",
+    "en": "Live War Room",
+    "arNote": "خريطة عالم حية بأحداث محررة نابضة وآخر ما تغيّر.",
+    "enNote": "A live world map of pulsing editorial events and what just changed.",
+    "group": "tools",
+    "children": []
+  },
+  {
+    "key": "daily-briefing",
+    "kind": "knowledge",
+    "href": "daily-briefing.html",
+    "ar": "الملخص اليومي",
+    "en": "Daily Briefing",
+    "arNote": "ما حدث وما يعنيه، في قراءة واحدة.",
+    "enNote": "What happened and why it matters, in one read.",
+    "group": "today",
+    "children": []
+  },
+  {
+    "key": "rights",
+    "slug": "rights",
+    "kind": "news",
+    "ar": "الحقوق والحريات",
+    "en": "Rights & Freedoms",
+    "href": "/section/rights",
+    "arIntro": "الحريات المدنية والسياسية والعدالة والقانون، مع فصل الاتهام عن الحكم.",
+    "enIntro": "Civil and political freedoms, justice and the law, keeping accusation separate from verdict.",
+    "children": [
+      "rights-desk",
+      "rights-cases",
+      "rights-guides"
+    ],
+    "group": "news"
+  },
+  {
+    "key": "history",
+    "kind": "knowledge",
+    "href": "history.html",
+    "ar": "الموسوعة التاريخية",
+    "en": "Historical Encyclopedia",
+    "arNote": "الدول والعصور والفصول والمصادر.",
+    "enNote": "Countries, eras, chapters and sources.",
+    "group": "history",
+    "children": []
+  }
+];
+export const MORE_MENU = [
+  {
+    "key": "live-event",
+    "kind": "knowledge",
+    "href": "live-event.html",
+    "ar": "حدث حي",
+    "en": "Live event",
+    "arNote": "آخر تطور وخط زمني لحدث جارٍ.",
+    "enNote": "Latest development and timeline of a running event.",
+    "group": "today",
+    "children": []
+  },
+  {
+    "key": "dossiers",
+    "kind": "knowledge",
+    "href": "dossier/index.html",
+    "ar": "ملفات الأحداث",
+    "en": "Event dossiers",
+    "arNote": "ملفات مرجعية لأحداث جارية.",
+    "enNote": "Reference files for running events.",
+    "group": "today",
+    "children": []
+  },
+  {
+    "key": "watchlist",
+    "kind": "knowledge",
+    "href": "dossier/watchlist.html",
+    "ar": "ما نراقبه",
+    "en": "Watchlist",
+    "arNote": "المواعيد والقرارات القادمة.",
+    "enNote": "Upcoming dates and decisions.",
+    "group": "today",
+    "children": []
+  },
+  {
+    "key": "mirror",
+    "kind": "knowledge",
+    "href": "mirror.html",
+    "ar": "مرآة التاريخ",
+    "en": "History mirror",
+    "arNote": "سوابق تاريخية تشبه حدث اليوم.",
+    "enNote": "Historical precedents for today's events.",
+    "group": "history",
+    "children": []
+  },
+  {
+    "key": "context-room",
+    "kind": "knowledge",
+    "href": "context.html",
+    "ar": "غرفة السياق",
+    "en": "Context room",
+    "arNote": "خلفيات ومراجع لكل قضية.",
+    "enNote": "Background and references for each issue.",
+    "group": "context",
+    "children": []
+  },
+  {
+    "key": "shorts",
+    "kind": "knowledge",
+    "href": "shorts.html",
+    "ar": "ريلز WRLDLINE",
+    "en": "WRLDLINE Shorts",
+    "arNote": "موجز عمودي سريع.",
+    "enNote": "Short vertical briefings.",
+    "group": "today",
+    "children": []
+  },
+  {
+    "key": "news-map",
+    "kind": "tool",
+    "href": "news-map.html",
+    "ar": "خريطة تغطية الأخبار",
+    "en": "News coverage map",
+    "arNote": "أين تُغطّى الأخبار وأين تغيب.",
+    "enNote": "Where stories are covered and where they are not.",
+    "group": "tools",
+    "children": []
+  },
+  {
+    "key": "countries",
+    "kind": "tool",
+    "href": "countries.html",
+    "ar": "الدول والملفات القطرية",
+    "en": "Countries & profiles",
+    "arNote": "ملف لكل دولة وتغطيتها.",
+    "enNote": "A dossier for each country and its coverage.",
+    "group": "tools",
+    "children": []
+  },
+  {
+    "key": "dossier-digest",
+    "kind": "knowledge",
+    "href": "dossier/digest.html",
+    "ar": "موجز الملفات الأسبوعي",
+    "en": "Weekly dossier digest",
+    "arNote": "تحديث أسبوعي لملفات الأحداث.",
+    "enNote": "A weekly update across the event dossiers.",
+    "group": "today",
+    "children": []
+  },
+  {
+    "key": "office-edition",
+    "kind": "knowledge",
+    "href": "office-edition.html",
+    "ar": "نشرة غرفة الأخبار",
+    "en": "Newsroom edition",
+    "arNote": "إصدار موجز لغرفة الأخبار.",
+    "enNote": "A compact newsroom edition.",
+    "group": "today",
+    "children": []
+  },
+  {
+    "key": "rights-desk",
+    "kind": "subsection",
+    "href": "rights.html",
+    "ar": "مكتب الحقوق والحريات",
+    "en": "Rights desk",
+    "arNote": "الملفات والأدلة والتصحيحات.",
+    "enNote": "Case files, guides and corrections.",
+    "arIntro": "الملفات والأدلة والتصحيحات الخاصة بالحقوق والحريات.",
+    "enIntro": "The rights desk: case files, evidence and corrections.",
+    "group": "rights",
+    "children": []
+  },
+  {
+    "key": "rights-cases",
+    "kind": "subsection",
+    "href": "rights-cases/index.html",
+    "ar": "ملفات القضايا",
+    "en": "Case files",
+    "arNote": "ملفات مرجعية موثقة بالروابط.",
+    "enNote": "Reference case files with linked evidence.",
+    "arIntro": "ملفات قضايا موثقة بالروابط، مع فصل الاتهام عن الحكم.",
+    "enIntro": "Documented case files with linked evidence, keeping accusation separate from verdict.",
+    "group": "rights",
+    "children": []
+  },
+  {
+    "key": "promises",
+    "kind": "knowledge",
+    "href": "promises.html",
+    "ar": "وعد ومتابعة",
+    "en": "Promise tracker",
+    "arNote": "من وعد، بموعد، وهل تحقق.",
+    "enNote": "What was promised and what was delivered.",
+    "group": "context",
+    "children": []
+  },
+  {
+    "key": "ask",
+    "kind": "knowledge",
+    "href": "ask.html",
+    "ar": "اسأل وردلاين",
+    "en": "Ask WRLDLINE",
+    "arNote": "سؤالك يتحول إلى شرح محرر.",
+    "enNote": "Your question becomes an edited explainer.",
+    "group": "context",
+    "children": []
+  },
+  {
+    "key": "history-explore",
+    "kind": "knowledge",
+    "href": "history-explore.html",
+    "ar": "أطلس الحضارات",
+    "en": "Civilisations atlas",
+    "arNote": "استكشاف التاريخ بالخرائط والخط الزمني.",
+    "enNote": "Explore history through maps and timelines.",
+    "group": "history",
+    "children": []
+  },
+  {
+    "key": "history-studies",
+    "kind": "knowledge",
+    "href": "history-studies.html",
+    "ar": "دراسات تاريخية",
+    "en": "Historical studies",
+    "arNote": "قراءات موثقة تربط موضوعات التاريخ عبر البلدان والعصور.",
+    "enNote": "Sourced readings connecting historical themes across countries and eras.",
+    "group": "history",
+    "children": []
+  },
+  {
+    "key": "history-compare",
+    "kind": "knowledge",
+    "href": "history-compare.html",
+    "ar": "مقارنة تاريخية",
+    "en": "Historical comparison",
+    "arNote": "قارن ملفين أو عصرين.",
+    "enNote": "Compare two dossiers or eras.",
+    "group": "history",
+    "children": []
+  },
+  {
+    "key": "history-library",
+    "kind": "knowledge",
+    "href": "history-library.html",
+    "ar": "مكتبة التاريخ",
+    "en": "History library",
+    "arNote": "الكتب والمراجع والمصادر.",
+    "enNote": "Books, references and sources.",
+    "group": "history",
+    "children": []
+  },
+  {
     "key": "politics",
     "slug": "politics",
     "kind": "news",
@@ -148,22 +401,6 @@ export const PRIMARY_NAV = [
     "enIntro": "Oil, gas, trade, shipping, markets and budgets, with every figure attributed to its source.",
     "children": [
       "economy-dashboards"
-    ],
-    "group": "news"
-  },
-  {
-    "key": "rights",
-    "slug": "rights",
-    "kind": "news",
-    "ar": "الحقوق والحريات",
-    "en": "Rights & Freedoms",
-    "href": "/section/rights",
-    "arIntro": "الحريات المدنية والسياسية والعدالة والقانون، مع فصل الاتهام عن الحكم.",
-    "enIntro": "Civil and political freedoms, justice and the law, keeping accusation separate from verdict.",
-    "children": [
-      "rights-desk",
-      "rights-cases",
-      "rights-guides"
     ],
     "group": "news"
   },
@@ -220,30 +457,6 @@ export const PRIMARY_NAV = [
     "enNote": "The complete newspaper map: sections, desks and tools.",
     "group": "core",
     "children": []
-  }
-];
-export const MORE_MENU = [
-  {
-    "key": "daily-briefing",
-    "kind": "knowledge",
-    "href": "daily-briefing.html",
-    "ar": "الملخص اليومي",
-    "en": "Daily Briefing",
-    "arNote": "ما حدث وما يعنيه، في قراءة واحدة.",
-    "enNote": "What happened and why it matters, in one read.",
-    "group": "today",
-    "children": []
-  },
-  {
-    "key": "history",
-    "kind": "knowledge",
-    "href": "history.html",
-    "ar": "الموسوعة التاريخية",
-    "en": "Historical Encyclopedia",
-    "arNote": "الدول والعصور والفصول والمصادر.",
-    "enNote": "Countries, eras, chapters and sources.",
-    "group": "history",
-    "children": []
   },
   {
     "key": "analysis",
@@ -257,25 +470,102 @@ export const MORE_MENU = [
     "children": []
   },
   {
-    "key": "context-room",
+    "key": "balance",
     "kind": "knowledge",
-    "href": "context.html",
-    "ar": "غرفة السياق",
-    "en": "Context room",
-    "arNote": "خلفيات ومراجع لكل قضية.",
-    "enNote": "Background and references for each issue.",
+    "href": "balance.html",
+    "ar": "ميزان الروايات",
+    "en": "Narrative balance",
+    "arNote": "الروايات المتاحة دون ادعاء استقلالها.",
+    "enNote": "Available narratives without claiming independence.",
     "group": "context",
     "children": []
   },
   {
-    "key": "map",
-    "kind": "tool",
-    "href": "map.html",
-    "ar": "مرصد العالم",
-    "en": "World monitor",
-    "arNote": "خريطة تفاعلية للأحداث والمخاطر.",
-    "enNote": "An interactive map of events and risk signals.",
-    "group": "tools",
+    "key": "impact",
+    "kind": "knowledge",
+    "href": "impact.html",
+    "ar": "أطلس التأثير",
+    "en": "Impact atlas",
+    "arNote": "أثر القرارات على الناس والاقتصاد.",
+    "enNote": "How decisions land on people and economies.",
+    "group": "context",
+    "children": []
+  },
+  {
+    "key": "claims",
+    "kind": "knowledge",
+    "href": "dossier/claims.html",
+    "ar": "ميزان الادعاءات",
+    "en": "Claim ledger",
+    "arNote": "ما تقوله المصادر وما لم يثبت بعد.",
+    "enNote": "What the sources say and what is not yet established.",
+    "group": "context",
+    "children": []
+  },
+  {
+    "key": "explainers",
+    "kind": "knowledge",
+    "href": "explainers.html",
+    "ar": "افهمها في دقيقة",
+    "en": "Explained in a minute",
+    "arNote": "شرح موجز لقضية معقدة.",
+    "enNote": "A short explanation of a complex issue.",
+    "group": "context",
+    "children": []
+  },
+  {
+    "key": "reading",
+    "kind": "knowledge",
+    "href": "reading.html",
+    "ar": "مسارات القراءة",
+    "en": "Reading paths",
+    "arNote": "مسارات متتابعة لفهم موضوع.",
+    "enNote": "Sequenced paths through a topic.",
+    "group": "context",
+    "children": []
+  },
+  {
+    "key": "reader-guide",
+    "kind": "knowledge",
+    "href": "reader-guide.html",
+    "ar": "كيف تقرأ الخبر؟",
+    "en": "How to read the news",
+    "arNote": "دليل عملي للأخبار والخرائط والأرقام والمصادر.",
+    "enNote": "Practical reading guides for news, maps, figures and sources.",
+    "group": "context",
+    "children": []
+  },
+  {
+    "key": "dossier-impact",
+    "kind": "knowledge",
+    "href": "dossier/impact.html",
+    "ar": "أثر الملفات",
+    "en": "Dossier impact",
+    "arNote": "ما تحقق من أثر وما يبقى احتمالاً.",
+    "enNote": "Which effects materialised and which remain probability.",
+    "group": "today",
+    "children": []
+  },
+  {
+    "key": "originals",
+    "kind": "knowledge",
+    "href": "originals/index.html",
+    "ar": "إنتاج WRLDLINE الأصلي",
+    "en": "WRLDLINE originals",
+    "arNote": "تحقيقات وتحليلات من تحريرنا.",
+    "enNote": "Investigations and analysis by our desk.",
+    "group": "originals",
+    "children": []
+  },
+  {
+    "key": "archive",
+    "kind": "knowledge",
+    "href": "news/",
+    "ar": "أرشيف الأخبار",
+    "en": "News archive",
+    "arNote": "كل خبر منشور، مع مصدره.",
+    "enNote": "Every published story, with its source.",
+    "group": "originals",
     "children": []
   },
   {
@@ -290,14 +580,27 @@ export const MORE_MENU = [
     "children": []
   },
   {
-    "key": "shorts",
-    "kind": "knowledge",
-    "href": "shorts.html",
-    "ar": "ريلز WRLDLINE",
-    "en": "WRLDLINE Shorts",
-    "arNote": "موجز عمودي سريع.",
-    "enNote": "Short vertical briefings.",
-    "group": "today",
+    "key": "economy-dashboards",
+    "kind": "subsection",
+    "href": "economy.html",
+    "ar": "لوحات الذكاء الاقتصادي",
+    "en": "Economy dashboards",
+    "arNote": "بيانات الاقتصاد الكلي في لوحات مقارنة.",
+    "enNote": "Macroeconomic data in comparable dashboards.",
+    "arIntro": "بيانات الاقتصاد الكلي والتجارة والموازنات في لوحات قابلة للمقارنة.",
+    "enIntro": "Macroeconomic, trade and budget data in comparable dashboards.",
+    "group": "economy",
+    "children": []
+  },
+  {
+    "key": "sources",
+    "kind": "tool",
+    "href": "sources.html",
+    "ar": "دليل المصادر",
+    "en": "Source directory",
+    "arNote": "من نقرأ ولماذا.",
+    "enNote": "Who we read and why.",
+    "group": "tools",
     "children": []
   },
   {
@@ -309,6 +612,127 @@ export const MORE_MENU = [
     "arNote": "تغطية مرتّبة حسب ما تقرأ.",
     "enNote": "Coverage ordered by what you read.",
     "group": "services",
+    "children": []
+  },
+  {
+    "key": "saved",
+    "kind": "service",
+    "href": "index.html?saved=1",
+    "ar": "المحفوظات",
+    "en": "Saved articles",
+    "arNote": "مكتبتك الشخصية على هذا الجهاز أو حسابك.",
+    "enNote": "Your personal library on this device or your account.",
+    "group": "services",
+    "children": []
+  },
+  {
+    "key": "preferences",
+    "kind": "service",
+    "href": "account.html#preferencesSection",
+    "ar": "الأقسام والدول المتابعة والتنبيهات",
+    "en": "Followed sections, countries & alerts",
+    "arNote": "اختر ما تتابعه وما يصلك من تنبيهات.",
+    "enNote": "Choose what you follow and which alerts reach you.",
+    "group": "services",
+    "children": []
+  },
+  {
+    "key": "account",
+    "kind": "service",
+    "href": "account.html",
+    "ar": "الحساب والاشتراك",
+    "en": "Account & subscription",
+    "arNote": "ملفك وعضويتك وإدارة الخطة.",
+    "enNote": "Your profile, membership and plan.",
+    "group": "services",
+    "children": []
+  },
+  {
+    "key": "newsletter",
+    "kind": "service",
+    "href": "newsletter.html",
+    "ar": "النشرة البريدية",
+    "en": "Newsletter",
+    "arNote": "ملخص دوري يصلك بالبريد.",
+    "enNote": "A periodic digest by email.",
+    "group": "services",
+    "children": []
+  },
+  {
+    "key": "about",
+    "kind": "site",
+    "href": "about.html",
+    "ar": "المعايير التحريرية",
+    "en": "Editorial standards",
+    "arNote": "كيف نعمل ومن يمثل الصحيفة.",
+    "enNote": "How we work and who speaks for the paper.",
+    "group": "about",
+    "children": []
+  },
+  {
+    "key": "how-we-edit",
+    "kind": "site",
+    "href": "how-we-edit.html",
+    "ar": "كيف نحرر",
+    "en": "How we edit",
+    "arNote": "أخبارنا مكتوبة عندنا ومصادرها مذكورة.",
+    "enNote": "Our stories are written in-house with sources named.",
+    "group": "about",
+    "children": []
+  },
+  {
+    "key": "corrections",
+    "kind": "site",
+    "href": "corrections.html",
+    "ar": "التصحيحات وحق الرد",
+    "en": "Corrections & right of reply",
+    "arNote": "ما نصححه وكيف تطلب مراجعة.",
+    "enNote": "What we correct and how to request a review.",
+    "group": "about",
+    "children": []
+  },
+  {
+    "key": "contact",
+    "kind": "site",
+    "href": "contact.html",
+    "ar": "التواصل",
+    "en": "Contact",
+    "arNote": "التحرير والحقوق والشراكات.",
+    "enNote": "Editorial, rights and partnerships.",
+    "group": "about",
+    "children": []
+  },
+  {
+    "key": "advertise",
+    "kind": "site",
+    "href": "advertise.html",
+    "ar": "الإعلان والرعاية",
+    "en": "Advertising & sponsorship",
+    "arNote": "قواعد المحتوى المدعوم.",
+    "enNote": "The rules for sponsored content.",
+    "group": "about",
+    "children": []
+  },
+  {
+    "key": "privacy",
+    "kind": "site",
+    "href": "privacy.html",
+    "ar": "الخصوصية",
+    "en": "Privacy",
+    "arNote": "ما نجمعه ولماذا.",
+    "enNote": "What we collect and why.",
+    "group": "about",
+    "children": []
+  },
+  {
+    "key": "terms",
+    "kind": "site",
+    "href": "terms.html",
+    "ar": "شروط الاستخدام",
+    "en": "Terms",
+    "arNote": "شروط قراءة المحتوى واستخدامه.",
+    "enNote": "Terms for reading and reusing our content.",
+    "group": "about",
     "children": []
   }
 ];
@@ -382,4 +806,4 @@ export const FOOTER_COLUMNS = [
     ]
   }
 ];
-export const REGISTRY_VERSION = "wrldline-sections-3";
+export const REGISTRY_VERSION = "wrldline-sections-4";

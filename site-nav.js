@@ -60,7 +60,14 @@
     markets: "i-chart",
     shorts: "i-layers",
     "for-you": "i-user",
-    sections: "i-compass"
+    sections: "i-compass",
+    politics: "i-globe", economy: "i-chart", tech: "i-cpu", society: "i-user",
+    environment: "i-heart", promises: "i-promise", ask: "i-spark",
+    dossiers: "i-layers", watchlist: "i-clock", mirror: "i-mirror",
+    "live-event": "i-bolt", "news-map": "i-map", countries: "i-globe",
+    "rights-desk": "i-scale", "rights-cases": "i-scale",
+    "history-explore": "i-map", "history-studies": "i-book",
+    about: "i-book", "how-we-edit": "i-check", corrections: "i-check"
   };
   const icon = key => `<svg aria-hidden="true"><use href="#${ICONS[key] || "i-book"}"/></svg>`;
 
@@ -71,6 +78,13 @@
 
   function moreLink(item) {
     return `<a href="${esc(hrefOf(item))}"${editorialAttr(item)}><span class="wl-more-icon">${icon(item.key)}</span><span>${bi(item.ar, item.en)}</span></a>`;
+  }
+
+  function moreHTML() {
+    if (!registry.MORE_GROUPS) return registry.MORE_MENU.map(key => moreLink(registry.item(key))).join("");
+    return registry.MORE_GROUPS.map(group =>
+      `<div class="wl-more-group"><h3 class="wl-more-heading">${bi(group.ar, group.en)}</h3>${group.items.map(key => moreLink(registry.item(key))).join("")}</div>`
+    ).join("");
   }
 
   function drawerSectionHeading(ar, en) {
@@ -84,39 +98,31 @@
 
   function drawerHTML() {
     const l = langOf();
-    const desks = registry.NEWS_SECTIONS.map(section => {
-      const children = section.children.map(child => drawerLink(registry.item(child.key), true)).join("");
+    const doors = registry.PRIMARY_NAV.map(key => {
+      const door = registry.item(key);
+      const children = (registry.DOOR_CHILDREN?.[key] || []).map(childKey => drawerLink(registry.item(childKey), true)).join("");
+      if (!children) return `<div class="wl-drawer-list">${drawerLink(door)}</div>`;
       return `<details class="wl-drawer-desk">
-        <summary>${bi(section.ar, section.en)}</summary>
-        <div class="wl-drawer-sub">${drawerLink(section, true)}${children}</div>
+        <summary>${bi(door.ar, door.en)}</summary>
+        <div class="wl-drawer-sub">${drawerLink(door, true)}${children}</div>
       </details>`;
     }).join("");
 
-    const knowledge = registry.KNOWLEDGE_GROUPS.map(group =>
-      `<section class="wl-drawer-block">${drawerSectionHeading(group.ar, group.en)}<div class="wl-drawer-list">${group.items.map(entry => drawerLink(registry.item(entry.key))).join("")}</div></section>`
+    const more = (registry.MORE_GROUPS || []).slice(1).map(group =>
+      `<section class="wl-drawer-block">${drawerSectionHeading(group.ar, group.en)}<div class="wl-drawer-list">${group.items.map(key => drawerLink(registry.item(key))).join("")}</div></section>`
     ).join("");
-
-    const group = groupData =>
-      `<section class="wl-drawer-block">${drawerSectionHeading(groupData.ar, groupData.en)}<div class="wl-drawer-list">${groupData.items.map(entry => drawerLink(registry.item(entry.key))).join("")}</div></section>`;
 
     return `<div class="wl-drawer-panel" role="document">
       <div class="wl-drawer-head">
-        <h2>${bi("كل أقسام WRLDLINE", "Every WRLDLINE section")}</h2>
+        <h2>${bi("أبواب WRLDLINE الخمسة", "The five WRLDLINE doors")}</h2>
         <button class="wl-drawer-close" type="button" data-wl-drawer-close aria-label="${l === "en" ? "Close menu" : "إغلاق القائمة"}"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
       </div>
       <div class="wl-drawer-body">
         <section class="wl-drawer-block">
-          <div class="wl-drawer-list">
-            <a class="wl-drawer-link" href="${hrefOf(registry.item("home"))}">${bi(registry.item("home").ar, registry.item("home").en)}</a>
-          </div>
-          ${drawerSectionHeading("الأقسام الإخبارية", "News sections")}
-          <div class="wl-drawer-desks">${desks}</div>
+          <div class="wl-drawer-desks">${doors}</div>
           <a class="wl-drawer-directory" href="sections.html">${bi("دليل الأقسام الكامل", "Open the full sections directory")}</a>
         </section>
-        ${knowledge}
-        ${group(registry.TOOL_GROUP)}
-        ${group(registry.SERVICE_GROUP)}
-        ${group(registry.SITE_GROUP)}
+        ${more}
       </div>
     </div>`;
   }
@@ -138,7 +144,7 @@
 
   function render() {
     fill("primary", registry.PRIMARY_NAV.map(key => primaryLink(registry.item(key))).join(""));
-    fill("more", registry.MORE_MENU.map(key => moreLink(registry.item(key))).join(""));
+    fill("more", moreHTML());
     fill("drawer", drawerHTML());
     fill("footer", footerHTML());
     bindDrawer();

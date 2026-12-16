@@ -33,13 +33,15 @@ test("the homepage loads one stylesheet bundle instead of nine blocking files", 
   }
 });
 
-test("the homepage links real section pages and keeps the world monitor in the more menu", () => {
+test("the homepage top bar is the five doors and section pages stay reachable", () => {
   const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
   assert.match(html, /href="\/section\/politics"/);
   assert.match(html, /href="\/section\/economy"/);
   const start = html.indexOf('<nav class="wl-container wl-nav"');
   assert.ok(start > 0, "the homepage must render the top navigation bar");
   const bar = html.slice(start, html.indexOf('<div class="wl-nav-more">', start));
-  assert.ok(!bar.includes("map.html"), "the world monitor belongs in the more menu, not the top bar");
-  assert.ok(html.includes('href="map.html"'), "the world monitor must stay reachable from the more menu");
+  for (const door of ["index.html", "map.html", "daily-briefing.html", "/section/rights", "history.html"]) {
+    assert.ok(bar.includes(`href="${door}"`), `the war-room door ${door} is in the top bar`);
+  }
+  assert.ok(!bar.includes("/section/politics"), "desks fold into the grouped More menu, not the top bar");
 });

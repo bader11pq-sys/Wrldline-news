@@ -21,13 +21,30 @@ test("the homepage paints the primary bar from the section registry", () => {
   assert.match(html, /<span lang="ar">المزيد<\/span><span lang="en">More<\/span>/);
 });
 
-test("the More menu adds features without repeating the sections directory", () => {
+test("the front surface is five doors only", () => {
+  assert.deepEqual(registry.PRIMARY_NAV, ["home", "map", "daily-briefing", "rights", "history"]);
+  const mobile = read("wl-modern.js");
+  for (const href of ["/map.html", "/daily-briefing.html", "/section/rights", "/history.html"]) {
+    assert.ok(mobile.includes(`h:'${href}'`), href);
+  }
+  assert.ok(!mobile.includes("عاجل','Breaking'"), "the mobile tab bar is the five doors, not breaking/sections/search/account");
+});
+
+test("the More menu is one grouped menu holding everything folded away", () => {
   const html = read("index.html");
-  const more = html.match(/<div class="wl-more-menu" id="moreMenu" data-nav="more">([\s\S]*?)<\/div>/)?.[1] || "";
+  const more = html.match(/<!--registry:more-->([\s\S]*?)<!--\/registry:more-->/)?.[1] || "";
   assert.ok(more, "More menu container exists");
   assert.deepEqual(hrefsIn(more), registry.pick(registry.MORE_MENU).map(item => item.href));
-  assert.ok(!hrefsIn(more).includes("sections.html"), "the directory stays in the primary bar, not the More menu");
-  assert.ok(!hrefsIn(more).some(href => href.includes("sections.html#")), "no fragment shortcuts to the directory");
+  assert.ok(hrefsIn(more).includes("sections.html"), "the sections directory folds into the grouped More menu");
+  for (const group of registry.MORE_GROUPS) {
+    assert.ok(more.includes(`lang="ar">${group.ar}<`), group.ar);
+    assert.ok(more.includes(`lang="en">${group.en.replace(/&/g, "&amp;")}<`), group.en);
+  }
+  for (const folded of ["dossier/index.html", "mirror.html", "context.html", "dossier/watchlist.html", "shorts.html",
+    "promises.html", "ask.html", "rights-cases/index.html", "history-explore.html", "history-studies.html",
+    "markets.html", "countries.html", "how-we-edit.html", "about.html"]) {
+    assert.ok(hrefsIn(more).includes(folded), folded);
+  }
 });
 
 test("specialist tools are reachable from one hub and not repeated in mobile navigation", () => {

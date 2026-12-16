@@ -83,3 +83,26 @@ html:not([data-lang="en"]) .front-pick-original-lang { display: none; }
 .wl-front-group-heading:first-child{margin-top:0}
 .news-grid .wl-lead-card{grid-column:span 2}
 @media (max-width:700px){.news-grid .wl-lead-card{grid-column:span 1}.wl-front-group-heading{font-size:18px}}
+
+/* Calm homepage (2026-12-17): lead -> politics/rights/economy -> war room -> briefing.
+   Everything else folds; nothing is deleted. */
+.home-doors{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin:26px auto 6px}
+.home-door{display:flex;flex-direction:column;gap:8px;padding:22px;border-radius:16px;text-decoration:none;border:1px solid var(--line)}
+.home-door--war{background:linear-gradient(135deg,#0b1f3a,#122c4f);color:#f2ead8;border-color:#274a75}
+.home-door--briefing{background:var(--surface);color:var(--ink)}
+.home-door-kicker{font-size:12px;font-weight:800;letter-spacing:.04em;color:#c9a45c;display:inline-flex;align-items:center;gap:7px}
+.home-door-kicker i{width:8px;height:8px;border-radius:50%;background:#e5484d;animation:homeDoorPulse 1.6s infinite}
+@keyframes homeDoorPulse{0%{box-shadow:0 0 0 0 rgba(229,72,77,.55)}70%{box-shadow:0 0 0 9px rgba(229,72,77,0)}100%{box-shadow:0 0 0 0 rgba(229,72,77,0)}}
+.home-door strong{font-size:26px;line-height:1.25}
+.home-door-deck{font-size:14.5px;line-height:1.7;opacity:.88;max-width:52ch}
+.home-door-cta{margin-top:auto;font-weight:800;color:#c9a45c}
+.home-door:hover strong{text-decoration:underline;text-underline-offset:.18em}
+@media (max-width:760px){.home-doors{grid-template-columns:1fr}.home-door strong{font-size:22px}}
+/* Category chips: the three priority desks first, the rest behind one toggle. */
+.category-chips .chip[data-category="security"],.category-chips .chip[data-category="tech"],
+.category-chips .chip[data-category="sports"],.category-chips .chip[data-category="culture"],
+.category-chips .chip[data-category="health"],.category-chips .chip[data-category="science"],
+.category-chips .chip[data-category="environment"],.category-chips .chip[data-category="society"],
+.category-chips .chip[data-category="world"],.category-chips .chip[data-category="uncategorized"]{display:none}
+.category-chips.show-all .chip{display:inline-flex}
+.category-chips .chip--more{border-style:dashed}

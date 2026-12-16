@@ -58,7 +58,8 @@ function knowledgeGroup(group) {
 
 
 const nav = registry.pick(registry.PRIMARY_NAV)
-  .map(item => `<a href="${esc(item.href)}"${item.key === "sections" ? ' aria-current="page"' : ""}>${bi(esc(item.ar), esc(item.en))}</a>`).join("");
+  .map(item => `<a href="${esc(item.href)}">${bi(esc(item.ar), esc(item.en))}</a>`).join("")
+  + `<a href="sections.html" aria-current="page">${bi(esc(registry.item("sections").ar), esc(registry.item("sections").en))}</a>`;
 
 const groupSection = (group, headingId) => `<section class="sec-group-block" aria-labelledby="${headingId}" id="${esc(group.key)}">
   <div class="sec-section-head"><h2 id="${headingId}">${bi(esc(group.ar), esc(group.en))}</h2><p>${bi(esc(group.arIntro), esc(group.enIntro))}</p></div>
@@ -143,8 +144,11 @@ console.log("sections.html written:", html.length, "bytes");
 const hrefFor = item => esc(item.href);
 const staticNav = registry.pick(registry.PRIMARY_NAV)
   .map(item => `<a href="${hrefFor(item)}" class="wl-nav-link" data-section-link>${bi(esc(item.ar), esc(item.en))}</a>`).join("");
-const staticMore = registry.pick(registry.MORE_MENU)
-  .map(item => `<a href="${hrefFor(item)}"><span class="wl-more-icon"><svg aria-hidden="true"><use href="#i-${item.key === "daily-briefing" ? "sun" : item.key === "history" ? "book" : item.key === "map" ? "map" : item.key === "markets" ? "chart" : item.key === "shorts" ? "layers" : item.key === "for-you" ? "user" : item.key === "context-room" ? "compass" : "spark"}"/></svg></span><span>${bi(esc(item.ar), esc(item.en))}<small>${bi(esc(item.arNote), esc(item.enNote))}</small></span></a>`).join("");
+const moreIcon = key => key === "daily-briefing" ? "sun" : key === "history" ? "book" : key === "map" || key === "news-map" ? "map" : key === "markets" || key === "economy" ? "chart" : key === "shorts" || key === "dossiers" ? "layers" : key === "for-you" || key === "society" ? "user" : key === "context-room" || key === "sections" ? "compass" : key === "politics" || key === "countries" ? "globe" : key === "rights-desk" || key === "rights-cases" ? "scale" : key === "promises" ? "promise" : key === "mirror" ? "mirror" : key === "live-event" ? "bolt" : key === "watchlist" ? "clock" : key === "tech" ? "cpu" : key === "environment" ? "heart" : key === "how-we-edit" || key === "corrections" ? "check" : "spark";
+const staticMoreLink = item => `<a href="${hrefFor(item)}"><span class="wl-more-icon"><svg aria-hidden="true"><use href="#i-${moreIcon(item.key)}"/></svg></span><span>${bi(esc(item.ar), esc(item.en))}<small>${bi(esc(item.arNote), esc(item.enNote))}</small></span></a>`;
+const staticMore = registry.MORE_GROUPS
+  .map(group => `<div class="wl-more-group"><h3 class="wl-more-heading">${bi(esc(group.ar), esc(group.en))}</h3>${registry.pick(group.items).map(staticMoreLink).join("")}</div>`)
+  .join("");
 const staticFooter = registry.FOOTER_COLUMNS.map(column => `<div class="footer-col"><h3>${bi(esc(column.ar), esc(column.en))}</h3>${registry.pick(column.items).map(item => `<a href="${esc(item.href)}"${editorialAttr(item)}>${bi(esc(item.ar), esc(item.en))}</a>`).join("")}</div>`).join("");
 
 const indexPath = join(root, "index.html");

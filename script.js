@@ -264,6 +264,7 @@ document.addEventListener("click",e=>{const link=e.target.closest?.("[data-sourc
  document.getElementById("followFeedButton").addEventListener("click",()=>{if(!state.user){showToast(ui("سجّل الدخول أولاً لحفظ ومزامنة متابعاتك.","Sign in to save and sync your follows."));return;}state.followOnly=!state.followOnly;state.limit=PAGE_SIZE;updateFollowToggle();applyFilters();});
  document.getElementById("followOptions").addEventListener("click",e=>{const b=e.target.closest("[data-follow-type]");if(b)toggleFollow(b.dataset.followType,b.dataset.followValue);});
  document.getElementById("coveragePulseGrid").addEventListener("click",e=>{const b=e.target.closest("[data-pulse-category]");if(b)selectCategory(b.dataset.pulseCategory,true);});
+ document.getElementById("chipsMoreButton")?.addEventListener("click",e=>{const box=document.getElementById("categoryChips");const open=box.classList.toggle("show-all");e.currentTarget.setAttribute("aria-expanded",String(open));});
  document.getElementById("savedButton").addEventListener("click",showSaved);document.getElementById("openSaved").addEventListener("click",showSaved);
  document.querySelectorAll("[data-category]").forEach(el=>el.addEventListener("click",e=>{
   if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;

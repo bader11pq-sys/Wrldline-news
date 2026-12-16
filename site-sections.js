@@ -25,7 +25,7 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
 
-  const VERSION = "wrldline-sections-3";
+  const VERSION = "wrldline-sections-4";
 
   /* Site-level links that are not sections but belong in navigation. */
   const CORE_LINKS = {
@@ -240,11 +240,40 @@
 
   /* Navigation configuration. These lists reference registry keys only; they do
    * not repeat labels, hrefs or hierarchy, so they cannot drift from the tree. */
-  const PRIMARY_NAV = ["home", "politics", "economy", "rights", "tech", "society", "environment", "sections"];
+  /* Five doors only on the front surface (approved 2026-12-17): everything
+   * else folds under its door or into the single grouped More menu below.
+   * No page is removed; only the front door count shrinks. */
+  const PRIMARY_NAV = ["home", "map", "daily-briefing", "rights", "history"];
 
-  /* The More menu adds products and tools. It deliberately never links to the
-   * Sections directory: that entry lives once, in the primary bar. */
-  const MORE_MENU = ["daily-briefing", "history", "analysis", "context-room", "map", "markets", "shorts", "for-you"];
+  /* Sub-features folded under each door, shown in the drawer and More menu. */
+  const DOOR_CHILDREN = {
+    home: ["live-event", "dossiers", "watchlist", "mirror", "context-room", "shorts"],
+    map: ["news-map", "countries"],
+    "daily-briefing": ["dossier-digest", "office-edition", "newsletter"],
+    rights: ["rights-desk", "rights-cases", "rights-guides", "promises", "ask"],
+    history: ["history-explore", "history-studies", "history-compare", "history-library"]
+  };
+
+  /* The single More menu, ordered in groups. MORE_MENU is its flat form for
+   * surfaces and tests that need a plain ordered list. */
+  const MORE_GROUPS = [
+    { key: "more-doors", ar: "تحت الأبواب الخمسة", en: "Under the five doors",
+      items: ["live-event", "dossiers", "watchlist", "mirror", "context-room", "shorts",
+              "news-map", "countries", "dossier-digest", "office-edition",
+              "rights-desk", "rights-cases", "promises", "ask",
+              "history-explore", "history-studies", "history-compare", "history-library"] },
+    { key: "more-sections", ar: "الأقسام الإخبارية", en: "News sections",
+      items: ["politics", "economy", "tech", "society", "environment", "sections"] },
+    { key: "more-understand", ar: "الفهم والتحليل", en: "Understanding & analysis",
+      items: ["analysis", "balance", "impact", "claims", "explainers", "reading", "reader-guide", "dossier-impact", "originals", "archive"] },
+    { key: "more-data", ar: "البيانات والمراجع", en: "Data & reference",
+      items: ["markets", "economy-dashboards", "sources"] },
+    { key: "more-services", ar: "خدمات القارئ", en: "Reader services",
+      items: ["for-you", "saved", "preferences", "account", "newsletter"] },
+    { key: "more-about", ar: "عن الموقع والسياسات", en: "About & policies",
+      items: ["about", "how-we-edit", "corrections", "contact", "advertise", "privacy", "terms"] }
+  ];
+  const MORE_MENU = MORE_GROUPS.flatMap(group => group.items);
 
   const FOOTER_COLUMNS = [
     { key: "news", ar: "الأقسام الإخبارية", en: "News sections", items: NEWS_SECTIONS.map(section => section.key) },
@@ -375,6 +404,8 @@
     SITE_GROUP,
     GROUPS: KNOWLEDGE_GROUPS.concat([TOOL_GROUP, SERVICE_GROUP, SITE_GROUP]),
     PRIMARY_NAV,
+    DOOR_CHILDREN,
+    MORE_GROUPS,
     MORE_MENU,
     FOOTER_COLUMNS,
     UNLISTED_PAGES,
