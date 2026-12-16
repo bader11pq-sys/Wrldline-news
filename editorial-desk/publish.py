@@ -37,18 +37,18 @@ def lit(v):
     if isinstance(v, dict): return "'" + json.dumps(v, ensure_ascii=False).replace("'", "''") + "'::jsonb"
     return "'" + str(v).replace("'", "''") + "'"
 
-def upload_cover(s):
-    """Render a branded cover (navy/gold, category + headline) and upload to news-media."""
-    import io, os, urllib.request
-    sys.path.insert(0, "/opt/muse/skills/custom-connector-setup/bin")
-    from dynamic_credentials import add_surrogate_to_request, read_json_response
-    from PIL import Image, ImageDraw, ImageFont
-    try:
-        from arabic_reshaper import reshape
-        from bidi.algorithm import get_display
-        ar = lambda t: get_display(reshape(t))
-    except Exception:
-        ar = lambda t: t
+def render_cover(s):
+    """Render a branded cover (navy/gold, category + headline).
+
+    LAST RESORT ONLY: a real suitable photo always comes first (see
+    EDITORIAL_DESK.md). Arabic shaping uses Pillow/libraqm natively
+    (direction="rtl"); arabic_reshaper presentation forms are NOT used
+    because Noto Kufi Arabic lacks those glyphs and rendered empty
+    boxes on 2026-12-16. Verify any cover visually before publishing.
+    """
+    from PIL import Image, ImageDraw, ImageFont, features
+    if not features.check("raqm"):
+        raise SystemExit("libraqm missing: refusing to render an Arabic cover that may show boxes")
     W, H = 1200, 675
     img = Image.new("RGB", (W, H), (10, 18, 38))
     d = ImageDraw.Draw(img)
@@ -57,8 +57,14 @@ def upload_cover(s):
     f_cat = ImageFont.truetype("/usr/share/fonts/truetype/noto/NotoKufiArabic-Bold.ttf", 44)
     f_title = ImageFont.truetype("/usr/share/fonts/truetype/noto/NotoKufiArabic-Bold.ttf", 52)
     f_brand = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 34)
-    d.text((W-70, 60), ar(cat_ar), font=f_cat, fill=(201, 162, 39), anchor="ra")
-    words, lines, cur = s["title"].split(), [], ""
+    d.text((W-70, 60), cat_ar, font=f_cat, fill=(201, 162, 39), anchor="ra",
+           direction="rtl", language="ar")
+    # Noto Kufi Arabic lacks some punctuation glyphs (e.g. ':'); strip them
+    # so a cover can never show an empty box.
+    import re
+    cover_title = re.sub(r"[:;؛«»\"'()\[\]{}|\\/@#^*_+=<>~`%٪$€£]", " ",
+                         s["title"].replace("%", " بالمئة ").replace("٪", " بالمئة "))
+    words, lines, cur = cover_title.split(), [], ""
     for w in words:
         if len(cur + " " + w) > 34 and cur:
             lines.append(cur); cur = w
@@ -67,9 +73,17 @@ def upload_cover(s):
     if cur: lines.append(cur)
     y = 200
     for line in lines[:4]:
-        d.text((W-70, y), ar(line), font=f_title, fill=(245, 242, 235), anchor="ra"); y += 82
+        d.text((W-70, y), line, font=f_title, fill=(245, 242, 235), anchor="ra",
+               direction="rtl", language="ar"); y += 82
     d.text((70, H-80), "WRLDLINE NEWS", font=f_brand, fill=(201, 162, 39))
-    buf = io.BytesIO(); img.save(buf, "WEBP", quality=88)
+    return img
+
+def upload_cover(s):
+    """Render the last-resort branded cover and upload to news-media."""
+    import io, urllib.request
+    sys.path.insert(0, "/opt/muse/skills/custom-connector-setup/bin")
+    from dynamic_credentials import add_surrogate_to_request, read_json_response
+    buf = io.BytesIO(); render_cover(s).save(buf, "WEBP", quality=88)
     # service key via Management API (surrogate-authenticated), never stored
     req = urllib.request.Request("https://api.supabase.com/v1/projects/vmaxbnogmmfyrcucapnq/api-keys")
     add_surrogate_to_request(req, "custom.supabase", allowed_hosts=["api.supabase.com"])
