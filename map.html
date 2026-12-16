@@ -3,232 +3,58 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="theme-color" content="#101d30">
-  <meta name="description" content="مرصد تفاعلي لإشارات خطورة الأحداث الواردة في الأخبار المصنّفة، حسب دولة الحدث ووقت النشر.">
+  <meta name="theme-color" content="#081426">
+  <meta name="description" content="غرفة الحرب الحية في WRLDLINE NEWS: خريطة عالم تفاعلية بأحداث محررة حية، نقاط نابضة حسب القسم، وآخر ما تغيّر كل ساعة.">
   <link rel="canonical" href="https://al-ghaib.us.ci/map.html">
-  <link rel="alternate" hreflang="ar" href="https://al-ghaib.us.ci/map.html">
-  <link rel="alternate" hreflang="x-default" href="https://al-ghaib.us.ci/map.html">
-  <meta property="og:locale" content="ar_AR">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <meta property="og:type" content="website"><meta property="og:title" content="مرصد العالم | WRLDLINE NEWS">
-  <title>مرصد العالم | WRLDLINE NEWS</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;600;700;800&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;600;700;800&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;600;700;800&display=swap"></noscript>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="غرفة الحرب الحية | WRLDLINE NEWS">
+  <title>غرفة الحرب الحية | WRLDLINE NEWS</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;600;700;800&display=swap">
   <link rel="stylesheet" href="vendor/leaflet-1.9.4.css" integrity="sha256-M3v8pcq9A7OYFbJwD+vis7ft9VkhxZzUn4jssyghIwM=">
-  <link rel="stylesheet" href="site-enhancements.css">
-  <link rel="stylesheet" href="map.css?v=20261123-edition-desk-2">
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebPage",
-      "@id": "https://al-ghaib.us.ci/map.html#webpage",
-      "url": "https://al-ghaib.us.ci/map.html",
-      "name": "مرصد العالم | WRLDLINE NEWS",
-      "description": "مرصد تفاعلي لإشارات خطورة الأحداث الواردة في الأخبار المصنّفة، حسب دولة الحدث ووقت النشر.",
-      "inLanguage": "ar",
-      "isPartOf": {
-        "@id": "https://al-ghaib.us.ci/#website"
-      },
-      "breadcrumb": {
-        "@id": "https://al-ghaib.us.ci/map.html#breadcrumb"
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://al-ghaib.us.ci/map.html#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "الرئيسية",
-          "item": "https://al-ghaib.us.ci/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "مرصد العالم",
-          "item": "https://al-ghaib.us.ci/map.html"
-        }
-      ]
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://al-ghaib.us.ci/#website",
-      "url": "https://al-ghaib.us.ci/",
-      "name": "WRLDLINE NEWS",
-      "inLanguage": [
-        "ar",
-        "en"
-      ]
-    }
-  ]
-}
-  </script>
-  <link rel="stylesheet" href="/quality.css?v=quality-2">
-  <script src="wl-i18n.js" data-i18n-packs="core" data-i18n-delegate></script>
+  <link rel="stylesheet" href="war-room.css?v=20261217-war-room">
 </head>
-<body class="map-page">
-  <a class="monitor-skip" href="#mainContent" data-copy="skip" data-language-managed>انتقل إلى المرصد</a>
-  <header class="monitor-header">
-    <a class="monitor-brand" href="index.html" lang="en" dir="ltr">WRLD<span>LINE</span> <small>NEWS</small></a>
-    <a class="monitor-back" href="index.html#newsSection" data-copy="back" data-language-managed>غرفة الأخبار</a>
-    <button id="monitorTheme" class="monitor-theme" type="button" aria-pressed="false" data-language-managed>المظهر الداكن</button>
+<body data-view="map">
+  <header class="wr-head">
+    <a class="wr-brand" href="index.html" lang="en" dir="ltr">WRLD<span>LINE</span> NEWS</a>
+    <h1 id="wrTitle">غرفة الحرب الحية</h1>
+    <span class="wr-live"><i></i><span data-en="LIVE">مباشر</span></span>
+    <span class="sp"></span>
+    <span id="wrUpdated" role="status"></span>
+    <a class="wr-btn" href="news-map.html" data-en="Coverage map" style="text-decoration:none">خريطة التغطية</a>
+    <button id="wrLang" class="wr-btn" type="button">English</button>
   </header>
-  <main id="mainContent" class="monitor" data-language-managed data-no-reveal tabindex="-1">
-    <section class="monitor-intro" aria-labelledby="monitorTitle">
-      <div>
-        <p class="monitor-kicker" lang="en" dir="ltr">WRLDLINE / WORLD MONITOR</p>
-        <h1 id="monitorTitle" data-copy="title">مرصد العالم</h1>
-        <p class="monitor-deck" data-copy="deck">تابع الأحداث المصنّفة حسب دولة الحدث ومستوى الخطورة ووقت النشر.</p>
+  <nav class="wr-tabs" aria-label="العرض">
+    <button class="wr-btn" data-view-btn="map" data-en="Map">الخريطة</button>
+    <button class="wr-btn" data-view-btn="side" data-en="Latest changes">آخر التغيرات</button>
+  </nav>
+  <main class="wr-layout">
+    <section class="wr-mapwrap" aria-label="خريطة الأحداث الحية">
+      <div id="warMap"></div>
+      <div class="wr-controls" role="group" aria-label="طبقات الأقسام">
+        <button class="wr-chip" data-layer="politics" aria-pressed="true"><i style="background:#e8b64c"></i><span data-en="Politics">سياسة</span><b data-count="politics">0</b></button>
+        <button class="wr-chip" data-layer="rights" aria-pressed="true"><i style="background:#e5484d"></i><span data-en="Rights &amp; freedoms">حقوق وحريات</span><b data-count="rights">0</b></button>
+        <button class="wr-chip" data-layer="economy" aria-pressed="true"><i style="background:#3fb68b"></i><span data-en="Economy">اقتصاد</span><b data-count="economy">0</b></button>
+        <button class="wr-chip" data-layer="tech" aria-pressed="true"><i style="background:#5b8def"></i><span data-en="Tech">تقنية</span><b data-count="tech">0</b></button>
+        <button class="wr-chip" data-layer="breaking" aria-pressed="true"><i style="background:#ff7847"></i><span data-en="Breaking">عاجل</span><b data-count="breaking">0</b></button>
       </div>
-      <div class="monitor-health">
-        <span id="updatedAt" role="status">جارٍ تحميل بيانات المرصد…</span>
-        <button id="retryFeed" type="button" data-copy="retry" hidden>إعادة المحاولة</button>
-      </div>
-    </section>
-    <section class="monitor-filters" aria-label="خيارات العرض" data-aria-copy="filters">
-      <label><span data-copy="period">الفترة حسب النشر</span><select id="timeFilter">
-        <option value="1" data-copy="hour">آخر ساعة</option><option value="6" data-copy="six">آخر 6 ساعات</option><option value="24" data-copy="day" selected>آخر 24 ساعة</option>
-      </select></label>
-      <label><span data-copy="type">نوع الحدث</span><select id="eventTypeFilter"><option value="all" data-copy="allTypes">كل الأنواع</option></select></label>
-      <label><span data-copy="severity">مستوى الخطورة</span><select id="riskFilter">
-        <option value="all" data-copy="allLevels">كل المستويات</option><option value="critical" data-copy="critical">حرج</option><option value="high" data-copy="high">مرتفع</option><option value="elevated" data-copy="elevated">متصاعد</option><option value="guarded" data-copy="guarded">مراقبة</option><option value="low" data-copy="low">منخفض</option>
-      </select></label>
-      <label><span data-copy="country">دولة الحدث</span><select id="countryFilter"><option value="all" data-copy="allCountries">كل الدول</option></select></label>
-      <div class="monitor-filter-actions">
-        <button id="resetFilters" type="button" data-copy="reset">مسح الفلاتر</button>
-        <button id="shareView" type="button" data-copy="share">مشاركة العرض</button>
+      <div class="wr-timebar" role="group" aria-label="الفترة الزمنية">
+        <button class="wr-chip" data-window="hour" aria-pressed="false" data-en="Last hour">آخر ساعة</button>
+        <button class="wr-chip" data-window="day" aria-pressed="false" data-en="Today">اليوم</button>
+        <button class="wr-chip" data-window="week" aria-pressed="true" data-en="This week">الأسبوع</button>
+        <label><span data-en="Back to a day">رجوع ليوم</span> <input id="wrDay" type="date"></label>
       </div>
     </section>
-    <div class="monitor-share" id="monitorShare" hidden>
-      <label for="monitorShareURL" data-copy="shareLabel">رابط هذا العرض</label>
-      <input id="monitorShareURL" type="url" readonly dir="ltr">
-      <button id="closeMonitorShare" type="button" data-copy="close">إغلاق</button>
-    </div>
-    <p id="shareStatus" class="monitor-sr" role="status"></p>
-    <section class="monitor-stats" aria-label="ملخص التصفية" data-aria-copy="overview">
-      <div><span data-copy="items">أخبار مطابقة</span><strong id="statEvents">—</strong></div>
-      <div><span data-copy="countries">دول بها إشارات</span><strong id="statCountries">—</strong></div>
-      <div><span data-copy="highItems">أخبار بخطورة مرتفعة أو حرجة</span><strong id="statHigh">—</strong></div>
-    </section>
-    <nav class="monitor-jumps" aria-label="أقسام المرصد" data-aria-copy="jumpNav">
-      <a href="#analysisTitle" data-copy="jumpAnalysis">التوزيع وتوقيت النشر</a>
-      <a href="#monitorCompareTitle" data-copy="compareTitle">مقارنة التغطية بين بلدين</a>
-      <a href="#panelTitle" data-copy="jumpReports">التقارير المصنّفة</a>
-    </nav>
-    <div class="monitor-grid">
-      <section class="monitor-panel monitor-map-panel" aria-labelledby="mapTitle">
-        <header class="monitor-panel-head">
-          <div><h2 id="mapTitle" data-copy="mapTitle">خريطة الإشارات</h2><p id="mapHint" data-copy="mapHint">اختر دولة من الخريطة أو من القائمة.</p></div>
-          <div class="monitor-map-actions">
-            <button id="zoomIn" type="button" aria-label="تكبير الخريطة" data-aria-copy="zoomIn" disabled>+</button>
-            <button id="zoomOut" type="button" aria-label="تصغير الخريطة" data-aria-copy="zoomOut" disabled>−</button>
-            <button id="resetMap" type="button" data-copy="resetMap" disabled>عرض العالم</button>
-          </div>
-        </header>
-        <div class="monitor-map-wrap">
-          <div id="worldMap" role="region" aria-labelledby="mapTitle" aria-describedby="mapHint"></div>
-          <div class="monitor-map-message" id="mapMessage">
-            <p id="mapStatus" role="status">جارٍ تحميل حدود الخريطة…</p>
-            <button id="retryMap" type="button" data-copy="retry" hidden>إعادة المحاولة</button>
-          </div>
-        </div>
-        <ul class="monitor-legend" aria-label="مفتاح ألوان الخريطة" data-aria-copy="legend">
-          <li><i class="monitor-swatch level-critical" aria-hidden="true"></i><span data-copy="critical">حرج</span></li>
-          <li><i class="monitor-swatch level-high" aria-hidden="true"></i><span data-copy="high">مرتفع</span></li>
-          <li><i class="monitor-swatch level-elevated" aria-hidden="true"></i><span data-copy="elevated">متصاعد</span></li>
-          <li><i class="monitor-swatch level-guarded" aria-hidden="true"></i><span data-copy="guarded">مراقبة</span></li>
-          <li><i class="monitor-swatch level-low" aria-hidden="true"></i><span data-copy="low">منخفض</span></li>
-          <li><i class="monitor-swatch level-neutral" aria-hidden="true"></i><span data-copy="neutral">لا إشارة مطابقة</span></li>
-        </ul>
-      </section>
-      <section class="monitor-panel monitor-events" aria-labelledby="panelTitle">
-        <header class="monitor-panel-head">
-          <div><h2 id="panelTitle" tabindex="-1">الأخبار المصنّفة</h2><p id="eventCount"></p></div>
-          <label class="monitor-order"><span data-copy="sort">الترتيب</span><select id="eventOrder">
-            <option value="severity" data-copy="highest">الأعلى خطورة</option>
-            <option value="latest" data-copy="latest">الأحدث نشرًا</option>
-          </select></label>
-        </header>
-        <p id="countrySummary" class="monitor-selection" hidden></p>
-        <a id="countryNewsLink" class="monitor-country-news" hidden data-copy="countryNews">تصفّح أخبار هذه الدولة</a>
-        <div id="eventList" class="monitor-event-list"><p class="monitor-empty">جارٍ تحميل الأحداث…</p></div>
-        <button id="showMoreEvents" type="button" data-copy="more" hidden>عرض المزيد</button>
-      </section>
-    </div>
-    <div class="monitor-analysis">
-      <section class="monitor-panel" aria-labelledby="analysisTitle">
-        <header class="monitor-panel-head">
-          <div><h2 id="analysisTitle" tabindex="-1" data-copy="analysis">توزيع الخطورة</h2><p data-copy="analysisHint">عدد الأخبار المطابقة في كل مستوى.</p></div>
-        </header>
-        <ul id="severityDistribution" class="monitor-distribution"></ul>
-      </section>
-      <section class="monitor-panel" aria-labelledby="timelineTitle">
-        <header class="monitor-panel-head">
-          <div><h2 id="timelineTitle" data-copy="timeline">توقيت النشر</h2><p data-copy="timelineHint">عدد الأخبار المطابقة في ست فترات متساوية، بتوقيت جهازك.</p></div>
-        </header>
-        <ol id="reportTimeline" class="monitor-timeline"></ol>
-      </section>
-      <section class="monitor-panel" aria-labelledby="countriesTitle">
-        <header class="monitor-panel-head">
-          <div><h2 id="countriesTitle" data-copy="countriesTitle">أبرز الإشارات حسب الدولة</h2><p data-copy="countriesHint">مرتّبة حسب أعلى خطورة، ثم عدد التقارير، عبر جميع الدول المطابقة.</p></div>
-        </header>
-        <ol id="countryLeaders" class="monitor-leaders"></ol>
-      </section>
-    </div>
-    <section class="monitor-panel monitor-compare" aria-labelledby="monitorCompareTitle">
-      <header class="monitor-panel-head"><div><h2 id="monitorCompareTitle" tabindex="-1" data-copy="compareTitle">مقارنة التغطية بين بلدين</h2><p data-copy="compareHint">نفس الفترة ونوع الحدث ومستوى الخطورة. الاختياران مستقلان عن فلتر الدولة في الخريطة.</p></div></header>
-      <div class="monitor-compare-grid">
-        <label><span data-copy="compareFirst">البلد الأول</span><select id="monitorCompareFirst"><option value="all">اختر بلدًا</option></select></label>
-        <label><span data-copy="compareSecond">البلد الثاني</span><select id="monitorCompareSecond"><option value="all">اختر بلدًا</option></select></label>
-      </div>
-      <p id="monitorCompareStatus" role="status"></p>
-      <div class="monitor-compare-grid" id="monitorCompareResult"></div>
-      <p><a href="context.html" data-copy="readContext">اقرأ ملفات السياق</a> · <a href="sources.html" data-copy="readSources">تصفّح دليل المصادر</a></p>
-    </section>
-    <details class="monitor-method">
-      <summary id="methodTitle" data-copy="methodTitle">كيف تقرأ الخريطة؟</summary>
-      <p data-copy="method">لون البلد يمثّل أعلى مستوى خطورة لخبر مطابق في التغطية المصنّفة، وليس مستوى خطورة البلد نفسه أو تحذيراً للسفر. عدم وجود إشارة لا يعني عدم وقوع أحداث، وقد تصل الأخبار من مصادرها بتأخير.</p>
-    </details>
-    <noscript><p>يتطلب المرصد جافاسكريبت. يمكنك <a href="/news/">تصفّح الأخبار المنشورة</a>.</p></noscript>
-  <!-- WL-KNOWLEDGE:START -->
-<link rel="stylesheet" href="/knowledge.css?v=knowledge-2">
-<section class="wk" id="wk-page-map" aria-labelledby="wk-page-map-title" data-i18n-skip data-knowledge="page-map">
-<div class="wk-inner">
-<header class="wk-head"><p class="wk-kicker"><span class="wk-ar" lang="ar">المرجع المعمّق</span><span class="wk-en" lang="en">In-depth reference</span></p><h2 id="wk-page-map-title"><span class="wk-ar" lang="ar">كيف تُقرأ إشارات المرصد؟</span><span class="wk-en" lang="en">How to read the signals on this page</span></h2><p class="wk-ar wk-lead" lang="ar" dir="rtl">المرصد يعرض إشارات خطورة الأحداث الواردة في الأخبار. هذا المرجع يشرح كيف تُصنف الإشارات، والفرق بين الإشارة الإعلامية والتقييم الميداني، ومصادر الإنذار المبكر الدولية.</p><p class="wk-en wk-lead" lang="en" dir="ltr">The monitor shows severity signals from events in the news. This reference explains how signals are classified, the difference between a media signal and a field assessment, and international early-warning sources.</p></header>
-<div class="wk-overview"><h3><span class="wk-ar" lang="ar">الصورة الكاملة</span><span class="wk-en" lang="en">The full picture</span></h3><p class="wk-ar" lang="ar" dir="rtl">كل إشارة في المرصد مستمدة من خبر منشور، وتصنف بحسب نوع الحدث كالنزاع أو الكارثة أو الأزمة السياسية، وبحسب مؤشرات الخطورة في النص كعدد الضحايا أو حجم النزوح. هذا التصنيف آلي في أساسه، ويعطي صورة سريعة عما تتحدث عنه الأخبار، لكنه لا يعادل تقييمًا ميدانيًا تجريه وكالات متخصصة.</p><p class="wk-en" lang="en" dir="ltr">Each signal in the monitor comes from a published story and is classified by event type, such as conflict, disaster or political crisis, and by severity markers in the text, such as casualties or displacement. The classification is essentially automated and gives a quick view of what the news is discussing, but it is no substitute for a field assessment by specialist agencies.</p><p class="wk-ar" lang="ar" dir="rtl">تعتمد المنظمات الدولية على أنظمة إنذار مبكر أكثر تفصيلًا. يرصد مشروع أكليد أحداث العنف السياسي حول العالم أسبوعيًا، ويصدر نظام الإنذار العالمي للكوارث جيداكس تنبيهات للزلازل والأعاصير والفيضانات، وتصنف مبادرة التصنيف المرحلي المتكامل حالات انعدام الأمن الغذائي في خمس مراحل. يحيلك المرصد إلى هذه المصادر حين تريد التعمق.</p><p class="wk-en" lang="en" dir="ltr">International organisations rely on more detailed early-warning systems. ACLED tracks political violence worldwide every week, the Global Disaster Alert and Coordination System (GDACS) issues alerts for earthquakes, cyclones and floods, and the Integrated Food Security Phase Classification grades food insecurity in five phases. The monitor points you to these sources when you want depth.</p></div>
-<div class="wk-panels">
-<details class="wk-panel" id="wk-page-map-concepts" open><summary><span class="wk-panel-title"><span class="wk-ar" lang="ar">مفاهيم أساسية</span><span class="wk-en" lang="en">Key concepts</span></span><span class="wk-count" aria-hidden="true">6</span></summary><div class="wk-panel-body"><dl class="wk-concepts"><div class="wk-concept"><dt><span class="wk-ar" lang="ar">إشارة الخطورة</span><span class="wk-en" lang="en">Severity signal</span></dt><dd><span class="wk-ar wk-def" lang="ar" dir="rtl">مؤشر مستخرج من نص الخبر يدل على حجم الحدث وتأثيره.</span><span class="wk-en wk-def" lang="en" dir="ltr">An indicator drawn from story text showing an event's scale and impact.</span></dd></div><div class="wk-concept"><dt><span class="wk-ar" lang="ar">الإنذار المبكر</span><span class="wk-en" lang="en">Early warning</span></dt><dd><span class="wk-ar wk-def" lang="ar" dir="rtl">رصد العلامات الأولى لأزمة قبل تفاقمها لتمكين الاستجابة.</span><span class="wk-en wk-def" lang="en" dir="ltr">Spotting the first signs of a crisis before it worsens, to enable response.</span></dd></div><div class="wk-concept"><dt><span class="wk-ar" lang="ar">التصنيف المرحلي المتكامل</span><span class="wk-en" lang="en">IPC phases</span></dt><dd><span class="wk-ar wk-def" lang="ar" dir="rtl">مقياس من خمس مراحل لانعدام الأمن الغذائي، أشدها المجاعة.</span><span class="wk-en wk-def" lang="en" dir="ltr">A five-phase scale of food insecurity, the most severe being famine.</span></dd></div><div class="wk-concept"><dt><span class="wk-ar" lang="ar">النازحون داخليًا</span><span class="wk-en" lang="en">Internally displaced people</span></dt><dd><span class="wk-ar wk-def" lang="ar" dir="rtl">من أجبروا على ترك منازلهم دون عبور حدود دولية.</span><span class="wk-en wk-def" lang="en" dir="ltr">People forced from home without crossing an international border.</span></dd></div><div class="wk-concept"><dt><span class="wk-ar" lang="ar">الحدث الجيوسياسي</span><span class="wk-en" lang="en">Geopolitical event</span></dt><dd><span class="wk-ar wk-def" lang="ar" dir="rtl">تطور يمس العلاقات بين الدول أو توازن القوى.</span><span class="wk-en wk-def" lang="en" dir="ltr">A development affecting relations between states or the balance of power.</span></dd></div><div class="wk-concept"><dt><span class="wk-ar" lang="ar">الثقة في الإشارة</span><span class="wk-en" lang="en">Signal confidence</span></dt><dd><span class="wk-ar wk-def" lang="ar" dir="rtl">درجة اعتماد الإشارة على مصادر متعددة ومؤكدة.</span><span class="wk-en wk-def" lang="en" dir="ltr">How far a signal rests on multiple confirmed sources.</span></dd></div></dl></div></details>
-<details class="wk-panel" id="wk-page-map-timeline"><summary><span class="wk-panel-title"><span class="wk-ar" lang="ar">محطات مرجعية</span><span class="wk-en" lang="en">Reference milestones</span></span><span class="wk-count" aria-hidden="true">5</span></summary><div class="wk-panel-body"><ol class="wk-timeline"><li><span class="wk-year" lang="en" dir="ltr">1975</span><span class="wk-ar wk-event" lang="ar" dir="rtl">منظمة الأغذية والزراعة تنشئ النظام العالمي للمعلومات والإنذار المبكر عن الأغذية.</span><span class="wk-en wk-event" lang="en" dir="ltr">FAO sets up the Global Information and Early Warning System on food.</span></li><li><span class="wk-year" lang="en" dir="ltr">1985</span><span class="wk-ar wk-event" lang="ar" dir="rtl">إنشاء شبكة أنظمة الإنذار المبكر من المجاعة فيوز نت.</span><span class="wk-en wk-event" lang="en" dir="ltr">The Famine Early Warning Systems Network (FEWS NET) is created.</span></li><li><span class="wk-year" lang="en" dir="ltr">2004</span><span class="wk-ar wk-event" lang="ar" dir="rtl">إطلاق التصنيف المرحلي المتكامل للأمن الغذائي في الصومال.</span><span class="wk-en wk-event" lang="en" dir="ltr">The Integrated Food Security Phase Classification launches in Somalia.</span></li><li><span class="wk-year" lang="en" dir="ltr">2004</span><span class="wk-ar wk-event" lang="ar" dir="rtl">إطلاق نظام الإنذار العالمي للكوارث جيداكس.</span><span class="wk-en wk-event" lang="en" dir="ltr">The Global Disaster Alert and Coordination System (GDACS) launches.</span></li><li><span class="wk-year" lang="en" dir="ltr">2010</span><span class="wk-ar wk-event" lang="ar" dir="rtl">نشر الورقة المنهجية المؤسسة لمشروع أكليد لبيانات النزاعات، الذي بدأ بأفريقيا ثم توسع عالميًا.</span><span class="wk-en wk-event" lang="en" dir="ltr">The founding methodology paper of ACLED is published; the conflict dataset began with Africa and later went global.</span></li></ol></div></details>
-<details class="wk-panel" id="wk-page-map-tips"><summary><span class="wk-panel-title"><span class="wk-ar" lang="ar">كيف تقرأ أخبار هذا المجال</span><span class="wk-en" lang="en">How to read news in this field</span></span><span class="wk-count" aria-hidden="true">4</span></summary><div class="wk-panel-body"><ol class="wk-tips"><li><span class="wk-ar" lang="ar" dir="rtl">تعامل مع الإشارة كدعوة للقراءة لا كتقييم نهائي.</span><span class="wk-en" lang="en" dir="ltr">Treat a signal as an invitation to read, not a final assessment.</span></li><li><span class="wk-ar" lang="ar" dir="rtl">افتح الخبر المصدر لرؤية التفاصيل.</span><span class="wk-en" lang="en" dir="ltr">Open the source story to see the details.</span></li><li><span class="wk-ar" lang="ar" dir="rtl">قارن الإشارة بتقارير الوكالات المتخصصة.</span><span class="wk-en" lang="en" dir="ltr">Compare the signal with specialist agency reports.</span></li><li><span class="wk-ar" lang="ar" dir="rtl">لاحظ تاريخ الإشارة، فالأحداث تتطور بسرعة.</span><span class="wk-en" lang="en" dir="ltr">Note the signal's date; events evolve fast.</span></li></ol></div></details>
-<details class="wk-panel" id="wk-page-map-myths"><summary><span class="wk-panel-title"><span class="wk-ar" lang="ar">التباسات شائعة</span><span class="wk-en" lang="en">Common misreadings</span></span><span class="wk-count" aria-hidden="true">2</span></summary><div class="wk-panel-body"><div class="wk-myths"><div class="wk-myth"><p class="wk-myth-m"><b><span class="wk-ar" lang="ar">الالتباس</span><span class="wk-en" lang="en">Misreading</span></b><span class="wk-ar" lang="ar" dir="rtl">كثرة الإشارات تعني خطرًا أكبر.</span><span class="wk-en" lang="en" dir="ltr">More signals mean greater danger.</span></p><p class="wk-myth-f"><b><span class="wk-ar" lang="ar">التصحيح</span><span class="wk-en" lang="en">Correction</span></b><span class="wk-ar" lang="ar" dir="rtl">قد تعكس كثرة التغطية لا شدة الحدث.</span><span class="wk-en" lang="en" dir="ltr">They may reflect heavy coverage rather than severity.</span></p></div><div class="wk-myth"><p class="wk-myth-m"><b><span class="wk-ar" lang="ar">الالتباس</span><span class="wk-en" lang="en">Misreading</span></b><span class="wk-ar" lang="ar" dir="rtl">غياب الإشارة يعني الأمان.</span><span class="wk-en" lang="en" dir="ltr">No signal means safety.</span></p><p class="wk-myth-f"><b><span class="wk-ar" lang="ar">التصحيح</span><span class="wk-en" lang="en">Correction</span></b><span class="wk-ar" lang="ar" dir="rtl">بعض المناطق قليلة التغطية رغم وجود أزمات.</span><span class="wk-en" lang="en" dir="ltr">Some regions are under-covered despite crises.</span></p></div></div></div></details>
-<details class="wk-panel" id="wk-page-map-faq"><summary><span class="wk-panel-title"><span class="wk-ar" lang="ar">أسئلة متكررة</span><span class="wk-en" lang="en">Frequently asked questions</span></span><span class="wk-count" aria-hidden="true">2</span></summary><div class="wk-panel-body"><div class="wk-faq"><div class="wk-qa"><h4><span class="wk-ar" lang="ar">هل المرصد مناسب لقرارات السفر؟</span><span class="wk-en" lang="en">Is the monitor suitable for travel decisions?</span></h4><p class="wk-ar" lang="ar" dir="rtl">لا، ارجع إلى إرشادات السفر الرسمية في بلدك.</p><p class="wk-en" lang="en" dir="ltr">No. Refer to your country's official travel advice.</p></div><div class="wk-qa"><h4><span class="wk-ar" lang="ar">كيف تُحدّث الإشارات؟</span><span class="wk-en" lang="en">How are signals updated?</span></h4><p class="wk-ar" lang="ar" dir="rtl">مع تدفق الأخبار الجديدة من المصادر.</p><p class="wk-en" lang="en" dir="ltr">As new stories flow in from sources.</p></div></div></div></details>
-<details class="wk-panel" id="wk-page-map-refs"><summary><span class="wk-panel-title"><span class="wk-ar" lang="ar">مراجع للاستزادة</span><span class="wk-en" lang="en">Further reference</span></span><span class="wk-count" aria-hidden="true">4</span></summary><div class="wk-panel-body"><ul class="wk-refs"><li><a href="https://acleddata.com/" target="_blank" rel="noopener noreferrer" class="wk-ref"><span class="wk-ar" lang="ar">أكليد: بيانات النزاعات</span><span class="wk-en" lang="en">ACLED</span><span class="wk-host" lang="en" dir="ltr">acleddata.com</span></a><span class="wk-ar wk-ref-d" lang="ar" dir="rtl">رصد أسبوعي للعنف السياسي.</span><span class="wk-en wk-ref-d" lang="en" dir="ltr">Weekly tracking of political violence.</span></li><li><a href="https://www.gdacs.org/" target="_blank" rel="noopener noreferrer" class="wk-ref"><span class="wk-ar" lang="ar">جيداكس: الإنذار العالمي للكوارث</span><span class="wk-en" lang="en">GDACS</span><span class="wk-host" lang="en" dir="ltr">gdacs.org</span></a><span class="wk-ar wk-ref-d" lang="ar" dir="rtl">تنبيهات الكوارث الطبيعية الفورية.</span><span class="wk-en wk-ref-d" lang="en" dir="ltr">Real-time natural disaster alerts.</span></li><li><a href="https://www.ipcinfo.org/" target="_blank" rel="noopener noreferrer" class="wk-ref"><span class="wk-ar" lang="ar">التصنيف المرحلي المتكامل</span><span class="wk-en" lang="en">IPC</span><span class="wk-host" lang="en" dir="ltr">ipcinfo.org</span></a><span class="wk-ar wk-ref-d" lang="ar" dir="rtl">تحليلات الأمن الغذائي.</span><span class="wk-en wk-ref-d" lang="en" dir="ltr">Food security analyses.</span></li><li><a href="https://reliefweb.int/" target="_blank" rel="noopener noreferrer" class="wk-ref"><span class="wk-ar" lang="ar">ريليف ويب</span><span class="wk-en" lang="en">ReliefWeb</span><span class="wk-host" lang="en" dir="ltr">reliefweb.int</span></a><span class="wk-ar wk-ref-d" lang="ar" dir="rtl">تقارير الأزمات الإنسانية.</span><span class="wk-en wk-ref-d" lang="en" dir="ltr">Humanitarian crisis reports.</span></li></ul><p class="wk-ar wk-note" lang="ar" dir="rtl">المراجع روابط خارجية لجهات رسمية أو أكاديمية أو مرجعية؛ تُفتح في نافذة جديدة ولا تعني أن الجهة تتبنى محتوى WRLDLINE. التواريخ والأرقام هنا خلفية عامة، وتبقى الأخبار الحية في صفحات الأقسام.</p><p class="wk-en wk-note" lang="en" dir="ltr">References are external links to official, academic or reference bodies; they open in a new tab and do not imply endorsement of WRLDLINE content. Dates and figures here are general background; live news stays on the section pages.</p></div></details>
-</div>
-<nav class="wk-related" aria-label="اقرأ أيضًا داخل WRLDLINE"><span class="wk-related-label"><span class="wk-ar" lang="ar">اقرأ أيضًا داخل WRLDLINE</span><span class="wk-en" lang="en">Also on WRLDLINE</span></span><a href="news-map.html"><span class="wk-ar" lang="ar">خريطة الأخبار</span><span class="wk-en" lang="en">News map</span></a><a href="desk-security.html"><span class="wk-ar" lang="ar">دليل الأمن والدفاع</span><span class="wk-en" lang="en">Security guide</span></a><a href="dossier/index.html"><span class="wk-ar" lang="ar">ملفات الأحداث</span><span class="wk-en" lang="en">Event files</span></a></nav>
-</div>
-</section>
-<!-- WL-KNOWLEDGE:END -->
+    <aside class="wr-side" aria-label="آخر التغيرات">
+      <h2 id="wrSideTitle">وش تغيّر آخر ساعة</h2>
+      <p class="sub" id="wrSideSub"></p>
+      <div id="wrList"><p class="sub">جارٍ تحميل الأحداث الحية…</p></div>
+      <p class="sub"><a href="index.html" style="color:#c9a45c" data-en="Back to homepage">عودة للرئيسية</a> ·
+      <a href="dossier/index.html" style="color:#c9a45c" data-en="Event dossiers">ملفات الأحداث</a></p>
+    </aside>
   </main>
-  <footer class="site-policy-footer">
-    <div class="container">
-      <span>© 2026 WRLDLINE NEWS</span>
-      <nav aria-label="روابط الموقع"><a href="about.html">عن الموقع</a><a href="contact.html">التواصل</a><a href="privacy.html">الخصوصية</a><a href="terms.html">الشروط</a><a href="corrections.html">التصحيح</a><a href="newsletter.html">النشرة</a></nav>
-    </div>
-  </footer>
-  <script src="vendor/leaflet-1.9.4.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" defer></script>
-  <script src="language.js?v=20261122-edition" defer></script>
-  <script src="editorial-display.js?v=20261122-edition" defer></script>
-  <script src="map-model.js?v=20261123-edition-desk" defer></script>
-  <script src="map.js?v=20261123-edition-desk" defer></script>
-  <script src="share.js?v=20261113-4" defer></script>
-  <script src="analytics-config.js?v=20261114-1"></script>
-  <script src="analytics.js?v=20261114-1" defer></script>
-  <script src="site-enhancements.js?v=20261122-reader" defer></script>
+  <noscript><p style="padding:20px">غرفة الحرب الحية تحتاج جافاسكريبت. <a href="index.html">تصفح الأخبار</a></p></noscript>
+  <script src="vendor/leaflet-1.9.4.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="></script>
+  <script src="war-room.js?v=20261217-war-room"></script>
 </body>
 </html>

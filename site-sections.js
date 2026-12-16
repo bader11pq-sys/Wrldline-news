@@ -196,7 +196,7 @@
     arIntro: "خرائط وأسواق وملفات دول ودليل للمصادر لفهم التغطية في سياقها.",
     enIntro: "Maps, markets, country profiles and a source directory to put coverage in context.",
     items: [
-      { key: "map", kind: "tool", href: "map.html", ar: "مرصد العالم", en: "World monitor", arNote: "خريطة تفاعلية للأحداث والمخاطر.", enNote: "An interactive map of events and risk signals." },
+      { key: "map", kind: "tool", href: "map.html", ar: "غرفة الحرب الحية", en: "Live War Room", arNote: "خريطة عالم حية بأحداث محررة نابضة وآخر ما تغيّر.", enNote: "A live world map of pulsing editorial events and what just changed." },
       { key: "news-map", kind: "tool", href: "news-map.html", ar: "خريطة تغطية الأخبار", en: "News coverage map", arNote: "أين تُغطّى الأخبار وأين تغيب.", enNote: "Where stories are covered and where they are not." },
       { key: "countries", kind: "tool", href: "countries.html", ar: "الدول والملفات القطرية", en: "Countries & profiles", arNote: "ملف لكل دولة وتغطيتها.", enNote: "A dossier for each country and its coverage." },
       { key: "markets", kind: "tool", href: "markets.html", ar: "الأسواق العالمية", en: "World markets", arNote: "مؤشرات وأسعار محدّثة مع مصدرها.", enNote: "Live indices and prices with their source." },
