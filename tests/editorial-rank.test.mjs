@@ -82,3 +82,37 @@ test('headline cleanup strips platform suffixes that follow a separator', () => 
   assert.equal(cleanHeadline('البنك المركزي الروسي يرفع سعر صرف الروبل - صحيفة مال', 'مال'), 'البنك المركزي الروسي يرفع سعر صرف الروبل');
   assert.equal(cleanHeadline('هل تنتهي الحرب - تحليل مالي', 'الرياض'), 'هل تنتهي الحرب - تحليل مالي');
 });
+
+test('frontPageOrder: lead, then politics/rights/economy, then chronological rest', () => {
+  const { frontPageOrder } = require('../editorial-rank.js');
+  const mk = (cat, title, at, extra = {}) => ({ ...base, cat, title, published_at: at, ...extra });
+  const items = [
+    mk('economy', 'النفط يتحرك مع السوق العالمية اليوم', '2026-11-19T11:30:00Z'),
+    mk('culture', 'مهرجان ثقافي جديد في المدينة القديمة', '2026-11-19T11:45:00Z'),
+    mk('rights', 'اعتقال صحفيين في حملة جديدة على حرية التعبير', '2026-11-19T09:00:00Z'),
+    mk('politics', 'السعودية تعلن موقفاً جديداً بشأن أمن الخليج', '2026-11-19T11:00:00Z', { country: 'SA' }),
+    mk('politics', 'اجتماع وزاري لبحث ملفات المنطقة العربية', '2026-11-19T08:00:00Z'),
+    mk('tech', 'إطلاق نموذج ذكاء اصطناعي جديد للمطورين', '2026-11-19T11:50:00Z'),
+  ];
+  const groups = frontPageOrder(items, now);
+  assert.equal(groups[0].group, 'lead');
+  assert.equal(groups[0].items.length, 1);
+  assert.deepEqual(groups.slice(1).map(g => g.group), ['politics', 'rights', 'economy', 'rest']);
+  const flat = groups.flatMap(g => g.items);
+  assert.equal(flat.length, items.length);
+  assert.equal(new Set(flat).size, items.length);
+  // rest is chronological, newest first
+  const rest = groups.at(-1).items;
+  assert.ok(Date.parse(rest[0].published_at) >= Date.parse(rest[1].published_at));
+});
+
+test('breaking and verification lift importance; rights outranks economy base', () => {
+  const plain = { ...base, cat: 'politics', title: 'تطور سياسي جديد في المنطقة العربية اليوم' };
+  const breaking = { ...plain, isBreaking: true };
+  const confirmed = { ...plain, verification: 'confirmed' };
+  assert.ok(score(breaking, now) > score(plain, now) + 40);
+  assert.ok(score(confirmed, now) > score(plain, now));
+  const rights = { ...base, cat: 'rights', title: 'انتهاك جديد لحقوق المعتقلين في السجون' };
+  const economy = { ...base, cat: 'economy', title: 'مؤشرات السوق تتحرك مع بيانات جديدة' };
+  assert.ok(score(rights, now) > score(economy, now));
+});

@@ -725,6 +725,12 @@ function applyFilters(){
  document.getElementById("clearEditionFilters").hidden=!editionHasFilters();
  if(!state.before)return;
  state.filtered=window.WLDiscovery.filter(state.feedArticles,state);
+ // Homepage default view: order by importance (lead, politics, rights,
+ // economy, then chronological). Any filter/sort choice restores plain order.
+ state.frontGroups=!editionHasFilters()&&window.WLRank?.frontPageOrder
+  ?window.WLRank.frontPageOrder(state.filtered)
+  :null;
+ if(state.frontGroups)state.filtered=state.frontGroups.flatMap(g=>g.items);
  renderFeed();
 }
 function renderFeedMeta(){
@@ -842,8 +848,28 @@ function renderFeed(){
    if(publicArticleURL(a))card.dataset.siteEditorRow=a.id;
    return card;
   };
-  const blocks=!editionHasFilters()&&eventCatalog.length?eventDesk.group(items,eventCatalog):items.map(item=>({item}));
-  placeFeedChildren(host,blocks.map(block=>block.dossier?renderEventStack(stacks.get(block.dossier.slug),block.dossier,block.items,cardFor):cardFor(block.item)));
+  const visible=new Set(items.map(a=>a.id));
+  const groupLabels={lead:ui("الخبر الرئيسي","Top story"),politics:categoryName("politics"),rights:categoryName("rights"),economy:categoryName("economy"),rest:ui("بقية الأخبار","More stories")};
+  const nodes=[];
+  if(state.frontGroups&&!editionHasFilters()){
+   for(const group of state.frontGroups){
+    const groupItems=group.items.filter(a=>visible.has(a.id));
+    if(!groupItems.length)continue;
+    const heading=document.createElement("h3");
+    heading.className="wl-front-group-heading";
+    heading.textContent=groupLabels[group.group]||group.group;
+    nodes.push(heading);
+    for(const a of groupItems){
+     const card=cardFor(a);
+     card.classList.toggle("wl-lead-card",group.group==="lead");
+     nodes.push(card);
+    }
+   }
+  }else{
+   const blocks=!editionHasFilters()&&eventCatalog.length?eventDesk.group(items,eventCatalog):items.map(item=>({item}));
+   nodes.push(...blocks.map(block=>block.dossier?renderEventStack(stacks.get(block.dossier.slug),block.dossier,block.items,cardFor):cardFor(block.item)));
+  }
+  placeFeedChildren(host,nodes);
  }
  window.WLSiteEditor?.syncRows(host);
  renderFeedMeta();renderPageControls();

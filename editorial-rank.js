@@ -1,5 +1,9 @@
-/* WRLDLINE editorial ranking — used only to choose the homepage lead and top rail.
-   The chronological feed is never re-ordered by this file. */
+/* WRLDLINE editorial ranking — homepage order by importance (Badr, 2026-12-16).
+   Weights are documented in score(): category base, breaking/exclusive flags,
+   verification level, Gulf/Arab relevance, summary quality and recency decay.
+   frontPageOrder() yields: one lead, then politics, rights & freedoms and
+   economy groups (each by importance), then everything else chronologically.
+   Filtered/category views keep their own chronological order. */
 (function (root, factory) {
   const api = factory();
   if (typeof module === "object" && module.exports) module.exports = api;
@@ -10,6 +14,7 @@
   const CATEGORY = {
     security: 80,
     politics: 75,
+    rights: 78,
     economy: 65,
     environment: 40,
     world: 30,
@@ -93,7 +98,15 @@
     if (GULF_TERMS.test(text)) value += 25;
     if (LOW_VALUE.test(text)) value -= 60;
     if (String(article.ai_summary || article.aiSummary || "").trim().length >= 80) value += 15;
-    if (String(article.verification || "") === "verified") value += 10;
+    const verification = String(article.verification || "");
+    if (verification === "verified" || verification === "confirmed") value += 20;
+    else if (verification === "multi") value += 12;
+    else if (verification === "disputed") value -= 15;
+    // Editorial flags: breaking dominates while fresh, exclusive is a smaller lift.
+    const publishedMs = Date.parse(article.published_at || article.publishedAt || "");
+    const freshFlag = Number.isFinite(publishedMs) && at - publishedMs <= 24 * 3600000;
+    if ((article.isBreaking || article.is_breaking) && freshFlag) value += 60;
+    if ((article.isExclusive || article.is_exclusive) && freshFlag) value += 35;
 
     const published = Date.parse(article.published_at || article.publishedAt || "");
     if (Number.isFinite(published)) {
@@ -129,5 +142,33 @@
     return true;
   }
 
-  return { score, rank, cleanHeadline, isLeadEligible, CATEGORY, GULF };
+  const FRONT_GROUPS = ["politics", "rights", "economy"];
+
+  /**
+   * Homepage order by importance. Returns [{group, items}] where group is
+   * "lead" (single top story), a FRONT_GROUPS category, or "rest"
+   * (chronological). Empty groups are omitted; input is never mutated.
+   */
+  function frontPageOrder(list, now) {
+    const items = Array.isArray(list) ? list.filter(Boolean) : [];
+    if (!items.length) return [];
+    const ranked = rank(items, now);
+    const lead = ranked.find(isLeadEligible) || ranked[0];
+    const used = new Set([lead]);
+    const groups = [{ group: "lead", items: [lead] }];
+    for (const category of FRONT_GROUPS) {
+      const inGroup = ranked.filter((a) => !used.has(a)
+        && String(a.cat || a.category || "").toLowerCase() === category);
+      if (inGroup.length) {
+        inGroup.forEach((a) => used.add(a));
+        groups.push({ group: category, items: inGroup });
+      }
+    }
+    const rest = items.filter((a) => !used.has(a))
+      .sort((a, b) => (Date.parse(b.published_at || "") || 0) - (Date.parse(a.published_at || "") || 0));
+    if (rest.length) groups.push({ group: "rest", items: rest });
+    return groups;
+  }
+
+  return { score, rank, cleanHeadline, isLeadEligible, frontPageOrder, FRONT_GROUPS, CATEGORY, GULF };
 });
