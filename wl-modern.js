@@ -14,7 +14,18 @@
   map:'<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2V6Z"/><path d="M9 4v14M15 6v14"/>',
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/>',
   scale:'<path d="M12 3v18M5 7h14M7 7l-3 6a3 3 0 0 0 6 0L7 7Zm10 0-3 6a3 3 0 0 0 6 0l-3-6Z"/><path d="M8 21h8"/>',
-  book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 0 4 23V5.5Z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/>'
+  book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 0 4 23V5.5Z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/>',
+  play:'<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M10.5 9.5l4 2.5-4 2.5z"/>',
+  layers:'<path d="M12 3l9 5-9 5-9-5 9-5Z"/><path d="M3 13l9 5 9-5"/>',
+  mirror:'<path d="M12 3v18"/><path d="M12 5L5 8v8l7 3M12 5l7 3v8l-7 3"/>',
+  bolt:'<path d="M13 2L4 14h6l-1 8 9-12h-6l1-8Z"/>',
+  promise:'<circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>',
+  spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+  compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5 5-2Z"/>',
+  pin:'<path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/>',
+  chart:'<path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/>'
  };
  const svg=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+ico[k]+'</svg>';
  /* The complete hierarchy comes from site-sections.js. This file keeps no
@@ -26,33 +37,43 @@
  const loadRegistry=()=>{
   if(window.WRLDLINE_SITE_SECTIONS)return Promise.resolve(window.WRLDLINE_SITE_SECTIONS);
   if(!registryPromise)registryPromise=new Promise((resolve,reject)=>{
-   const sc=document.createElement('script');sc.src='/site-sections.js?v=nav-3';
+   const sc=document.createElement('script');sc.src='/site-sections.js?v=nav-4';
    sc.onload=()=>window.WRLDLINE_SITE_SECTIONS?resolve(window.WRLDLINE_SITE_SECTIONS):reject(new Error('registry missing'));
    sc.onerror=reject;document.head.appendChild(sc);
   });
   return registryPromise;
  };
 
- /* Sections bottom sheet: every news desk with its branches, plus the daily
-  * briefing pinned at the top so it stays one tap away from the tab bar. */
+ /* Sections bottom sheet (Badr, 2026-12-17): the centre button opens the
+  * platform features first — War Room, Shorts, briefing, dossiers, mirror,
+  * encyclopedia and the rest as icon cards — then the news desks with their
+  * branches below. Everything is painted from the registry only. */
  let sheet=null,sectionsBtn=null;
  const renderSheet=registry=>{
   const en=document.documentElement.lang==='en';
   const label=item=>esc(en?item.en:item.ar);
   const note=item=>esc(en?(item.enNote||item.enIntro||''):(item.arNote||item.arIntro||''));
-  const briefing=registry.item('daily-briefing');
+  const features=registry.PLATFORM_FEATURES.map(feature=>{
+   const item=registry.item(feature.key);
+   const subs=(feature.children||[]).map(key=>registry.item(key))
+    .map(child=>'<li><a href="'+esc(href(child.href))+'">'+label(child)+'</a></li>').join('');
+   return '<article class="wlm-feat'+(subs?' wlm-feat--wide':'')+'">'
+    +'<a class="wlm-feat-main" href="'+esc(href(item.href))+'">'
+    +'<span class="wlm-feat-ico" aria-hidden="true">'+svg(feature.icon)+'</span>'
+    +'<span class="wlm-feat-text"><strong>'+label(item)+'</strong><small>'+note(item)+'</small></span></a>'
+    +(subs?'<ul class="wlm-sec-sub">'+subs+'</ul>':'')+'</article>';
+  }).join('');
   const desks=registry.NEWS_SECTIONS.map(section=>{
    const subs=(section.children||[]).map(child=>'<li><a href="'+esc(href(child.href))+'">'+label(child)+'</a></li>').join('');
    return '<article class="wlm-sec"><a class="wlm-sec-main" href="'+esc(href(section.href))+'"><strong>'+label(section)+'</strong><small>'+note(section)+'</small></a>'
     +(subs?'<ul class="wlm-sec-sub">'+subs+'</ul>':'')+'</article>';
   }).join('');
-  sheet.setAttribute('aria-label',t('كل الأقسام','All sections'));
+  sheet.setAttribute('aria-label',t('كل الأقسام والميزات','All sections & features'));
   sheet.innerHTML='<div class="wlm-sheet-panel" role="document">'
    +'<div class="wlm-sheet-head"><h2>'+t('الأقسام','Sections')+'</h2>'
    +'<button class="wlm-close" type="button" data-wlm-close aria-label="'+t('إغلاق الأقسام','Close sections')+'">×</button></div>'
-   +'<a class="wlm-briefing" href="'+esc(href(briefing.href))+'">'+svg('sun')
-   +'<span><strong>'+t('الإيجاز اليومي','Daily Briefing')+'</strong><small>'+note(briefing)+'</small></span>'
-   +'<b aria-hidden="true">'+(en?'→':'←')+'</b></a>'
+   +'<p class="wlm-group wlm-group--first">'+t('ميزات المنصة','Platform features')+'</p>'
+   +'<div class="wlm-feat-grid">'+features+'</div>'
    +'<p class="wlm-group">'+t('الأقسام الإخبارية وفروعها','News sections & branches')+'</p>'
    +'<div class="wlm-sec-grid">'+desks+'</div>'
    +'<a class="wlm-directory" href="/sections.html">'+t('دليل الأقسام الكامل','Open the full sections directory')+'</a>'
@@ -122,10 +143,9 @@
  }
 
  // 2) Mobile bottom tab bar. The centre slot is Sections (approved
- // 2026-12-17): it opens the sheet above with every desk and branch. The
- // daily briefing stays pinned in that sheet, on the homepage card, in the
- // top primary bar and in the More menu, so it never gets lost. Wide
- // screens keep the five-door primary bar untouched.
+ // 2026-12-17): it opens the sheet above with every platform feature first,
+ // then every news desk and branch, so Shorts and the rest are never buried.
+ // Wide screens keep the five-door primary bar untouched.
  const tab=document.createElement('nav');tab.className='wlm-tabbar';tab.dataset.languageManaged='';
  const inSection=/\/section\//.test(path)&&!/section\/rights/.test(path);
  const items=[

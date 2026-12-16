@@ -75,7 +75,7 @@ const html = `<!doctype html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta name="description" content="أقسام WRLDLINE News كاملة: السياسة والعالم، الاقتصاد والطاقة، الحقوق والحريات، التقنية والعلوم، المجتمع والثقافة والرياضة، البيئة والمناخ، إضافة إلى الملخص اليومي والموسوعة التاريخية وأدوات الفهم والبيانات.">
+  <meta name="description" content="أقسام WRLDLINE News كاملة: السياسة والعالم، الاقتصاد والطاقة، الحقوق والحريات، التقنية والعلوم، المجتمع والثقافة والرياضة، البيئة والمناخ، إضافة إلى الإيجاز اليومي والموسوعة التاريخية وأدوات الفهم والبيانات.">
   <link rel="canonical" href="https://al-ghaib.us.ci/sections.html">
   <link rel="alternate" hreflang="ar" href="https://al-ghaib.us.ci/sections.html">
   <link rel="alternate" hreflang="x-default" href="https://al-ghaib.us.ci/sections.html">
@@ -116,7 +116,7 @@ const html = `<!doctype html>
 
     <section aria-labelledby="knowledge-sections-heading" id="knowledge-sections">
       <div class="sec-section-head"><h2 id="knowledge-sections-heading">${bi("المعرفة والتحليل", "Knowledge & analysis")}</h2>
-        <p>${bi("مسارات تحريرية تخدم أكثر من قسم: الملخص اليومي، الموسوعة التاريخية، وأدوات السياق والبيانات.", "Editorial products that serve more than one desk: the Daily Briefing, the Historical Encyclopedia, and the context and data tools.")}</p></div>
+        <p>${bi("مسارات تحريرية تخدم أكثر من قسم: الإيجاز اليومي، الموسوعة التاريخية، وأدوات السياق والبيانات.", "Editorial products that serve more than one desk: the Daily Briefing, the Historical Encyclopedia, and the context and data tools.")}</p></div>
       <div class="sec-groups">${registry.KNOWLEDGE_GROUPS.map(knowledgeGroup).join("\n")}</div>
     </section>
 

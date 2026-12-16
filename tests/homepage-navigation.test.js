@@ -35,17 +35,32 @@ test("the mobile tab bar puts Sections in the centre and keeps the briefing reac
     assert.ok(mobile.includes(`h:'${href}'`), href);
   }
   assert.ok(!mobile.includes("h:'/daily-briefing.html'"), "the briefing leaves the tab bar itself");
-  // The sheet lists every news desk with its branches, from the registry only.
+  // The sheet opens with the platform features as icon cards (Badr meant
+  // features and their branches, not only the news desks), then the desks.
+  assert.match(mobile, /registry\.PLATFORM_FEATURES\.map/);
+  assert.match(mobile, /ميزات المنصة','Platform features'/);
+  assert.ok(mobile.indexOf("ميزات المنصة") < mobile.indexOf("الأقسام الإخبارية وفروعها"),
+    "features come before the news desks in the sheet");
+  assert.deepEqual(registry.PLATFORM_FEATURES.map(f => f.key),
+    ["map", "shorts", "daily-briefing", "dossiers", "mirror", "history", "live-event",
+     "promises", "ask", "watchlist", "context-room", "news-map", "countries", "markets"]);
+  assert.deepEqual(registry.PLATFORM_FEATURES.find(f => f.key === "history").children,
+    ["history-explore", "history-studies", "history-compare", "history-library"]);
+  for (const feature of registry.PLATFORM_FEATURES) {
+    assert.ok(feature.icon, feature.key + " has an icon");
+    assert.ok(registry.item(feature.key).arNote && registry.item(feature.key).enNote, feature.key);
+  }
+  // Shorts is named as Badr calls it and visible without searching.
+  assert.equal(registry.item("shorts").ar, "وردلاين شورتس");
+  assert.equal(registry.item("daily-briefing").ar, "الإيجاز اليومي");
+  // The sheet then lists every news desk with its branches, from the registry only.
   assert.match(mobile, /registry\.NEWS_SECTIONS\.map/);
   assert.match(mobile, /section\.children/);
   assert.match(mobile, /loadRegistry/);
-  // The briefing is pinned at the top of the sheet...
-  assert.match(mobile, /registry\.item\('daily-briefing'\)/);
-  assert.match(mobile, /class="wlm-briefing"/);
-  assert.match(mobile, /الإيجاز اليومي','Daily Briefing'/);
   // ...on the homepage card...
   const html = read("index.html");
   assert.match(html, /home-door home-door--briefing" href="daily-briefing\.html"/);
+  assert.match(html, /href="shorts\.html">افتح وردلاين شورتس/, "shorts linked from the homepage");
   // ...and in the More menu, so it never gets lost.
   const more = html.match(/<!--registry:more-->([\s\S]*?)<!--\/registry:more-->/)?.[1] || "";
   assert.ok(hrefsIn(more).includes("daily-briefing.html"), "briefing in the More menu");

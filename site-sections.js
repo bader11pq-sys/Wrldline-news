@@ -133,13 +133,13 @@
       enIntro: "Daily summaries, event dossiers and editions.",
       items: [
         { key: "live-event", kind: "knowledge", href: "live-event.html", ar: "حدث حي", en: "Live event", arNote: "آخر تطور وخط زمني لحدث جارٍ.", enNote: "Latest development and timeline of a running event." },
-        { key: "daily-briefing", kind: "knowledge", href: "daily-briefing.html", ar: "الملخص اليومي", en: "Daily Briefing", arNote: "ما حدث وما يعنيه، في قراءة واحدة.", enNote: "What happened and why it matters, in one read." },
+        { key: "daily-briefing", kind: "knowledge", href: "daily-briefing.html", ar: "الإيجاز اليومي", en: "Daily Briefing", arNote: "ما حدث وما يعنيه، في قراءة واحدة.", enNote: "What happened and why it matters, in one read." },
         { key: "dossiers", kind: "knowledge", href: "dossier/index.html", ar: "ملفات الأحداث", en: "Event dossiers", arNote: "ملفات مرجعية لأحداث جارية.", enNote: "Reference files for running events." },
-        { key: "watchlist", kind: "knowledge", href: "dossier/watchlist.html", ar: "ما نراقبه", en: "Watchlist", arNote: "المواعيد والقرارات القادمة.", enNote: "Upcoming dates and decisions." },
+        { key: "watchlist", kind: "knowledge", href: "dossier/watchlist.html", ar: "قائمة المراقبة", en: "Watchlist", arNote: "المواعيد والقرارات القادمة.", enNote: "Upcoming dates and decisions." },
         { key: "dossier-digest", kind: "knowledge", href: "dossier/digest.html", ar: "موجز الملفات الأسبوعي", en: "Weekly dossier digest", arNote: "تحديث أسبوعي لملفات الأحداث.", enNote: "A weekly update across the event dossiers." },
         { key: "dossier-impact", kind: "knowledge", href: "dossier/impact.html", ar: "أثر الملفات", en: "Dossier impact", arNote: "ما تحقق من أثر وما يبقى احتمالاً.", enNote: "Which effects materialised and which remain probability." },
         { key: "office-edition", kind: "knowledge", href: "office-edition.html", ar: "نشرة غرفة الأخبار", en: "Newsroom edition", arNote: "إصدار موجز لغرفة الأخبار.", enNote: "A compact newsroom edition." },
-        { key: "shorts", kind: "knowledge", href: "shorts.html", ar: "ريلز WRLDLINE", en: "WRLDLINE Shorts", arNote: "موجز عمودي سريع.", enNote: "Short vertical briefings." }
+        { key: "shorts", kind: "knowledge", href: "shorts.html", ar: "وردلاين شورتس", en: "WRLDLINE Shorts", arNote: "الأخبار بموجز عمودي سريع، خبراً بعد خبر.", enNote: "Short vertical briefings." }
       ]
     },
     {
@@ -275,6 +275,27 @@
   ];
   const MORE_MENU = MORE_GROUPS.flatMap(group => group.items);
 
+  /* Platform features: the products beside the news desks. This is what the
+   * centre Sections button opens first (Badr, 2026-12-17): every feature and
+   * its branches visible as cards, then the news desks below. Keys only, so
+   * labels and hrefs cannot drift from the registry. */
+  const PLATFORM_FEATURES = [
+    { key: "map", icon: "map" },
+    { key: "shorts", icon: "play" },
+    { key: "daily-briefing", icon: "sun" },
+    { key: "dossiers", icon: "layers" },
+    { key: "mirror", icon: "mirror" },
+    { key: "history", icon: "book", children: ["history-explore", "history-studies", "history-compare", "history-library"] },
+    { key: "live-event", icon: "bolt" },
+    { key: "promises", icon: "promise" },
+    { key: "ask", icon: "spark" },
+    { key: "watchlist", icon: "clock" },
+    { key: "context-room", icon: "compass" },
+    { key: "news-map", icon: "pin" },
+    { key: "countries", icon: "globe" },
+    { key: "markets", icon: "chart" }
+  ];
+
   const FOOTER_COLUMNS = [
     { key: "news", ar: "الأقسام الإخبارية", en: "News sections", items: NEWS_SECTIONS.map(section => section.key) },
     { key: "knowledge", ar: "المعرفة والتحليل", en: "Knowledge & analysis", items: ["daily-briefing", "history", "analysis", "context-room", "explainers", "reading", "reader-guide"] },
@@ -407,6 +428,7 @@
     DOOR_CHILDREN,
     MORE_GROUPS,
     MORE_MENU,
+    PLATFORM_FEATURES,
     FOOTER_COLUMNS,
     UNLISTED_PAGES,
     ALL_LINKS,

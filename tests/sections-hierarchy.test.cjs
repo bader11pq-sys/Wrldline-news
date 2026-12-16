@@ -52,7 +52,7 @@ test("the sections directory lists every section, subsection and knowledge desk"
     const normalized = href.replace(/&/g, "&amp;");
     assert.ok(html.includes(`href="${normalized}"`), `sections.html links ${href}`);
   }
-  assert.match(html, /الملخص اليومي/);
+  assert.match(html, /الإيجاز اليومي/);
   assert.match(html, /Daily Briefing/);
   assert.match(html, /الموسوعة التاريخية/);
   assert.match(html, /Historical Encyclopedia/);
