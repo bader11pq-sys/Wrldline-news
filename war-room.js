@@ -82,7 +82,7 @@
     });
     // clustering by screen grid
     markerLayer.clearLayers();
-    const cell = map.getZoom() >= 5 ? 0 : 64;
+    const cell = map.getZoom() >= 5 ? 0 : 44;
     const groups = new Map();
     for (const it of items) {
       const p = map.latLngToContainerPoint([it.latitude, it.longitude]);
@@ -94,14 +94,16 @@
       if (group.length > 1 && cell) {
         const lat = group.reduce((s, i) => s + i.latitude, 0) / group.length;
         const lng = group.reduce((s, i) => s + i.longitude, 0) / group.length;
-        L.marker([lat, lng], { icon: L.divIcon({ className: "", iconSize: [38, 38],
-          html: `<div class="wr-cluster" style="width:38px;height:38px">${group.length}</div>` }) })
+        const cats = [...new Set(group.map(i => CATS[catOf(i)].color))].slice(0, 4)
+          .map(c => `<i style="background:${c}"></i>`).join("");
+        L.marker([lat, lng], { icon: L.divIcon({ className: "", iconSize: [28, 28],
+          html: `<div class="wr-cluster" style="width:28px;height:28px">${group.length}<span class="cats">${cats}</span></div>` }) })
           .on("click", () => map.setView([lat, lng], Math.min(map.getZoom() + 2, 7)))
           .addTo(markerLayer);
       } else {
         const it = group[0], color = CATS[catOf(it)].color;
-        L.marker([it.latitude, it.longitude], { icon: L.divIcon({ className: "", iconSize: [16, 16],
-          html: `<div class="wr-pin" style="width:16px;height:16px;color:${color}"><span class="ring"></span><span class="core" style="background:${color}"></span></div>` }) })
+        L.marker([it.latitude, it.longitude], { icon: L.divIcon({ className: "", iconSize: [18, 18],
+          html: `<div class="wr-pin" style="width:18px;height:18px;color:${color}"><span class="ring"></span><span class="core" style="background:${color}"></span></div>` }) })
           .bindPopup(card(it), { maxWidth: 340 }).addTo(markerLayer);
       }
     }
@@ -138,8 +140,12 @@
     btn.setAttribute("aria-pressed", state.layers.has(key));
     render();
   });
+  const todayStr = () => { const d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+  $("wrDay").value = todayStr();
+  $("wrDay").max = todayStr();
   document.querySelectorAll("[data-window]").forEach(btn => btn.onclick = () => {
-    state.window = btn.dataset.window; state.day = null; $("wrDay").value = "";
+    state.window = btn.dataset.window; state.day = null; $("wrDay").value = todayStr();
     document.querySelectorAll("[data-window]").forEach(b => b.setAttribute("aria-pressed", b === btn));
     load();
   });
