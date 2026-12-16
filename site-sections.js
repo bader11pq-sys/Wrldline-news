@@ -279,21 +279,25 @@
    * centre Sections button opens first (Badr, 2026-12-17): every feature and
    * its branches visible as cards, then the news desks below. Keys only, so
    * labels and hrefs cannot drift from the registry. */
+  /* Every feature shows its real branches as small links inside its card
+   * (Badr, 2026-12-17: not only the encyclopedia). Children are registry
+   * keys only — real pages, never invented ones. Cards with four branches
+   * span the full row; the rest stay paired so the sheet stays calm. */
   const PLATFORM_FEATURES = [
-    { key: "map", icon: "map", tone: "#d9a441" },
-    { key: "shorts", icon: "play", tone: "#e35d6a" },
-    { key: "daily-briefing", icon: "sun", tone: "#e0a458" },
-    { key: "dossiers", icon: "layers", tone: "#7d9cc6" },
-    { key: "mirror", icon: "mirror", tone: "#a58fd6" },
+    { key: "map", icon: "map", children: ["news-map", "countries"], tone: "#d9a441" },
+    { key: "shorts", icon: "play", children: ["archive", "for-you"], tone: "#e35d6a" },
+    { key: "dossiers", icon: "layers", children: ["watchlist", "context-room", "dossier-digest", "dossier-impact"], tone: "#7d9cc6" },
+    { key: "daily-briefing", icon: "sun", children: ["office-edition", "newsletter"], tone: "#e0a458" },
+    { key: "mirror", icon: "mirror", children: ["history", "history-compare"], tone: "#a58fd6" },
     { key: "history", icon: "book", children: ["history-explore", "history-studies", "history-compare", "history-library"], tone: "#c69a5d" },
-    { key: "live-event", icon: "bolt", tone: "#e06c4f" },
-    { key: "promises", icon: "promise", tone: "#5cb98a" },
-    { key: "ask", icon: "spark", tone: "#4fb3a9" },
-    { key: "watchlist", icon: "clock", tone: "#5aa7c7" },
-    { key: "context-room", icon: "compass", tone: "#8d9bd8" },
-    { key: "news-map", icon: "pin", tone: "#6db3d9" },
-    { key: "countries", icon: "globe", tone: "#63b995" },
-    { key: "markets", icon: "chart", tone: "#7ab648" }
+    { key: "live-event", icon: "bolt", children: ["dossiers", "watchlist"], tone: "#e06c4f" },
+    { key: "promises", icon: "promise", children: ["claims", "rights-cases"], tone: "#5cb98a" },
+    { key: "ask", icon: "spark", children: ["explainers", "reader-guide"], tone: "#4fb3a9" },
+    { key: "watchlist", icon: "clock", children: ["dossier-digest", "promises"], tone: "#5aa7c7" },
+    { key: "context-room", icon: "compass", children: ["analysis", "balance"], tone: "#8d9bd8" },
+    { key: "news-map", icon: "pin", children: ["countries", "sources"], tone: "#6db3d9" },
+    { key: "countries", icon: "globe", children: ["news-map", "sources"], tone: "#63b995" },
+    { key: "markets", icon: "chart", children: ["economy-dashboards", "economy"], tone: "#7ab648" }
   ];
 
   const FOOTER_COLUMNS = [

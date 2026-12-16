@@ -37,7 +37,7 @@
  const loadRegistry=()=>{
   if(window.WRLDLINE_SITE_SECTIONS)return Promise.resolve(window.WRLDLINE_SITE_SECTIONS);
   if(!registryPromise)registryPromise=new Promise((resolve,reject)=>{
-   const sc=document.createElement('script');sc.src='/site-sections.js?v=nav-4';
+   const sc=document.createElement('script');sc.src='/site-sections.js?v=nav-5';
    sc.onload=()=>window.WRLDLINE_SITE_SECTIONS?resolve(window.WRLDLINE_SITE_SECTIONS):reject(new Error('registry missing'));
    sc.onerror=reject;document.head.appendChild(sc);
   });
@@ -57,7 +57,7 @@
    const item=registry.item(feature.key);
    const subs=(feature.children||[]).map(key=>registry.item(key))
     .map(child=>'<li><a href="'+esc(href(child.href))+'">'+label(child)+'</a></li>').join('');
-   return '<article class="wlm-feat'+(subs?' wlm-feat--wide':'')+'"'+(feature.tone?' style="--feat-tone:'+esc(feature.tone)+'"':'')+'>'
+   return '<article class="wlm-feat'+((feature.children||[]).length>=4?' wlm-feat--wide':'')+'"'+(feature.tone?' style="--feat-tone:'+esc(feature.tone)+'"':'')+'>'
     +'<a class="wlm-feat-main" href="'+esc(href(item.href))+'">'
     +'<span class="wlm-feat-ico" aria-hidden="true">'+svg(feature.icon)+'</span>'
     +'<span class="wlm-feat-text"><strong>'+label(item)+'</strong><small>'+note(item)+'</small></span></a>'

@@ -42,14 +42,29 @@ test("the mobile tab bar puts Sections in the centre and keeps the briefing reac
   assert.ok(mobile.indexOf("ميزات المنصة") < mobile.indexOf("الأقسام الإخبارية وفروعها"),
     "features come before the news desks in the sheet");
   assert.deepEqual(registry.PLATFORM_FEATURES.map(f => f.key),
-    ["map", "shorts", "daily-briefing", "dossiers", "mirror", "history", "live-event",
+    ["map", "shorts", "dossiers", "daily-briefing", "mirror", "history", "live-event",
      "promises", "ask", "watchlist", "context-room", "news-map", "countries", "markets"]);
   assert.deepEqual(registry.PLATFORM_FEATURES.find(f => f.key === "history").children,
     ["history-explore", "history-studies", "history-compare", "history-library"]);
+  // Every feature shows its real branches inside its card, like the
+  // encyclopedia does (Badr, 2026-12-17) — registry keys only, no invented
+  // pages, and only four-branch cards span the full row.
   for (const feature of registry.PLATFORM_FEATURES) {
     assert.ok(feature.icon, feature.key + " has an icon");
     assert.ok(registry.item(feature.key).arNote && registry.item(feature.key).enNote, feature.key);
+    assert.ok(Array.isArray(feature.children) && feature.children.length >= 2,
+      feature.key + " shows its branches");
+    for (const child of feature.children) {
+      assert.ok(registry.item(child).href, feature.key + " branch " + child + " is a real page");
+      assert.notEqual(child, feature.key, feature.key + " branch is not itself");
+    }
   }
+  assert.deepEqual(registry.PLATFORM_FEATURES.find(f => f.key === "map").children,
+    ["news-map", "countries"], "war room branches");
+  assert.deepEqual(registry.PLATFORM_FEATURES.find(f => f.key === "dossiers").children,
+    ["watchlist", "context-room", "dossier-digest", "dossier-impact"], "dossier branches");
+  assert.match(mobile, /feature\.children\|\|\[\]\)\.length>=4\?' wlm-feat--wide'/,
+    "only four-branch cards span the full row, the rest stay paired");
   // Shorts is named as Badr calls it and visible without searching.
   assert.equal(registry.item("shorts").ar, "وردلاين شورتس");
   assert.equal(registry.item("daily-briefing").ar, "الإيجاز اليومي");
