@@ -196,11 +196,19 @@ function trustSummary(article, record, lang, now) {
   const humanTranslation = valid && record.human_translation_status === "reviewed" && translationDate && Date.parse(translationDate) <= now.getTime();
   const confirmed = valid && record.editorial_trust_status === "confirmed" && record.trust_needs_review === false && reviewed && Date.parse(reviewed) <= now.getTime() && (!translated || humanTranslation);
   const disputed = valid ? record.editorial_trust_status === "disputed" : article.verification === "disputed";
-  // Same grade rule as verification-grade.js: two crossed sources are
-  // «مصادر متعددة» — neither confirmed nor unconfirmed.
-  const multi = !confirmed && !disputed && ["multi", "confirmed", "official_confirmed", "field_confirmed"].includes(article.verification);
-  const key = confirmed ? "confirmed" : disputed ? "disputed" : multi ? "multi" : "unconfirmed";
-  const status = confirmed ? (l.en ? "Confirmed" : "مؤكد") : disputed ? (l.en ? "Disputed" : "متنازع عليه") : multi ? (l.en ? "Multiple sources" : "مصادر متعددة") : (l.en ? "Unconfirmed" : "غير مؤكد");
+  // Same grade rule as verification-grade.js, every state preserved:
+  // official statement = confirmed; explicit single/preliminary are
+  // authoritative and never collapsed into unconfirmed or multi.
+  const v = article.verification;
+  const key = confirmed || v === "official_confirmed" ? "confirmed"
+    : disputed ? "disputed"
+    : v === "preliminary" ? "preliminary"
+    : v === "single" ? "single"
+    : ["multi", "confirmed", "field_confirmed"].includes(v) ? "multi"
+    : "unconfirmed";
+  const status = { confirmed: l.en ? "Confirmed" : "مؤكد", disputed: l.en ? "Disputed" : "متنازع عليه",
+    preliminary: l.en ? "Preliminary" : "أولي", single: l.en ? "Single source" : "مصدر واحد",
+    multi: l.en ? "Multiple sources" : "مصادر متعددة", unconfirmed: l.en ? "Unconfirmed" : "غير مؤكد" }[key];
   const note = l.en ? "Breaking labels, AI analysis and source counts alone are not human verification." : "وسم العاجل وتحليل الذكاء الاصطناعي وأعداد المصادر وحدها ليست تحققاً بشرياً.";
   const translation = translated ? `<p data-translation-review="${humanTranslation ? "reviewed" : "unconfirmed"}">${humanTranslation ? (l.en ? "Human translation review recorded." : "مراجعة بشرية للترجمة مسجلة.") : (l.en ? "Human translation review is not established." : "لم تُثبت مراجعة بشرية للترجمة.")}</p>` : "";
   return `<div data-server-trust="${key}"><p><strong>${status}</strong></p><p data-trust-note>${note}</p>${translation}</div>`;

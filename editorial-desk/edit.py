@@ -265,9 +265,32 @@ def cmd_verify(a):
     else:
         trust = "disputed" if level == "disputed" else "unconfirmed"
         verification = "unconfirmed" if level == "disputed" else level
+        # Counts are written WITH the grade, always. Before 2026-12-17 a
+        # downgrade left verification_source_count at 2-3, so surfaces
+        # reading the count resurrected «مصادر متعددة» over the new grade.
+        # multi is earned only with a documented second source domain.
+        if level == "multi":
+            extra = []
+            for raw in a.source or []:
+                parts = [p.strip() for p in raw.split("|")]
+                if len(parts) < 2:
+                    raise SystemExit(f"--source must be 'Publisher|https://url': {raw}")
+                extra.append(parts[1])
+            domains = {domain(u) for u in [art.get("source_url")] + extra if u and domain(u)}
+            if len(domains) < 2:
+                raise SystemExit(
+                    "multi needs a documented second source from another "
+                    "domain: add --source 'Publisher|https://...' (the story "
+                    "source_url counts as one)")
+            count = len(domains)
+        else:
+            count = 1
         q(f"update public.articles set verification={lit(verification)}, "
           f"editorial_trust_status={lit(trust)}, trust_needs_review=false, "
           f"trust_review_note={lit(note)}, verification_note={lit(note)}, "
+          f"verification_source_count={count}, "
+          f"verification_independent_count={count}, "
+          "verification_official_count=0, "
           "verification_updated_at=now() "
           f"where id={lit(art['id'])};")
     finish_log(log_id, snapshot(art["id"]))
@@ -467,7 +490,7 @@ def main():
 
     s = sub.add_parser("verify"); s.add_argument("ident")
     s.add_argument("level", choices=["confirmed", "multi", "preliminary",
-                                     "unconfirmed", "disputed"])
+                                     "single", "unconfirmed", "disputed"])
     s.add_argument("--claim", action="append")
     s.add_argument("--source", action="append")
     s.add_argument("--note")

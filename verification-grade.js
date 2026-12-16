@@ -7,10 +7,16 @@
  * «مؤكد» in the box and «غير مؤكد» again in the meter.
  *
  * Grades (same name, same colour everywhere):
- *   confirmed   مؤكد            editorial_trust_status="confirmed", no pending re-review
- *   multi       مصادر متعددة    two or more crossed sources (verification="multi"
- *                               or >=2 recorded sources) — neither confirmed
- *                               nor unconfirmed; it is its own grade
+ *   confirmed   مؤكد            editorial_trust_status="confirmed", no pending
+ *                               re-review, or a documented official statement
+ *                               (verification="official_confirmed")
+ *   multi       مصادر متعددة    two or more crossed DOCUMENTED sources
+ *                               (verification="multi" written by the desk only
+ *                               when >=2 source URLs are recorded) — neither
+ *                               confirmed nor unconfirmed; its own grade.
+ *                               An explicit lower grade (single/preliminary/
+ *                               unconfirmed) is never overridden by a stale
+ *                               source count left from an earlier claim.
  *   preliminary أولي
  *   single      مصدر واحد
  *   unconfirmed غير مؤكد
@@ -87,13 +93,22 @@
     else if (trust === "corrected" || verification === "corrected") state = "corrected";
     else if (trust === "disputed" || verification === "disputed") state = "disputed";
     else if (trust === "confirmed" && !needsReview) state = "confirmed";
-    // Two crossed sources are their own grade: «مصادر متعددة»,
-    // never upgraded to مؤكد and never dropped to غير مؤكد.
-    else if (verification === "multi" || verification === "confirmed" ||
-             verification === "official_confirmed" || verification === "field_confirmed" ||
-             sourceCount >= 2) state = "multi";
+    // A documented official statement is confirmed in its own right.
+    else if (verification === "official_confirmed") state = "confirmed";
+    // Explicit lower grades are authoritative: a stale source_count from
+    // an earlier inflated claim must not resurrect «مصادر متعددة» after
+    // the desk downgraded the story (2026-12-17).
     else if (verification === "preliminary") state = "preliminary";
-    else if (verification === "single" || sourceCount === 1) state = "single";
+    else if (verification === "single") state = "single";
+    // "unconfirmed" is also the normalize/default value, so recorded
+    // independent sources may still speak over it below; single and
+    // preliminary are deliberate desk grades and always win.
+    // Two crossed documented sources are their own grade: «مصادر متعددة»,
+    // never upgraded to مؤكد and never dropped to غير مؤكد. The count
+    // alone only speaks when no explicit grade was recorded.
+    else if (verification === "multi" || verification === "confirmed" ||
+             verification === "field_confirmed" || sourceCount >= 2) state = "multi";
+    else if (sourceCount === 1) state = "single";
     else state = "unconfirmed";
 
     var g = GRADES[state];

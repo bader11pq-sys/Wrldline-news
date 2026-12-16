@@ -256,3 +256,13 @@ test("no unfinished placeholder text ships in a dossier", () => {
     }
   }
 });
+
+test("dossier relative time is computed at read time, never baked as قبل 0", () => {
+  const d = validate(base(), "x.json");
+  const html = renderDossier(d, Date.parse(d.updatedAt));
+  assert.match(html, /data-relative-time="2026-11-02T00:00:00\.000Z"/);
+  assert.doesNotMatch(html, /قبل 0 دقيقة/);
+  const runtime = fs.readFileSync(path.join(ROOT, "dossier.js"), "utf8");
+  assert.match(runtime, /data-relative-time/);
+  assert.match(runtime, /mins < 1\) return "الآن"/);
+});

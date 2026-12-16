@@ -239,7 +239,7 @@
       select("fTopic", t("topic"), [["all", t("all")], ...Object.keys(F.TOPICS).map((k) => [k, F.TOPICS[k][lang]])], f.topic, set("topic")),
       select("fRange", t("range"), [["all", t("all")], ["24h", t("r24")], ["7d", t("r7")], ["30d", t("r30")]], f.range, set("range")),
       select("fLang", t("language"), [["all", t("all")], ["ar", t("langAr")], ["en", t("langEn")]], f.lang, set("lang")),
-      select("fTrust", t("trust"), [["all", t("all")], ["confirmed", t("trustConfirmed")], ["multi", t("trustMulti")], ["unconfirmed", t("trustUnconfirmed")], ["disputed", t("trustDisputed")]], f.trust, set("trust")),
+      select("fTrust", t("trust"), [["all", t("all")], ["confirmed", t("trustConfirmed")], ["multi", t("trustMulti")], ["preliminary", t("trustPreliminary")], ["single", t("trustSingle")], ["unconfirmed", t("trustUnconfirmed")], ["disputed", t("trustDisputed")]], f.trust, set("trust")),
       h("button", { class: "wp-chip", type: "button", "aria-pressed": String(f.followedOnly), onclick: () => { state.filters.followedOnly = !f.followedOnly; render(); }, text: t("followedOnly") }),
       h("button", { class: "wp-chip", type: "button", "aria-pressed": String(f.unreadOnly), disabled: !state.remember, onclick: () => { state.filters.unreadOnly = !f.unreadOnly; render(); }, text: t("unreadOnly") }));
   }

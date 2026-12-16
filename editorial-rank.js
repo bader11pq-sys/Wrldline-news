@@ -99,7 +99,7 @@
     if (LOW_VALUE.test(text)) value -= 60;
     if (String(article.ai_summary || article.aiSummary || "").trim().length >= 80) value += 15;
     const verification = String(article.verification || "");
-    if (verification === "verified" || verification === "confirmed") value += 20;
+    if (verification === "verified" || verification === "confirmed" || verification === "official_confirmed") value += 20;
     else if (verification === "multi") value += 12;
     else if (verification === "disputed") value -= 15;
     // Editorial flags: breaking dominates while fresh, exclusive is a smaller lift.

@@ -34,3 +34,10 @@ test("war room opens on the Arab region, world on demand, no Antarctica", () => 
   assert.match(js, /const near =/);
   assert.doesNotMatch(js, /latLngToContainerPoint/);
 });
+
+test("war room counters show … before the first feed, never a false 0", () => {
+  assert.doesNotMatch(html, /data-count="[a-z]+">0</);
+  assert.match(html, /data-count="politics">…</);
+  assert.match(js, /!state\.loaded \? "…"/);
+  assert.match(js, /state\.loaded = true/);
+});

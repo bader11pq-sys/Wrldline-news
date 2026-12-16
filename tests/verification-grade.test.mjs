@@ -43,6 +43,22 @@ test("confirmed only from editorial trust, disputed wins, review downgrades to m
   assert.equal(gradeApi.grade({}).label, "غير مؤكد");
 });
 
+test("honest grades: explicit lower grade beats stale count, official statement confirms", () => {
+  // 2026-12-17: the desk downgraded inflated multi claims; a leftover
+  // source_count of 2-3 must not resurrect «مصادر متعددة» anywhere.
+  assert.equal(gradeApi.grade({ verification: "single", verification_source_count: 3 }).state, "single");
+  assert.equal(gradeApi.grade({ verification: "preliminary", verification_source_count: 2 }).state, "preliminary");
+  // "unconfirmed" is the default value, so recorded sources speak over it.
+  assert.equal(gradeApi.grade({ verification: "unconfirmed", verification_source_count: 2 }).state, "multi");
+  assert.equal(gradeApi.grade({ verification: "unconfirmed", verification_source_count: 1 }).state, "single");
+  assert.equal(gradeApi.grade({ verification: "single" }).label, "مصدر واحد");
+  // Documented official statement (one source, the authority itself).
+  assert.equal(gradeApi.grade({ verification: "official_confirmed", verification_source_count: 1 }).state, "confirmed");
+  // War-room feed carries only the verification text: states survive.
+  assert.equal(gradeApi.grade({ verification: "multi" }).state, "multi");
+  assert.equal(gradeApi.grade({ verification: "preliminary" }).state, "preliminary");
+});
+
 test("every surface calls the one grade function, none re-derives labels", () => {
   for (const f of ["script.js", "article-ten.js", "article-trust.js", "intelligence.js",
                    "shorts.js", "war-room.js", "feed-model.js"]) {

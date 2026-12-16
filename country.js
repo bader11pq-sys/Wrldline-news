@@ -23,7 +23,7 @@
       capital: "العاصمة", region: "المنطقة (تصنيف البنك الدولي)", income: "فئة الدخل (البنك الدولي)", government: "نظام الحكم", languages: "اللغات", religion: "الدين",
       loading: "جارٍ التحميل…", retry: "إعادة المحاولة", unavailable: "تعذر تحميل البيانات الآن. لم نعرض أي أرقام بديلة.", noData: "لا توجد بيانات منشورة لهذا المؤشر",
       noNews: "لا توجد أخبار منشورة حالياً مرتبطة بهذه الدولة في أرشيفنا. لا يعني ذلك غياب الأحداث، بل أنه لا يوجد خبر منشور مصنف لها.",
-      newsMeta: "أخبار منشورة مصنفة لهذه الدولة", confirmed: "مؤكد", multi: "مصادر متعددة", unconfirmed: "غير مؤكد", disputed: "متنازع عليه", total: "الإجمالي",
+      newsMeta: "أخبار منشورة مصنفة لهذه الدولة", confirmed: "مؤكد", multi: "مصادر متعددة", preliminary: "أولي", single: "مصدر واحد", unconfirmed: "غير مؤكد", disputed: "متنازع عليه", total: "الإجمالي",
       newsNote: "تُعرض الأخبار المنشورة فقط، وتُميَّز حالة التحقق لكل خبر. التقارير المتطورة لم تُؤكد بعد.",
       wbSource: "المصدر: البنك الدولي، مؤشرات التنمية العالمية", wbUpdated: "آخر تحديث لدى المصدر", wbFetched: "تم الجلب", indicator: "المؤشر", year: "السنة", value: "القيمة",
       chart: "عرض الرسم لمؤشر", yearSuffix: "آخر سنة متاحة", change: "التغير عن السنة السابقة", up: "ارتفاع", down: "انخفاض", flat: "دون تغيير",
@@ -47,7 +47,7 @@
       capital: "Capital", region: "Region (World Bank classification)", income: "Income group (World Bank)", government: "Government", languages: "Languages", religion: "Religion",
       loading: "Loading…", retry: "Retry", unavailable: "Data could not be loaded right now. No substitute numbers are shown.", noData: "No published data for this indicator",
       noNews: "There are currently no published articles tagged to this country in our archive. That does not mean nothing is happening; it means no published story is classified to it.",
-      newsMeta: "Published articles classified to this country", confirmed: "Confirmed", multi: "Multiple sources", unconfirmed: "Unconfirmed", disputed: "Disputed", total: "Total",
+      newsMeta: "Published articles classified to this country", confirmed: "Confirmed", multi: "Multiple sources", preliminary: "Preliminary", single: "Single source", unconfirmed: "Unconfirmed", disputed: "Disputed", total: "Total",
       newsNote: "Only published articles appear, each with its verification status. Developing reports are not yet confirmed.",
       wbSource: "Source: World Bank, World Development Indicators", wbUpdated: "Last updated by the source", wbFetched: "Retrieved", indicator: "Indicator", year: "Year", value: "Value",
       chart: "Show chart for", yearSuffix: "Latest year available", change: "Change from previous year", up: "up", down: "down", flat: "unchanged",
@@ -245,7 +245,7 @@
         h("p", { class: "wp-muted", text: t("newsNote") }),
         h("ul", { class: "wp-trust-sum", "aria-label": t("newsMeta") },
           h("li", { text: `${t("total")}: ${sum.total}` }), h("li", { class: "wp-badge confirmed", text: `${t("confirmed")}: ${sum.confirmed}` }),
-          h("li", { class: "wp-badge verification-grade verification-grade--multi", text: `${t("multi")}: ${sum.multi}` }), h("li", { class: "wp-badge developing", text: `${t("unconfirmed")}: ${sum.unconfirmed}` }), h("li", { class: "wp-badge disputed", text: `${t("disputed")}: ${sum.disputed}` })),
+          h("li", { class: "wp-badge verification-grade verification-grade--multi", text: `${t("multi")}: ${sum.multi}` }), h("li", { class: "wp-badge verification-grade verification-grade--preliminary", text: `${t("preliminary")}: ${sum.preliminary}` }), h("li", { class: "wp-badge verification-grade verification-grade--single", text: `${t("single")}: ${sum.single}` }), h("li", { class: "wp-badge developing", text: `${t("unconfirmed")}: ${sum.unconfirmed}` }), h("li", { class: "wp-badge disputed", text: `${t("disputed")}: ${sum.disputed}` })),
         h("ul", { class: "wp-list" }, articles.slice(0, 12).map((a) => P.articleItem(a, lang, h("span", { text: catName(a.category) })))));
     }
 

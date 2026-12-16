@@ -72,6 +72,8 @@
     ["[data-primary-source=true] > a", "فتح المصدر الأولي ↗", "Open the primary source ↗"],
     ["[data-server-trust=confirmed] strong", "مؤكد", "Confirmed"],
     ["[data-server-trust=multi] strong", "مصادر متعددة", "Multiple sources"],
+    ["[data-server-trust=preliminary] strong", "أولي", "Preliminary"],
+    ["[data-server-trust=single] strong", "مصدر واحد", "Single source"],
     ["[data-server-trust=disputed] strong", "متنازع عليه", "Disputed"],
     ["[data-server-trust=unconfirmed] strong", "غير مؤكد", "Unconfirmed"],
     ["[data-trust-note]", "وسم العاجل وتحليل الذكاء الاصطناعي وأعداد المصادر وحدها ليست تحققاً بشرياً.", "Breaking labels, AI analysis and source counts alone are not human verification."],

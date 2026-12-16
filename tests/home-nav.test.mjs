@@ -12,29 +12,45 @@ function htmlFiles(dir) {
   });
 }
 
-test("every page can reach Home and the five doors in one clear press", () => {
+test("every page can reach Home and the sections panel in one clear press", () => {
   const missing = [];
   for (const file of htmlFiles(root)) {
     const rel = relative(root, file);
     const html = readFileSync(file, "utf8");
-    // site-shell pages render the five-door header; index is Home itself;
-    // originals/index.html is a bare redirect to Economy, not a destination.
-    if (rel === "index.html" || rel === "originals/index.html" || html.includes("site-shell.js")) continue;
+    // site-shell pages render the five-door header; index is Home itself and
+    // map.html carries the same wl-modern tab bar; originals/index.html and
+    // the legacy encyclopedia/dossiers/history-mirror pages are redirects.
+    if (rel === "index.html" || rel === "map.html" || rel === "originals/index.html" ||
+        ["encyclopedia.html", "dossiers.html", "history-mirror.html"].includes(rel) ||
+        html.includes("site-shell.js")) continue;
     if (!html.includes("home-nav.js")) missing.push(rel);
   }
   assert.deepEqual(missing, []);
 });
 
-test("universal nav offers back, explicit Home and all five doors bilingually", () => {
+test("universal nav offers back, explicit Home and the one shared sections sheet", () => {
   const js = readFileSync(join(root, "home-nav.js"), "utf8");
-  for (const href of ["index.html", "map.html", "daily-briefing.html", "rights.html", "history.html"])
-    assert.ok(js.includes(href), href);
-  for (const label of ["الرئيسية", "Home", "رجوع", "Back", "غرفة الحرب الحية", "Live War Room"])
+  for (const label of ["الرئيسية", "Home", "رجوع", "Back", "الأقسام", "Sections"])
     assert.ok(js.includes(label), label);
+  // No private menu of its own: the button delegates to the wl-modern sheet
+  // (platform features + news desks) the homepage centre button opens.
+  assert.match(js, /WLModern\.openSections/);
+  assert.match(js, /__wlModernSheetOnly/);
+  assert.doesNotMatch(js, /const DOORS/);
+  const modern = readFileSync(join(root, "wl-modern.js"), "utf8");
+  assert.match(modern, /window\.WLModern=\{openSections:openSheet/);
+  assert.match(modern, /ميزات المنصة/);
+  assert.match(modern, /الأقسام الإخبارية وفروعها/);
 });
 
-test("war room header has an explicit Home button", () => {
+test("war room header has an explicit Home button and the homepage tab bar", () => {
   const html = readFileSync(join(root, "map.html"), "utf8");
+  const index = readFileSync(join(root, "index.html"), "utf8");
   assert.match(html, /href="index\.html"[^>]*>⌂ الرئيسية</);
-  assert.ok(html.includes("home-nav.js"));
+  // Same wl-modern build as the homepage, so the centre Sections button
+  // opens the identical panel; no second home-nav menu on this page.
+  const version = index.match(/wl-modern\.js\?v=([^"]+)/)[1];
+  assert.ok(html.includes(`wl-modern.js?v=${version}`), version);
+  assert.ok(html.includes(`wl-modern.css?v=${version}`), version);
+  assert.ok(!html.includes("home-nav.js"));
 });

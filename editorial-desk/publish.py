@@ -9,8 +9,12 @@ holds the credential; no secrets live here.
 
 Usage: python3 publish.py story.json [--dry-run]
 Story JSON fields: slug, title, body, summary_short, reader_impact,
-watch_next, category, country, country_code, city, lat, lng, verification,
-source_url, source_name_ref, topics, entities, geographic_scope,
+watch_next, category, country, country_code, city, lat, lng,
+sources (REQUIRED list of {name, url, official?} — every source actually
+checked, with its URL; the verification grade is DERIVED from this list,
+never claimed), preliminary (true only when the core fact rests on a
+party/advocacy/anonymous attribution), source_url (must be one of
+sources), topics, entities, geographic_scope,
 published_at (ISO, Asia/Riyadh offset), image_url, image_credit,
 why_it_matters, what_next (Arabic «ليش يهمني؟ ووش بعد؟»; fall back to
 reader_impact/watch_next), en: {title, body, summary_short,
@@ -28,6 +32,65 @@ def q(sql):
     if txt.startswith("HTTP"):
         raise SystemExit(f"SQL failed: {txt[:800]}")
     return json.loads(txt) if txt else []
+
+def derive_grade(s):
+    """Derive the verification grade from DOCUMENTED sources only.
+
+    2026-12-17 lesson: every story that night claimed verification=multi
+    with source_count 2-3 while recording exactly one source URL, so the
+    whole site read «مصادر متعددة». A grade is therefore never taken
+    from the story file's claim: it is computed from the sources list
+    (name + URL for each source actually checked), and a claimed
+    verification/source_count that disagrees is refused, not published.
+
+    >=2 distinct domains  -> multi (crossed, documented)
+    1 official source     -> official_confirmed (documented statement)
+    1 source, attributed  -> preliminary (party/advocacy/anonymous core)
+    1 source              -> single
+    Full «confirmed» trust still goes through edit.py verify, which
+    records claims + evidence; publish never fabricates it.
+    """
+    from urllib.parse import urlparse
+    sources = s.get("sources")
+    if not isinstance(sources, list) or not sources:
+        raise SystemExit("sources is required: list every source actually "
+                         "checked as {name, url, official?}; the grade is "
+                         "derived from it, never claimed")
+    domains, official = {}, 0
+    for src in sources:
+        url = (src or {}).get("url") or ""
+        host = (urlparse(url).hostname or "").lower().removeprefix("www.")
+        if not host or not (src or {}).get("name"):
+            raise SystemExit(f"each source needs name and a real URL: {src!r}")
+        domains.setdefault(host, src)
+        if src.get("official"):
+            official += 1
+    if s.get("source_url") and all(
+            (urlparse(x["url"]).hostname or "").lower().removeprefix("www.")
+            != (urlparse(s["source_url"]).hostname or "").lower().removeprefix("www.")
+            for x in sources):
+        raise SystemExit("source_url must be one of the documented sources")
+    count = len(domains)
+    if count >= 2:
+        grade = "multi"
+    elif official:
+        grade = "official_confirmed"
+    elif s.get("preliminary"):
+        grade = "preliminary"
+    else:
+        grade = "single"
+    claimed = s.get("verification")
+    if claimed and claimed != grade:
+        raise SystemExit(
+            f"claimed verification={claimed!r} but documented sources "
+            f"({count} domain(s), official={official}) derive {grade!r}; "
+            "record the missing source URLs or fix the claim")
+    claimed_count = s.get("source_count")
+    if claimed_count is not None and int(claimed_count) != count:
+        raise SystemExit(
+            f"claimed source_count={claimed_count} but {count} distinct "
+            "source domain(s) are documented; record every source URL")
+    return grade, count, official
 
 def lit(v):
     if v is None: return "null"
@@ -109,6 +172,7 @@ def upload_cover(s):
     return f"https://vmaxbnogmmfyrcucapnq.supabase.co/storage/v1/object/public/news-media/{path}"
 
 def publish(s):
+    grade, source_count, official_count = derive_grade(s)
     if not s.get("image_url"):
         s["image_url"] = upload_cover(s)
         s.setdefault("image_credit", "غلاف تحريري من غرفة تحرير وردلاين نيوز")
@@ -124,10 +188,10 @@ def publish(s):
         "country": s.get("country"), "event_country": s.get("country"),
         "source_country": s.get("country"), "ai_country_code": s.get("country_code"),
         "ai_location_name": s.get("city"), "ai_latitude": s.get("lat"), "ai_longitude": s.get("lng"),
-        "verification": s.get("verification", "multi"),
-        # Desk publishes with the stated verification level (multi/preliminary/
-        # unconfirmed) and unconfirmed trust; upgrading to confirmed later goes
-        # through edit.py verify, which inserts documented claims + evidence.
+        "verification": grade,
+        # Grade derived from documented sources (derive_grade); trust stays
+        # unconfirmed at publish. Full confirmed goes through edit.py
+        # verify, which inserts documented claims + evidence.
         "editorial_trust_status": "unconfirmed",
         "trust_needs_review": False,
         "trust_review_note": "حررته واعتمدته أمل، رئيسة تحرير وردلاين نيوز، بصلاحيات كاملة من بدر بتاريخ 2026-12-16، بعد التحقق من المصادر المرجعية المذكورة.",
@@ -145,8 +209,9 @@ def publish(s):
         "human_translation_status": "reviewed",
         "human_translation_note": "النسخة الإنجليزية كتبتها رئيسة التحرير أمل ضمن صلاحياتها الكاملة من بدر بتاريخ 2026-12-16.",
         "verification_note": s.get("verification_note"),
-        "verification_source_count": s.get("source_count", 2),
-        "verification_independent_count": s.get("source_count", 2),
+        "verification_source_count": source_count,
+        "verification_independent_count": source_count,
+        "verification_official_count": official_count,
         "verification_updated_at": s["published_at"],
         # Ten-developments «ليش يهمني؟ ووش بعد؟» box (Dec 2026): fill from
         # explicit fields, else reuse reader_impact/watch_next so the box
@@ -172,6 +237,10 @@ def publish(s):
 if __name__ == "__main__":
     story = json.load(open(sys.argv[1], encoding="utf-8"))
     if "--dry-run" in sys.argv:
-        print(json.dumps(story, ensure_ascii=False)[:500]); sys.exit(0)
+        grade, count, official = derive_grade(story)
+        print(json.dumps({"derived_grade": grade, "source_count": count,
+                          "official_count": official,
+                          "title": story.get("title")}, ensure_ascii=False))
+        sys.exit(0)
     rows, tr = publish(story)
     print(json.dumps({"article": rows, "translation": tr}, ensure_ascii=False))

@@ -77,3 +77,40 @@ test("country comparison uses one time/severity snapshot without inheriting the 
   assert.equal(W.countryStats(filtered.byCountry,"JPN").count,1);
   assert.equal(W.countryStats(filtered.byCountry,"EGY").latest,null);
 });
+
+test("briefing falls back to newest published edited stories when the exact day is empty or fails", async () => {
+  const fs = require("node:fs"), path = require("node:path");
+  const newer = article("أحدث خبر محرر منشور فعليًا", {published_at:"2026-11-23T06:00:00Z", source_name:"WRLDLINE NEWS"});
+  const calls = [];
+  const result = await B.latestPublic(day, {throughNow:true, now:Date.parse("2026-11-23T12:00:00Z")}, async (url, opts) => {
+    const body = JSON.parse(opts.body); calls.push(body);
+    if (calls.length === 1) return new Response("{}", {status:500}); // bounded exact-day RPC timeout
+    return Response.json([newer]);
+  });
+  assert.equal(result.exact, false);
+  assert.deepEqual(result.items.map(x => x.title), ["أحدث خبر محرر منشور فعليًا"]);
+  assert.equal(result.fromDay, "2026-11-23");
+  assert.equal(result.toDay, "2026-11-23");
+  assert.ok(calls[1].p_limit > calls[0].p_limit, "window widened on retry");
+  assert.ok(calls[1].p_before >= "2026-11-23", "latest view includes today");
+
+  // Empty exact day (editorial-only surfaces) also widens instead of showing nothing.
+  const emptyFirst = await B.latestPublic(day, {}, async () => Response.json([article("خبر من يوم قريب سابق", {published_at:"2026-11-21T09:00:00Z"})]));
+  assert.equal(emptyFirst.exact, false);
+  assert.equal(emptyFirst.toDay, "2026-11-21");
+
+  // Page contract: one navigation, working retry, non-empty date field.
+  const html = fs.readFileSync(path.join(__dirname, "..", "daily-briefing.html"), "utf8");
+  assert.ok(!html.includes('class="main-nav"'), "old header nav removed");
+  assert.ok(!html.includes("site-enhancements"), "no second injected nav bar");
+  assert.ok(html.includes("home-nav.js"), "single home navigation kept");
+  assert.match(html, /<meta name="color-scheme" content="light dark">/);
+  assert.match(html, /id="briefingDate"[^>]*required/);
+  assert.match(html, /i\.max=d;if\(!i\.value\)i\.value=d/, "date field gets a valid default immediately");
+  const js = fs.readFileSync(path.join(__dirname, "..", "daily-briefing.js"), "utf8");
+  assert.match(js, /latestPublic\(day, \{ throughNow: day === M\.previousDay\(\) \}\)/);
+  assert.match(js, /retryBriefing"\)\.addEventListener\("click"[\s\S]*?load\(\{ hard: true \}\)/, "retry really reloads");
+  const css = fs.readFileSync(path.join(__dirname, "..", "daily-briefing.css"), "utf8");
+  assert.match(css, /input\[type="date"\]\{color-scheme:light/);
+  assert.match(css, /data-theme="dark"\] \.briefing-controls input\[type="date"\]\{color-scheme:dark/);
+});

@@ -77,14 +77,17 @@ test("badge: verification=multi never reads as confirmed (multiple sources != co
     { verification: "multi", editorial_trust_status: "unconfirmed", verification_source_count: 5 },
     { verification: "multi", editorial_trust_status: "confirmed", trust_needs_review: true, verification_source_count: 5 },
     { verification: "confirmed", verification_source_count: 5 },
-    { verification: "field_confirmed", verification_source_count: 5 },
-    { verification: "official_confirmed", verification_source_count: 5 }
+    { verification: "field_confirmed", verification_source_count: 5 }
   ]) {
     const m = api.verificationModel({ verification: raw.verification, verification_source_count: 5, raw }, "ar");
     assert.equal(m.state, "multi", JSON.stringify(raw));
     assert.match(m.text, /^مصادر متعددة/);
     assert.doesNotMatch(m.text, /مؤكد/);
   }
+  // A documented official statement IS confirmed (desk rule 2026-12-17).
+  const o = api.verificationModel(
+    { verification: "official_confirmed", verification_source_count: 1, raw: { verification: "official_confirmed", verification_source_count: 1 } }, "ar");
+  assert.equal(o.state, "confirmed");
   // Governing disputed wins over a multi verification value.
   const d = api.verificationModel(
     { verification: "multi", verification_source_count: 5, raw: { verification: "multi", editorial_trust_status: "disputed", verification_source_count: 5 } }, "ar");
