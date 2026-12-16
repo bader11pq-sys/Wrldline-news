@@ -12,7 +12,7 @@
   const states = {
     confirmed: ["مؤكد بمراجعة بشرية", "Human-reviewed confirmation"],
     unconfirmed: ["غير مؤكد", "Unconfirmed"],
-    multi: ["مؤكد من مصادر متعددة", "Confirmed by multiple sources"],
+    multi: ["مصادر متعددة — لا يعني التأكيد", "Multiple sources — not confirmation"],
     single: ["مصدر واحد", "Single source"],
     field_confirmed: ["تأكيد ميداني", "Field-confirmed"],
     official_confirmed: ["تأكيد رسمي", "Officially confirmed"],
@@ -74,7 +74,14 @@
     root.replaceChildren(); root.classList.add("wl-trust"); root.dir = lang === "en" ? "ltr" : "rtl";
     root.setAttribute("aria-label", text("المصادر وحالة الادعاءات", "Sources and claim assessment", lang));
     if (!record) { root.append(node("p", text("لا يتوفر سياق تحريري عام لهذا الخبر.", "No public editorial context is available for this story.", lang))); return; }
-    const current = record.trust_needs_review ? (record.editorial_trust_status === "disputed" ? "disputed" : "unconfirmed") : status(record.editorial_trust_status);
+    // Same governing rule as the header/ten badges: only
+    // editorial_trust_status="confirmed" (with no pending re-review) may
+    // read as confirmed; "multi"/"single"/field/official values on the
+    // story status never upgrade it. Corrected/retracted stay distinct.
+    const current = record.trust_needs_review
+      ? (record.editorial_trust_status === "disputed" ? "disputed" : "unconfirmed")
+      : (["confirmed", "disputed", "corrected", "retracted"].includes(record.editorial_trust_status)
+        ? record.editorial_trust_status : "unconfirmed");
     const header = node("div", null, "wl-trust-header");
     header.append(node("h2", text("المصداقية والسياق", "Credibility & context", lang)), node("span", pair(states[current], lang), "wl-trust-badge wl-trust-badge--" + current));
     root.append(header, node("p", text("هذا تقييم تحريري للأدلة، وليس ضمانًا للحقيقة. ثقة الذكاء الاصطناعي لا تعني التحقق من الخبر.", "This is an editorial assessment of evidence, not a guarantee of truth. AI confidence does not verify a story.", lang), "wl-trust-disclaimer"));

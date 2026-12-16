@@ -128,7 +128,10 @@
   async function load({ hard = false } = {}) {
     const day = state.selected || M.previousDay(), serial = ++state.request;
     state.pending = true;
-    $("#retryBriefing").disabled = true;
+    const retry = $("#retryBriefing");
+    retry.disabled = true;
+    retry.textContent = EN ? "Loading…" : "جارٍ التحميل…";
+    retry.setAttribute("aria-busy", "true");
     if (hard) {
       clearEdition();
       state.lastRender = "";
@@ -170,17 +173,25 @@
         clearEdition();
         state.lastRender = "";
       }
-      const items = await M.publicEdition(day);
+      // Exact day first; if it is empty or the bounded query fails, widen
+      // progressively to the newest actually-published edited stories so
+      // the reader always lands on a real briefing selection.
+      const result = await M.latestPublic(day, { throughNow: day === M.previousDay() });
       if (serial !== state.request) return;
-      $("#utcDateLabel").textContent = (EN ? "Coverage for " : "تغطية يوم ") + formatDate(day);
-      setPeriod(day);
+      const items = result.items;
+      $("#utcDateLabel").textContent = (EN ? "Coverage for " : "تغطية يوم ") +
+        formatDate(result.exact || !items.length ? day : result.toDay);
+      setPeriod(result.exact || !items.length ? day : result.toDay);
       clearEdition();
       renderPublic(items);
       state.lastRender = items.length ? `public:${day}` : "";
       const access = needsLogin ? " سجّل دخولك لفتح النسخة الكاملة عند توفرها." :
         privateFailed ? " تعذّر تحميل النسخة الكاملة من حسابك." : " لا توجد نسخة كاملة لهذا التاريخ.";
-      setStatus((items.length ? "نعرض مختارات من الأخبار العامة المنشورة لهذا التاريخ، لا النسخة الكاملة." :
-        "لا توجد مواد عامة متاحة لهذا التاريخ. اختر يومًا آخر.") + access, "warning");
+      const range = result.fromDay === result.toDay ? formatDate(result.toDay)
+        : formatDate(result.fromDay) + " – " + formatDate(result.toDay);
+      setStatus((!items.length ? "لا توجد مواد منشورة متاحة بعد. أعد المحاولة بعد قليل." :
+        result.exact ? "نعرض مختارات من الأخبار المحررة المنشورة لهذا التاريخ، لا النسخة الكاملة." :
+        "لم يصدر إيجاز مكتمل ليوم " + formatDate(day) + " بعد، فعرضنا أحدث مختارات محررة منشورة فعليًا (" + range + ").") + access, "warning");
     } catch {
       if (serial !== state.request) return;
       setStatus(state.lastRender ? "تعذّر التحديث. نعرض القراءة السابقة لهذه الصفحة." :
@@ -188,7 +199,10 @@
     } finally {
       if (serial === state.request) {
         state.pending = false;
-        $("#retryBriefing").disabled = false;
+        const retry = $("#retryBriefing");
+        retry.disabled = false;
+        retry.textContent = EN ? "Retry" : "إعادة المحاولة";
+        retry.removeAttribute("aria-busy");
       }
     }
   }
@@ -239,7 +253,15 @@
   }
   picker.addEventListener("change", () => chooseDate(picker.value));
   $("#latestBriefing").addEventListener("click", () => { picker.value = state.lastDay; chooseDate(picker.value); });
-  $("#retryBriefing").addEventListener("click", () => load());
+  // Retry is a real reload: clear the failed/empty state and show loading,
+  // never a silent no-op refresh of the same broken window.
+  $("#retryBriefing").addEventListener("click", () => {
+    if (!picker.value || !M.windowOf(picker.value)) picker.value = state.selected = state.lastDay;
+    load({ hard: true });
+  });
+  picker.addEventListener("focus", () => {
+    if (!picker.value || !M.windowOf(picker.value)) picker.value = state.selected || state.lastDay;
+  });
   auth?.auth.onAuthStateChange((event, session) => {
     const old = state.session?.access_token;
     state.session = session;

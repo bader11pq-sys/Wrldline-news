@@ -13,7 +13,7 @@
   let lang = (localStorage.getItem("wrldline:language") || "ar") === "en" ? "en" : "ar";
   const t = (ar, en) => lang === "en" ? en : ar;
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const state = { items: [], layers: new Set(Object.keys(CATS)), window: "week", day: null };
+  const state = { items: [], layers: new Set(Object.keys(CATS)), window: "week", day: null, loaded: false, loadFailed: false };
   const $ = id => document.getElementById(id);
 
   // Default view: the Arab region and its surroundings (MENA + Europe).
@@ -54,9 +54,10 @@
       });
       if (!res.ok) throw new Error(res.status);
       state.items = await res.json();
+      state.loaded = true; state.loadFailed = false;
       $("wrUpdated").textContent = t("آخر تحديث ", "Updated ") +
         new Date().toLocaleTimeString(lang === "en" ? "en" : "ar-SA-u-ca-gregory", { hour: "2-digit", minute: "2-digit" });
-    } catch { $("wrUpdated").textContent = t("تعذر التحديث، نعرض آخر بيانات", "Refresh failed, showing last data"); }
+    } catch { state.loadFailed = true; $("wrUpdated").textContent = t("تعذر التحديث، نعرض آخر بيانات", "Refresh failed, showing last data"); }
     render();
   }
 
@@ -64,6 +65,11 @@
     state.layers.has(it.category) || (it.is_breaking && state.layers.has("breaking")));
   const catOf = it => it.is_breaking ? "breaking" : (CATS[it.category] ? it.category : "politics");
   const titleOf = it => lang === "en" && it.title_en ? it.title_en : it.title;
+  const stampOf = (it, options) => {
+    const at = Date.parse(it.published_at || "");
+    return Number.isFinite(at)
+      ? new Date(at).toLocaleString(lang === "en" ? "en" : "ar-SA-u-ca-gregory", options) : "";
+  };
 
   function card(it) {
     const ver = VER[it.verification] || VER.unconfirmed;
@@ -75,19 +81,20 @@
       ${it.image_url ? `<img src="${esc(it.image_url)}" alt="">` : ""}
       <h3>${esc(titleOf(it))}</h3>
       <p>${esc(it.location_name || it.country || "")} · ${esc(t(ver[0], ver[1]))} ·
-      ${new Date(it.published_at).toLocaleString(lang === "en" ? "en" : "ar-SA-u-ca-gregory", { dateStyle: "short", timeStyle: "short" })}</p>
+      ${stampOf(it, { dateStyle: "short", timeStyle: "short" })}</p>
       ${upd}
       <div class="links"><a href="https://al-ghaib.us.ci/news/${it.id}">${t("اقرأ الخبر", "Read story")}</a>${dossier}</div></div>`;
   }
 
   function render() {
     const items = visible();
-    // counters
+    // counters: "…" until the first feed arrives, never a false 0
     document.querySelectorAll("[data-count]").forEach(el => {
       const key = el.dataset.count;
-      el.textContent = key === "breaking"
-        ? state.items.filter(i => i.is_breaking).length
-        : state.items.filter(i => i.category === key).length;
+      el.textContent = !state.loaded ? "…"
+        : key === "breaking"
+          ? state.items.filter(i => i.is_breaking).length
+          : state.items.filter(i => i.category === key).length;
     });
     // Cluster only near-identical coordinates (same city), never whole
     // regions: at the default regional zoom most events stay single pins.
@@ -122,16 +129,25 @@
     const hourAgo = Date.now() - 36e5;
     const recent = items.filter(i => new Date(i.published_at) > hourAgo);
     const list = (recent.length ? recent : items).slice(0, 30);
-    $("wrSideTitle").textContent = recent.length
+    $("wrSideTitle").textContent = recent.length || !state.loaded
       ? t("وش تغيّر آخر ساعة", "What changed in the last hour")
       : t("أحدث الأحداث على الخريطة", "Latest events on the map");
-    $("wrSideSub").textContent = t(`${items.length} حدثاً حياً على الخريطة`, `${items.length} live events on the map`);
+    $("wrSideSub").textContent = !state.loaded
+      ? (state.loadFailed ? t("تعذر تحميل الأحداث الآن", "Events could not load right now")
+                          : t("جارٍ تحميل الأحداث الحية…", "Loading live events…"))
+      : t(`${items.length} حدثاً حياً على الخريطة`, `${items.length} live events on the map`);
+    if (!state.loaded) {
+      $("wrList").innerHTML = `<p class="sub">${state.loadFailed
+        ? t("تعذر التحميل؛ سنعيد المحاولة تلقائياً.", "Loading failed; we will retry automatically.")
+        : t("جارٍ تحميل الأحداث الحية…", "Loading live events…")}</p>`;
+      return;
+    }
     $("wrList").innerHTML = list.map(it => `
       <button class="wr-item" data-id="${it.id}">
         <span class="wr-meta"><span class="wr-dot" style="background:${CATS[catOf(it)].color}"></span>
         ${esc(t(CATS[catOf(it)].ar, CATS[catOf(it)].en))}
         ${it.is_breaking ? `<span class="wr-badge breaking">${t("عاجل", "Breaking")}</span>` : ""}
-        <span>${new Date(it.published_at).toLocaleTimeString(lang === "en" ? "en" : "ar-SA-u-ca-gregory", { hour: "2-digit", minute: "2-digit" })}</span></span>
+        <span>${stampOf(it, { hour: "2-digit", minute: "2-digit" })}</span></span>
         <h3>${esc(titleOf(it))}</h3>
         <span class="wr-meta">${esc(it.location_name || it.country || "")}</span>
       </button>`).join("") ||

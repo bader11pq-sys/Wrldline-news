@@ -1,7 +1,11 @@
 /* WRLDLINE universal home navigation.
  * Pages built on site-shell.js already show the five doors in their header;
  * every other page loads this small floating control so a reader can always
- * reach Home, go back, and open any of the five doors in one clear press.
+ * reach Home, go back, and open the sections panel in one clear press.
+ * The panel itself is NOT defined here: it is the one wl-modern.js sheet
+ * (platform features, then news desks) that the homepage tab-bar centre
+ * button opens, loaded on demand in sheet-only mode so every page shows
+ * exactly the same menu from a single source.
  */
 (function () {
   "use strict";
@@ -10,13 +14,6 @@
 
   const script = document.currentScript;
   const base = script && script.src ? new URL(".", script.src).href : new URL(".", location.href).href;
-  const DOORS = [
-    ["index.html", "الرئيسية", "Home"],
-    ["map.html", "غرفة الحرب الحية", "Live War Room"],
-    ["daily-briefing.html", "الإيجاز اليومي", "Daily Briefing"],
-    ["rights.html", "الحقوق والحريات", "Rights & Freedoms"],
-    ["history.html", "الموسوعة", "Encyclopedia"]
-  ];
 
   function langOf() {
     let stored = null;
@@ -40,13 +37,6 @@
     .wl-home-nav .wl-home-main:hover{color:#081426}
     .wl-home-nav .wl-home-back{padding:0 11px}
     .wl-home-nav .wl-home-menu-btn{padding:0 11px}
-    .wl-home-menu{position:absolute;inset-inline-start:0;bottom:calc(100% + 8px);min-width:220px;padding:8px;
-      border:1px solid rgba(201,164,92,.55);border-radius:16px;background:rgba(8,20,38,.97);
-      box-shadow:0 16px 40px rgba(0,0,0,.45);display:none;flex-direction:column;gap:4px}
-    .wl-home-menu.is-open{display:flex}
-    .wl-home-menu a{justify-content:flex-start;border-color:transparent;background:transparent;box-shadow:none;min-height:40px}
-    .wl-home-menu a:hover{background:rgba(201,164,92,.14)}
-    .wl-home-menu a[aria-current="page"]{background:rgba(201,164,92,.2);color:#fff}
     @media (max-width:480px){.wl-home-nav{inset-inline-start:10px}.wl-home-nav a,.wl-home-nav button{min-height:40px;font-size:13px;padding:0 12px}}
   `;
   document.head.appendChild(style);
@@ -55,52 +45,54 @@
   nav.className = "wl-home-nav" + (document.querySelector(".wr-layout") ? " wl-home-nav--map" : "");
   document.body.appendChild(nav);
 
+  let sheetLoading = null;
+  function openSections(trigger) {
+    if (window.WLModern) { window.WLModern.openSections(trigger); return; }
+    if (!sheetLoading) {
+      const pending = document.querySelector('script[src*="wl-modern.js"]');
+      if (pending) {
+        sheetLoading = new Promise((resolve, reject) => {
+          pending.addEventListener("load", () => window.WLModern ? resolve() : reject(new Error("sheet missing")), { once: true });
+          pending.addEventListener("error", reject, { once: true });
+        });
+      } else sheetLoading = new Promise((resolve, reject) => {
+        if (!document.querySelector('link[href*="wl-modern.css"]')) {
+          const link = document.createElement("link");
+          link.rel = "stylesheet";
+          link.href = base + "wl-modern.css?v=20261217-unified-sheet";
+          document.head.appendChild(link);
+        }
+        window.__wlModernSheetOnly = true;
+        const script = document.createElement("script");
+        script.src = base + "wl-modern.js?v=20261217-unified-sheet";
+        script.onload = () => window.WLModern ? resolve() : reject(new Error("sheet missing"));
+        script.onerror = reject;
+        document.head.appendChild(script);
+      });
+    }
+    sheetLoading.then(
+      () => window.WLModern.openSections(trigger),
+      () => { location.href = base + "sections.html"; }
+    );
+  }
+
   function render() {
     const lang = langOf();
     const ar = lang === "ar";
-    const current = (location.pathname.split("/").pop() || "index.html").toLowerCase();
     nav.setAttribute("aria-label", ar ? "التنقل الرئيسي" : "Main navigation");
     nav.innerHTML = `
       <button type="button" class="wl-home-back" data-wl-back aria-label="${ar ? "رجوع" : "Back"}">${ar ? "رجوع" : "Back"}</button>
       <a class="wl-home-main" href="${base}index.html"><span aria-hidden="true">⌂</span>${ar ? "الرئيسية" : "Home"}</a>
-      <button type="button" class="wl-home-menu-btn" data-wl-doors aria-expanded="false" aria-haspopup="true" aria-label="${ar ? "أبواب الموقع الخمسة" : "The five site doors"}">☰</button>
-      <div class="wl-home-menu" data-wl-menu role="menu">
-        ${DOORS.map(([href, arLabel, enLabel]) =>
-          `<a role="menuitem" href="${base}${href}"${href === current ? ' aria-current="page"' : ""}>${ar ? arLabel : enLabel}</a>`
-        ).join("")}
-      </div>`;
+      <button type="button" class="wl-home-menu-btn" data-wl-sections aria-expanded="false" aria-haspopup="dialog" aria-controls="wlmSectionsSheet" aria-label="${ar ? "فتح الأقسام وميزات المنصة" : "Open sections and platform features"}">☰ ${ar ? "الأقسام" : "Sections"}</button>`;
 
     nav.querySelector("[data-wl-back]").addEventListener("click", () => {
       if (history.length > 1) history.back();
       else location.href = base + "index.html";
     });
-    const menuBtn = nav.querySelector("[data-wl-doors]");
-    const menu = nav.querySelector("[data-wl-menu]");
-    menuBtn.addEventListener("click", event => {
-      event.stopPropagation();
-      const open = menu.classList.toggle("is-open");
-      menuBtn.setAttribute("aria-expanded", String(open));
-    });
-    menu.addEventListener("click", event => {
-      if (event.target.closest("a")) {
-        menu.classList.remove("is-open");
-        menuBtn.setAttribute("aria-expanded", "false");
-      }
-    });
+    const sectionsBtn = nav.querySelector("[data-wl-sections]");
+    sectionsBtn.addEventListener("click", () => openSections(sectionsBtn));
   }
 
-  document.addEventListener("click", event => {
-    if (!nav.contains(event.target)) {
-      nav.querySelector("[data-wl-menu]")?.classList.remove("is-open");
-      nav.querySelector("[data-wl-doors]")?.setAttribute("aria-expanded", "false");
-    }
-  });
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape") {
-      nav.querySelector("[data-wl-menu]")?.classList.remove("is-open");
-      nav.querySelector("[data-wl-doors]")?.setAttribute("aria-expanded", "false");
-    }
-  });
   document.addEventListener("wrldline:language", render);
   new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 

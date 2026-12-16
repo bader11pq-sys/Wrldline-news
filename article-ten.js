@@ -104,7 +104,6 @@
   /* ------------------------------------------------------------------ *
    * Feature 3 — verification badge (recorded data only, never invented)
    * ------------------------------------------------------------------ */
-  var CONFIRMED_STATES = ["confirmed", "field_confirmed", "official_confirmed", "multi"];
   function verificationModel(article, lang) {
     lang = normLang(lang);
     var raw = rawOf(article);
@@ -119,20 +118,32 @@
     var updatedLabel = formatDateTime(updatedAt, lang);
     if (!updatedLabel) updatedAt = "";
 
-    var recordedStatus = cleanText(raw.editorial_trust_status) || cleanText(raw.verification);
-    var status = cleanText(article && article.verification) || recordedStatus;
+    // One governing field for every badge on the story (header badge in
+    // script.js, this badge, and the full trust panel in article-trust.js):
+    // editorial_trust_status. The legacy `verification` column never
+    // confirms anything by itself — in particular verification="multi"
+    // only says several sources carried it, which does not establish
+    // confirmation. Confirmed requires editorial_trust_status="confirmed"
+    // with no pending re-review; disputed requires "disputed" (falling back
+    // to a recorded verification="disputed" only when no trust status was
+    // recorded at all); everything else is still being checked.
+    var trustStatus = cleanText(raw.editorial_trust_status) ||
+      cleanText(article && article.editorial_trust_status);
+    var verification = cleanText(article && article.verification) ||
+      cleanText(raw.verification);
     var needsReview = (article && article.trust_needs_review === true) || raw.trust_needs_review === true;
 
     // normalizeArticle() defaults verification to "unconfirmed" even when the
     // row recorded nothing, so presence of data is judged from the raw row /
     // count / timestamp — not from that default.
-    var hasData = count > 0 || !!updatedAt || !!recordedStatus ||
-      (!article || !article.raw) && !!status && status !== "unconfirmed";
+    var hasData = count > 0 || !!updatedAt || !!trustStatus ||
+      !!cleanText(raw.verification) ||
+      (!article || !article.raw) && !!verification && verification !== "unconfirmed";
 
     var state = "unknown";
     if (hasData) {
-      if (status === "disputed") state = "disputed";
-      else if (CONFIRMED_STATES.indexOf(status) !== -1 && !needsReview) state = "confirmed";
+      if (trustStatus === "disputed" || (!trustStatus && verification === "disputed")) state = "disputed";
+      else if (trustStatus === "confirmed" && !needsReview) state = "confirmed";
       else state = "unconfirmed";
     }
 
@@ -183,6 +194,7 @@
   var CONTEXT_FIELDS = ["ten_why_it_matters_ar", "ten_why_it_matters_en",
     "ten_what_next_ar", "ten_what_next_en", "verification",
     "verification_source_count", "verification_updated_at",
+    "editorial_trust_status", "trust_needs_review",
     "source_name", "source_url"];
 
   function needsContext(article, lang) {
@@ -212,6 +224,8 @@
       merged.verification_source_count = Number(raw.verification_source_count) || 0;
     }
     if (raw.verification_updated_at) merged.verification_updated_at = raw.verification_updated_at;
+    if (raw.editorial_trust_status) merged.editorial_trust_status = raw.editorial_trust_status;
+    if (raw.trust_needs_review != null) merged.trust_needs_review = raw.trust_needs_review === true;
     CONTEXT_FIELDS.slice(0, 4).forEach(function (field) {
       if (raw[field]) merged[field] = raw[field];
     });
@@ -643,7 +657,13 @@
       button.type = "button";
       button.dataset.level = def.id;
       button.setAttribute("aria-pressed", "false");
-      button.addEventListener("click", function () { setLevel(def.id, true); });
+      if (def.id === "quick") button.setAttribute("aria-expanded", "false");
+      button.addEventListener("click", function () {
+        // The 30-second button toggles its summary panel open/closed;
+        // pressing it again returns to the standard reading level.
+        if (def.id === "quick" && level === "quick") setLevel("standard", true);
+        else setLevel(def.id, true);
+      });
       buttons[def.id] = button;
       toolbar.append(button);
     });
@@ -677,7 +697,10 @@
     // 30-second panel: title (only if the host has no <h1> of its own, to
     // avoid duplicating the reader header) + short summary + why box above.
     var quick = el(doc, "section", "wl-ten-quick");
+    quick.id = "wl-ten-quick-" + String(article.id || "story").replace(/[^a-zA-Z0-9_-]/g, "");
+    quick.setAttribute("role", "region");
     quick.setAttribute("aria-label", t(lang, "الخلاصة في ٣٠ ثانية", "The 30-second version"));
+    buttons.quick.setAttribute("aria-controls", quick.id);
     if (!host.querySelector("h1")) {
       var quickTitle = el(doc, "h2", null, cleanText(article.title) || cleanText(rawOf(article).title));
       quickTitle.dir = "auto";
@@ -766,6 +789,7 @@
         buttons[id].setAttribute("aria-pressed", String(id === level));
         buttons[id].classList.toggle("is-active", id === level);
       });
+      buttons.quick.setAttribute("aria-expanded", String(level === "quick"));
       quick.hidden = level !== "quick";
       deep.hidden = level !== "deep";
       managed.forEach(function (node) { node.hidden = level === "quick"; });

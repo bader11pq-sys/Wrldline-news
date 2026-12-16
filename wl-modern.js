@@ -83,7 +83,8 @@
   if(!sheet||!sheet.open)return;
   if(typeof sheet.close==='function')sheet.close();else sheet.removeAttribute('open');
  };
- const openSheet=async()=>{
+ const openSheet=async(trigger)=>{
+  if(trigger instanceof Element)sectionsBtn=trigger;
   let registry;
   try{registry=await loadRegistry();}
   catch{location.href='/sections.html';return;}
@@ -104,6 +105,12 @@
   sheet.querySelector('[data-wlm-close]')?.focus({preventScroll:true});
  };
  document.addEventListener('wrldline:language',()=>{if(sheet&&sheet.open&&window.WRLDLINE_SITE_SECTIONS)renderSheet(window.WRLDLINE_SITE_SECTIONS);});
+ /* One source for the sections panel everywhere: the tab-bar centre button
+  * and the floating home-nav menu on pages without a tab bar both open this
+  * same sheet (platform features, then news desks). Sheet-only mode lets
+  * home-nav load this file without painting a second bottom bar. */
+ window.WLModern={openSections:openSheet,closeSections:closeSheet};
+ if(window.__wlModernSheetOnly)return;
 
  // 1) Section chips (mobile): mirror the primary nav so sections are one tap away
  const header=document.querySelector('header.wl-header,header');

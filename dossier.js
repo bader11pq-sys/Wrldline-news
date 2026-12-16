@@ -61,6 +61,29 @@
   }));
   syncFollowButtons();
 
+  /* Live relative time for [data-relative-time]: computed at read time so
+   * an old dossier never freezes at a build-time "قبل 0 دقيقة". Invalid
+   * dates hide the label; future dates show the absolute date. */
+  const absoluteDay = (t) => new Intl.DateTimeFormat("ar-SA-u-ca-gregory", { dateStyle: "medium" }).format(new Date(t));
+  const relativeLabel = (value) => {
+    const t = Date.parse(value || "");
+    if (!Number.isFinite(t)) return "";
+    const mins = Math.floor((Date.now() - t) / 60000);
+    if (mins < 0) return absoluteDay(t);
+    if (mins < 1) return "الآن";
+    if (mins < 60) return `قبل ${mins} دقيقة`;
+    const hours = Math.floor(mins / 60);
+    if (hours < 24) return `قبل ${hours} ساعة`;
+    const days = Math.floor(hours / 24);
+    if (days < 30) return `قبل ${days} يوماً`;
+    return absoluteDay(t);
+  };
+  $$("[data-relative-time]").forEach((node) => {
+    const label = relativeLabel(node.dataset.relativeTime);
+    node.textContent = label;
+    node.hidden = !label;
+  });
+
   /* Print + share */
   $$("[data-print]").forEach((btn) => btn.addEventListener("click", () => window.print()));
   $$("[data-share-dossier]").forEach((btn) => btn.addEventListener("click", async () => {
@@ -165,6 +188,7 @@
     const when = (value) => {
       const t = Date.parse(value || "");
       if (!Number.isFinite(t)) return "";
+      if (t > Date.now()) return absoluteDay(t);
       const days = Math.round((Date.now() - t) / 86400000);
       if (days <= 0) return "اليوم";
       if (days === 1) return "أمس";

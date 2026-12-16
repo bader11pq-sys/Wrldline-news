@@ -82,8 +82,18 @@ function typeBadgesMarkup(a){
  if(a.isBreaking)html+='<span class="breaking-badge">'+ui("عاجل","Breaking")+'</span>';
  html+=contentBadgeMarkup(a);
  if(/^WRLDLINE NEWS$/i.test(a.raw?.source_name||"")){
-  const labels={multi:ui("تعدد المصادر لا يعني التأكيد","Multiple sources do not establish confirmation"),preliminary:ui("أولي","Preliminary"),unconfirmed:ui("غير مؤكد","Unconfirmed"),disputed:ui("متنازع عليه","Disputed")};
-  if(labels[a.verification])html+='<span class="translation-badge editorial-verification">'+escapeHTML(labels[a.verification])+'</span>';
+  // One governing field for every verification badge on the story:
+  // editorial_trust_status (same rule as article-ten.js/article-trust.js).
+  // verification="multi" never reads as confirmed — multiple sources do
+  // not establish confirmation.
+  const trust=a.raw?.editorial_trust_status||a.editorial_trust_status||"";
+  const governing=trust==="disputed"||(!trust&&a.verification==="disputed")?"disputed"
+   :trust==="confirmed"&&a.raw?.trust_needs_review!==true&&a.trust_needs_review!==true?"confirmed"
+   :trust==="corrected"||trust==="retracted"?trust
+   :a.verification==="multi"?"multi"
+   :!trust&&a.verification==="preliminary"?"preliminary":"unconfirmed";
+  const labels={confirmed:ui("مؤكد","Confirmed"),multi:ui("تعدد المصادر لا يعني التأكيد","Multiple sources do not establish confirmation"),preliminary:ui("أولي","Preliminary"),unconfirmed:ui("غير مؤكد","Unconfirmed"),disputed:ui("متنازع عليه","Disputed"),corrected:ui("مصحّح","Corrected"),retracted:ui("مسحوب","Retracted")};
+  html+='<span class="translation-badge editorial-verification">'+escapeHTML(labels[governing])+'</span>';
  }
  if(a.hasTranslation&&a.translationStatus&&a.translationStatus!=="none")html+='<span class="translation-badge translation-source">'+escapeHTML(translationBadge(a))+'</span>';
  else if(a.translationFallback)html+='<span class="translation-badge translation-source">'+escapeHTML(translationBadge(a))+'</span>';
@@ -127,7 +137,7 @@ function newsDataMetaMarkup(a){
  const sentiment=String(a.newsdataSentiment||"").toLowerCase();
  const sentimentLabel=sentiment==="positive"?ui("إيجابي","Positive"):sentiment==="negative"?ui("سلبي","Negative"):sentiment==="neutral"?ui("محايد","Neutral"):"";
  if(!a.newsdataArticleId&&!tags.length&&!sentimentLabel&&!a.newsdataAiSummary)return "";
- return '<div class="newsdata-meta"><span class="newsdata-provider">NewsData.io</span>'+tags.map(t=>'<span class="newsdata-tag">'+escapeHTML(t)+'</span>').join("")+(sentimentLabel?'<span class="newsdata-sentiment sentiment-'+escapeHTML(sentiment)+'">'+ui("المشاعر: ","Sentiment: ")+escapeHTML(sentimentLabel)+'</span>':"")+'</div>';
+ return '<div class="newsdata-meta"><span class="newsdata-provider">'+ui("وسوم آلية","Automated tags")+'</span>'+tags.map(t=>'<span class="newsdata-tag">'+escapeHTML(t)+'</span>').join("")+(sentimentLabel?'<span class="newsdata-sentiment sentiment-'+escapeHTML(sentiment)+'">'+ui("المشاعر: ","Sentiment: ")+escapeHTML(sentimentLabel)+'</span>':"")+'</div>';
 }
 const editionParams = new URLSearchParams(location.search);
 const requestedCategory = editionParams.get("category");
@@ -1103,7 +1113,7 @@ function openArticle(id,updateUrl=true,returnFocus,article=null){
   '<section class="reader-step reader-details" data-reader-step="details"><h2>'+ui("تفاصيل إضافية ومراجع","Further details and references")+'</h2>'+
   '<div class="reader-article-editions"></div><div class="modal-summary reader-prose reader-full"></div>'+
   (media?'<figure class="reader-article-media">'+media+'</figure>':'')+newsDataMetaMarkup(a)+
-  (a.newsdataAiSummary?'<section class="ai-insight"><h3>NewsData.io AI</h3><p dir="auto">'+escapeHTML(a.newsdataAiSummary)+'</p></section>':'')+
+  (a.newsdataAiSummary?'<section class="ai-insight"><h3>'+ui("قراءة مساعدة بالذكاء الاصطناعي","AI-assisted reading")+'</h3><p dir="auto">'+escapeHTML(a.newsdataAiSummary)+'</p></section>':'')+
   (a.aiSummary?'<section class="ai-insight"><h3>'+ui("قراءة مساعدة بالذكاء الاصطناعي","AI-assisted reading")+'</h3><p dir="auto">'+escapeHTML(a.aiSummary)+'</p><small>'+ui("مؤشر الحدث: ","Event risk: ")+escapeHTML(riskLabel(a.aiRiskLevel))+' · '+escapeHTML(a.aiRiskScore)+'/100</small></section>':'')+
   '<p class="disclaimer"><span data-edition-disclosure>'+escapeHTML(provenanceNote(a))+'</span> <a href="'+ui("corrections.html","corrections-en.html")+'">'+ui("سياسة التصحيح","Corrections policy")+'</a>.</p></section>'+
   '<div class="article-actions"><button class="outline-button" id="modalListen" type="button">♫ '+ui("استمع للخبر","Listen to story")+'</button>'+
@@ -1172,7 +1182,7 @@ async function playArticleAudio(article){
  const button=document.getElementById("modalListen");if(!button)return;
  if(!state.db){showToast(ui("خدمة الصوت تتطلب تسجيل الدخول أولاً.","Sign in to use article audio."));return;}
  const {data:{session}}=await state.db.auth.getSession();
- if(!session?.access_token){showToast(ui("سجّل الدخول للاستماع إلى الأخبار بصوت ElevenLabs.","Sign in to listen with ElevenLabs."));return;}
+ if(!session?.access_token){showToast(ui("سجّل الدخول للاستماع إلى الأخبار بصوت آلي.","Sign in to listen to stories read aloud."));return;}
  const text=[article.title,article.summary,article.aiSummary].filter(Boolean).join(". ").slice(0,3200);
  const original=ui("♫ استمع للخبر","♫ Listen to story");
  button.disabled=true;button.textContent=ui("جارٍ إنشاء الصوت...","Generating audio...");
