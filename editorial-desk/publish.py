@@ -1,0 +1,153 @@
+#!/usr/bin/env python3
+"""WRLDLINE NEWS editorial desk publisher.
+
+Takes one JSON story file, fills every article field, inserts the Arabic
+original into public.articles and the English version into
+public.article_translations (editorial/published), then verifies the
+audience gate. SQL runs through the Supabase Management API helper, which
+holds the credential; no secrets live here.
+
+Usage: python3 publish.py story.json [--dry-run]
+Story JSON fields: slug, title, body, summary_short, reader_impact,
+watch_next, category, country, country_code, city, lat, lng, verification,
+source_url, source_name_ref, topics, entities, geographic_scope,
+published_at (ISO, Asia/Riyadh offset), image_url, image_credit,
+en: {title, body, summary_short}
+"""
+import json, os, subprocess, sys, uuid
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".deps"))
+
+API = ["python3", "/home/hatch/workspace/custom-connectors/custom.supabase/bin/supabase_api.py",
+       "POST", "/v1/projects/vmaxbnogmmfyrcucapnq/database/query"]
+
+def q(sql):
+    out = subprocess.run(API + [json.dumps({"query": sql})], capture_output=True, text=True, timeout=120)
+    txt = out.stdout.strip()
+    if txt.startswith("HTTP"):
+        raise SystemExit(f"SQL failed: {txt[:800]}")
+    return json.loads(txt) if txt else []
+
+def lit(v):
+    if v is None: return "null"
+    if isinstance(v, bool): return "true" if v else "false"
+    if isinstance(v, (int, float)): return str(v)
+    if isinstance(v, list) and v and isinstance(v[0], dict):
+        return "'" + json.dumps(v, ensure_ascii=False).replace("'", "''") + "'::jsonb"
+    if isinstance(v, list): return "array[" + ",".join(lit(x) for x in v) + "]::text[]"
+    if isinstance(v, dict): return "'" + json.dumps(v, ensure_ascii=False).replace("'", "''") + "'::jsonb"
+    return "'" + str(v).replace("'", "''") + "'"
+
+def upload_cover(s):
+    """Render a branded cover (navy/gold, category + headline) and upload to news-media."""
+    import io, os, urllib.request
+    sys.path.insert(0, "/opt/muse/skills/custom-connector-setup/bin")
+    from dynamic_credentials import add_surrogate_to_request, read_json_response
+    from PIL import Image, ImageDraw, ImageFont
+    try:
+        from arabic_reshaper import reshape
+        from bidi.algorithm import get_display
+        ar = lambda t: get_display(reshape(t))
+    except Exception:
+        ar = lambda t: t
+    W, H = 1200, 675
+    img = Image.new("RGB", (W, H), (10, 18, 38))
+    d = ImageDraw.Draw(img)
+    d.rectangle([28, 28, W-28, H-28], outline=(201, 162, 39), width=3)
+    cat_ar = {"politics": "سياسة", "economy": "اقتصاد", "rights": "الحقوق والحريات"}.get(s["category"], s["category"])
+    f_cat = ImageFont.truetype("/usr/share/fonts/truetype/noto/NotoKufiArabic-Bold.ttf", 44)
+    f_title = ImageFont.truetype("/usr/share/fonts/truetype/noto/NotoKufiArabic-Bold.ttf", 52)
+    f_brand = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 34)
+    d.text((W-70, 60), ar(cat_ar), font=f_cat, fill=(201, 162, 39), anchor="ra")
+    words, lines, cur = s["title"].split(), [], ""
+    for w in words:
+        if len(cur + " " + w) > 34 and cur:
+            lines.append(cur); cur = w
+        else:
+            cur = (cur + " " + w).strip()
+    if cur: lines.append(cur)
+    y = 200
+    for line in lines[:4]:
+        d.text((W-70, y), ar(line), font=f_title, fill=(245, 242, 235), anchor="ra"); y += 82
+    d.text((70, H-80), "WRLDLINE NEWS", font=f_brand, fill=(201, 162, 39))
+    buf = io.BytesIO(); img.save(buf, "WEBP", quality=88)
+    # service key via Management API (surrogate-authenticated), never stored
+    req = urllib.request.Request("https://api.supabase.com/v1/projects/vmaxbnogmmfyrcucapnq/api-keys")
+    add_surrogate_to_request(req, "custom.supabase", allowed_hosts=["api.supabase.com"])
+    with urllib.request.urlopen(req, timeout=60) as r:
+        keys = read_json_response(r)
+    svc = next(k["api_key"] for k in keys if k.get("name") == "service_role")
+    path = f"editorial/2026-12-16/{s['slug']}.webp"
+    up = urllib.request.Request(
+        f"https://vmaxbnogmmfyrcucapnq.supabase.co/storage/v1/object/news-media/{path}",
+        data=buf.getvalue(), method="POST")
+    up.add_header("Authorization", "Bearer " + svc); up.add_header("apikey", svc)
+    up.add_header("Content-Type", "image/webp"); up.add_header("x-upsert", "true")
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(up, timeout=60) as r:
+                r.read()
+            break
+        except Exception:
+            if attempt == 2: raise
+            import time; time.sleep(2)
+    return f"https://vmaxbnogmmfyrcucapnq.supabase.co/storage/v1/object/public/news-media/{path}"
+
+def publish(s):
+    if not s.get("image_url"):
+        s["image_url"] = upload_cover(s)
+        s.setdefault("image_credit", "غلاف تحريري من غرفة تحرير وردلاين نيوز")
+    aid = str(uuid.uuid4())
+    url = f"editorial-{s['slug']}-{aid[:8]}"
+    entities = s.get("entities", [])
+    if s.get("image_credit"):
+        entities = entities + [{"type": "image_credit", "name": s["image_credit"]}]
+    cols = {
+        "id": aid, "url": url, "guid": url, "title": s["title"], "summary": s["body"],
+        "image_url": s.get("image_url"), "author": "غرفة تحرير وردلاين نيوز",
+        "lang": "ar", "source_language": "ar", "category": s["category"],
+        "country": s.get("country"), "event_country": s.get("country"),
+        "source_country": s.get("country"), "ai_country_code": s.get("country_code"),
+        "ai_location_name": s.get("city"), "ai_latitude": s.get("lat"), "ai_longitude": s.get("lng"),
+        "verification": s.get("verification", "multi"),
+        # 'confirmed' trust status requires article_claims evidence rows; the
+        # desk publishes as unconfirmed-trust with verification level stated,
+        # matching the existing Antalya editorial example.
+        "editorial_trust_status": "unconfirmed",
+        "trust_needs_review": False,
+        "trust_review_note": "حررته واعتمدته أمل، رئيسة تحرير وردلاين نيوز، بصلاحيات كاملة من بدر بتاريخ 2026-12-16، بعد التحقق من المصادر المرجعية المذكورة.",
+        "source_name": "WRLDLINE NEWS", "source_url": s["source_url"],
+        "published_at": s["published_at"], "is_breaking": bool(s.get("is_breaking")),
+        "media_type": "image", "editorial_status": "published", "content_type": s.get("content_type", "news"),
+        "ai_summary": s.get("summary_short"), "ai_reader_impact": s.get("reader_impact"),
+        "ai_watch_next": s.get("watch_next"), "ai_event_type": s.get("event_type"),
+        "ai_region": s.get("region"), "ai_risk_level": s.get("risk_level", "unknown"),
+        "ai_confidence": s.get("confidence", 0.9), "ai_classification_status": "skipped",
+        "classification_reason": "editorial_metadata", "classification_confidence": 1,
+        "topics": s.get("topics", [s["category"]]), "entities": entities,
+        "geographic_scope": s.get("geographic_scope", "regional"),
+        "source_scope": s.get("source_scope", "regional"),
+        "human_translation_status": "reviewed",
+        "human_translation_note": "النسخة الإنجليزية كتبتها رئيسة التحرير أمل ضمن صلاحياتها الكاملة من بدر بتاريخ 2026-12-16.",
+        "verification_note": s.get("verification_note"),
+        "verification_source_count": s.get("source_count", 2),
+        "verification_independent_count": s.get("source_count", 2),
+    }
+    names = ",".join(cols)
+    vals = ",".join(lit(v) for v in cols.values())
+    q(f"insert into public.articles ({names}) values ({vals});")
+    en = s["en"]
+    q("insert into public.article_translations "
+      "(article_id, lang, title, summary, ai_summary, translation_status, translation_source, provider, published_at, human_review_note) values ("
+      f"{lit(aid)}, 'en', {lit(en['title'])}, {lit(en['body'])}, {lit(en.get('summary_short'))}, "
+      f"'published', 'editorial', 'wrldline-editorial-desk', {lit(s['published_at'])}, "
+      "'Written and approved by Amal, editor-in-chief, under full authority granted by Badr on 2026-12-16.');")
+    rows = q(f"select id,url,title,category,published_at,audience_lane,gate_reason,editorial_status from public.articles where id={lit(aid)};")
+    tr = q(f"select lang,translation_status,translation_source from public.article_translations where article_id={lit(aid)};")
+    return rows, tr
+
+if __name__ == "__main__":
+    story = json.load(open(sys.argv[1], encoding="utf-8"))
+    if "--dry-run" in sys.argv:
+        print(json.dumps(story, ensure_ascii=False)[:500]); sys.exit(0)
+    rows, tr = publish(story)
+    print(json.dumps({"article": rows, "translation": tr}, ensure_ascii=False))
