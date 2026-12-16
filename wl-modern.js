@@ -27,7 +27,7 @@
   globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/>',
   chart:'<path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/>'
  };
- const svg=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+ico[k]+'</svg>';
+ const svg=k=>'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ico[k]+'</svg>';
  /* The complete hierarchy comes from site-sections.js. This file keeps no
   * section list of its own; pages that load the tab bar without the registry
   * fetch it on first use, and fall back to the sections directory page. */
@@ -57,7 +57,7 @@
    const item=registry.item(feature.key);
    const subs=(feature.children||[]).map(key=>registry.item(key))
     .map(child=>'<li><a href="'+esc(href(child.href))+'">'+label(child)+'</a></li>').join('');
-   return '<article class="wlm-feat'+(subs?' wlm-feat--wide':'')+'">'
+   return '<article class="wlm-feat'+(subs?' wlm-feat--wide':'')+'"'+(feature.tone?' style="--feat-tone:'+esc(feature.tone)+'"':'')+'>'
     +'<a class="wlm-feat-main" href="'+esc(href(item.href))+'">'
     +'<span class="wlm-feat-ico" aria-hidden="true">'+svg(feature.icon)+'</span>'
     +'<span class="wlm-feat-text"><strong>'+label(item)+'</strong><small>'+note(item)+'</small></span></a>'

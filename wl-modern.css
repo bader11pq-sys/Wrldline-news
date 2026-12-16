@@ -41,9 +41,10 @@ body.wlm-sheet-open{overflow:hidden}
 .wlm-feat{border:1px solid var(--line,#e2dccf);border-radius:14px;background:var(--card,#fff);padding:12px}
 .wlm-feat--wide{grid-column:1/-1}
 .wlm-feat-main{display:flex;align-items:flex-start;gap:10px;color:inherit;text-decoration:none}
-.wlm-feat-ico{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--navy,#0d1a2b);color:var(--gold-soft,#f2e6cc);border:1px solid var(--gold,#a97f35)}
+.wlm-feat-ico{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:color-mix(in srgb,var(--feat-tone,#d9a441) 20%,var(--navy,#0d1a2b));color:var(--feat-tone,#e8c877);border:1px solid color-mix(in srgb,var(--feat-tone,#d9a441) 55%,var(--gold,#a97f35))}
 .wlm-feat-ico svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.wlm-feat-text{display:flex;flex-direction:column;gap:3px;min-width:0}
+.wlm-feat-text{display:flex;flex-direction:column;gap:4px;min-width:0}
+.wlm-feat-text strong,.wlm-feat-text small{display:block}
 .wlm-feat-text strong{font:800 14px/1.35 "IBM Plex Sans Arabic",system-ui,sans-serif}
 .wlm-feat-text small{font:400 11.5px/1.5 "IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--muted,#5f6b7a)}
 .wlm-feat:active{transform:scale(.99);border-color:var(--gold,#a97f35)}

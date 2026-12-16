@@ -280,20 +280,20 @@
    * its branches visible as cards, then the news desks below. Keys only, so
    * labels and hrefs cannot drift from the registry. */
   const PLATFORM_FEATURES = [
-    { key: "map", icon: "map" },
-    { key: "shorts", icon: "play" },
-    { key: "daily-briefing", icon: "sun" },
-    { key: "dossiers", icon: "layers" },
-    { key: "mirror", icon: "mirror" },
-    { key: "history", icon: "book", children: ["history-explore", "history-studies", "history-compare", "history-library"] },
-    { key: "live-event", icon: "bolt" },
-    { key: "promises", icon: "promise" },
-    { key: "ask", icon: "spark" },
-    { key: "watchlist", icon: "clock" },
-    { key: "context-room", icon: "compass" },
-    { key: "news-map", icon: "pin" },
-    { key: "countries", icon: "globe" },
-    { key: "markets", icon: "chart" }
+    { key: "map", icon: "map", tone: "#d9a441" },
+    { key: "shorts", icon: "play", tone: "#e35d6a" },
+    { key: "daily-briefing", icon: "sun", tone: "#e0a458" },
+    { key: "dossiers", icon: "layers", tone: "#7d9cc6" },
+    { key: "mirror", icon: "mirror", tone: "#a58fd6" },
+    { key: "history", icon: "book", children: ["history-explore", "history-studies", "history-compare", "history-library"], tone: "#c69a5d" },
+    { key: "live-event", icon: "bolt", tone: "#e06c4f" },
+    { key: "promises", icon: "promise", tone: "#5cb98a" },
+    { key: "ask", icon: "spark", tone: "#4fb3a9" },
+    { key: "watchlist", icon: "clock", tone: "#5aa7c7" },
+    { key: "context-room", icon: "compass", tone: "#8d9bd8" },
+    { key: "news-map", icon: "pin", tone: "#6db3d9" },
+    { key: "countries", icon: "globe", tone: "#63b995" },
+    { key: "markets", icon: "chart", tone: "#7ab648" }
   ];
 
   const FOOTER_COLUMNS = [
