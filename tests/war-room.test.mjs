@@ -23,3 +23,14 @@ test("war room feed is editorial-only with real coordinates", () => {
   assert.match(js, /public_war_room_feed/);
   assert.match(js, /setInterval\(load, 60000\)/);
 });
+
+test("war room opens on the Arab region, world on demand, no Antarctica", () => {
+  assert.match(html, /id="wrWorld"/);
+  assert.match(html, /id="wrRegion"/);
+  assert.match(js, /REGION_BOUNDS/);
+  assert.match(js, /fitBounds\(REGION_BOUNDS/);
+  assert.match(js, /maxBounds/);
+  // clustering only for near-identical coordinates, no screen-grid cells
+  assert.match(js, /const near =/);
+  assert.doesNotMatch(js, /latLngToContainerPoint/);
+});

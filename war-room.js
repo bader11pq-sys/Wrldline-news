@@ -16,7 +16,16 @@
   const state = { items: [], layers: new Set(Object.keys(CATS)), window: "week", day: null };
   const $ = id => document.getElementById(id);
 
-  const map = L.map("warMap", { worldCopyJump: true, zoomControl: true }).setView([28, 18], 2);
+  // Default view: the Arab region and its surroundings (MENA + Europe).
+  // Latitude bounds keep Antarctica off the map entirely.
+  const REGION_BOUNDS = L.latLngBounds([13, -13], [48, 63]);
+  const WORLD_BOUNDS = L.latLngBounds([-56, -168], [80, 180]);
+  const map = L.map("warMap", {
+    worldCopyJump: true, zoomControl: true, minZoom: 2,
+    maxBounds: L.latLngBounds([-60, -190], [85, 190]), maxBoundsViscosity: 1.0
+  }).fitBounds(REGION_BOUNDS, { padding: [8, 8] });
+  $("wrRegion").onclick = () => map.fitBounds(REGION_BOUNDS, { padding: [8, 8] });
+  $("wrWorld").onclick = () => map.fitBounds(WORLD_BOUNDS, { padding: [4, 4] });
   fetch("vendor/natural-earth-countries-110m-v5.1.2.geojson").then(r => r.json()).then(geo => {
     L.geoJSON(geo, { style: { color: "#2c4a7c", weight: .7, fillColor: "#12294d", fillOpacity: 1 } }).addTo(map);
     render();
@@ -80,18 +89,20 @@
         ? state.items.filter(i => i.is_breaking).length
         : state.items.filter(i => i.category === key).length;
     });
-    // clustering by screen grid
+    // Cluster only near-identical coordinates (same city), never whole
+    // regions: at the default regional zoom most events stay single pins.
     markerLayer.clearLayers();
-    const cell = map.getZoom() >= 5 ? 0 : 44;
-    const groups = new Map();
+    const zoom = map.getZoom();
+    const near = zoom >= 6 ? 0.05 : zoom >= 5 ? 0.12 : 0.3; // degrees
+    const groups = [];
     for (const it of items) {
-      const p = map.latLngToContainerPoint([it.latitude, it.longitude]);
-      const key = cell ? Math.floor(p.x / cell) + ":" + Math.floor(p.y / cell) : it.id;
-      if (!groups.has(key)) groups.set(key, []);
-      groups.get(key).push(it);
+      const group = groups.find(g =>
+        Math.abs(g[0].latitude - it.latitude) <= near &&
+        Math.abs(g[0].longitude - it.longitude) <= near);
+      if (group) group.push(it); else groups.push([it]);
     }
-    for (const group of groups.values()) {
-      if (group.length > 1 && cell) {
+    for (const group of groups) {
+      if (group.length > 1) {
         const lat = group.reduce((s, i) => s + i.latitude, 0) / group.length;
         const lng = group.reduce((s, i) => s + i.longitude, 0) / group.length;
         const cats = [...new Set(group.map(i => CATS[catOf(i)].color))].slice(0, 4)

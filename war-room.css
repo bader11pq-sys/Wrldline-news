@@ -16,6 +16,7 @@
 .wr-chip{display:inline-flex;align-items:center;gap:7px;background:rgba(13,29,54,.92);border:1px solid var(--wr-line);color:var(--wr-text);border-radius:999px;padding:7px 13px;cursor:pointer;font:inherit;font-size:14px}
 .wr-chip i{width:11px;height:11px;border-radius:50%}
 .wr-chip[aria-pressed="false"]{opacity:.42}.wr-chip b{color:var(--wr-gold)}
+.wr-viewbtns{position:absolute;z-index:800;top:58px;inset-inline-end:12px;display:flex;gap:6px}
 .wr-timebar{position:absolute;z-index:800;bottom:14px;inset-inline-start:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:rgba(13,29,54,.92);border:1px solid var(--wr-line);border-radius:14px;padding:9px 12px}
 .wr-timebar input{background:var(--wr-panel);color:var(--wr-text);border:1px solid var(--wr-line);border-radius:8px;padding:6px;font:inherit}
 .wr-side{border-inline-start:1px solid var(--wr-line);background:var(--wr-panel);overflow-y:auto;padding:16px}
@@ -61,6 +62,7 @@ body[data-view="side"] .wr-mapwrap{display:none}body[data-view="map"] .wr-side{d
 .wr-controls::-webkit-scrollbar{display:none}
 .wr-chip{flex:none;padding:5px 10px;font-size:12.5px;gap:5px}
 .wr-chip i{width:9px;height:9px}
+.wr-viewbtns{top:50px;inset-inline-end:8px}
 .wr-timebar{bottom:10px;inset-inline:8px;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:7px 8px;scrollbar-width:none}
 .wr-timebar::-webkit-scrollbar{display:none}
 .wr-timebar label{display:inline-flex;align-items:center;gap:6px;flex:none;font-size:12.5px;white-space:nowrap}
