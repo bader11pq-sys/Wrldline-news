@@ -61,7 +61,8 @@
       arIntro: "النفط والغاز والتجارة والشحن والأسواق والموازنات، بأرقام منسوبة إلى مصادرها.",
       enIntro: "Oil, gas, trade, shipping, markets and budgets, with every figure attributed to its source.",
       children: [
-        { key: "economy-dashboards", kind: "subsection", href: "economy.html", ar: "لوحات الذكاء الاقتصادي", en: "Economy dashboards", arNote: "بيانات الاقتصاد الكلي في لوحات مقارنة.", enNote: "Macroeconomic data in comparable dashboards." , arIntro: "بيانات الاقتصاد الكلي والتجارة والموازنات في لوحات قابلة للمقارنة.", enIntro: "Macroeconomic, trade and budget data in comparable dashboards." }
+        { key: "economy-dashboards", kind: "subsection", href: "economy.html", ar: "لوحات الذكاء الاقتصادي", en: "Economy dashboards", arNote: "بيانات الاقتصاد الكلي في لوحات مقارنة.", enNote: "Macroeconomic data in comparable dashboards." , arIntro: "بيانات الاقتصاد الكلي والتجارة والموازنات في لوحات قابلة للمقارنة.", enIntro: "Macroeconomic, trade and budget data in comparable dashboards." },
+        { key: "saudi-ports", kind: "subsection", href: "originals/saudi-ports-2025.html", ar: "تحليل الموانئ السعودية", en: "Saudi ports analysis", arNote: "الدمام وجدة بالحاويات الواردة والمناولة، ببيانات 2025.", enNote: "Dammam and Jeddah by inbound containers and handling, with 2025 data." , arIntro: "تحليل بيانات الموانئ السعودية: الحاويات الواردة والمناولة في الدمام وجدة.", enIntro: "Saudi ports data analysis: inbound containers and handling at Dammam and Jeddah." }
       ]
     },
     {
@@ -176,13 +177,12 @@
       ]
     },
     {
-      key: "originals",
-      ar: "التحقيقات والأرشيف",
-      en: "Investigations & archive",
-      arIntro: "إنتاج WRLDLINE الأصلي وأرشيف الأخبار المنشورة.",
-      enIntro: "WRLDLINE originals and the archive of published news.",
+      key: "archive",
+      ar: "الأرشيف",
+      en: "Archive",
+      arIntro: "أرشيف الأخبار المنشورة.",
+      enIntro: "The archive of published news.",
       items: [
-        { key: "originals", kind: "knowledge", href: "originals/index.html", ar: "إنتاج WRLDLINE الأصلي", en: "WRLDLINE originals", arNote: "تحقيقات وتحليلات من تحريرنا.", enNote: "Investigations and analysis by our desk." },
         { key: "archive", kind: "knowledge", href: "news/", ar: "أرشيف الأخبار", en: "News archive", arNote: "كل خبر منشور، مع مصدره.", enNote: "Every published story, with its source." }
       ]
     }
@@ -265,7 +265,7 @@
     { key: "more-sections", ar: "الأقسام الإخبارية", en: "News sections",
       items: ["politics", "economy", "tech", "society", "environment", "sections"] },
     { key: "more-understand", ar: "الفهم والتحليل", en: "Understanding & analysis",
-      items: ["analysis", "balance", "impact", "claims", "explainers", "reading", "reader-guide", "dossier-impact", "originals", "archive"] },
+      items: ["analysis", "balance", "impact", "claims", "explainers", "reading", "reader-guide", "dossier-impact", "archive"] },
     { key: "more-data", ar: "البيانات والمراجع", en: "Data & reference",
       items: ["markets", "economy-dashboards", "sources"] },
     { key: "more-services", ar: "خدمات القارئ", en: "Reader services",
@@ -305,7 +305,7 @@
     { path: "dossier/hormuz-closure-2026.html", reason: "Event dossier article, reached from dossier/index.html." },
     { path: "dossier/opec-plus-december-2026.html", reason: "Event dossier article, reached from dossier/index.html." },
     { path: "dossier/qatarenergy-lng-2026.html", reason: "Event dossier article, reached from dossier/index.html." },
-    { path: "originals/saudi-ports-2025.html", reason: "Original story, reached from originals/index.html." },
+    { path: "originals/index.html", reason: "Permanent redirect to /section/economy; the former Originals desk was retired 2026-12-17 and its story moved under Economy." },
     { path: "rights-cases/egypt-press-freedom-2026-11.html", reason: "Case file, reached from rights-cases/index.html." },
     { path: "rights-cases/gaza-children-rights-2026-11.html", reason: "Case file, reached from rights-cases/index.html." },
     { path: "rights-cases/jordan-expression.html", reason: "Case file, reached from rights-cases/index.html." },

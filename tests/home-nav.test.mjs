@@ -17,8 +17,9 @@ test("every page can reach Home and the five doors in one clear press", () => {
   for (const file of htmlFiles(root)) {
     const rel = relative(root, file);
     const html = readFileSync(file, "utf8");
-    // site-shell pages render the five-door header; index is Home itself.
-    if (rel === "index.html" || html.includes("site-shell.js")) continue;
+    // site-shell pages render the five-door header; index is Home itself;
+    // originals/index.html is a bare redirect to Economy, not a destination.
+    if (rel === "index.html" || rel === "originals/index.html" || html.includes("site-shell.js")) continue;
     if (!html.includes("home-nav.js")) missing.push(rel);
   }
   assert.deepEqual(missing, []);

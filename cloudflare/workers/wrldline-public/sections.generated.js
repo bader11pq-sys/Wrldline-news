@@ -411,7 +411,8 @@ export const MORE_MENU = [
     "arIntro": "النفط والغاز والتجارة والشحن والأسواق والموازنات، بأرقام منسوبة إلى مصادرها.",
     "enIntro": "Oil, gas, trade, shipping, markets and budgets, with every figure attributed to its source.",
     "children": [
-      "economy-dashboards"
+      "economy-dashboards",
+      "saudi-ports"
     ],
     "group": "news"
   },
@@ -558,17 +559,6 @@ export const MORE_MENU = [
     "children": []
   },
   {
-    "key": "originals",
-    "kind": "knowledge",
-    "href": "originals/index.html",
-    "ar": "إنتاج WRLDLINE الأصلي",
-    "en": "WRLDLINE originals",
-    "arNote": "تحقيقات وتحليلات من تحريرنا.",
-    "enNote": "Investigations and analysis by our desk.",
-    "group": "originals",
-    "children": []
-  },
-  {
     "key": "archive",
     "kind": "knowledge",
     "href": "news/",
@@ -576,7 +566,7 @@ export const MORE_MENU = [
     "en": "News archive",
     "arNote": "كل خبر منشور، مع مصدره.",
     "enNote": "Every published story, with its source.",
-    "group": "originals",
+    "group": "archive",
     "children": []
   },
   {
