@@ -258,7 +258,7 @@
    * surfaces and tests that need a plain ordered list. */
   const MORE_GROUPS = [
     { key: "more-doors", ar: "تحت الأبواب الخمسة", en: "Under the five doors",
-      items: ["live-event", "dossiers", "watchlist", "mirror", "context-room", "shorts",
+      items: ["daily-briefing", "live-event", "dossiers", "watchlist", "mirror", "context-room", "shorts",
               "news-map", "countries", "dossier-digest", "office-edition",
               "rights-desk", "rights-cases", "promises", "ask",
               "history-explore", "history-studies", "history-compare", "history-library"] },

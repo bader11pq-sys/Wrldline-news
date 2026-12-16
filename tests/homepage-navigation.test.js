@@ -23,11 +23,33 @@ test("the homepage paints the primary bar from the section registry", () => {
 
 test("the front surface is five doors only", () => {
   assert.deepEqual(registry.PRIMARY_NAV, ["home", "map", "daily-briefing", "rights", "history"]);
+});
+
+test("the mobile tab bar puts Sections in the centre and keeps the briefing reachable", () => {
   const mobile = read("wl-modern.js");
-  for (const href of ["/map.html", "/daily-briefing.html", "/section/rights", "/history.html"]) {
+  const labels = [...mobile.matchAll(/\{k:'\w+',l:\['([^']+)','([^']+)'\]/g)].map(match => match[1]);
+  assert.deepEqual(labels, ["الرئيسية", "غرفة الحرب", "الأقسام", "الحقوق", "الموسوعة"],
+    "centre slot is Sections, between War Room and Rights");
+  assert.match(mobile, /\{k:'grid',l:\['الأقسام','Sections'\],btn:openSheet,cls:'wlm-tab--sections',dialog:'wlmSectionsSheet'/);
+  for (const href of ["/map.html", "/section/rights", "/history.html"]) {
     assert.ok(mobile.includes(`h:'${href}'`), href);
   }
-  assert.ok(!mobile.includes("عاجل','Breaking'"), "the mobile tab bar is the five doors, not breaking/sections/search/account");
+  assert.ok(!mobile.includes("h:'/daily-briefing.html'"), "the briefing leaves the tab bar itself");
+  // The sheet lists every news desk with its branches, from the registry only.
+  assert.match(mobile, /registry\.NEWS_SECTIONS\.map/);
+  assert.match(mobile, /section\.children/);
+  assert.match(mobile, /loadRegistry/);
+  // The briefing is pinned at the top of the sheet...
+  assert.match(mobile, /registry\.item\('daily-briefing'\)/);
+  assert.match(mobile, /class="wlm-briefing"/);
+  assert.match(mobile, /الإيجاز اليومي','Daily Briefing'/);
+  // ...on the homepage card...
+  const html = read("index.html");
+  assert.match(html, /home-door home-door--briefing" href="daily-briefing\.html"/);
+  // ...and in the More menu, so it never gets lost.
+  const more = html.match(/<!--registry:more-->([\s\S]*?)<!--\/registry:more-->/)?.[1] || "";
+  assert.ok(hrefsIn(more).includes("daily-briefing.html"), "briefing in the More menu");
+  assert.ok(registry.MORE_MENU.includes("daily-briefing"));
 });
 
 test("the More menu is one grouped menu holding everything folded away", () => {
@@ -56,7 +78,7 @@ test("specialist tools are reachable from one hub and not repeated in mobile nav
     assert.ok(!mobile.includes(`['${route}'`), route);
   }
   assert.doesNotMatch(mobile, /sections=\(\)=>\[/, "wl-modern.js keeps no section list of its own");
-  assert.match(mobile, /WLSiteNav\.open\(\)/);
+  assert.match(mobile, /registry\.NEWS_SECTIONS/, "the sections sheet is painted from the registry");
 });
 
 test("More menu stays usable on narrow screens and can scroll", () => {

@@ -132,6 +132,7 @@ const html = `<!doctype html>
   <footer class="sec-footer"><div class="sec-wrap"><span lang="en" dir="ltr">WRLDLINE News</span><nav aria-label="Policies">${footerNav}</nav></div></footer>
   <script src="language.js?v=20261126-sections" defer></script>
   <script src="sections.js?v=20261126-1" defer></script>
+  <script src="home-nav.js" defer></script>
 </body>
 </html>
 `;

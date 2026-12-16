@@ -174,6 +174,17 @@ export const PRIMARY_NAV = [
 ];
 export const MORE_MENU = [
   {
+    "key": "daily-briefing",
+    "kind": "knowledge",
+    "href": "daily-briefing.html",
+    "ar": "الملخص اليومي",
+    "en": "Daily Briefing",
+    "arNote": "ما حدث وما يعنيه، في قراءة واحدة.",
+    "enNote": "What happened and why it matters, in one read.",
+    "group": "today",
+    "children": []
+  },
+  {
     "key": "live-event",
     "kind": "knowledge",
     "href": "live-event.html",

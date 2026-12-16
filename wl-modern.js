@@ -17,10 +17,72 @@
   book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 0 4 23V5.5Z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/>'
  };
  const svg=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+ico[k]+'</svg>';
- /* The complete hierarchy comes from site-sections.js through site-nav.js.
-  * This file keeps no section list of its own. */
- const openSheet=()=>{ if(window.WLSiteNav) window.WLSiteNav.open(); };
+ /* The complete hierarchy comes from site-sections.js. This file keeps no
+  * section list of its own; pages that load the tab bar without the registry
+  * fetch it on first use, and fall back to the sections directory page. */
  const href=h=>/^(\/|#|https?:)/.test(h)?h:'/'+h;
+ const esc=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ let registryPromise=null;
+ const loadRegistry=()=>{
+  if(window.WRLDLINE_SITE_SECTIONS)return Promise.resolve(window.WRLDLINE_SITE_SECTIONS);
+  if(!registryPromise)registryPromise=new Promise((resolve,reject)=>{
+   const sc=document.createElement('script');sc.src='/site-sections.js?v=nav-3';
+   sc.onload=()=>window.WRLDLINE_SITE_SECTIONS?resolve(window.WRLDLINE_SITE_SECTIONS):reject(new Error('registry missing'));
+   sc.onerror=reject;document.head.appendChild(sc);
+  });
+  return registryPromise;
+ };
+
+ /* Sections bottom sheet: every news desk with its branches, plus the daily
+  * briefing pinned at the top so it stays one tap away from the tab bar. */
+ let sheet=null,sectionsBtn=null;
+ const renderSheet=registry=>{
+  const en=document.documentElement.lang==='en';
+  const label=item=>esc(en?item.en:item.ar);
+  const note=item=>esc(en?(item.enNote||item.enIntro||''):(item.arNote||item.arIntro||''));
+  const briefing=registry.item('daily-briefing');
+  const desks=registry.NEWS_SECTIONS.map(section=>{
+   const subs=(section.children||[]).map(child=>'<li><a href="'+esc(href(child.href))+'">'+label(child)+'</a></li>').join('');
+   return '<article class="wlm-sec"><a class="wlm-sec-main" href="'+esc(href(section.href))+'"><strong>'+label(section)+'</strong><small>'+note(section)+'</small></a>'
+    +(subs?'<ul class="wlm-sec-sub">'+subs+'</ul>':'')+'</article>';
+  }).join('');
+  sheet.setAttribute('aria-label',t('كل الأقسام','All sections'));
+  sheet.innerHTML='<div class="wlm-sheet-panel" role="document">'
+   +'<div class="wlm-sheet-head"><h2>'+t('الأقسام','Sections')+'</h2>'
+   +'<button class="wlm-close" type="button" data-wlm-close aria-label="'+t('إغلاق الأقسام','Close sections')+'">×</button></div>'
+   +'<a class="wlm-briefing" href="'+esc(href(briefing.href))+'">'+svg('sun')
+   +'<span><strong>'+t('الإيجاز اليومي','Daily Briefing')+'</strong><small>'+note(briefing)+'</small></span>'
+   +'<b aria-hidden="true">'+(en?'→':'←')+'</b></a>'
+   +'<p class="wlm-group">'+t('الأقسام الإخبارية وفروعها','News sections & branches')+'</p>'
+   +'<div class="wlm-sec-grid">'+desks+'</div>'
+   +'<a class="wlm-directory" href="/sections.html">'+t('دليل الأقسام الكامل','Open the full sections directory')+'</a>'
+   +'</div>';
+ };
+ const closeSheet=()=>{
+  if(!sheet||!sheet.open)return;
+  if(typeof sheet.close==='function')sheet.close();else sheet.removeAttribute('open');
+ };
+ const openSheet=async()=>{
+  let registry;
+  try{registry=await loadRegistry();}
+  catch{location.href='/sections.html';return;}
+  if(!sheet){
+   sheet=document.createElement('dialog');sheet.id='wlmSectionsSheet';sheet.className='wlm-sheet';sheet.dataset.languageManaged='';
+   sheet.addEventListener('click',e=>{if(e.target===sheet||e.target.closest('[data-wlm-close],a'))closeSheet();});
+   sheet.addEventListener('close',()=>{
+    document.body.classList.remove('wlm-sheet-open');
+    if(sectionsBtn){sectionsBtn.setAttribute('aria-expanded','false');sectionsBtn.focus({preventScroll:true});}
+   });
+   document.body.appendChild(sheet);
+  }
+  renderSheet(registry);
+  if(typeof sheet.showModal==='function'){if(!sheet.open)sheet.showModal();}
+  else sheet.setAttribute('open','');
+  document.body.classList.add('wlm-sheet-open');
+  if(sectionsBtn)sectionsBtn.setAttribute('aria-expanded','true');
+  sheet.querySelector('[data-wlm-close]')?.focus({preventScroll:true});
+ };
+ document.addEventListener('wrldline:language',()=>{if(sheet&&sheet.open&&window.WRLDLINE_SITE_SECTIONS)renderSheet(window.WRLDLINE_SITE_SECTIONS);});
 
  // 1) Section chips (mobile): mirror the primary nav so sections are one tap away
  const header=document.querySelector('header.wl-header,header');
@@ -59,22 +121,25 @@
   syncChips();document.addEventListener('wrldline:category',syncChips);document.addEventListener('wrldline:language',syncChips);
  }
 
- // 2) The all-sections sheet is the shared registry drawer (site-nav.js).
-
- // 3) Mobile bottom tab bar
+ // 2) Mobile bottom tab bar. The centre slot is Sections (approved
+ // 2026-12-17): it opens the sheet above with every desk and branch. The
+ // daily briefing stays pinned in that sheet, on the homepage card, in the
+ // top primary bar and in the More menu, so it never gets lost. Wide
+ // screens keep the five-door primary bar untouched.
  const tab=document.createElement('nav');tab.className='wlm-tabbar';tab.dataset.languageManaged='';
+ const inSection=/\/section\//.test(path)&&!/section\/rights/.test(path);
  const items=[
   {k:'home',l:['الرئيسية','Home'],h:'/',active:isHome},
   {k:'map',l:['غرفة الحرب','War Room'],h:'/map.html',active:/map\.html$/.test(path)},
-  {k:'sun',l:['الإيجاز','Briefing'],h:'/daily-briefing.html',active:/daily-briefing\.html$/.test(path)},
+  {k:'grid',l:['الأقسام','Sections'],btn:openSheet,cls:'wlm-tab--sections',dialog:'wlmSectionsSheet',active:inSection||/sections\.html$/.test(path)},
   {k:'scale',l:['الحقوق','Rights'],h:'/section/rights',active:/section\/rights/.test(path)||/rights\.html$/.test(path)},
   {k:'book',l:['الموسوعة','Encyclopedia'],h:'/history.html',active:/history/.test(path)}
  ];
  items.forEach(i=>{
   const el=document.createElement(i.btn?'button':'a');el.className='wlm-tab'+(i.cls?' '+i.cls:'')+(i.active?' is-active':'');
   if(i.btn){el.type='button';el.addEventListener('click',i.btn);}else el.href=i.h;
-  if(i.dialog){el.setAttribute('aria-haspopup','dialog');el.setAttribute('aria-controls',i.dialog);}
-  if(i.active)el.setAttribute('aria-current','page');
+  if(i.dialog){el.setAttribute('aria-haspopup','dialog');el.setAttribute('aria-controls',i.dialog);el.setAttribute('aria-expanded','false');sectionsBtn=el;}
+  if(i.active&&!i.btn)el.setAttribute('aria-current','page');
   el.innerHTML=svg(i.k)+'<span>'+t(...i.l)+'</span>';tab.appendChild(el);
  });
  document.body.appendChild(tab);document.body.classList.add('wlm-has-tabbar');
