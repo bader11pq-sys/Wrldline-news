@@ -29,8 +29,7 @@ function load(key, names, globals = {}) {
   vm.runInContext(names.map(name => extract(sources[key], name)).join('\n'), context);
   return context;
 }
-const ingest = load('ingest', ['translationGenerationState']);
-const translate = load('translate', ['translationGenerationState', 'saveMachineDraft']);
+const ingest = load('ingest', ['runTranslation']);
 const briefing = load('briefing', [
   'knownEditorialLanguage', 'currentReviewStamp', 'humanTranslationState', 'currentHumanTrust',
   'briefingTrustHint', 'publicBriefingSource', 'briefingVerificationNotice', 'promptBriefingStories',
@@ -66,96 +65,15 @@ for (const [key, source] of Object.entries(sources)) {
   });
 }
 
-test('ingest and translator use exactly the same generation-state decision', () => {
-  assert.equal(extract(sources.ingest, 'translationGenerationState').trim(),
-    extract(sources.translate, 'translationGenerationState').trim());
-  assert.match(sources.ingest, /translationGenerationState\(existing\)\s*===\s*["']missing/);
-  assert.match(sources.translate, /translationGenerationState\(existing\.data\)/);
+test('translation mode is a provider-free no-op: original-language publishing', async () => {
+  const result = await ingest.runTranslation();
+  assert.equal(result.skipped, 'original_language_publishing');
+  assert.equal(result.generated, 0);
+  assert.equal(result.translated, 0);
+  assert.doesNotMatch(sources.translate, /groq|openrouter|gemini|deepl|firecrawl/i);
+  assert.match(sources.translate, /ORIGINAL_LANGUAGE_PUBLISHING/);
+  assert.doesNotMatch(sources.ingest, /groq|openrouter|gemini|deepl|firecrawl/i);
 });
-
-for (const [name, row, expected] of [
-  ['missing row', null, 'missing'],
-  ['incomplete draft', { title: 'Title', summary: ' ', translation_status: 'review' }, 'missing'],
-  ['complete machine review without optional AI context', { title: 'Title', summary: 'Summary', translation_status: 'review', translation_source: 'machine_draft', ai_summary: '' }, 'awaiting_human_review'],
-  ['complete nonpublished legacy draft', { title: 'Title', summary: 'Summary', translation_status: 'draft' }, 'awaiting_human_review'],
-  ['rejected complete text', { title: 'Title', summary: 'Summary', translation_status: 'rejected' }, 'rejected'],
-  ['rejected incomplete text', { title: '', summary: '', translation_status: 'rejected' }, 'rejected'],
-  ['legacy published text with no human review stamps', { title: 'Title', summary: 'Summary', translation_status: 'published' }, 'already_translated'],
-  ['incomplete legacy publication is not automatically replaced', { title: '', translation_status: 'published' }, 'already_translated'],
-]) {
-  test(name + ' is not confused with missing generation', () => {
-    for (const context of [ingest, translate]) assert.equal(context.translationGenerationState(row), expected);
-  });
-}
-
-test('the actual ingest scan skips complete review/rejected rows before bounded generation slots', async () => {
-  const recent = new Date().toISOString();
-  const rows = Array.from({ length: 15 }, (_, i) => ({ id: 'review-' + i, title: 'Urgent headline', lang: 'en', published_at: recent,
-    article_translations: [{ lang: 'ar', title: 'عنوان', summary: 'ملخص', translation_status: 'review' }] }));
-  rows.push({ id: 'reject', title: 'Rejected headline', lang: 'en', published_at: recent,
-    article_translations: [{ lang: 'ar', translation_status: 'rejected' }] });
-  rows.push({ id: 'missing', title: 'Untranslated headline', lang: 'en', published_at: recent, article_translations: [] });
-  const requests = [];
-  let generationCalls = 0;
-  const fakeDb = async (url, options = {}) => {
-    requests.push({ url, options });
-    return { ok: true, json: async () => url === 'rpc/claim_translation_worker' ? true : url.startsWith('articles?') ? rows : [] };
-  };
-  const context = load('ingest', ['translationGenerationState', 'runTranslation'], {
-    URLSearchParams, AbortSignal, SUPABASE_URL: 'https://example.invalid', DB_HEADERS: {}, dbRequest: fakeDb,
-    beginRun: async () => 'fixture-run', updateRun: async () => {},
-    fetch: async (url, options) => {
-      const ids = JSON.parse(options.body).article_ids;
-      assert.deepEqual(ids, ['missing']);
-      generationCalls++;
-      rows.at(-1).article_translations.push({ lang: 'ar', title: 'عنوان', summary: 'ملخص', translation_status: 'review' });
-      return { ok: true, json: async () => ({ results: [{ id: 'missing', status: 'awaiting_human_review', generated: true }] }) };
-    },
-  });
-  const result = await context.runTranslation();
-  assert.equal(result.selected, 1);
-  assert.equal(result.generated, 1);
-  assert.equal(result.awaiting_human_review, 1);
-  assert.equal(result.already_translated, 0);
-  const nextRun = await context.runTranslation();
-  assert.equal(nextRun.selected, 0);
-  assert.equal(nextRun.generated, 0);
-  assert.equal(generationCalls, 1, 'persisted complete review draft is not generated a second time');
-  assert.equal(requests.at(-1).url, 'rpc/release_translation_worker');
-});
-
-function mockDraftDb(row) {
-  let filters = [], draft, ignoreDuplicates = false;
-  const query = {
-    update(value) { draft = value; return this; },
-    upsert(value, options) { draft = value; ignoreDuplicates = options.ignoreDuplicates; return this; },
-    eq(key, value) { filters.push(record => record[key] === value); return this; },
-    neq(key, value) { filters.push(record => record[key] !== value); return this; },
-    select() { return this; },
-    async maybeSingle() {
-      if (ignoreDuplicates && row) return { data: null, error: null };
-      if (row && filters.every(filter => filter(row))) { Object.assign(row, draft); return { data: { id: row.id }, error: null }; }
-      if (!row && ignoreDuplicates) return { data: { id: 'new' }, error: null };
-      return { data: null, error: null };
-    },
-  };
-  return { from(table) { assert.equal(table, 'article_translations'); return query; } };
-}
-for (const status of ['rejected', 'published']) {
-  test('concurrent ' + status + ' cannot be overwritten by the actual machine save helper', async () => {
-    const row = { id: 'translation', translation_status: status, title: 'Human decision' };
-    const saved = await translate.saveMachineDraft(mockDraftDb(row), { id: row.id, translation_status: 'review' }, { translation_status: 'review', title: 'Machine replacement' });
-    assert.equal(saved.data, null);
-    assert.equal(row.translation_status, status);
-    assert.equal(row.title, 'Human decision');
-  });
-  test('concurrent ' + status + ' insert is preserved, not upserted', async () => {
-    const row = { id: 'translation', translation_status: status };
-    const saved = await translate.saveMachineDraft(mockDraftDb(row), null, { translation_status: 'review' });
-    assert.equal(saved.data, null);
-    assert.equal(row.translation_status, status);
-  });
-}
 
 test('legacy unconfirmed plus two sources is not confirmed, even if AI asks for confirmation', () => {
   const source = article({ editorial_trust_status: 'unconfirmed', trust_needs_review: true });

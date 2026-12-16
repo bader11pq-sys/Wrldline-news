@@ -1,4 +1,5 @@
 import { normalizeCategory, resolveSourceLanguage, normalizeScope, inferSourceScope, TAXONOMY_VERSION } from "../_shared/taxonomy.ts";
+import { classifyByRules, extractiveSummary, RULES_VERSION } from "../_shared/rules-classifier.mjs";
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL") || "https://vmaxbnogmmfyrcucapnq.supabase.co";
 const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || Deno.env.get("SUPABASE_SECRET_KEY") || "";
 const DB_HEADERS = { apikey: SERVICE_KEY, Authorization: "Bearer " + SERVICE_KEY, "Content-Type": "application/json" };
@@ -93,12 +94,14 @@ function parseGeneral(xml: string,feed: any) {
   const publishedAt=parsedDate(date);
   if(!publishedAt) return null;
   const language=resolveSourceLanguage(feed.lang,title+" "+summary);
-  const cleanTitle=String(title).replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim();
-  const cleanSummary=String(summary).replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim();
-  const summaryIsDuplicate=!cleanSummary||cleanSummary===cleanTitle||(cleanSummary.startsWith(cleanTitle)&&cleanSummary.length<=cleanTitle.length*1.2);
-  const category=normalizeCategory(feed.category);
+  // Provider-free pipeline: keyword rules + source section classify the
+  // story at ingest, and the summary is extractive from the RSS text.
+  // A headline repeated as its own summary is rejected (empty summary,
+  // held for review) instead of being published as-is.
+  const ruled=classifyByRules({title,summary,sourceCategory:normalizeCategory(feed.category)});
+  const cleanSummary=extractiveSummary(title,summary);
   const sourceScope=normalizeScope(feed.source_scope||inferSourceScope(feed));
-  return {url,title:title.slice(0,500),summary:summary.slice(0,5000),image_url:entryImage(block),category,feed_id:feed.id||null,country:null,event_country:null,source_scope:sourceScope,source_language:language.language,language_detection:language.detection,source_name:feed.name,source_url:feed.url,lang:language.language,verification:"unconfirmed",published_at:publishedAt,ai_classification_status:"pending",editorial_status:summaryIsDuplicate?"review":"published",classification_reason:category==="uncategorized"?"unclassified_source":"rss_source_section",taxonomy_version:TAXONOMY_VERSION};
+  return {url,title:title.slice(0,500),summary:cleanSummary,image_url:entryImage(block),category:ruled.category,topics:[ruled.category,...ruled.secondary.filter((v:string)=>v!=="world")],feed_id:feed.id||null,country:null,event_country:null,source_scope:sourceScope,source_language:language.language,language_detection:language.detection,source_name:feed.name,source_url:feed.url,lang:language.language,verification:"unconfirmed",published_at:publishedAt,ai_classification_status:"classified",ai_classified_at:new Date().toISOString(),classification_confidence:ruled.confidence,classification_model_version:RULES_VERSION,editorial_status:cleanSummary?"published":"review",classification_reason:("rules:"+ruled.reason).slice(0,300),taxonomy_version:TAXONOMY_VERSION};
  }).filter(Boolean);
 }
 async function dbRequest(path: string,init: RequestInit & {headers?: Record<string,string>} = {}) {
@@ -167,7 +170,7 @@ async function ensureSourceCatalog() {
   });
   if(!saved.ok) throw new Error("Source catalog write HTTP "+saved.status+" "+(await saved.text()).slice(0,180));
  }
- return {configured_sources:80,breaking_monitors:20};
+ return {configured_sources:80,breaking_monitors:breakingSources.length};
 }
 async function runGeneral() {
  const catalog=await ensureSourceCatalog();
@@ -201,6 +204,9 @@ async function runGeneral() {
 
 async function runBreaking() {
  const runId=await beginRun("breaking");
+ // Truth in labelling: a story older than 24 hours is never "breaking".
+ const staleCutoff=new Date(Date.now()-24*60*60*1000).toISOString();
+ await dbRequest("articles?is_breaking=eq.true&published_at=lt."+encodeURIComponent(staleCutoff),{method:"PATCH",headers:{"Prefer":"return=minimal"},body:JSON.stringify({is_breaking:false})}).catch(()=>null);
  const cutoff=new Date(Date.now()-2*60*60*1000).toISOString();
  const response=await dbRequest("articles?select=id,title,source_name,published_at,is_breaking&editorial_status=eq.published&published_at=gte."+encodeURIComponent(cutoff)+"&or=(is_breaking.eq.false,is_breaking.is.null)&order=published_at.desc&limit=2000");
  if(!response.ok) throw new Error("Breaking scan failed: "+response.status+" "+(await response.text()).slice(0,180));
@@ -222,99 +228,15 @@ async function runBreaking() {
 }
 
 
-async function runProviderHealthcheck() {
- const response=await fetch(SUPABASE_URL+"/functions/v1/ai-provider-healthcheck",{
-  method:"POST",
-  headers:DB_HEADERS,
-  body:"{}",
-  signal:AbortSignal.timeout(90000)
- });
- const body=await response.json().catch(()=>({}));
- if(!response.ok) throw new Error("Provider healthcheck HTTP "+response.status+": "+JSON.stringify(body).slice(0,350));
- return {pipeline:"provider-healthcheck",...body};
-}
-
-// Keep this pure decision aligned with translate-articles. Publication/rejection
-// belongs to human editors, not the generation queue. AI context is optional.
-function translationGenerationState(existing: any) {
- if(existing?.translation_status==="rejected") return "rejected";
- if(existing?.translation_status==="published") return "already_translated";
- if(String(existing?.title||"").trim()&&String(existing?.summary||"").trim()) return "awaiting_human_review";
- return "missing";
-}
-
+// Stories publish in their original language with a language label.
+// Machine translation providers were removed from the pipeline on
+// 2026-12-16; editors may still add a human translation manually.
+// The mode stays as a harmless no-op so existing cron schedules that
+// still call it do not error.
 async function runTranslation() {
- const lockResponse=await dbRequest("rpc/claim_translation_worker",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}"});
- if(!lockResponse.ok) throw new Error("Could not acquire translation worker lock: "+lockResponse.status+" "+(await lockResponse.text()).slice(0,180));
- const claimed=await lockResponse.json();
- if(claimed!==true) return {pipeline:"translation",skipped:"worker_busy"};
- try {
-  const runId=await beginRun("translation");
-  const pending:any[]=[];
-  const perTarget={ar:0,en:0};
-  const pageSize=500;
-  let scanned=0;
-  for(let offset=0;offset<20000 && pending.length<20;offset+=pageSize) {
-   const params=new URLSearchParams({
-    select:"id,title,summary,ai_summary,lang,url,source_name,is_breaking,published_at,received_at,translation_attempts,translation_retry_after,article_translations(lang,title,summary,ai_summary,translation_status,translation_source)",
-    editorial_status:"eq.published",published_at:"gte."+new Date(Date.now()-3600000).toISOString(),order:"is_breaking.desc,published_at.desc",limit:String(pageSize),offset:String(offset)
-   });
-   const response=await dbRequest("articles?"+params.toString());
-   if(!response.ok) throw new Error("Translation scan failed at offset "+offset+": "+response.status+" "+(await response.text()).slice(0,180));
-   const rows=await response.json();
-   scanned+=rows.length;
-   for(const article of rows) {
-    if(!article.title) continue;
-    const published=Date.parse(article.published_at||article.received_at||"");
-    const age=Date.now()-published;
-    if(!Number.isFinite(published)||age < -300000||age > 3600000) continue;
-    if(article.translation_retry_after && Date.parse(article.translation_retry_after)>Date.now()) continue;
-    const declared=String(article.lang||"").toLowerCase();
-    const sourceLang=declared.startsWith("ar")?"ar":(declared.startsWith("en")?"en":(/[\u0600-\u06FF]/.test(article.title)?"ar":"en"));
-    const target=sourceLang==="ar"?"en":"ar";
-    const existing=(article.article_translations||[]).find((item:any)=>item.lang===target);
-    if(translationGenerationState(existing)==="missing" && perTarget[target as "ar"|"en"]<10) {
-     pending.push({id:article.id,target,sourceLang,title:String(article.title).slice(0,100)});
-     perTarget[target as "ar"|"en"]++;
-    }
-    if(pending.length>=20) break;
-   }
-   if(pending.length>=20 || rows.length<pageSize) break;
-  }
-  if(!pending.length) {
-   await updateRun(runId,{source_count:0,successful_sources:0,failed_sources:0,parsed_items:0,error_summary:null});
-   return {pipeline:"translation",scanned,selected:0,translated:0,generated:0,awaiting_human_review:0,rejected_ignored:0,translation_changed:0,already_translated:0,failed:0,deferred:0};
-  }
-  const response=await fetch(SUPABASE_URL+"/functions/v1/translate-articles",{
-   method:"POST",
-   headers:{...DB_HEADERS,"Content-Type":"application/json"},
-   body:JSON.stringify({article_ids:pending.map(item=>item.id)}),
-   signal:AbortSignal.timeout(155000)
-  });
-  const body=await response.json().catch(()=>({}));
-  if(!response.ok) throw new Error("Translator HTTP "+response.status+": "+JSON.stringify(body).slice(0,350));
-  const results=Array.isArray(body.results)?body.results:[];
-  const returnedIds=new Set(results.map((item:any)=>String(item.id)));
-  const missing=pending.filter(item=>!returnedIds.has(String(item.id)));
-  const translated=results.filter((item:any)=>item.status==="translated"||(item.status==="awaiting_human_review"&&item.generated===true)).length;
-  const already=results.filter((item:any)=>item.status==="already_translated").length;
-  const awaiting=results.filter((item:any)=>item.status==="awaiting_human_review").length;
-  const rejected=results.filter((item:any)=>item.status==="rejected").length;
-  const changed=results.filter((item:any)=>item.status==="translation_changed").length;
-  const failed=results.filter((item:any)=>item.status==="failed").length;
-  const deferred=results.filter((item:any)=>item.status==="deferred").length+missing.length;
-  await updateRun(runId,{
-   source_count:pending.length,
-   successful_sources:translated+already,
-   failed_sources:failed+deferred,
-   parsed_items:pending.length,
-   error_summary:[...results.filter((item:any)=>item.status==="failed"||item.status==="deferred").map((item:any)=>String(item.id)+": "+String(item.error||item.status)),...missing.map((item:any)=>String(item.id)+": not returned by translator")].slice(0,8).join(" | ")||null
-  });
-  return {pipeline:"translation",scanned,selected:pending.length,translated,generated:translated,awaiting_human_review:awaiting,rejected_ignored:rejected,translation_changed:changed,already_translated:already,failed,deferred,targets:pending.map(item=>item.target),providers:body.providers_configured||null,deepl_quota_exhausted:body.deepl_quota_exhausted||false,deepl_disabled_until:body.deepl_disabled_until||null,translation_priority:body.translation_priority||null,concurrency:body.concurrency||null};
- } finally {
-  await dbRequest("rpc/release_translation_worker",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}"}).catch(()=>null);
- }
+ return {pipeline:"translation",skipped:"original_language_publishing",scanned:0,selected:0,translated:0,generated:0,awaiting_human_review:0,rejected_ignored:0,translation_changed:0,already_translated:0,failed:0,deferred:0};
 }
+
 Deno.serve(async (req) => {
  if(req.method!=="POST") return Response.json({error:"POST required"},{status:405});
  if(!SERVICE_KEY) return Response.json({error:"Missing service key"},{status:500});
@@ -326,12 +248,8 @@ Deno.serve(async (req) => {
   // No-write probe: the Vault-backed cron verifier above has already authorized this caller.
   // Return before ingestion, feed health updates, run logging, or other database writes.
   if(mode==="auth-check") return Response.json({ok:true,mode:"auth-check"});
-  if(mode==="general"||mode==="breaking") return Response.json({
-   ok:false,disabled:true,code:"RSS_INGESTION_DISABLED",
-   message:"RSS collection is disabled. Existing articles remain untouched; translation and provider health checks remain available."
-  },{status:410});
-  const result=mode==="translation"?await runTranslation():mode==="provider-healthcheck"?await runProviderHealthcheck():null;
-  if(!result) return Response.json({error:"mode must be auth-check, translation, or provider-healthcheck"},{status:400});
+  const result=mode==="general"?await runGeneral():mode==="breaking"?await runBreaking():mode==="translation"?await runTranslation():null;
+  if(!result) return Response.json({error:"mode must be auth-check, general, breaking, or translation"},{status:400});
   console.log("WRLDLINE_CRON_SUMMARY "+JSON.stringify(result));
   return Response.json({ok:true,...result});
  } catch(e: any) {
