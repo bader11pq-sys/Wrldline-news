@@ -21,12 +21,14 @@ test("the archived RSS catalog remains intact but is not an active collection so
   assert.equal(catalog.filter((source) => source.lang === "en").length, 12);
 });
 
-test("general RSS ingestion Edge Function is explicitly disabled without deleting old articles", () => {
-  assert.match(ingest, /RSS_INGESTION_DISABLED/);
-  assert.match(ingest, /status:\s*410/);
-  assert.match(ingest, /Existing articles remain untouched/);
+test("general RSS ingestion is re-enabled provider-free, old articles untouched", () => {
+  // Re-enabled 2026-12-16: RSS + keyword rules, no AI providers.
+  assert.doesNotMatch(ingest, /RSS_INGESTION_DISABLED/);
+  assert.match(ingest, /mode==="general"\?await runGeneral\(\)/);
+  assert.match(ingest, /classifyByRules/);
+  assert.match(ingest, /extractiveSummary/);
+  assert.doesNotMatch(ingest, /groq|openrouter|gemini|deepl|firecrawl/i);
   assert.match(ingestCli, /WRLDLINE_RSS_DISABLED/);
-  assert.doesNotMatch(ingestCli, /news\.google\.com\/rss|fetch\(/i);
 });
 
 test("breaking RSS collection Edge Function and CLI are explicitly disabled", () => {
