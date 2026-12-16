@@ -77,3 +77,9 @@ html:not([data-lang="en"]) .front-pick-original-lang { display: none; }
   .front-edition-grid,.event-stack-items { grid-template-columns: minmax(0,1fr); }
   .front-edition-index { width: 100%; grid-template-columns: 1fr auto; justify-items: start; align-items: center; }
 }
+
+/* Front-page importance groups (2026-12-16): lead, politics, rights, economy, rest. */
+.wl-front-group-heading{grid-column:1/-1;margin:18px 0 2px;font-size:20px;font-weight:800;color:var(--navy,#0b1f3a);border-bottom:2px solid #c9a45c;padding-bottom:6px}
+.wl-front-group-heading:first-child{margin-top:0}
+.news-grid .wl-lead-card{grid-column:span 2}
+@media (max-width:700px){.news-grid .wl-lead-card{grid-column:span 1}.wl-front-group-heading{font-size:18px}}

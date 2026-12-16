@@ -17,6 +17,9 @@ const BREAKING_FEED_RPC = WRLDLINE_PUBLIC_NEWS_API+"/rest/v1/rpc/public_breaking
 const BREAKING_TICKER_MS = 5*60*1000;
 const BREAKING_SECTION_MS = 15*60*1000;
 const EXCLUSIVE_FEED_RPC = WRLDLINE_PUBLIC_NEWS_API+"/rest/v1/rpc/public_exclusive_feed";
+// Full-archive search: every published story, ranked server-side. The
+// overlay falls back to searching the loaded stories if this RPC fails.
+const ARCHIVE_SEARCH_RPC = WRLDLINE_PUBLIC_NEWS_API+"/rest/v1/rpc/public_archive_search";
 const WRLDLINE_TAXONOMY = window.WRLDLINE_TAXONOMY || null;
 const eventDesk = window.WLEventDesk;
 const eventCatalog = eventDesk?.fromPage(document) || [];
@@ -696,7 +699,7 @@ function updateReaderLabels(){
  const strings={
   clearEditionFilters:ui("مسح التصفية","Clear filters"),
   feedRefreshButton:ui("تحديث الأخبار","Refresh news"),
-  searchScope:ui("البحث ضمن الأخبار المحمّلة في هذه الصفحة.","Search covers the stories loaded on this page.")
+  searchScope:ui("البحث في أرشيف WRLDLINE الكامل، بالعربية والإنجليزية.","Search the full WRLDLINE archive, in Arabic and English.")
  };
  Object.assign(strings,{
   missedNewsHeading:ui("أخبار فاتتك","Missed stories"),
@@ -1242,25 +1245,73 @@ function hideModal(id){
 }
 function openSearch(){showModal("searchOverlay");renderSearch();}
 function closeSearch(){hideModal("searchOverlay");}
-function renderSearch(){
+function renderSearchResults(matches,summary){
  const host=document.getElementById("searchResults"),status=document.getElementById("searchStatus");
- const q=window.WLDiscovery.normalize(state.query);
- if(!q||!state.before){
-  status.textContent="";
-  host.innerHTML='<p class="search-empty">'+(!q?ui("اكتب كلمة للبدء.","Type to begin."):state.feedStatus==="error"?ui("لم تُحمّل الأخبار. يمكنك الانتقال إلى الأرشيف.","The stories could not load. You can browse the archive instead."):ui("جارٍ تحميل الأخبار…","Loading news…"))+'</p>';return;
- }
- const {matches,count}=window.WLDiscovery.search(state.articles,q,a=>[
-  categoryName(a.cat),window.WLEditorial.countryName(a.eventCountryCode,state.lang),contentKindLabel(a.contentType),sourceDomain(a.sourceURL)
- ]);
- if(state.lastTrackedQuery!==q){state.lastTrackedQuery=q;track("search",{results_count:count,has_query:true});}
- const fmt=new Intl.NumberFormat(state.lang==="ar"?"ar-SA":"en-US");
- const summary=matches.length?ui("المعروض: "+fmt.format(matches.length)+" من "+fmt.format(count)+" نتيجة","Showing "+fmt.format(matches.length)+" of "+fmt.format(count)+" results"):ui("لا توجد نتائج في الأخبار المحمّلة. جرّب كلمات أقل أو تصفّح الأرشيف.","No matches in the loaded stories. Try fewer words or browse the archive.");
  status.textContent=summary;
  host.innerHTML=matches.length?'<p class="reader-search-count" aria-hidden="true">'+summary+'</p>'+matches.map(a=>'<button class="search-result" type="button" data-open="'+escapeHTML(a.id)+'"><strong dir="auto">'+escapeHTML(a.title)+'</strong><small>'+escapeHTML([a.src,formatDate(a.published_at),categoryName(a.cat)].join(" · "))+'</small></button>').join(""):'<p class="search-empty">'+summary+'</p>';
  host.querySelectorAll("[data-open]").forEach(el=>el.addEventListener("click",()=>{
   const trigger=document.getElementById("searchOverlay").readerReturnFocus;
-  closeSearch();openArticle(el.dataset.open,true,trigger);
+  closeSearch();openArticle(el.dataset.open,true,trigger,state.archiveSearchById?.get(el.dataset.open)||null);
  }));
+}
+function renderSearch(){
+ const host=document.getElementById("searchResults"),status=document.getElementById("searchStatus");
+ const q=window.WLDiscovery.normalize(state.query);
+ const token=(state.searchToken=(state.searchToken||0)+1);
+ clearTimeout(state.searchTimer);
+ if(!q){
+  status.textContent="";
+  host.innerHTML='<p class="search-empty">'+ui("اكتب كلمة للبدء.","Type to begin.")+'</p>';return;
+ }
+ const fmt=new Intl.NumberFormat(state.lang==="ar"?"ar-SA":"en-US");
+ const local=state.articles.length?window.WLDiscovery.search(state.articles,q,a=>[
+  categoryName(a.cat),window.WLEditorial.countryName(a.eventCountryCode,state.lang),contentKindLabel(a.contentType),sourceDomain(a.sourceURL)
+ ]):{matches:[],count:0};
+ const localSummary=local.matches.length?ui("المعروض: "+fmt.format(local.matches.length)+" من "+fmt.format(local.count)+" نتيجة","Showing "+fmt.format(local.matches.length)+" of "+fmt.format(local.count)+" results"):null;
+ // Instant feedback from the loaded stories while the archive answers;
+ // archive results then replace them. Any archive failure keeps this
+ // local behaviour exactly as before.
+ if(localSummary)renderSearchResults(local.matches,localSummary);
+ else{
+  status.textContent=ui("جارٍ البحث في الأرشيف الكامل…","Searching the full archive…");
+  host.innerHTML='<p class="search-empty">'+ui("جارٍ البحث في الأرشيف الكامل…","Searching the full archive…")+'</p>';
+ }
+ const cacheKey=q+"|"+state.lang;
+ const showArchive=(rows)=>{
+  if(token!==state.searchToken||!document.getElementById("searchOverlay").open)return;
+  if(document.activeElement?.closest?.("#searchResults")&&host.querySelector("[data-open]"))return;
+  const seen=new Set(),matches=[];
+  for(const row of rows){
+   if(!row?.id)continue;
+   const article=normalizeArticle(row);
+   const key=window.WLDiscovery.normalize(article.title);
+   if(!article.title||seen.has(article.id)||(key&&seen.has(key)))continue;
+   seen.add(article.id);if(key)seen.add(key);
+   matches.push(article);
+  }
+  if(!matches.length&&local.matches.length)return;
+  state.archiveSearchById=new Map(matches.map(a=>[a.id,a]));
+  const total=Number(rows[0]?.total_count)||matches.length;
+  if(state.lastTrackedQuery!==q){state.lastTrackedQuery=q;track("search",{results_count:total,has_query:true});}
+  renderSearchResults(matches,matches.length
+   ?ui("المعروض: "+fmt.format(matches.length)+" من "+fmt.format(total)+" نتيجة في الأرشيف الكامل","Showing "+fmt.format(matches.length)+" of "+fmt.format(total)+" results across the full archive")
+   :ui("لا توجد نتائج في الأرشيف. جرّب كلمات أقل أو تصفّح الأرشيف.","No matches in the archive. Try fewer words or browse the archive."));
+ };
+ if(state.archiveSearchCache?.key===cacheKey){showArchive(state.archiveSearchCache.rows);return;}
+ state.searchTimer=setTimeout(async()=>{
+  try{
+   const rows=await getPublicNewsRows({p_query:state.query.trim(),p_limit:30,p_offset:0},{url:ARCHIVE_SEARCH_RPC,timeout:8000});
+   state.archiveSearchCache={key:cacheKey,rows};
+   showArchive(rows);
+  }catch(error){
+   console.warn("WRLDLINE archive search unavailable, using loaded stories:",error.message);
+   if(token!==state.searchToken||!document.getElementById("searchOverlay").open)return;
+   if(state.lastTrackedQuery!==q){state.lastTrackedQuery=q;track("search",{results_count:local.count,has_query:true});}
+   if(!local.matches.length)renderSearchResults([],state.feedStatus==="error"
+    ?ui("لم تُحمّل الأخبار. يمكنك الانتقال إلى الأرشيف.","The stories could not load. You can browse the archive instead.")
+    :ui("لا توجد نتائج في الأخبار المحمّلة. جرّب كلمات أقل أو تصفّح الأرشيف.","No matches in the loaded stories. Try fewer words or browse the archive."));
+  }
+ },250);
 }
 function showToast(message){const el=document.getElementById("toast");el.textContent=message;el.classList.add("visible");clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>el.classList.remove("visible"),2300);}
 window.WRLDLINE_STATE=state;

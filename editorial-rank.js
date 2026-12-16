@@ -112,6 +112,10 @@
     if (Number.isFinite(published)) {
       const hours = Math.max(0, (at - published) / 3600000);
       value += Math.max(0, 30 - hours / 6);
+      // Stale stories must not bury today's rights/economy news in the front
+      // groups: beyond 72h the score decays steadily (live check 2026-12-16
+      // found November politics pushing fresh stories to positions 21-22).
+      if (hours > 72) value -= Math.min(80, (hours - 72) / 6);
     }
 
     // A lead without an image is still eligible; the visual penalty is deliberately small.
@@ -156,9 +160,11 @@
     const lead = ranked.find(isLeadEligible) || ranked[0];
     const used = new Set([lead]);
     const groups = [{ group: "lead", items: [lead] }];
+    const GROUP_CAP = { politics: 6, rights: 4, economy: 4 };
     for (const category of FRONT_GROUPS) {
       const inGroup = ranked.filter((a) => !used.has(a)
-        && String(a.cat || a.category || "").toLowerCase() === category);
+        && String(a.cat || a.category || "").toLowerCase() === category)
+        .slice(0, GROUP_CAP[category] || 4);
       if (inGroup.length) {
         inGroup.forEach((a) => used.add(a));
         groups.push({ group: category, items: inGroup });

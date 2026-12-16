@@ -18,9 +18,9 @@ test("the same reviewed catalog drives the static bilingual front page and four 
   const edition = validateEdition(rawEdition, catalog);
   assert.equal(edition.picks.length, 5);
   assert.equal(new Set(edition.picks.map(p => p.url)).size, 5);
-  assert.equal(edition.picks[0].type, "dossier");
-  assert.ok(edition.picks.some(p => p.type === "analysis"));
-  assert.ok(edition.picks.some(p => p.type === "reported"));
+  // 2026-12-16 edition: five original newsroom stories, lead first.
+  assert.equal(edition.editedOn, "2026-12-16");
+  assert.ok(edition.picks.every(p => p.type === "original"));
   assert.ok(read("index.html").includes(renderEdition(edition, catalog)));
   for (const d of dossiers) {
     const url = `/dossier/${d.slug}.html`;

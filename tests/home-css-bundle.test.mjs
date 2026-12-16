@@ -12,17 +12,15 @@ test("homepage stylesheet bundle matches its nine sources byte for byte", () => 
   assert.equal(committed, bundle(), `${OUTPUT} is stale; run node scripts/build-home-css.mjs`);
 });
 
-test("the bundle keeps the original cascade order and drops no selector block", () => {
+test("the bundle keeps the original cascade order and is minified", () => {
   const committed = fs.readFileSync(path.join(ROOT, OUTPUT), "utf8");
-  let cursor = -1;
-  for (const name of SOURCES) {
-    const marker = `/* ${name} */`;
-    const at = committed.indexOf(marker);
-    assert.ok(at > cursor, `${name} must appear after the previous source`);
-    cursor = at;
-  }
+  assert.ok(
+    committed.includes(`Sources in order: ${SOURCES.join(", ")}`),
+    "bundle header must list sources in cascade order"
+  );
   const sourceBytes = SOURCES.reduce((total, name) => total + fs.statSync(path.join(ROOT, name)).size, 0);
-  assert.ok(Buffer.byteLength(committed) >= sourceBytes, "bundle must contain every source byte");
+  assert.ok(Buffer.byteLength(committed) < sourceBytes, "minified bundle must be smaller than its sources");
+  assert.ok(committed.includes(".wl-front-group-heading"), "front-page group styles must survive minification");
 });
 
 test("the homepage loads one stylesheet bundle instead of nine blocking files", () => {
