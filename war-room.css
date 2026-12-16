@@ -47,7 +47,7 @@
 .wr-tabs{display:none}
 @media(max-width:860px){
 .wr-head{gap:8px;padding:9px 12px}
-.wr-brand{font-size:11px;letter-spacing:.04em}
+.wr-brand{display:none}
 .wr-head h1{font-size:16px}
 .wr-live span{display:none}
 #wrUpdated,.wr-head .wr-coverage{display:none}
