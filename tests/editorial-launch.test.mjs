@@ -6,11 +6,15 @@ const read = (name) => fs.readFileSync(new URL(name, new URL("../", import.meta.
 const story = "/originals/saudi-ports-2025.html";
 const dossier = "/dossier/opec-plus-december-2026.html";
 
-test("the sections directory links to a dossier, the ports analysis under economy and the watchlist; the originals desk is retired", () => {
+test("section branches are subsections, not single articles; the ports story stays reachable from economy dashboards", () => {
   const focus = read("sections.html");
-  for (const target of ["originals/saudi-ports-2025.html", "dossier/index.html", "dossier/watchlist.html"]) {
+  for (const target of ["dossier/index.html", "dossier/watchlist.html"]) {
     assert.ok(focus.includes(`href="${target}"`), target);
   }
+  assert.ok(!focus.includes('href="originals/saudi-ports-2025.html"'), "a single article is not a section branch");
+  assert.ok(!focus.includes('href="context.html#ai-governance"'), "a single background topic is not a section branch");
+  assert.ok(read("economy.html").includes('href="originals/saudi-ports-2025.html"'), "ports story reachable from economy dashboards");
+  assert.ok(read("dossier/index.html").includes('href="/originals/saudi-ports-2025.html"'), "ports story reachable from dossiers");
   assert.ok(!focus.includes('href="originals/index.html"'), "the retired originals desk is not linked");
   assert.match(read("originals/index.html"), /url=\/section\/economy/, "the old desk redirects to economy");
   assert.match(read("analysis.html"), /href="dossier\/watchlist\.html"/);

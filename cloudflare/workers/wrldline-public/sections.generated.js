@@ -1,4 +1,4 @@
-/* GENERATED FILE - do not edit. Source: site-sections.js (wrldline-sections-4).
+/* GENERATED FILE - do not edit. Source: site-sections.js (wrldline-sections-5).
  * Regenerate with: node scripts/build-sections.mjs */
 export const SECTION_ROUTES = [
   {
@@ -411,8 +411,7 @@ export const MORE_MENU = [
     "arIntro": "النفط والغاز والتجارة والشحن والأسواق والموازنات، بأرقام منسوبة إلى مصادرها.",
     "enIntro": "Oil, gas, trade, shipping, markets and budgets, with every figure attributed to its source.",
     "children": [
-      "economy-dashboards",
-      "saudi-ports"
+      "economy-dashboards"
     ],
     "group": "news"
   },
@@ -426,8 +425,7 @@ export const MORE_MENU = [
     "arIntro": "التقنية والذكاء الاصطناعي والبنية الرقمية والبحث العلمي، وتأثيرها على المنطقة.",
     "enIntro": "Technology, AI, digital infrastructure and research, and their effect on the region.",
     "children": [
-      "science",
-      "ai-governance"
+      "science"
     ],
     "group": "news"
   },
@@ -807,4 +805,4 @@ export const FOOTER_COLUMNS = [
     ]
   }
 ];
-export const REGISTRY_VERSION = "wrldline-sections-4";
+export const REGISTRY_VERSION = "wrldline-sections-5";

@@ -25,7 +25,7 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
 
-  const VERSION = "wrldline-sections-4";
+  const VERSION = "wrldline-sections-5";
 
   /* Site-level links that are not sections but belong in navigation. */
   const CORE_LINKS = {
@@ -61,8 +61,7 @@
       arIntro: "النفط والغاز والتجارة والشحن والأسواق والموازنات، بأرقام منسوبة إلى مصادرها.",
       enIntro: "Oil, gas, trade, shipping, markets and budgets, with every figure attributed to its source.",
       children: [
-        { key: "economy-dashboards", kind: "subsection", href: "economy.html", ar: "لوحات الذكاء الاقتصادي", en: "Economy dashboards", arNote: "بيانات الاقتصاد الكلي في لوحات مقارنة.", enNote: "Macroeconomic data in comparable dashboards." , arIntro: "بيانات الاقتصاد الكلي والتجارة والموازنات في لوحات قابلة للمقارنة.", enIntro: "Macroeconomic, trade and budget data in comparable dashboards." },
-        { key: "saudi-ports", kind: "subsection", href: "originals/saudi-ports-2025.html", ar: "تحليل الموانئ السعودية", en: "Saudi ports analysis", arNote: "الدمام وجدة بالحاويات الواردة والمناولة، ببيانات 2025.", enNote: "Dammam and Jeddah by inbound containers and handling, with 2025 data." , arIntro: "تحليل بيانات الموانئ السعودية: الحاويات الواردة والمناولة في الدمام وجدة.", enIntro: "Saudi ports data analysis: inbound containers and handling at Dammam and Jeddah." }
+        { key: "economy-dashboards", kind: "subsection", href: "economy.html", ar: "لوحات الذكاء الاقتصادي", en: "Economy dashboards", arNote: "بيانات الاقتصاد الكلي في لوحات مقارنة.", enNote: "Macroeconomic data in comparable dashboards." , arIntro: "بيانات الاقتصاد الكلي والتجارة والموازنات في لوحات قابلة للمقارنة.", enIntro: "Macroeconomic, trade and budget data in comparable dashboards." }
       ]
     },
     {
@@ -90,8 +89,7 @@
       arIntro: "التقنية والذكاء الاصطناعي والبنية الرقمية والبحث العلمي، وتأثيرها على المنطقة.",
       enIntro: "Technology, AI, digital infrastructure and research, and their effect on the region.",
       children: [
-        { key: "science", slug: "science", kind: "subsection", href: "/section/science", ar: "العلوم", en: "Science", arNote: "البحث والاكتشافات بلغة مفهومة.", enNote: "Research and discoveries in plain language." , arIntro: "البحث والاكتشافات بلغة مفهومة ودون مبالغة.", enIntro: "Research and discoveries in plain language, without exaggeration." },
-        { key: "ai-governance", kind: "subsection", href: "context.html#ai-governance", ar: "خلفية: حوكمة الذكاء الاصطناعي", en: "Background: AI governance", arNote: "السياق المرجعي لسياسات الذكاء الاصطناعي.", enNote: "Reference context for AI policy." , arIntro: "السياق المرجعي لسياسات الذكاء الاصطناعي وحوكمتها.", enIntro: "Reference context for AI policy and governance." }
+        { key: "science", slug: "science", kind: "subsection", href: "/section/science", ar: "العلوم", en: "Science", arNote: "البحث والاكتشافات بلغة مفهومة.", enNote: "Research and discoveries in plain language." , arIntro: "البحث والاكتشافات بلغة مفهومة ودون مبالغة.", enIntro: "Research and discoveries in plain language, without exaggeration." }
       ]
     },
     {
@@ -330,7 +328,8 @@
     { path: "dossier/hormuz-closure-2026.html", reason: "Event dossier article, reached from dossier/index.html." },
     { path: "dossier/opec-plus-december-2026.html", reason: "Event dossier article, reached from dossier/index.html." },
     { path: "dossier/qatarenergy-lng-2026.html", reason: "Event dossier article, reached from dossier/index.html." },
-    { path: "originals/index.html", reason: "Permanent redirect to /section/economy; the former Originals desk was retired 2026-12-17 and its story moved under Economy." },
+    { path: "originals/saudi-ports-2025.html", reason: "Single data-analysis article, not a subsection; reached from economy.html related links, dossier/index.html and the sitemap." },
+    { path: "originals/index.html", reason: "Permanent redirect to /section/economy; the former Originals desk was retired 2026-12-17 and its story remains reachable from the economy dashboards page, dossiers and search/sitemap, not as a section branch." },
     { path: "rights-cases/egypt-press-freedom-2026-11.html", reason: "Case file, reached from rights-cases/index.html." },
     { path: "rights-cases/gaza-children-rights-2026-11.html", reason: "Case file, reached from rights-cases/index.html." },
     { path: "rights-cases/jordan-expression.html", reason: "Case file, reached from rights-cases/index.html." },

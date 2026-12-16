@@ -37,7 +37,7 @@
  const loadRegistry=()=>{
   if(window.WRLDLINE_SITE_SECTIONS)return Promise.resolve(window.WRLDLINE_SITE_SECTIONS);
   if(!registryPromise)registryPromise=new Promise((resolve,reject)=>{
-   const sc=document.createElement('script');sc.src='/site-sections.js?v=nav-5';
+   const sc=document.createElement('script');sc.src='/site-sections.js?v=nav-6';
    sc.onload=()=>window.WRLDLINE_SITE_SECTIONS?resolve(window.WRLDLINE_SITE_SECTIONS):reject(new Error('registry missing'));
    sc.onerror=reject;document.head.appendChild(sc);
   });
