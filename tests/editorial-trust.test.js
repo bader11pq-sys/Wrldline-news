@@ -51,6 +51,15 @@ test("stale and unknown status cannot imply confirmation or AI certainty",()=>{
  assert.doesNotMatch(root.allText,/Human-reviewed confirmation/);assert.match(root.allText,/new assessment/);
  trust.render(root,{...fixture,editorial_trust_status:"ai_confidence_99",claims:[]},"ar");assert.match(root.allText,/غير مؤكد/);assert.equal(root.dir,"rtl");
 });
+test("multi/single story status never reads as confirmed in the trust panel",()=>{
+ const {root}=dom();
+ for(const statusValue of ["multi","single","field_confirmed","official_confirmed"]){
+  trust.render(root,{...fixture,editorial_trust_status:statusValue,claims:[{claim_text:"Claim",status:"multi"}]},"ar");
+  assert.match(root.allText,/غير مؤكد/,statusValue);
+  assert.doesNotMatch(root.allText,/مؤكد من مصادر متعددة|مؤكد بمراجعة بشرية/,statusValue);
+ }
+ assert.match(root.allText,/مصادر متعددة/);
+});
 test("reviewed translation provenance and original excerpt remain distinct",()=>{
  const {root}=dom();trust.render(root,{...fixture,trust_source_excerpt:"Original source quote",human_translation_status:"reviewed",human_translation_reviewed_at:"2026-11-15T00:00:00Z",reviewed_translation:{lang:"en",title:"Translated heading",summary:"Translated text",translation_source:"machine_draft",reviewed_at:"2026-11-15T00:00:00Z"}},"en");
  assert.match(root.allText,/Editor-recorded source-language excerpt/);assert.match(root.allText,/Human-reviewed translation for comparison/);assert.match(root.allText,/Machine-origin translation followed by human review/);

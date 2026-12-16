@@ -12,17 +12,16 @@ const UUID = "123e4567-e89b-12d3-a456-426614174000";
 
 // ---- Feature 3: verification badge model --------------------------------
 
-test("badge: multiple sources + unconfirmed is stated honestly (recent edited stories)", () => {
+test("badge: two crossed sources are «مصادر متعددة» — neither confirmed nor unconfirmed", () => {
   const m = api.verificationModel(
-    { verification: "unconfirmed", verification_source_count: 3, raw: { verification: "unconfirmed", verification_source_count: 3 } },
+    { verification: "multi", verification_source_count: 2, raw: { verification: "multi", editorial_trust_status: "unconfirmed", verification_source_count: 2 } },
     "ar"
   );
   assert.equal(m.hasData, true);
-  assert.equal(m.state, "unconfirmed");
-  assert.equal(m.sourceCount, 3);
-  assert.match(m.text, /مصادر متعددة \(3\)/);
-  assert.match(m.text, /قيد التحقق/);
-  assert.doesNotMatch(m.text, /^مؤكد|· مؤكد/);
+  assert.equal(m.state, "multi");
+  assert.equal(m.sourceCount, 2);
+  assert.match(m.text, /^مصادر متعددة/);
+  assert.doesNotMatch(m.text, /مؤكد/);
 });
 
 test("badge: single source", () => {
@@ -32,14 +31,14 @@ test("badge: single source", () => {
   const en = api.verificationModel(
     { verification: "unconfirmed", verification_source_count: 1, raw: { verification_source_count: 1 } }, "en");
   assert.match(en.text, /Single source/);
-  assert.match(en.text, /Verification in progress/);
+  assert.match(en.text, /Single source/);
 });
 
-test("badge: confirmed only when the data says so, with last-checked time", () => {
+test("badge: confirmed only when editorial_trust_status confirms, with last-checked time", () => {
   const m = api.verificationModel({
-    verification: "confirmed", verification_source_count: 2,
+    verification: "multi", verification_source_count: 2,
     verification_updated_at: "2026-12-16T20:00:00Z",
-    raw: { verification: "confirmed", verification_source_count: 2, verification_updated_at: "2026-12-16T20:00:00Z" }
+    raw: { verification: "multi", editorial_trust_status: "confirmed", trust_needs_review: false, verification_source_count: 2, verification_updated_at: "2026-12-16T20:00:00Z" }
   }, "ar");
   assert.equal(m.state, "confirmed");
   assert.match(m.text, /مؤكد/);
@@ -51,7 +50,7 @@ test("badge: disputed", () => {
   const m = api.verificationModel(
     { verification: "disputed", verification_source_count: 4, raw: { editorial_trust_status: "disputed" } }, "ar");
   assert.equal(m.state, "disputed");
-  assert.match(m.text, /محل خلاف/);
+  assert.match(m.text, /متنازع عليه/);
 });
 
 test("badge: no recorded data never claims confirmation (normalizeArticle default)", () => {
@@ -67,9 +66,29 @@ test("badge: no recorded data never claims confirmation (normalizeArticle defaul
 test("badge: trust_needs_review downgrades a recorded confirmation", () => {
   const m = api.verificationModel({
     verification: "confirmed", verification_source_count: 2,
-    raw: { verification: "confirmed", verification_source_count: 2, trust_needs_review: true }
+    raw: { verification: "confirmed", editorial_trust_status: "confirmed", verification_source_count: 2, trust_needs_review: true }
   }, "en");
-  assert.equal(m.state, "unconfirmed");
+  assert.equal(m.state, "multi");
+});
+
+test("badge: verification=multi never reads as confirmed (multiple sources != confirmation)", () => {
+  for (const raw of [
+    { verification: "multi", verification_source_count: 5 },
+    { verification: "multi", editorial_trust_status: "unconfirmed", verification_source_count: 5 },
+    { verification: "multi", editorial_trust_status: "confirmed", trust_needs_review: true, verification_source_count: 5 },
+    { verification: "confirmed", verification_source_count: 5 },
+    { verification: "field_confirmed", verification_source_count: 5 },
+    { verification: "official_confirmed", verification_source_count: 5 }
+  ]) {
+    const m = api.verificationModel({ verification: raw.verification, verification_source_count: 5, raw }, "ar");
+    assert.equal(m.state, "multi", JSON.stringify(raw));
+    assert.match(m.text, /^مصادر متعددة/);
+    assert.doesNotMatch(m.text, /مؤكد/);
+  }
+  // Governing disputed wins over a multi verification value.
+  const d = api.verificationModel(
+    { verification: "multi", verification_source_count: 5, raw: { verification: "multi", editorial_trust_status: "disputed", verification_source_count: 5 } }, "ar");
+  assert.equal(d.state, "disputed");
 });
 
 test("badge: garbage counts and dates are ignored, not displayed", () => {
@@ -125,7 +144,7 @@ test("context: mergeContext applies recorded values and rejects other ids", () =
     source_name: "WRLDLINE NEWS", source_url: "https://example.com/a"
   });
   assert.equal(api.whyModel(merged, "ar").hasAny, true);
-  assert.match(api.verificationModel(merged, "ar").text, /مصادر متعددة \(3\) · قيد التحقق/);
+  assert.match(api.verificationModel(merged, "ar").text, /^مصادر متعددة · 3 مصدر مستقل/);
   assert.equal(merged.title, "عنوان");
   assert.equal(article.verification_source_count, 0); // original untouched
 

@@ -21,7 +21,9 @@
 .pn-update-body{margin:0;line-height:1.9;white-space:pre-line}
 .pn-update-src{display:inline-block;margin-top:6px;font-size:13px;color:var(--gold-strong,var(--gold));text-decoration:underline;text-underline-offset:4px}
 .pn-updates-jump{display:inline-block;margin:2px 0 10px;padding:4px 12px;border:1px solid var(--gold);border-radius:999px;font-size:12px;color:var(--gold-strong,var(--gold));text-decoration:none}
-.wl-trust-badge--multi,.wl-trust-badge--confirmed,.wl-trust-badge--field_confirmed,.wl-trust-badge--official_confirmed{border-color:#64ac92;color:#a9e2cc}
+.wl-trust-badge--confirmed{border-color:#64ac92;color:#a9e2cc}
+.wl-trust-badge--multi{border-color:#2563eb;color:#93c5fd}
+.wl-trust-badge--preliminary{border-color:#7c6aae;color:#c4b5fd}
 .wl-trust-badge--single{border-color:#ad8b4e;color:#f0cb89}
 .wl-trust-badge--corrected{border-color:#ad8b4e;color:#f0cb89}
 .wl-trust-badge--retracted,.wl-trust-badge--disputed{border-color:#c76570;color:#ffb8c0}

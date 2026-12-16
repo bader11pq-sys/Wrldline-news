@@ -75,13 +75,13 @@
     return rpc("public_home_news_recent_v4", { p_limit: Math.min(1000, limit || 300), p_lane: "all" }, options);
   }
 
-  const TRUST = { ar: { confirmed: "مؤكد", unconfirmed: "تقرير متطور · غير مؤكد", disputed: "متنازع عليه" }, en: { confirmed: "Confirmed", unconfirmed: "Developing report · unconfirmed", disputed: "Disputed" } };
+  const TRUST = { ar: { confirmed: "مؤكد", multi: "مصادر متعددة", preliminary: "أولي", single: "مصدر واحد", unconfirmed: "غير مؤكد", disputed: "متنازع عليه", corrected: "مصحّح", retracted: "مسحوب" }, en: { confirmed: "Confirmed", multi: "Multiple sources", preliminary: "Preliminary", single: "Single source", unconfirmed: "Unconfirmed", disputed: "Disputed", corrected: "Corrected", retracted: "Retracted" } };
   /** Compact article row shared by country pages and the map. Uses only DOM builders. */
   function articleItem(a, lang, extra) {
     const dirAttrs = a.titleLang ? { lang: a.titleLang, dir: a.titleLang === "ar" ? "rtl" : "ltr" } : {};
     return h("li", { class: "wp-item" },
       h("div", { class: "wp-meta" },
-        h("span", { class: "wp-badge " + (a.trust === "confirmed" ? "confirmed" : a.trust === "disputed" ? "disputed" : "developing"), text: TRUST[lang][a.trust] || TRUST[lang].unconfirmed }),
+        h("span", { class: "wp-badge verification-grade verification-grade--" + (a.trust || "unconfirmed"), text: TRUST[lang][a.trust] || TRUST[lang].unconfirmed }),
         a.source ? h("span", { text: a.source }) : null,
         a.published ? h("time", { datetime: new Date(a.published).toISOString(), text: dateFormat(a.published, lang, { dateStyle: "medium" }) }) : null,
         extra || null),

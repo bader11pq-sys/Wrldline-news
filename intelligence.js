@@ -5,19 +5,20 @@
   const READ_KEY = "wrldline:reading-mode:v1";
   const $ = (id) => document.getElementById(id);
   let articles = [];
+  let newsLoaded = false;
   const API = "https://vmaxbnogmmfyrcucapnq.supabase.co";
   const KEY = "sb_publishable_D3c88u75_LcEN460Y3Jcpw__EfqUnBx";
   const esc = (v) => window.WRLDLINE_UI?.escapeHTML?.(v) || String(v ?? "").replace(/[&<>\"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
   const fmt = (v) => { try { return new Intl.DateTimeFormat("ar-SA-u-ca-gregory", {dateStyle:"medium", timeStyle:"short"}).format(new Date(v)); } catch { return "غير متوفر"; } };
+  // Same one grade as every other surface (verification-grade.js).
   const reliability = (a) => {
-    const v = a.verification || "unconfirmed";
-    const map = {unconfirmed:["غير مؤكد","neutral"],single:["مصدر واحد","single"],multi:["مؤكد بمصدرين","multi"],confirmed:["مؤكد بثلاثة مصادر","confirmed"],official_confirmed:["تأكيد رسمي + مصادر مستقلة","official"],field_confirmed:["تأكيد ميداني + مصادر مستقلة","official"],disputed:["متنازع عليه","disputed"],corrected:["صُحح","corrected"],retracted:["مسحوب","retracted"]};
-    return map[v] || map.unconfirmed;
+    const g = window.WRLDLINE_VERIFICATION.grade(a, "ar");
+    return [g.label, g.state];
   };
   function renderReliability(a) {
     const [label, cls] = reliability(a);
     const count = Number(a.verification_independent_count || a.verification_source_count || 0);
-    return `<section class="intel-reliability intel-reliability--${cls}" aria-label="مقياس موثوقية الخبر"><div><strong>${label}</strong><span>${count ? `${count} مصدر مستقل` : "لم تُسجل قرائن مستقلة بعد"}</span></div><div class="intel-steps"><i class="is-on"></i><i class="${count >= 2 ? "is-on" : ""}"></i><i class="${a.verification_official_count ? "is-on" : ""}"></i></div><small>المقياس يتغير عند إضافة أدلة تحريرية. لا تعني كثرة التغطية استقلال المصادر.</small></section>`;
+    return `<section class="intel-reliability intel-reliability--${cls} verification-grade verification-grade--${cls}" aria-label="مقياس موثوقية الخبر"><div><strong>${label}</strong><span>${count ? `${count} مصدر مستقل` : "لم تُسجل قرائن مستقلة بعد"}</span></div><div class="intel-steps"><i class="is-on"></i><i class="${count >= 2 ? "is-on" : ""}"></i><i class="${a.verification_official_count ? "is-on" : ""}"></i></div><small>المقياس يتغير عند إضافة أدلة تحريرية. لا تعني كثرة التغطية استقلال المصادر.</small></section>`;
   }
   function analyze(a) {
     const text = `${a.title || ""} ${a.summary || ""}`;
@@ -55,7 +56,7 @@
       const labels = {title:"العنوان",summary:"الملخص",verification:"الموثوقية",verification_source_count:"عدد المصادر",correction_note:"التصحيح",ai_summary:"التحليل المساعد",editorial_status:"الحالة"};
       host.innerHTML = rows.map(row => { const fields = Object.keys(row.changed_fields || {}).map(k => labels[k] || k).join("، "); const kind = row.change_type === "correction" ? "تصحيح" : row.change_type === "verification" ? "تحديث موثوقية" : row.change_type === "created" ? "أُنشئت القصة" : "تحديث تحريري"; return `<div class="intel-change-item"><strong>${esc(kind)}</strong><span>${esc(fmt(row.changed_at))}</span><p>${esc(fields || "تغيرت بيانات القصة")}</p></div>`; }).join("");
     } catch (error) {
-      host.innerHTML = "<small>سجل التغييرات سيظهر بعد تفعيل ترحيل التدقيق في Supabase؛ لا نخمن تاريخاً غير موجود.</small>";
+      host.innerHTML = "<small>سجل التغييرات غير متاح حالياً؛ لا نخمن تاريخاً غير موجود.</small>";
       console.warn("WRLDLINE change log:", error);
     }
   }
@@ -71,10 +72,13 @@
   function renderDashboard() {
     const last = Number(localStorage.getItem(VISIT_KEY) || 0);
     const fresh = articles.filter(a => Date.parse(a.published_at || "") > last);
-    $("intelNewCount") && ($("intelNewCount").textContent = fresh.length);
+    // Before the feed arrives the counters read "…", never a false 0.
+    $("intelNewCount") && ($("intelNewCount").textContent = newsLoaded ? fresh.length : "…");
     $("intelLastVisit") && ($("intelLastVisit").textContent = last ? `منذ ${fmt(last)}` : "هذه أول زيارة مسجلة");
     const counts = articles.reduce((m, a) => { const k = reliability(a)[0]; m[k] = (m[k] || 0) + 1; return m; }, {});
-    $("intelReliabilitySummary") && ($("intelReliabilitySummary").textContent = `${counts["مؤكد بمصدرين"] || 0} قصص متعددة المصادر · ${counts["تأكيد رسمي + مصادر مستقلة"] || 0} تأكيدات رسمية`);
+    $("intelReliabilitySummary") && ($("intelReliabilitySummary").textContent = newsLoaded
+      ? `${counts["مصادر متعددة"] || 0} قصص مصادر متعددة · ${counts["مؤكد"] || 0} قصص مؤكدة`
+      : "جارٍ حساب الأدلة المستقلة والتأكيدات الرسمية…");
     $("intelNewButton")?.addEventListener("click", () => { document.querySelector("#newsGrid")?.scrollIntoView({behavior:"smooth"}); document.querySelectorAll(".news-card").forEach(card => card.classList.toggle("is-new-since-visit", fresh.some(a => card.textContent.includes(a.title.slice(0, 24))))); });
     $("intelVisitButton")?.addEventListener("click", () => { localStorage.setItem(VISIT_KEY, String(Date.now())); renderDashboard(); });
     document.querySelectorAll("[data-reading-mode]").forEach(btn => btn.addEventListener("click", () => { localStorage.setItem(READ_KEY, btn.dataset.readingMode); document.documentElement.dataset.readingMode = btn.dataset.readingMode; document.querySelectorAll("[data-reading-mode]").forEach(x => x.classList.toggle("is-active", x === btn)); }));
@@ -83,7 +87,7 @@
     document.querySelector(`[data-reading-mode="${savedMode}"]`)?.classList.add("is-active");
     $("countryLensForm")?.addEventListener("submit", (e) => { e.preventDefault(); const country = $("countryLensCountry").value.trim(); const date = $("countryLensDate").value || "اليوم"; const region = $("countryLensRegion").value.trim() || "العالم"; $("countryLensResult").hidden = false; $("countryLensResult").innerHTML = `<strong>${esc(country || "الدولة المحددة")}</strong><p>نطاق الفهم: ${esc(region)} · التاريخ: ${esc(date)}.</p><small>سنربط لاحقاً القرارات الأمنية والاقتصادية والاجتماعية بالمصادر الرسمية والتغطية متعددة اللغات. هذه الواجهة لا تستنتج سياسة من خبر واحد.</small>`; });
   }
-  document.addEventListener("wrldline:news", (e) => { articles = e.detail?.articles || []; renderDashboard(); });
+  document.addEventListener("wrldline:news", (e) => { articles = e.detail?.articles || []; newsLoaded = true; renderDashboard(); });
   document.addEventListener("wrldline:article-opened", enhanceModal);
   document.addEventListener("DOMContentLoaded", renderDashboard);
   window.WRLDLINE_INTELLIGENCE = { enhanceModal };

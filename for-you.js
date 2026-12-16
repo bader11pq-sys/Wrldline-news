@@ -20,7 +20,7 @@
       filters: "المرشحات", sort: "الترتيب", sortRelevance: "الأكثر صلة", sortNewest: "الأحدث", sortOldest: "الأقدم",
       category: "القسم", country: "الدولة", topic: "الموضوع", range: "الفترة", language: "لغة الخبر", trust: "حالة التحقق", all: "الكل",
       r24: "آخر 24 ساعة", r7: "آخر 7 أيام", r30: "آخر 30 يوماً", search: "بحث", followedOnly: "ما أتابعه فقط", unreadOnly: "غير المقروء فقط",
-      trustConfirmed: "مؤكد", trustUnconfirmed: "غير مؤكد", trustDisputed: "متنازع عليه", langAr: "العربية", langEn: "English",
+      trustConfirmed: "مؤكد", trustMulti: "مصادر متعددة", trustPreliminary: "أولي", trustSingle: "مصدر واحد", trustUnconfirmed: "غير مؤكد", trustDisputed: "متنازع عليه", langAr: "العربية", langEn: "English",
       save: "حفظ", saved: "محفوظ", unsave: "إزالة من المحفوظات", open: "فتح الخبر", why: "لماذا يظهر لك هذا؟", breaking: "عاجل", exploration: "اكتشاف: خارج متابعاتك",
       originalLang: "نص المصدر بالعربية", originalLangEn: "نص المصدر بالإنجليزية", noTranslationNote: "لا توجد ترجمة تحريرية منشورة؛ يُعرض نص المصدر.",
       privacy: "الخصوصية", remember: "تذكّر ما أقرؤه واستخدمه في ترتيب الأخبار",
@@ -41,7 +41,7 @@
       filters: "Filters", sort: "Sort", sortRelevance: "Most relevant", sortNewest: "Newest", sortOldest: "Oldest",
       category: "Category", country: "Country", topic: "Topic", range: "Period", language: "Story language", trust: "Verification", all: "All",
       r24: "Last 24 hours", r7: "Last 7 days", r30: "Last 30 days", search: "Search", followedOnly: "Followed only", unreadOnly: "Unread only",
-      trustConfirmed: "Confirmed", trustUnconfirmed: "Unconfirmed", trustDisputed: "Disputed", langAr: "Arabic", langEn: "English",
+      trustConfirmed: "Confirmed", trustMulti: "Multiple sources", trustPreliminary: "Preliminary", trustSingle: "Single source", trustUnconfirmed: "Unconfirmed", trustDisputed: "Disputed", langAr: "Arabic", langEn: "English",
       save: "Save", saved: "Saved", unsave: "Remove from saved", open: "Open story", why: "Why am I seeing this?", breaking: "Breaking", exploration: "Discovery: outside your follows",
       originalLang: "Source text in Arabic", originalLangEn: "Source text in English", noTranslationNote: "No published editorial translation; the source text is shown.",
       privacy: "Privacy", remember: "Remember what I read and use it to rank news",
@@ -189,8 +189,8 @@
   }
 
   function badge(article) {
-    const label = { confirmed: t("trustConfirmed"), unconfirmed: t("trustUnconfirmed"), disputed: t("trustDisputed") }[article.trust];
-    return h("span", { class: "wp-badge " + article.trust, text: label });
+    const label = { confirmed: t("trustConfirmed"), multi: t("trustMulti"), preliminary: t("trustPreliminary"), single: t("trustSingle"), unconfirmed: t("trustUnconfirmed"), disputed: t("trustDisputed") }[article.trust] || t("trustUnconfirmed");
+    return h("span", { class: "wp-badge verification-grade verification-grade--" + (article.trust || "unconfirmed"), text: label });
   }
 
   function card(item, withReasons) {
@@ -239,7 +239,7 @@
       select("fTopic", t("topic"), [["all", t("all")], ...Object.keys(F.TOPICS).map((k) => [k, F.TOPICS[k][lang]])], f.topic, set("topic")),
       select("fRange", t("range"), [["all", t("all")], ["24h", t("r24")], ["7d", t("r7")], ["30d", t("r30")]], f.range, set("range")),
       select("fLang", t("language"), [["all", t("all")], ["ar", t("langAr")], ["en", t("langEn")]], f.lang, set("lang")),
-      select("fTrust", t("trust"), [["all", t("all")], ["confirmed", t("trustConfirmed")], ["unconfirmed", t("trustUnconfirmed")], ["disputed", t("trustDisputed")]], f.trust, set("trust")),
+      select("fTrust", t("trust"), [["all", t("all")], ["confirmed", t("trustConfirmed")], ["multi", t("trustMulti")], ["unconfirmed", t("trustUnconfirmed")], ["disputed", t("trustDisputed")]], f.trust, set("trust")),
       h("button", { class: "wp-chip", type: "button", "aria-pressed": String(f.followedOnly), onclick: () => { state.filters.followedOnly = !f.followedOnly; render(); }, text: t("followedOnly") }),
       h("button", { class: "wp-chip", type: "button", "aria-pressed": String(f.unreadOnly), disabled: !state.remember, onclick: () => { state.filters.unreadOnly = !f.unreadOnly; render(); }, text: t("unreadOnly") }));
   }

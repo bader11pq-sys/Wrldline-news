@@ -196,8 +196,11 @@ function trustSummary(article, record, lang, now) {
   const humanTranslation = valid && record.human_translation_status === "reviewed" && translationDate && Date.parse(translationDate) <= now.getTime();
   const confirmed = valid && record.editorial_trust_status === "confirmed" && record.trust_needs_review === false && reviewed && Date.parse(reviewed) <= now.getTime() && (!translated || humanTranslation);
   const disputed = valid ? record.editorial_trust_status === "disputed" : article.verification === "disputed";
-  const key = confirmed ? "confirmed" : disputed ? "disputed" : "unconfirmed";
-  const status = confirmed ? (l.en ? "Human editorial confirmation recorded" : "تأكيد تحريري بشري مسجل") : disputed ? (l.en ? "Disputed — consult the evidence and source" : "الخبر محل خلاف. راجع الأدلة والمصدر.") : (l.en ? "Human confirmation not established on this page" : "لم يُثبت تأكيد بشري في هذه الصفحة");
+  // Same grade rule as verification-grade.js: two crossed sources are
+  // «مصادر متعددة» — neither confirmed nor unconfirmed.
+  const multi = !confirmed && !disputed && ["multi", "confirmed", "official_confirmed", "field_confirmed"].includes(article.verification);
+  const key = confirmed ? "confirmed" : disputed ? "disputed" : multi ? "multi" : "unconfirmed";
+  const status = confirmed ? (l.en ? "Confirmed" : "مؤكد") : disputed ? (l.en ? "Disputed" : "متنازع عليه") : multi ? (l.en ? "Multiple sources" : "مصادر متعددة") : (l.en ? "Unconfirmed" : "غير مؤكد");
   const note = l.en ? "Breaking labels, AI analysis and source counts alone are not human verification." : "وسم العاجل وتحليل الذكاء الاصطناعي وأعداد المصادر وحدها ليست تحققاً بشرياً.";
   const translation = translated ? `<p data-translation-review="${humanTranslation ? "reviewed" : "unconfirmed"}">${humanTranslation ? (l.en ? "Human translation review recorded." : "مراجعة بشرية للترجمة مسجلة.") : (l.en ? "Human translation review is not established." : "لم تُثبت مراجعة بشرية للترجمة.")}</p>` : "";
   return `<div data-server-trust="${key}"><p><strong>${status}</strong></p><p data-trust-note>${note}</p>${translation}</div>`;
@@ -240,7 +243,7 @@ ${schema ? `<meta property="article:published_time" content="${escapeHTML(schema
 <link rel="alternate" type="application/rss+xml" title="WRLDLINE NEWS RSS" href="${PUBLIC_ORIGIN}/rss.xml"><link rel="alternate" type="application/atom+xml" title="WRLDLINE NEWS Atom" href="${PUBLIC_ORIGIN}/atom.xml">
 ${!noindex ? '<script src="/analytics-config.js?v=20261115-1" defer></script><script src="/analytics.js?v=20261115-1" defer></script>' : ""}
 ${!noindex ? '<script src="/site-editor.js?v=20261129-simple-composer" defer></script>' : ""}
-${enhance ? '<link rel="stylesheet" href="/article-trust.css?v=20261125-upd"><script src="/share.js?v=20261115-canonical" defer></script><script src="/public-news.js?v=20261123-reading-order" defer></script><script src="/article-trust.js?v=20261125-upd" defer></script>' : ""}`;
+${enhance ? '<link rel="stylesheet" href="/article-trust.css?v=20261217-grade"><script src="/share.js?v=20261115-canonical" defer></script><script src="/public-news.js?v=20261123-reading-order" defer></script><script src="/verification-grade.js?v=20261217-grade" defer></script><script src="/article-trust.js?v=20261217-grade" defer></script>' : ""}`;
   const html = `<!doctype html><html lang="${escapeHTML(lang)}" dir="${direction}" data-theme="dark"><head>${head}</head><body class="wl-public-news">
 <a class="skip-link" href="#mainContent">${l.en ? "Skip to content" : "تجاوز إلى المحتوى"}</a>
 <header class="wl-header public-news-header"><div class="wl-container wl-masthead"><a class="wl-brand" href="/" aria-label="WRLDLINE NEWS"><span class="wl-brand-mark" aria-hidden="true">W</span><span class="wl-brand-copy"><strong>WRLDLINE</strong><small>GLOBAL NEWS NETWORK</small></span></a><a class="wl-account" href="/account.html">${l.en ? "My account" : "حسابي"}</a></div>

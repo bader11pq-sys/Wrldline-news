@@ -1,0 +1,62 @@
+// One verification grade for every surface (verification-grade.js).
+// Run: node --test tests/verification-grade.test.mjs
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import gradeApi from "../verification-grade.js";
+import tenApi from "../article-ten.js";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const read = (f) => readFileSync(join(here, "..", f), "utf8");
+
+// The exact shape behind Badr's screenshot: Trump/Eisenkot story,
+// verification="multi", trust still unconfirmed, two crossed sources.
+const trump = {
+  verification: "multi", editorial_trust_status: "unconfirmed",
+  verification_source_count: 2, verification_independent_count: 2,
+  raw: { verification: "multi", editorial_trust_status: "unconfirmed", verification_source_count: 2 }
+};
+
+test("two crossed sources: «مصادر متعددة», neither confirmed nor unconfirmed", () => {
+  const g = gradeApi.grade(trump, "ar");
+  assert.equal(g.state, "multi");
+  assert.equal(g.label, "مصادر متعددة");
+  assert.equal(g.color, "#2563eb");
+  assert.equal(gradeApi.grade(trump, "en").label, "Multiple sources");
+  // Count alone (no verification value) grades the same.
+  assert.equal(gradeApi.grade({ editorial_trust_status: "unconfirmed", verification_source_count: 2 }).state, "multi");
+  // The verification box agrees, word for word.
+  const box = tenApi.verificationModel(trump, "ar");
+  assert.equal(box.state, "multi");
+  assert.match(box.text, /^مصادر متعددة · 2 مصدر مستقل/);
+  assert.doesNotMatch(box.text, /مؤكد/);
+});
+
+test("confirmed only from editorial trust, disputed wins, review downgrades to multi", () => {
+  assert.equal(gradeApi.grade({ verification: "multi", editorial_trust_status: "confirmed", verification_source_count: 2 }).state, "confirmed");
+  assert.equal(gradeApi.grade({ verification: "multi", editorial_trust_status: "confirmed", trust_needs_review: true, verification_source_count: 2 }).state, "multi");
+  assert.equal(gradeApi.grade({ verification: "multi", editorial_trust_status: "disputed", verification_source_count: 5 }).state, "disputed");
+  assert.equal(gradeApi.grade({ verification: "unconfirmed", verification_source_count: 0 }).state, "unconfirmed");
+  assert.equal(gradeApi.grade({ verification: "preliminary" }).label, "أولي");
+  assert.equal(gradeApi.grade({}).label, "غير مؤكد");
+});
+
+test("every surface calls the one grade function, none re-derives labels", () => {
+  for (const f of ["script.js", "article-ten.js", "article-trust.js", "intelligence.js",
+                   "shorts.js", "war-room.js", "feed-model.js"]) {
+    assert.match(read(f), /WRLDLINE_VERIFICATION|verification-grade\.js/, f);
+  }
+  // The old contradictory label maps are gone.
+  assert.doesNotMatch(read("intelligence.js"), /مؤكد بمصدرين/);
+  assert.doesNotMatch(read("shorts.js"), /متعدد المصادر، غير مؤكد/);
+  assert.doesNotMatch(read("script.js"), /تعدد المصادر لا يعني التأكيد/);
+  // normalizeArticle no longer overwrites verification with the trust status.
+  assert.doesNotMatch(read("script.js"), /verification:a\.editorial_trust_status\|\|a\.verification/);
+  // Worker SSR uses the same name for the same grade.
+  assert.match(read("cloudflare/workers/wrldline-public/worker.js"), /"مصادر متعددة"/);
+  // Pages load the canonical module before the surfaces that use it.
+  assert.ok(read("index.html").indexOf("verification-grade.js") < read("index.html").indexOf("article-ten.js"));
+  assert.ok(read("shorts.html").indexOf("verification-grade.js") < read("shorts.html").indexOf("shorts.js"));
+});

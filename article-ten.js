@@ -24,6 +24,8 @@
  */
 (function (scope) {
   "use strict";
+  var verificationGrade = (scope && scope.WRLDLINE_VERIFICATION) ||
+    (typeof require === "function" ? require("./verification-grade.js") : null);
 
   var STORAGE_KEY = "wrldline:reading-level";
   var LEVELS = ["quick", "standard", "deep"];
@@ -118,56 +120,34 @@
     var updatedLabel = formatDateTime(updatedAt, lang);
     if (!updatedLabel) updatedAt = "";
 
-    // One governing field for every badge on the story (header badge in
-    // script.js, this badge, and the full trust panel in article-trust.js):
-    // editorial_trust_status. The legacy `verification` column never
-    // confirms anything by itself — in particular verification="multi"
-    // only says several sources carried it, which does not establish
-    // confirmation. Confirmed requires editorial_trust_status="confirmed"
-    // with no pending re-review; disputed requires "disputed" (falling back
-    // to a recorded verification="disputed" only when no trust status was
-    // recorded at all); everything else is still being checked.
-    var trustStatus = cleanText(raw.editorial_trust_status) ||
-      cleanText(article && article.editorial_trust_status);
-    var verification = cleanText(article && article.verification) ||
-      cleanText(raw.verification);
-    var needsReview = (article && article.trust_needs_review === true) || raw.trust_needs_review === true;
-
-    // normalizeArticle() defaults verification to "unconfirmed" even when the
-    // row recorded nothing, so presence of data is judged from the raw row /
-    // count / timestamp — not from that default.
-    var hasData = count > 0 || !!updatedAt || !!trustStatus ||
-      !!cleanText(raw.verification) ||
-      (!article || !article.raw) && !!verification && verification !== "unconfirmed";
-
-    var state = "unknown";
-    if (hasData) {
-      if (trustStatus === "disputed" || (!trustStatus && verification === "disputed")) state = "disputed";
-      else if (trustStatus === "confirmed" && !needsReview) state = "confirmed";
-      else state = "unconfirmed";
-    }
-
-    var sourceLabel = "";
-    if (count === 1) sourceLabel = t(lang, "مصدر واحد", "Single source");
-    else if (count >= 2) sourceLabel = t(lang, "مصادر متعددة (" + count + ")", "Multiple sources (" + count + ")");
-
-    var statusLabel = "";
-    if (state === "confirmed") statusLabel = t(lang, "مؤكد", "Confirmed");
-    else if (state === "disputed") statusLabel = t(lang, "محل خلاف", "Disputed");
-    else if (state === "unconfirmed") statusLabel = t(lang, "قيد التحقق", "Verification in progress");
+    // The one grade (verification-grade.js): two crossed sources are
+    // «مصادر متعددة» here, on the card, in the meter — everywhere.
+    var g = verificationGrade.grade(article, lang);
+    // normalizeArticle() defaults verification to "unconfirmed" even when
+    // the row recorded nothing, so presence of data is judged from the
+    // raw row / count / timestamp — not from that default.
+    var hasData = count > 0 || !!updatedAt ||
+      !!cleanText(raw.editorial_trust_status) || !!cleanText(raw.verification) ||
+      (!article || !article.raw) && !!cleanText(article && article.verification) &&
+        cleanText(article && article.verification) !== "unconfirmed";
+    var state = hasData ? g.state : "unknown";
+    var sourceLabel = count >= 2
+      ? t(lang, count + " مصدر مستقل", count + " independent sources")
+      : count === 1 ? t(lang, "مصدر واحد", "Single source") : "";
+    var statusLabel = hasData ? g.label : "";
 
     var parts = [];
     if (!hasData) {
       parts.push(t(lang, "لم تُسجل بيانات تحقق بعد", "No verification data recorded yet"));
     } else {
-      if (sourceLabel) parts.push(sourceLabel);
-      if (statusLabel) parts.push(statusLabel);
+      parts.push(statusLabel);
+      if (sourceLabel && state !== "single") parts.push(sourceLabel);
       if (updatedLabel) parts.push(t(lang, "آخر تحقق: ", "Last checked: ") + updatedLabel);
     }
 
     return {
       hasData: hasData,
-      state: state,               // confirmed | unconfirmed | disputed | unknown
+      state: state,               // canonical grade state | unknown
       sourceCount: count,
       sourceLabel: sourceLabel,
       statusLabel: statusLabel,
@@ -366,7 +346,7 @@
     if (!doc) return null;
     lang = normLang(lang);
     var model = verificationModel(article, lang);
-    var badge = el(doc, "p", "wl-ten-badge wl-ten-badge--" + model.state);
+    var badge = el(doc, "p", "wl-ten-badge wl-ten-badge--" + model.state + " verification-grade verification-grade--" + model.state);
     badge.dir = lang === "en" ? "ltr" : "rtl";
     badge.setAttribute("role", "status");
     var dot = el(doc, "span", "wl-ten-badge-dot");

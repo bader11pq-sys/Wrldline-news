@@ -10,9 +10,10 @@
   const PUBLIC_KEY = "sb_publishable_D3c88u75_LcEN460Y3Jcpw__EfqUnBx";
   const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
   const states = {
-    confirmed: ["مؤكد بمراجعة بشرية", "Human-reviewed confirmation"],
+    confirmed: ["مؤكد", "Confirmed"],
     unconfirmed: ["غير مؤكد", "Unconfirmed"],
-    multi: ["مصادر متعددة — لا يعني التأكيد", "Multiple sources — not confirmation"],
+    multi: ["مصادر متعددة", "Multiple sources"],
+    preliminary: ["أولي", "Preliminary"],
     single: ["مصدر واحد", "Single source"],
     field_confirmed: ["تأكيد ميداني", "Field-confirmed"],
     official_confirmed: ["تأكيد رسمي", "Officially confirmed"],
@@ -78,12 +79,11 @@
     // editorial_trust_status="confirmed" (with no pending re-review) may
     // read as confirmed; "multi"/"single"/field/official values on the
     // story status never upgrade it. Corrected/retracted stay distinct.
-    const current = record.trust_needs_review
-      ? (record.editorial_trust_status === "disputed" ? "disputed" : "unconfirmed")
-      : (["confirmed", "disputed", "corrected", "retracted"].includes(record.editorial_trust_status)
-        ? record.editorial_trust_status : "unconfirmed");
+    // The one grade (verification-grade.js), same as card/box/meter.
+    const gradeApi = scope.WRLDLINE_VERIFICATION || (typeof require === "function" ? require("./verification-grade.js") : null);
+    const current = gradeApi ? gradeApi.grade(record, lang).state : "unconfirmed";
     const header = node("div", null, "wl-trust-header");
-    header.append(node("h2", text("المصداقية والسياق", "Credibility & context", lang)), node("span", pair(states[current], lang), "wl-trust-badge wl-trust-badge--" + current));
+    header.append(node("h2", text("المصداقية والسياق", "Credibility & context", lang)), node("span", pair(states[current], lang), "wl-trust-badge wl-trust-badge--" + current + " verification-grade verification-grade--" + current));
     root.append(header, node("p", text("هذا تقييم تحريري للأدلة، وليس ضمانًا للحقيقة. ثقة الذكاء الاصطناعي لا تعني التحقق من الخبر.", "This is an editorial assessment of evidence, not a guarantee of truth. AI confidence does not verify a story.", lang), "wl-trust-disclaimer"));
     root.append(node("p", text("آخر مراجعة بشرية: ", "Last human review: ", lang) + stamp(record.trust_reviewed_at, lang), "wl-trust-meta"));
     if (record.trust_needs_review) root.append(node("p", text("يلزم تقييم جديد؛ قد تكون الأدلة أو النص قد تغيرت منذ آخر مراجعة.", "A new assessment is needed; evidence or text may have changed since the last review.", lang), "wl-trust-warning"));

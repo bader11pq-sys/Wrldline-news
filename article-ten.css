@@ -12,6 +12,10 @@
   display:grid; gap:14px;
 }
 .wl-ten [hidden]{display:none !important}
+/* Managed article sections live outside .wl-ten; their own display rules
+   (e.g. .article-actions{display:flex}) would otherwise override [hidden]
+   and the 30-second level would appear to do nothing. */
+[data-wl-ten-level="quick"] :is(.reader-step,.edition-related,.article-actions)[hidden]{display:none !important}
 .wl-ten-badge-holder,.wl-ten-why-holder{display:contents}
 
 /* Feature 4 — reading levels */
@@ -47,6 +51,12 @@
 }
 .wl-ten-badge--confirmed{border-color:#bcd8c6; background:#eef6f1}
 .wl-ten-badge--confirmed .wl-ten-badge-dot{background:#2e7d4f}
+.wl-ten-badge--multi{border-color:#bfd4f5; background:#eef4fe}
+.wl-ten-badge--multi .wl-ten-badge-dot{background:#2563eb}
+.wl-ten-badge--preliminary{border-color:#d8cff0; background:#f4f1fb}
+.wl-ten-badge--preliminary .wl-ten-badge-dot{background:#7c6aae}
+.wl-ten-badge--single{border-color:#cbd5e1; background:#f1f5f9}
+.wl-ten-badge--single .wl-ten-badge-dot{background:#64748b}
 .wl-ten-badge--unconfirmed{border-color:#ecdcba; background:#fdf6e3}
 .wl-ten-badge--unconfirmed .wl-ten-badge-dot{background:#b8860b}
 .wl-ten-badge--disputed{border-color:#ecc3c3; background:#fbf0f0}

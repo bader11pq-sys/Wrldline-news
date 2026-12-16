@@ -8,8 +8,7 @@
     tech:      { ar: "تقنية", en: "Tech", color: "#5b8def" },
     breaking:  { ar: "عاجل", en: "Breaking", color: "#ff7847" }
   };
-  const VER = { confirmed:["مؤكد","Confirmed"], multi:["متعدد المصادر","Multi-source"],
-    preliminary:["أولي","Preliminary"], unconfirmed:["غير مؤكد","Unconfirmed"], disputed:["متنازع عليه","Disputed"] };
+  // Grade names/colours come from verification-grade.js, loaded before this file.
   let lang = (localStorage.getItem("wrldline:language") || "ar") === "en" ? "en" : "ar";
   const t = (ar, en) => lang === "en" ? en : ar;
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -72,7 +71,7 @@
   };
 
   function card(it) {
-    const ver = VER[it.verification] || VER.unconfirmed;
+    const grade = window.WRLDLINE_VERIFICATION.grade(it, lang);
     const upd = it.latest_update
       ? `<p><b>${t("آخر تطور: ", "Latest: ")}</b>${esc(it.latest_update)}</p>` : "";
     const dossier = it.dossier_slug
@@ -80,7 +79,7 @@
     return `<div class="wr-card" dir="${lang === "en" ? "ltr" : "rtl"}">
       ${it.image_url ? `<img src="${esc(it.image_url)}" alt="">` : ""}
       <h3>${esc(titleOf(it))}</h3>
-      <p>${esc(it.location_name || it.country || "")} · ${esc(t(ver[0], ver[1]))} ·
+      <p>${esc(it.location_name || it.country || "")} · <span class="${grade.className}" data-verification-state="${grade.state}">${esc(grade.label)}</span> ·
       ${stampOf(it, { dateStyle: "short", timeStyle: "short" })}</p>
       ${upd}
       <div class="links"><a href="https://al-ghaib.us.ci/news/${it.id}">${t("اقرأ الخبر", "Read story")}</a>${dossier}</div></div>`;

@@ -11,9 +11,9 @@
  *  - Every ranked item carries human-readable reasons so the ranking is explainable.
  */
 (function (root, factory) {
-  if (typeof module === "object" && module.exports) module.exports = factory(require("./editorial-display.js"), require("./reader-discovery.js"));
-  else root.WLFeed = factory(root.WLEditorial, root.WLDiscovery);
-})(typeof window === "undefined" ? globalThis : window, function (editorial, discovery) {
+  if (typeof module === "object" && module.exports) module.exports = factory(require("./editorial-display.js"), require("./reader-discovery.js"), require("./verification-grade.js"));
+  else root.WLFeed = factory(root.WLEditorial, root.WLDiscovery, root.WRLDLINE_VERIFICATION);
+})(typeof window === "undefined" ? globalThis : window, function (editorial, discovery, verificationGrade) {
   "use strict";
 
   const FOLLOW_TYPES = Object.freeze(["category", "country", "topic", "interest"]);
@@ -105,7 +105,7 @@
       published: Number.isFinite(published) ? published : null,
       breaking: row.is_breaking === true,
       contentType: String(row.content_type || "news"),
-      trust: ["confirmed", "unconfirmed", "disputed"].includes(row.editorial_trust_status) ? row.editorial_trust_status : "unconfirmed",
+      trust: verificationGrade.grade(row).state,
       sponsored: row.content_type === "sponsored",
       newsdataOnly: row.newsdata_only === true
     };

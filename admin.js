@@ -471,7 +471,7 @@ let trustLoadVersion=0;
 const CREDIBILITY_LABELS={
  unconfirmed:[t("غير مؤكد","Unconfirmed")],single:[t("مصدر واحد","Single source")],
  multi:[t("مؤكد من مصادر متعددة","Confirmed by multiple sources")],
- confirmed:[t("مؤكد بمراجعة بشرية","Human-reviewed confirmation")],
+ confirmed:[t("مؤكد","Human-reviewed confirmation")],
  field_confirmed:[t("تأكيد ميداني","Field-confirmed")],official_confirmed:[t("تأكيد رسمي","Officially confirmed")],
  disputed:[t("متنازع عليه","Disputed")],corrected:[t("مصحّح","Corrected")],retracted:[t("مسحوب","Retracted")]
 };

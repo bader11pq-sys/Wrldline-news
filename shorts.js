@@ -138,16 +138,7 @@
       const source = safe(own ? (story.source_url || story.url) : (story.url || story.source_url));
       const reader = articleLink(story);
       const category = labels[lang][story.category] || t("غير مصنف", "Uncategorized");
-      const sourceCount = Number(story.verification_independent_count) || Number(story.verification_source_count) || 0;
-      const trust = story.trust_needs_review === true
-        ? (story.editorial_trust_status === "disputed" ? "disputed" : (story.verification === "multi" ? "multi" : "unconfirmed"))
-        : (story.editorial_trust_status || story.verification);
-      const trustLabels = new Map([
-        ["confirmed", t("مؤكد بمصادر متعددة", "Confirmed by multiple sources")],
-        ["multi", t(`متعدد المصادر، غير مؤكد · ${sourceCount}`, `Multiple sources, unconfirmed · ${sourceCount}`)],
-        ["preliminary", t("أولي", "Preliminary")],
-        ["disputed", t("متنازع عليه", "Disputed")],
-      ]);
+      const grade = window.WRLDLINE_VERIFICATION.grade(story, lang);
       const time = date(story.published_at || story.received_at);
       const primary = index === 0;
       const art = video
@@ -159,7 +150,7 @@
           <div class="shorts-meta">
             ${story.is_breaking ? `<span class="shorts-category shorts-breaking">${t("عاجل", "BREAKING")}</span>` : ""}
             <span class="shorts-category">${esc(category)}</span>
-            ${own ? `<span class="shorts-category">${esc(trustLabels.get(trust) || t("غير مؤكد", "Unconfirmed"))}</span>` : ""}
+            ${own ? `<span class="shorts-category ${grade.className}" data-verification-state="${grade.state}">${esc(grade.label)}</span>` : ""}
             ${time ? `<time datetime="${esc(story.published_at || story.received_at)}">${esc(time)}</time>` : ""}
           </div>
           <h2 id="shorts-title-${index}" dir="auto" lang="${storyLanguage}">${esc(title)}</h2>

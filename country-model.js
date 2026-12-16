@@ -82,7 +82,7 @@
 
   /** Counts per trust status so the page can show verified vs developing coverage honestly. */
   function trustSummary(articles) {
-    const out = { confirmed: 0, unconfirmed: 0, disputed: 0, total: 0 };
+    const out = { confirmed: 0, multi: 0, preliminary: 0, single: 0, unconfirmed: 0, disputed: 0, total: 0 };
     for (const a of articles || []) { out.total++; if (a.trust in out) out[a.trust]++; }
     return out;
   }

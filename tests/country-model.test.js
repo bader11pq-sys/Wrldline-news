@@ -52,7 +52,7 @@ test("newsFor filters by ISO3, sorts newest first and ignores unknown codes", ()
   assert.deepEqual(C.newsFor(list, "xx"), []);
 });
 test("trustSummary counts confirmed, unconfirmed and disputed", () => {
-  assert.deepEqual(C.trustSummary([{ trust: "confirmed" }, { trust: "disputed" }, { trust: "unconfirmed" }, { trust: "confirmed" }]), { confirmed: 2, unconfirmed: 1, disputed: 1, total: 4 });
+  assert.deepEqual(C.trustSummary([{ trust: "confirmed" }, { trust: "disputed" }, { trust: "unconfirmed" }, { trust: "confirmed" }]), { confirmed: 2, multi: 0, preliminary: 0, single: 0, unconfirmed: 1, disputed: 1, total: 4 });
 });
 test("overviewRows prefers World Bank metadata and falls back to atlas", () => {
   const atlas = { overview: { capital: "الرياض", government: "ملكية", languages: "", religion: "" } };
