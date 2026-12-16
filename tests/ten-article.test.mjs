@@ -216,3 +216,9 @@ test("migration: additive, idempotent, four ten_* columns only", () => {
   assert.doesNotMatch(sql, /\b(drop|delete|update|insert|alter column|rename)\b/i);
   assert.match(sql, /alter table public\.articles/);
 });
+
+test("share card category names cover rights in both languages", () => {
+  const js = readFileSync(join(here, "..", "article-ten.js"), "utf8");
+  assert.match(js, /rights: "حقوق وحريات"/);
+  assert.match(js, /rights: "Rights & Freedoms"/);
+});

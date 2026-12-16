@@ -80,8 +80,8 @@ test('quality page: noindex, unlisted, existing sign-in gate, honest limits', as
   assert.match(html, /<meta name="robots" content="noindex,nofollow">/);
   assert.match(html, /src="auth-guard\.js"/);
   assert.match(html, /src="quality\.js"/);
-  assert.match(html, /أعداد مجمعة من أخبار منشورة أصلاً/);
-  assert.match(html, /ليست فحص دور محرر/);
+  assert.match(html, /أعداد مجمعة من أخبار منشورة/);
+  assert.match(html, /تتحقق خادمياً من دور الحساب/);
   // The root quality.css is the site-wide quality layer; the dashboard must
   // not repurpose it as its page stylesheet.
   assert.doesNotMatch(html, /href="quality\.css"/);
@@ -93,6 +93,10 @@ test('quality data: RPC contract only, never direct articles reads', async () =>
   assert.match(js, /method: "POST"/);
   assert.match(js, /body: "\{\}"/);
   assert.match(js, /response\.status === 404/);
+  // Server-side role gate: session token is sent, refusal is shown honestly.
+  assert.match(js, /Authorization.*Bearer/);
+  assert.match(js, /response\.status === 401 \|\| response\.status === 403/);
+  assert.match(js, /للمحررين فقط/);
   assert.match(js, /غير مفعّلة بعد/);
   // Edited-published-only scope is documented as the RPC's contract.
   assert.match(js, /source_name='WRLDLINE NEWS'/);

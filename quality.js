@@ -13,11 +13,11 @@
  * missing_why may be null until the «ليش يهمني؟» column exists — rendered as
  * "not enabled yet", never as an invented zero.
  *
- * Protection, honestly: quality.html loads the site's existing auth-guard.js
- * (any signed-in account passes; it is not an editor-role check) and is
- * noindex + unlinked from public navigation. The real safeguard is that the
- * numbers shown are public aggregates (counts of published stories only) —
- * no user data, emails, drafts or unpublished titles ever reach this page. */
+ * Protection: quality.html loads the site's auth-guard.js and is noindex +
+ * unlinked from public navigation, and the RPC itself enforces a
+ * server-side editor/admin role check (JWT app_metadata.role in
+ * editor/admin/ai_editor_in_chief; execute is revoked from anon). This page
+ * sends the signed-in session's access token so the RPC can verify it. */
 (function (root, factory) {
   "use strict";
   var api = factory();
@@ -136,7 +136,9 @@
       unavailableBody: "دالة الإحصاء ten_quality_stats لم تُطبق على قاعدة البيانات بعد (404)، لذلك لا نعرض أي أعداد بدل اختلاق أصفار. ستعمل اللوحة فور تطبيقها.",
       errorTitle: "تعذر جلب الأعداد",
       errorBody: "حدث خطأ أثناء الاتصال بدالة الإحصاء. لم نعرض أعداداً قديمة أو مختلقة؛ جرّب التحديث.",
-      protection: "حدود الحماية بصراحة: هذه الصفحة غير معلنة وغير مرتبطة بالتنقل العام ومحمية ببوابة تسجيل دخول الموقع القائمة (أي حساب مسجل يمر، وليست فحص دور محرر). الحماية الفعلية أن المعروض أعداد مجمعة من أخبار منشورة أصلاً — لا بيانات مستخدمين أو إيميلات أو مسودات.",
+      protection: "الحماية: هذه الصفحة غير معلنة وغير مرتبطة بالتنقل العام، ودالة الإحصاء نفسها تتحقق خادمياً من دور الحساب (محرر/إداري فقط) وترفض الزوار والحسابات بلا دور. المعروض أعداد مجمعة من أخبار منشورة — لا بيانات مستخدمين أو إيميلات أو مسودات.",
+      forbiddenTitle: "هذه اللوحة للمحررين فقط",
+      forbiddenBody: "حسابك مسجل لكنه لا يحمل دور محرر أو إداري، فرفضت قاعدة البيانات إرسال الأعداد. سجّل الدخول بحساب له دور تحريري.",
       method: "الطريقة: دالة ten_quality_stats تجمع من أخبار source_name='WRLDLINE NEWS' وeditorial_status='published' فقط؛ «بلا نسخة إنجليزية» تعني غياب ترجمة إنجليزية مرتبطة بالخبر، و«غير مفعّل بعد» تعني أن عمود صندوق «ليش يهمني؟» لم يوجد بعد فلا يُحسب صفراً."
     },
     en: {
@@ -155,7 +157,9 @@
       unavailableBody: "The ten_quality_stats function has not been applied to the database yet (404), so we show no numbers rather than invented zeros. The dashboard will work as soon as it is applied.",
       errorTitle: "Could not fetch the counts",
       errorBody: "Something failed while calling the stats function. We show no stale or invented numbers; try refreshing.",
-      protection: "Protection limits, honestly: this page is unlisted, not linked from public navigation, and gated by the site's existing sign-in gate (any registered account passes; it is not an editor-role check). The real safeguard is that everything shown is an aggregate count of already-published stories — no user data, emails or drafts.",
+      protection: "Protection: this page is unlisted and not linked from public navigation, and the stats function itself enforces a server-side editor/admin role check, rejecting visitors and accounts without a role. Everything shown is an aggregate count of published stories — no user data, emails or drafts.",
+      forbiddenTitle: "This dashboard is for editors only",
+      forbiddenBody: "Your account is signed in but carries no editor or admin role, so the database refused to send the counts. Sign in with an account that has an editorial role.",
       method: "Method: ten_quality_stats aggregates only stories with source_name='WRLDLINE NEWS' and editorial_status='published'; “missing English version” means no linked English translation, and “not enabled yet” means the why-it-matters column does not exist yet, so it is never counted as zero."
     }
   };
@@ -271,16 +275,30 @@
       if (loading) return;
       loading = true;
       if (statusEl) statusEl.textContent = t.loading;
-      fetch(RPC_URL, {
-        method: "POST",
-        headers: {
-          apikey: KEY,
-          "Content-Type": "application/json",
-          Accept: "application/json"
-        },
-        body: "{}",
-        cache: "no-store"
-      }).then(function (response) {
+      Promise.resolve()
+        .then(function () {
+          return window.WRLDLINE_AUTH && window.WRLDLINE_AUTH.getAccessToken
+            ? window.WRLDLINE_AUTH.getAccessToken() : "";
+        })
+        .catch(function () { return ""; })
+        .then(function (token) {
+          var headers = {
+            apikey: KEY,
+            "Content-Type": "application/json",
+            Accept: "application/json"
+          };
+          if (token) headers.Authorization = "Bearer " + token;
+          return fetch(RPC_URL, {
+            method: "POST",
+            headers: headers,
+            body: "{}",
+            cache: "no-store"
+          });
+        }).then(function (response) {
+        if (response.status === 401 || response.status === 403) {
+          renderMessage(t.forbiddenTitle, t.forbiddenBody);
+          return null;
+        }
         if (response.status === 404) {
           renderMessage(t.unavailableTitle, t.unavailableBody);
           return null;
@@ -302,9 +320,9 @@
 
     if (refreshButton) refreshButton.addEventListener("click", load);
 
-    /* Fetch only after the site's sign-in gate allows the page; if the gate
-       script is absent (local preview), load directly — the data is public
-       aggregates either way, as stated on the page. */
+    /* Fetch only after the site's sign-in gate allows the page, sending the
+       session token for the RPC's server-side role check. If the gate
+       script is absent (local preview), the RPC will refuse honestly. */
     if (window.WRLDLINE_AUTH) load();
     else if (document.querySelector('script[src*="auth-guard"]')) {
       document.addEventListener("wrldline:auth-ready", load, { once: true });

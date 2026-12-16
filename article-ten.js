@@ -29,8 +29,8 @@
   var LEVELS = ["quick", "standard", "deep"];
 
   var CATEGORY_NAMES = {
-    ar: { politics: "سياسة", economy: "اقتصاد", security: "أمن ودفاع", tech: "تكنولوجيا", sports: "رياضة", culture: "ثقافة", health: "صحة", science: "علوم", environment: "بيئة", society: "مجتمع", world: "حول العالم", uncategorized: "غير مصنف" },
-    en: { politics: "Politics", economy: "Economy", security: "Security & Defence", tech: "Technology", sports: "Sports", culture: "Culture", health: "Health", science: "Science", environment: "Environment", society: "Society", world: "Around the world", uncategorized: "Uncategorized" }
+    ar: { politics: "سياسة", rights: "حقوق وحريات", economy: "اقتصاد", security: "أمن ودفاع", tech: "تكنولوجيا", sports: "رياضة", culture: "ثقافة", health: "صحة", science: "علوم", environment: "بيئة", society: "مجتمع", world: "حول العالم", uncategorized: "غير مصنف" },
+    en: { politics: "Politics", rights: "Rights & Freedoms", economy: "Economy", security: "Security & Defence", tech: "Technology", sports: "Sports", culture: "Culture", health: "Health", science: "Science", environment: "Environment", society: "Society", world: "Around the world", uncategorized: "Uncategorized" }
   };
 
   function normLang(lang) { return lang === "en" ? "en" : "ar"; }
