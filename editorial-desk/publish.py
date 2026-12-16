@@ -12,7 +12,9 @@ Story JSON fields: slug, title, body, summary_short, reader_impact,
 watch_next, category, country, country_code, city, lat, lng, verification,
 source_url, source_name_ref, topics, entities, geographic_scope,
 published_at (ISO, Asia/Riyadh offset), image_url, image_credit,
-en: {title, body, summary_short}
+why_it_matters, what_next (Arabic «ليش يهمني؟ ووش بعد؟»; fall back to
+reader_impact/watch_next), en: {title, body, summary_short,
+why_it_matters, what_next}
 """
 import json, os, subprocess, sys, uuid
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".deps"))
@@ -123,9 +125,9 @@ def publish(s):
         "source_country": s.get("country"), "ai_country_code": s.get("country_code"),
         "ai_location_name": s.get("city"), "ai_latitude": s.get("lat"), "ai_longitude": s.get("lng"),
         "verification": s.get("verification", "multi"),
-        # 'confirmed' trust status requires article_claims evidence rows; the
-        # desk publishes as unconfirmed-trust with verification level stated,
-        # matching the existing Antalya editorial example.
+        # Desk publishes with the stated verification level (multi/preliminary/
+        # unconfirmed) and unconfirmed trust; upgrading to confirmed later goes
+        # through edit.py verify, which inserts documented claims + evidence.
         "editorial_trust_status": "unconfirmed",
         "trust_needs_review": False,
         "trust_review_note": "حررته واعتمدته أمل، رئيسة تحرير وردلاين نيوز، بصلاحيات كاملة من بدر بتاريخ 2026-12-16، بعد التحقق من المصادر المرجعية المذكورة.",
@@ -145,6 +147,14 @@ def publish(s):
         "verification_note": s.get("verification_note"),
         "verification_source_count": s.get("source_count", 2),
         "verification_independent_count": s.get("source_count", 2),
+        "verification_updated_at": s["published_at"],
+        # Ten-developments «ليش يهمني؟ ووش بعد؟» box (Dec 2026): fill from
+        # explicit fields, else reuse reader_impact/watch_next so the box
+        # never silently disappears on hourly-desk stories.
+        "ten_why_it_matters_ar": s.get("why_it_matters") or s.get("reader_impact"),
+        "ten_what_next_ar": s.get("what_next") or s.get("watch_next"),
+        "ten_why_it_matters_en": (s.get("en") or {}).get("why_it_matters"),
+        "ten_what_next_en": (s.get("en") or {}).get("what_next"),
     }
     names = ",".join(cols)
     vals = ",".join(lit(v) for v in cols.values())
