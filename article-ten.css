@@ -1,0 +1,112 @@
+/* WRLDLINE NEWS — article enhancements (features 2, 3, 4, 8).
+   Identity from design.css / wrld.css: navy #0d1a2b, gold #c99b55,
+   paper #f5f2ea, IBM Plex Sans Arabic body, Manrope latin. */
+
+.wl-ten{
+  --wl-ten-navy:#0d1a2b; --wl-ten-navy2:#1d3550; --wl-ten-gold:#c99b55;
+  --wl-ten-gold-strong:#7d5a1f; --wl-ten-paper:#f5f2ea; --wl-ten-ink:#101b2b;
+  --wl-ten-muted:#5c6878; --wl-ten-line:#e2dccf;
+  font-family:"IBM Plex Sans Arabic","Segoe UI",system-ui,sans-serif;
+  color:var(--wl-ten-ink);
+  margin:18px 0 8px;
+  display:grid; gap:14px;
+}
+.wl-ten [hidden]{display:none !important}
+.wl-ten-badge-holder,.wl-ten-why-holder{display:contents}
+
+/* Feature 4 — reading levels */
+.wl-ten-levels{
+  display:inline-flex; flex-wrap:wrap; gap:4px; justify-self:start;
+  padding:4px; border:1px solid var(--wl-ten-line); border-radius:999px;
+  background:var(--wl-ten-paper);
+}
+.wl-ten-level{
+  border:0; background:transparent; cursor:pointer;
+  padding:7px 16px; border-radius:999px;
+  font:inherit; font-size:13px; font-weight:600; color:var(--wl-ten-muted);
+  transition:background .18s,color .18s;
+}
+.wl-ten-level:hover{color:var(--wl-ten-ink)}
+.wl-ten-level.is-active{background:var(--wl-ten-navy); color:#fff}
+.wl-ten-level:focus-visible,
+.wl-ten-share-button:focus-visible,
+.wl-ten-deep-link:focus-visible{
+  outline:3px solid var(--wl-ten-gold); outline-offset:2px;
+}
+
+/* Feature 3 — verification badge */
+.wl-ten-badge{
+  display:flex; align-items:center; gap:8px; margin:0;
+  padding:10px 14px; border-radius:12px; font-size:13px; line-height:1.7;
+  border:1px solid var(--wl-ten-line); background:#fff;
+}
+.wl-ten-badge-label{font-weight:700}
+.wl-ten-badge-dot{
+  flex:none; width:10px; height:10px; border-radius:50%;
+  background:var(--wl-ten-muted);
+}
+.wl-ten-badge--confirmed{border-color:#bcd8c6; background:#eef6f1}
+.wl-ten-badge--confirmed .wl-ten-badge-dot{background:#2e7d4f}
+.wl-ten-badge--unconfirmed{border-color:#ecdcba; background:#fdf6e3}
+.wl-ten-badge--unconfirmed .wl-ten-badge-dot{background:#b8860b}
+.wl-ten-badge--disputed{border-color:#ecc3c3; background:#fbf0f0}
+.wl-ten-badge--disputed .wl-ten-badge-dot{background:#b03a3a}
+.wl-ten-badge--unknown{color:var(--wl-ten-muted); background:var(--wl-ten-paper)}
+
+/* Feature 2 — «ليش يهمني؟ ووش بعد؟» */
+.wl-ten-why{
+  display:grid; gap:0; overflow:hidden;
+  border:1px solid var(--wl-ten-line); border-inline-start:4px solid var(--wl-ten-gold);
+  border-radius:16px; background:linear-gradient(180deg,#fff,#fbf8f1);
+}
+.wl-ten-why-block{padding:16px 20px}
+.wl-ten-why-block + .wl-ten-why-block{border-top:1px solid var(--wl-ten-line)}
+.wl-ten-why-block h2{
+  margin:0 0 6px; font-size:15px; font-weight:700; color:var(--wl-ten-gold-strong);
+}
+.wl-ten-why-block p{margin:0; font-size:15px; line-height:1.95}
+
+/* Feature 4 — 30-second panel */
+.wl-ten-quick{
+  padding:20px; border-radius:16px; color:#fff;
+  background:linear-gradient(140deg,var(--wl-ten-navy2),var(--wl-ten-navy));
+}
+.wl-ten-quick h2{margin:0 0 10px; font-size:22px; line-height:1.5}
+.wl-ten-quick p{margin:0; font-size:16px; line-height:2; color:#e8e2d4}
+
+/* Feature 4 — deep links */
+.wl-ten-deep h2{margin:0 0 10px; font-size:16px}
+.wl-ten-deep-list{
+  list-style:none; margin:0; padding:0;
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px;
+}
+.wl-ten-deep-link{
+  display:grid; gap:2px; height:100%; padding:14px 16px;
+  border:1px solid var(--wl-ten-line); border-radius:14px; background:#fff;
+  color:inherit; text-decoration:none; transition:border-color .18s,transform .18s;
+}
+.wl-ten-deep-link:hover{border-color:var(--wl-ten-gold); transform:translateY(-2px)}
+.wl-ten-deep-link strong{font-size:14px}
+.wl-ten-deep-link small{font-size:12px; color:var(--wl-ten-muted); line-height:1.7}
+
+/* Feature 8 — share card actions */
+.wl-ten-share{display:flex; flex-wrap:wrap; align-items:center; gap:10px}
+.wl-ten-share-button{
+  border:1px solid var(--wl-ten-navy); border-radius:999px; cursor:pointer;
+  padding:9px 20px; font:inherit; font-size:13px; font-weight:700;
+  background:var(--wl-ten-navy); color:#fff; transition:opacity .18s;
+}
+.wl-ten-share-button--ghost{background:transparent; color:var(--wl-ten-navy)}
+.wl-ten-share-button:hover{opacity:.88}
+.wl-ten-share-button:disabled{opacity:.55; cursor:wait}
+.wl-ten-status{margin:0; font-size:12px; color:var(--wl-ten-muted); line-height:1.7}
+
+@media (max-width:560px){
+  .wl-ten-level{padding:7px 12px; font-size:12px}
+  .wl-ten-why-block{padding:14px 16px}
+  .wl-ten-quick{padding:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  .wl-ten-level,.wl-ten-deep-link,.wl-ten-share-button{transition:none}
+  .wl-ten-deep-link:hover{transform:none}
+}

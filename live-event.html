@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>حدث حي — WRLDLINE NEWS</title>
+<meta name="description" content="صفحة حدث حي من WRLDLINE NEWS: آخر تطور في الأعلى، وش تغيّر من آخر تحديث، وخط زمني بالمصادر.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@500;700;800&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@500;700;800&display=swap"></noscript>
+<link rel="stylesheet" href="design.css">
+<link rel="stylesheet" href="live-event.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="le-top"><div class="le-top-in">
+  <a class="le-brand" href="index.html">WRLDLINE <span>NEWS</span></a>
+  <nav class="le-nav">
+    <a href="live-event.html" data-t="allEvents">كل الأحداث الحية</a>
+    <a href="ask.html" data-t="ask">اسأل وردلاين</a>
+    <a id="leLangToggle" href="?lang=en" lang="en">English</a>
+  </nav>
+</div></header>
+<main class="le-wrap">
+  <section class="le-hero">
+    <div class="le-eyebrow" data-t="eyebrow">حدث حي · LIVE EVENT</div>
+    <h1 id="leTitle">الحدث الحي</h1>
+    <p id="leSummary">آخر تطور في الأعلى، ثم وش تغيّر من آخر تحديث، ثم الخط الزمني كاملاً بالمصادر. لا نحدّث إلا بما تحققنا منه تحريرياً.</p>
+    <div class="le-meta" id="leMeta"></div>
+  </section>
+  <div id="leRoot" aria-live="polite">
+    <div class="le-state"><strong data-t="loading">جارٍ التحميل…</strong></div>
+  </div>
+  <noscript><div class="le-state"><strong>هذه الصفحة تحتاج تفعيل الجافاسكربت لعرض التحديثات الحية.</strong><span lang="en" dir="ltr">This page needs JavaScript to show live updates.</span></div></noscript>
+</main>
+<script src="live-event.js" defer></script>
+</body>
+</html>

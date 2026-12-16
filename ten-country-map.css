@@ -1,0 +1,31 @@
+/* Ten developments: live country pages + news map (site navy/gold identity). */
+.ten-cm { margin: 1.5rem 0; padding: 1.25rem; border: 1px solid rgba(201,162,39,.45); border-radius: 14px; background: rgba(10,22,40,.04); }
+.ten-cm h2 { margin: 0 0 .75rem; color: #0a1628; }
+.ten-cm-countries { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+.ten-cm-countries a { padding: .4rem .9rem; border: 1px solid #c9a227; border-radius: 999px; color: #0a1628; text-decoration: none; font-weight: 600; }
+.ten-cm-countries a[aria-current="page"] { background: #0a1628; color: #f3d27a; }
+.ten-cm-status { color: #43536b; margin: .5rem 0; }
+.ten-cm-empty { padding: 1rem; border: 1px dashed rgba(10,22,40,.35); border-radius: 10px; color: #43536b; }
+.ten-cm-timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+.ten-cm-card { padding: 1rem; border: 1px solid rgba(10,22,40,.14); border-inline-start: 4px solid #c9a227; border-radius: 10px; background: #fff; }
+.ten-cm-card h3 { margin: .25rem 0; font-size: 1.1rem; }
+.ten-cm-card h3 a { color: #0a1628; text-decoration: none; }
+.ten-cm-card h3 a:hover { text-decoration: underline; }
+.ten-cm-meta { margin: 0; color: #8a6d1c; font-size: .9rem; font-weight: 600; }
+.ten-cm-summary { margin: .25rem 0 0; color: #2c3a52; }
+.ten-cm-filters { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0; }
+.ten-cm-filters button { padding: .45rem 1rem; border: 1px solid #0a1628; border-radius: 999px; background: transparent; color: #0a1628; font: inherit; font-weight: 600; cursor: pointer; }
+.ten-cm-filters button[aria-pressed="true"] { background: #0a1628; color: #f3d27a; }
+.ten-cm-mapwrap { overflow-x: auto; }
+.ten-cm-svg { width: 100%; min-width: 560px; height: auto; background: linear-gradient(180deg,#0d1d38,#12294d); border-radius: 12px; }
+.ten-cm-grat { stroke: rgba(243,210,122,.18); stroke-width: 1; }
+.ten-cm-point { cursor: pointer; }
+.ten-cm-point circle { fill: #c9a227; stroke: #fff; stroke-width: 2; }
+.ten-cm-point--rights circle { fill: #e0655a; }
+.ten-cm-point--economy circle { fill: #4fae7a; }
+.ten-cm-point text { fill: #f3d27a; font-size: 17px; font-weight: 700; }
+.ten-cm-point:focus circle { stroke: #f3d27a; stroke-width: 4; }
+.ten-cm-maplist { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: .4rem; }
+.ten-cm-maplist button { width: 100%; text-align: start; padding: .6rem .9rem; border: 1px solid rgba(10,22,40,.18); border-radius: 8px; background: #fff; font: inherit; cursor: pointer; }
+.ten-cm-mapcard { margin-top: 1rem; }
+@media (max-width: 640px) { .ten-cm { padding: .9rem; } .ten-cm-svg { min-width: 480px; } }

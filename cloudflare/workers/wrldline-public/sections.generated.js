@@ -361,7 +361,10 @@ export const FOOTER_COLUMNS = [
       "saved",
       "preferences",
       "account",
-      "newsletter"
+      "newsletter",
+      "live-event",
+      "ask",
+      "promises"
     ]
   },
   {
@@ -371,6 +374,7 @@ export const FOOTER_COLUMNS = [
     "items": [
       "about",
       "corrections",
+      "how-we-edit",
       "contact",
       "advertise",
       "privacy",

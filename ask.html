@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>اسأل وردلاين — WRLDLINE NEWS</title>
+<meta name="description" content="اسأل وردلاين: أرسل سؤالك عن خبر أو ملف، ويختار المحررون أسئلة لشرح أسبوعي موثق. لا يُنشر أي سؤال تلقائياً.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@500;700;800&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@500;700;800&display=swap"></noscript>
+<link rel="stylesheet" href="design.css">
+<link rel="stylesheet" href="ask.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="ask-top"><div class="ask-top-in">
+  <a class="ask-brand" href="index.html">WRLDLINE <span>NEWS</span></a>
+  <nav class="ask-nav">
+    <a href="live-event.html" data-t="live">حدث حي</a>
+    <a id="askLangToggle" href="?lang=en" lang="en">English</a>
+  </nav>
+</div></header>
+<main class="ask-wrap">
+  <section class="ask-hero">
+    <div class="ask-eyebrow" data-t="eyebrow">اسأل وردلاين · ASK WRLDLINE</div>
+    <h1 data-t="h1">عندك سؤال عن خبر؟ اسألنا</h1>
+    <p data-t="lead">أرسل سؤالك عن خبر أو ملف نغطيه. المحررون يراجعون الأسئلة ويختارون منها ما يصلح لشرح أسبوعي موثق بالمصادر. سؤالك لن يُنشر تلقائياً، وبريدك — إن كتبته — لا يظهر للقراء أبداً.</p>
+  </section>
+
+  <div class="ask-grid">
+    <section class="ask-card">
+      <h2 data-t="formTitle">أرسل سؤالك</h2>
+      <form class="ask-form" id="askForm" novalidate>
+        <label for="askQuestion"><span data-t="questionLabel">سؤالك</span> <span class="ask-count" id="askCount">0 / 500</span></label>
+        <textarea id="askQuestion" name="question" minlength="10" maxlength="500" required
+          placeholder="مثال: وش يعني هذا القرار فعلياً، ومن المتأثر به؟"></textarea>
+        <div class="ask-hint" data-t="questionHint">من 10 إلى 500 حرف. سؤال واحد واضح أفضل من ثلاثة أسئلة في سطر واحد، وبدون روابط كثيرة.</div>
+
+        <label for="askTopic" data-t="topicLabel">الموضوع</label>
+        <select id="askTopic" name="topic">
+          <option value="politics" data-t="topicPolitics">سياسة</option>
+          <option value="economy" data-t="topicEconomy">اقتصاد</option>
+          <option value="rights" data-t="topicRights">حقوق وحريات</option>
+          <option value="society" data-t="topicSociety">مجتمع</option>
+          <option value="science" data-t="topicScience">علوم</option>
+          <option value="culture" data-t="topicCulture">ثقافة</option>
+          <option value="other" selected data-t="topicOther">أخرى / عام</option>
+        </select>
+
+        <label for="askEmail" data-t="emailLabel">بريدك الإلكتروني (اختياري)</label>
+        <input type="email" id="askEmail" name="contact_email" maxlength="254" autocomplete="email"
+          placeholder="name@example.com">
+        <div class="ask-hint" data-t="emailHint">فقط لتنبيهك إن أجبنا عن سؤالك. لا يُنشر ولا يظهر في صفحة الأسئلة المجاب عنها.</div>
+
+        <!-- Honeypot: humans never see or fill this; it is never sent or stored. -->
+        <div class="ask-hp" aria-hidden="true">
+          <label>Website<input type="text" id="askWebsite" name="website" tabindex="-1" autocomplete="off"></label>
+        </div>
+
+        <button class="ask-submit" id="askSubmit" type="submit" data-t="submit">إرسال السؤال</button>
+        <div class="ask-status" id="askStatus" role="status" aria-live="polite"></div>
+      </form>
+      <noscript><p>إرسال السؤال يحتاج تفعيل الجافاسكربت. <span lang="en" dir="ltr">Sending a question needs JavaScript.</span></p></noscript>
+    </section>
+
+    <aside class="ask-card ask-how">
+      <h2 data-t="howTitle">كيف يعمل الشرح الأسبوعي؟</h2>
+      <ol>
+        <li data-t="how1">يصل سؤالك إلى المحررين فقط، ولا يظهر في الموقع عند الإرسال.</li>
+        <li data-t="how2">نراجع الأسئلة أسبوعياً ونختار ما يتكرر أو ما يفتح باب فهم أوسع لملف نغطيه.</li>
+        <li data-t="how3">نبحث عن الإجابة في مصادر موثقة، ونكتب شرحاً بلغة واضحة: وش صار، وليش يهم، ووش بعد.</li>
+        <li data-t="how4">تُنشر الإجابة هنا مع السؤال — بدون بريدك وبدون اسمك — ضمن الشرح الأسبوعي.</li>
+        <li data-t="how5">أسئلة التصحيح أو المعلومة الموثقة عن خبر منشور نتعامل معها أسرع من الشرح الأسبوعي.</li>
+      </ol>
+      <p data-t="howNote">لا نعد بالإجابة عن كل سؤال، لكن كل سؤال يُقرأ. الأسئلة المسيئة أو الدعائية تُرفض ولا تُنشر.</p>
+    </aside>
+  </div>
+
+  <section class="ask-card ask-answered">
+    <h2 data-t="answeredTitle">أسئلة أجبنا عنها</h2>
+    <div id="askAnswered" aria-live="polite">
+      <div class="ask-state"><strong data-t="loading">جارٍ التحميل…</strong></div>
+    </div>
+  </section>
+</main>
+<script src="ask.js" defer></script>
+</body>
+</html>

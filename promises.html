@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="newsroom.css?v=20261122-reading2">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="site-enhancements.css">
+<link rel="stylesheet" href="promises.css">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -80,11 +81,14 @@
 <a class="skip-link" href="#main">تجاوز إلى المحتوى</a>
 <header id="siteHeader"></header>
 <main id="main">
-  <section class="nr-hero"><div class="nr-wrap"><span class="nr-kicker">PROMISE LEDGER · ذاكرة الوعود</span><h1>الوعود تُقاس بما نُفّذ</h1><p>سجل وعود الحكومات والمؤسسات: ماذا وُعد، وبأي معيار، وماذا حدث فعلاً. لا نكتفي بالتصريحات؛ نضع التاريخ والدليل.</p><div class="nr-stats" id="nrStats"></div></div></section>
-  <section class="nr-section"><div class="nr-wrap">
-    <div class="nr-toolbar" id="nrToolbar"></div>
-    <div id="nrRoot"><div class="nr-loading">جارٍ تحميل الملفات…</div></div>
-    <div class="nr-detail" id="nrDetail" hidden></div>
+  <section class="tp" id="tenPromises"><div class="tp-wrap">
+    <span class="tp-kicker" id="tpKicker">PROMISE LEDGER · وعد ومتابعة</span>
+    <h1 id="tpTitle">وعد ومتابعة</h1>
+    <p class="tp-lead" id="tpLead">نسجل الوعد كما قيل: من قال، وش وعد، ومتى، وبأي موعد، ثم نتابعه حتى يُنفّذ أو يتأجل أو ينكسر. كل وعد هنا موثق برابط مصدره؛ لا وعد بلا مصدر ولا حكم بلا دليل.</p>
+    <div class="tp-filters" id="tpFilters" role="group" aria-label="تصفية الوعود حسب الحالة"></div>
+    <p class="tp-status" id="tpStatus" role="status" aria-live="polite"></p>
+    <div id="tpList"></div>
+    <noscript><p class="tp-status">المتتبع يحتاج تفعيل الجافاسكربت لعرض الوعود الموثقة من قاعدة البيانات.</p></noscript>
   </div></section>
 <!-- WL-KNOWLEDGE:START -->
 <link rel="stylesheet" href="/knowledge.css?v=knowledge-2">
@@ -106,14 +110,10 @@
 <!-- WL-KNOWLEDGE:END -->
   </main>
 <footer id="siteFooter"></footer>
-<script src="newsroom-data.js"></script>
-<script src="newsroom-data-extra.js"></script>
-<script src="newsroom-data-impact.js"></script>
-<script src="newsroom.js?v=20261119-1"></script>
+<script src="promises.js" defer></script>
 <script src="site-sections.js?v=nav-3" defer></script>
 <script src="site-nav.js?v=nav-3" defer></script>
 <script src="site-shell.js?v=20261123-editorial-priorities"></script>
-<script src="newsroom-page.js?v=20261123-edition-desk"></script>
   <script src="site-enhancements.js?v=20261122-reader" defer></script>
 </body>
 </html>

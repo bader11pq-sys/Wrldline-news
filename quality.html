@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- Internal editorial dashboard: unlisted, never linked from public
+     navigation, and excluded from search indexes. -->
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b1421">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>لوحة الجودة التحريرية | WRLDLINE NEWS</title>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@500;700;800&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@500;700;800&display=swap"></noscript>
+<link rel="stylesheet" href="auth-guard.css">
+<style>
+/* Page-local styles on purpose: the root quality.css is the site-wide
+   quality layer linked by many pages and must not be repurposed here.
+   Palette follows design.css / admin.html (navy + gold). */
+:root{font-family:"IBM Plex Sans Arabic","Manrope",sans-serif;color-scheme:dark;--bg:#0b1421;--panel:#142238;--line:#2b3d55;--text:#f2f5f9;--muted:#a9b6c7;--gold:#d5ad69}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 82% -8%,#1b3552 0,transparent 38%),var(--bg);color:var(--text);line-height:1.75}
+.q-wrap{max-width:1080px;margin:0 auto;padding:30px 20px 54px}
+.q-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.q-kicker{color:var(--gold);font-size:11px;letter-spacing:.17em;font-weight:800}
+h1{font-size:clamp(28px,4.5vw,40px);letter-spacing:-.03em;margin:8px 0 8px}
+.q-lead{color:#c7d2e0;max-width:780px;margin:0}
+.q-actions{display:flex;gap:10px;align-items:center}
+.q-btn{border:0;border-radius:10px;padding:11px 18px;background:var(--gold);color:#172234;font:700 14px inherit;cursor:pointer;min-height:44px}
+.q-lang{color:var(--gold);font-weight:700;text-decoration:none;padding:11px 6px}
+.q-notice{border-inline-start:3px solid var(--gold);background:#1a2a40;color:#d9e2ed;border-radius:10px;padding:13px 16px;font-size:13.5px;margin:20px 0}
+.q-status{color:var(--muted);font-size:13px;min-height:22px}
+.q-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:13px;margin:8px 0 18px}
+.q-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px 19px}
+.q-card small{display:block;color:var(--muted);font-size:12.5px}
+.q-card strong{display:block;font:800 30px "Manrope","IBM Plex Sans Arabic",sans-serif;margin-top:6px;color:var(--text)}
+.q-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.q-panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.q-panel h2{font-size:18px;margin:0 0 12px}
+.q-line{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.q-line:last-child{border-bottom:0}
+.q-line-zero{color:var(--muted)}
+.q-line-zero b{color:#e7b65c}
+.q-muted{color:var(--muted);font-size:13.5px}
+.q-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.q-chip{border:1px solid #6b5836;background:#2a2113;color:#e5c58f;border-radius:20px;padding:5px 13px;font-size:13px;font-weight:600}
+.q-empty{grid-column:1/-1;background:var(--panel);border:1px dashed #46607f;border-radius:16px;padding:26px}
+.q-empty h2{margin:0 0 8px;font-size:20px}
+.q-empty p{color:#c7d2e0;margin:0;max-width:760px}
+.q-meta{display:flex;flex-wrap:wrap;gap:8px 26px;color:var(--muted);font-size:12.5px;margin-top:18px}
+.q-method{color:var(--muted);font-size:12.5px;line-height:1.9;margin-top:10px;max-width:900px}
+:where(a,button):focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media(max-width:720px){.q-grid{grid-template-columns:1fr}.q-wrap{padding:22px 14px 44px}.q-card strong{font-size:25px}}
+</style>
+</head>
+<body>
+<main class="q-wrap">
+  <header class="q-head">
+    <div>
+      <span class="q-kicker" id="qKicker">WRLDLINE · جودة التحرير</span>
+      <h1 id="qTitle">لوحة الجودة التحريرية</h1>
+      <p class="q-lead" id="qLead">أعداد مجمعة فقط من أخبارنا المحررة المنشورة (WRLDLINE NEWS)، واليوم محسوب بتوقيت الرياض. لا عناوين مسودات ولا بيانات مستخدمين هنا.</p>
+    </div>
+    <div class="q-actions">
+      <a class="q-lang" id="qLang" href="quality.html?lang=en">English</a>
+      <button class="q-btn" id="qRefresh" type="button">تحديث</button>
+    </div>
+  </header>
+
+  <p class="q-notice" id="qProtection">حدود الحماية بصراحة: هذه الصفحة غير معلنة وغير مرتبطة بالتنقل العام ومحمية ببوابة تسجيل دخول الموقع القائمة (أي حساب مسجل يمر، وليست فحص دور محرر). الحماية الفعلية أن المعروض أعداد مجمعة من أخبار منشورة أصلاً — لا بيانات مستخدمين أو إيميلات أو مسودات.</p>
+
+  <p class="q-status" id="qStatus" role="status" aria-live="polite"></p>
+  <section class="q-cards" id="qCards" aria-label="مؤشرات الجودة"></section>
+
+  <div class="q-grid">
+    <section class="q-panel" aria-labelledby="qBySectionTitle">
+      <h2 id="qBySectionTitle">أخبار اليوم حسب القسم</h2>
+      <div id="qSections"></div>
+    </section>
+    <section class="q-panel" aria-labelledby="qGapsTitle">
+      <h2 id="qGapsTitle">فجوات أقسام اليوم</h2>
+      <div id="qGaps"></div>
+    </section>
+  </div>
+
+  <div class="q-meta" id="qMeta"></div>
+  <p class="q-method" id="qMethod"></p>
+  <noscript><p class="q-muted">اللوحة تحتاج تفعيل الجافاسكربت لجلب الأعداد.</p></noscript>
+</main>
+<!-- Existing site sign-in gate (same pattern as the rest of the newsroom);
+     quality.js fetches only after wrldline:auth-ready. -->
+<script src="auth-guard.js"></script>
+<script src="quality.js" defer></script>
+</body>
+</html>

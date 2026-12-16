@@ -1161,6 +1161,7 @@ function openArticle(id,updateUrl=true,returnFocus,article=null){
  document.getElementById("modalShare").addEventListener("click",()=>shareArticle(viewed,host.querySelector("[data-edition-permalink]")?.href));
  document.getElementById("modalListen").addEventListener("click",()=>playArticleAudio(viewed));
  renderRelatedCoverage(host,a);
+ try{window.WLTenArticle?.enhance(host,a,state.lang);}catch(error){console.warn("WRLDLINE article enhancements:",error);}
  showModal("articleModal",returnFocus);
  window.WLSiteEditor?.setStory(publicURL ? a.id : null,host.querySelector(".reader-top-actions"));
  try{document.dispatchEvent(new CustomEvent("wrldline:article-opened",{detail:{article:a}}));}catch(error){console.warn("WRLDLINE intelligence:",error);}

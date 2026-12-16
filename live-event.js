@@ -1,0 +1,278 @@
+/* WRLDLINE live event (#1): read-only, safe DOM rendering (textContent only).
+   Data comes from ten_live_events / ten_live_event_updates, which editors
+   maintain with service_role. No RSS archive is read here. */
+(() => {
+  "use strict";
+  const API = "https://vmaxbnogmmfyrcucapnq.supabase.co/rest/v1";
+  const KEY = "sb_publishable_D3c88u75_LcEN460Y3Jcpw__EfqUnBx";
+  const params = new URLSearchParams(location.search);
+  const lang = params.get("lang") === "en" ? "en" : "ar";
+  const slug = (params.get("slug") || "").trim();
+  const id = (params.get("id") || "").trim();
+
+  const T = {
+    ar: {
+      dir: "rtl", title: "حدث حي — WRLDLINE NEWS", allEvents: "كل الأحداث الحية",
+      ask: "اسأل وردلاين", eyebrow: "حدث حي · LIVE EVENT", loading: "جارٍ التحميل…",
+      listTitle: "الأحداث الحية الآن",
+      listSummary: "أحداث نتابعها لحظة بلحظة تحريرياً. افتح أي حدث لترى آخر تطور، وش تغيّر، والخط الزمني بالمصادر.",
+      active: "مباشر الآن", closed: "انتهت المتابعة الحية",
+      latest: "آخر تطور", whatChanged: "وش تغيّر من آخر تحديث؟",
+      timeline: "الخط الزمني — الأحدث أولاً", sources: "المصادر",
+      source: "المصدر", updated: "آخر تحديث", category: "التصنيف", country: "الدولة",
+      emptyList: "لا يوجد حدث حي نشط الآن",
+      emptyListBody: "حين يبدأ حدث يستحق متابعة لحظية سنفتح له صفحة هنا. لا نملأ الصفحة بأخبار أرشيفية.",
+      emptyUpdates: "لا توجد تحديثات منشورة بعد",
+      emptyUpdatesBody: "الحدث مفتوح، لكن لم ننشر أي تطور موثق حتى الآن.",
+      notFound: "لم نجد هذا الحدث",
+      notFoundBody: "ربما أُغلق الرابط أو تغيّر. جرّب قائمة الأحداث الحية.",
+      error: "تعذّر تحميل الحدث الحي",
+      errorBody: "حدث خطأ أثناء جلب البيانات. حدّث الصفحة بعد قليل؛ لن نعرض بيانات قديمة على أنها حية.",
+      back: "← كل الأحداث الحية", openEvent: "افتح المتابعة الحية ←"
+    },
+    en: {
+      dir: "ltr", title: "Live event — WRLDLINE NEWS", allEvents: "All live events",
+      ask: "Ask WRLDLINE", eyebrow: "LIVE EVENT · حدث حي", loading: "Loading…",
+      listTitle: "Live events now",
+      listSummary: "Events we are following editorially, update by update. Open one to see the latest development, what changed, and the sourced timeline.",
+      active: "Live now", closed: "Live coverage ended",
+      latest: "Latest development", whatChanged: "What changed since the last update?",
+      timeline: "Timeline — newest first", sources: "Sources",
+      source: "Source", updated: "Last updated", category: "Category", country: "Country",
+      emptyList: "No active live event right now",
+      emptyListBody: "When an event deserves moment-by-moment coverage we will open a page here. We do not pad this page with archive news.",
+      emptyUpdates: "No published updates yet",
+      emptyUpdatesBody: "The event is open, but we have not published any verified development yet.",
+      notFound: "We could not find this event",
+      notFoundBody: "The link may have closed or changed. Try the live events list.",
+      error: "Could not load the live event",
+      errorBody: "Something went wrong while fetching the data. Refresh shortly; we will not present stale data as live.",
+      back: "← All live events", openEvent: "Open live coverage →"
+    }
+  };
+  const t = T[lang];
+  const $ = (s) => document.querySelector(s);
+  const el = (tag, text, cls) => {
+    const n = document.createElement(tag);
+    if (text !== undefined && text !== null) n.textContent = String(text);
+    if (cls) n.className = cls;
+    return n;
+  };
+  const pick = (row, base) => (lang === "en" && row[base + "_en"]) || row[base + "_ar"] || row[base + "_en"] || "";
+  const safeUrl = (value) => {
+    try {
+      const u = new URL(String(value || ""));
+      return ["http:", "https:"].includes(u.protocol) ? u.href : "";
+    } catch { return ""; }
+  };
+  const fmtTime = (value) => {
+    const d = new Date(value);
+    if (Number.isNaN(d.getTime())) return "";
+    return d.toLocaleString(lang === "en" ? "en-GB" : "ar-SA-u-ca-gregory",
+      { dateStyle: "medium", timeStyle: "short" });
+  };
+  const langSuffix = lang === "en" ? "&lang=en" : "";
+
+  function applyChrome() {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = t.dir;
+    document.title = t.title;
+    document.querySelectorAll("[data-t]").forEach((n) => {
+      const v = t[n.dataset.t];
+      if (v) n.textContent = v;
+    });
+    const toggle = $("#leLangToggle");
+    const q = new URLSearchParams();
+    if (slug) q.set("slug", slug);
+    if (id) q.set("id", id);
+    if (lang === "ar") q.set("lang", "en");
+    toggle.href = "live-event.html" + (q.toString() ? "?" + q.toString() : "");
+    toggle.textContent = lang === "ar" ? "English" : "العربية";
+    toggle.lang = lang === "ar" ? "en" : "ar";
+  }
+
+  async function fetchRows(path, query) {
+    const r = await fetch(API + path + "?" + new URLSearchParams(query).toString(), {
+      headers: { apikey: KEY, Accept: "application/json" },
+      cache: "no-store",
+      signal: AbortSignal.timeout(12000)
+    });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return r.json();
+  }
+
+  function stateBox(title, body) {
+    const box = el("div", null, "le-state");
+    box.appendChild(el("strong", title));
+    if (body) box.appendChild(el("span", body));
+    return box;
+  }
+
+  function metaChips(event, latestAt) {
+    const meta = $("#leMeta");
+    meta.replaceChildren();
+    meta.appendChild(el("span", event.status === "active" ? t.active : t.closed,
+      "le-chip" + (event.status === "active" ? " le-chip-live" : "")));
+    if (event.category) meta.appendChild(el("span", t.category + ": " + event.category, "le-chip"));
+    if (event.country) meta.appendChild(el("span", t.country + ": " + event.country, "le-chip"));
+    const when = latestAt || event.updated_at;
+    if (when) meta.appendChild(el("span", t.updated + ": " + fmtTime(when), "le-chip"));
+  }
+
+  function sourceLine(update) {
+    const url = safeUrl(update.source_url);
+    if (!update.source_name && !url) return null;
+    const p = el("p", null, "le-source");
+    p.appendChild(document.createTextNode(t.source + ": "));
+    if (url) {
+      const a = el("a", update.source_name || url);
+      a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer";
+      p.appendChild(a);
+    } else {
+      p.appendChild(document.createTextNode(update.source_name));
+    }
+    return p;
+  }
+
+  function updateBody(update, headingTag) {
+    const frag = document.createDocumentFragment();
+    frag.appendChild(el("div", fmtTime(update.published_at), "le-time"));
+    frag.appendChild(el(headingTag, pick(update, "headline")));
+    const changed = pick(update, "what_changed");
+    if (changed) {
+      const box = el("div", null, "le-changed");
+      box.appendChild(el("strong", t.whatChanged));
+      box.appendChild(document.createTextNode(changed));
+      frag.appendChild(box);
+    }
+    const body = pick(update, "body");
+    if (body) frag.appendChild(el("p", body, "le-body"));
+    const src = sourceLine(update);
+    if (src) frag.appendChild(src);
+    return frag;
+  }
+
+  async function renderList(root) {
+    $("#leTitle").textContent = t.listTitle;
+    $("#leSummary").textContent = t.listSummary;
+    const events = await fetchRows("/ten_live_events", {
+      select: "id,slug,title_ar,title_en,summary_ar,summary_en,status,category,country,updated_at",
+      status: "eq.active", order: "updated_at.desc", limit: "30"
+    });
+    root.replaceChildren();
+    if (!Array.isArray(events) || !events.length) {
+      root.appendChild(stateBox(t.emptyList, t.emptyListBody));
+      return;
+    }
+    const grid = el("div", null, "le-grid");
+    events.forEach((event) => {
+      const card = el("a", null, "le-event-card");
+      card.href = "live-event.html?slug=" + encodeURIComponent(event.slug) + langSuffix;
+      card.appendChild(el("span", t.active, "le-chip le-chip-live"));
+      card.appendChild(el("h2", pick(event, "title")));
+      const summary = pick(event, "summary");
+      if (summary) card.appendChild(el("p", summary));
+      card.appendChild(el("p", t.updated + ": " + fmtTime(event.updated_at), "le-time"));
+      card.appendChild(el("p", t.openEvent));
+      grid.appendChild(card);
+    });
+    root.appendChild(grid);
+  }
+
+  async function renderEvent(root) {
+    const query = {
+      select: "id,slug,title_ar,title_en,summary_ar,summary_en,status,category,country,image_url,created_at,updated_at",
+      limit: "1"
+    };
+    if (slug) query.slug = "eq." + slug;
+    else query.id = "eq." + id;
+    const events = await fetchRows("/ten_live_events", query);
+    root.replaceChildren();
+    if (!Array.isArray(events) || !events.length) {
+      $("#leTitle").textContent = t.notFound;
+      $("#leSummary").textContent = t.notFoundBody;
+      root.appendChild(stateBox(t.notFound, t.notFoundBody));
+      const back = el("a", t.back, "le-back");
+      back.href = "live-event.html" + (lang === "en" ? "?lang=en" : "");
+      root.appendChild(back);
+      return;
+    }
+    const event = events[0];
+    document.title = pick(event, "title") + " — WRLDLINE NEWS";
+    $("#leTitle").textContent = pick(event, "title");
+    $("#leSummary").textContent = pick(event, "summary");
+
+    const updates = await fetchRows("/ten_live_event_updates", {
+      select: "id,headline_ar,headline_en,body_ar,body_en,what_changed_ar,what_changed_en,source_name,source_url,published_at",
+      event_id: "eq." + event.id, order: "published_at.desc", limit: "100"
+    });
+    const rows = Array.isArray(updates) ? updates : [];
+    metaChips(event, rows[0] && rows[0].published_at);
+
+    const img = safeUrl(event.image_url);
+    if (img) {
+      const image = el("img", null, "le-img");
+      image.src = img; image.alt = pick(event, "title"); image.loading = "lazy";
+      root.appendChild(image);
+    }
+
+    if (!rows.length) {
+      root.appendChild(stateBox(t.emptyUpdates, t.emptyUpdatesBody));
+      return;
+    }
+
+    const latest = el("section", null, "le-card le-latest");
+    latest.appendChild(el("div", t.latest, "le-eyebrow"));
+    latest.appendChild(updateBody(rows[0], "h2"));
+    root.appendChild(latest);
+
+    const timelineCard = el("section", null, "le-card");
+    timelineCard.appendChild(el("h2", t.timeline));
+    const list = el("ol", null, "le-timeline");
+    rows.forEach((update) => {
+      const li = el("li");
+      li.appendChild(updateBody(update, "h3"));
+      list.appendChild(li);
+    });
+    timelineCard.appendChild(list);
+    root.appendChild(timelineCard);
+
+    const seen = new Map();
+    rows.forEach((u) => {
+      const url = safeUrl(u.source_url);
+      if (url && !seen.has(url)) seen.set(url, u.source_name || url);
+      else if (!url && u.source_name && !seen.has(u.source_name)) seen.set(u.source_name, null);
+    });
+    if (seen.size) {
+      const box = el("section", null, "le-card le-sources");
+      box.appendChild(el("h2", t.sources));
+      const ul = el("ul");
+      seen.forEach((name, key) => {
+        const li = el("li");
+        if (name) {
+          const a = el("a", name);
+          a.href = key; a.target = "_blank"; a.rel = "noopener noreferrer";
+          li.appendChild(a);
+        } else li.textContent = key;
+        ul.appendChild(li);
+      });
+      box.appendChild(ul);
+      root.appendChild(box);
+    }
+  }
+
+  async function init() {
+    applyChrome();
+    const root = $("#leRoot");
+    try {
+      if (slug || id) await renderEvent(root);
+      else await renderList(root);
+    } catch (e) {
+      console.warn("WRLDLINE live event:", e);
+      root.replaceChildren(stateBox(t.error, t.errorBody));
+    }
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();

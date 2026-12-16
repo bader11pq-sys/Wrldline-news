@@ -30,6 +30,8 @@
 <script src="site-nav.js?v=nav-3" defer></script>
 <script src="site-shell.js" defer></script>
 <script src="country.js" defer></script>
+<link rel="stylesheet" href="ten-country-map.css">
+<script src="ten-country-map.js" defer></script>
   <link rel="stylesheet" href="/quality.css?v=quality-2">
   <script src="wl-i18n.js" data-i18n-packs="core history"></script>
 </head>
@@ -38,7 +40,8 @@
 <main class="wl-container wp-page" id="main">
   <section class="wp-hero"><span class="wp-kicker" id="cKicker">WRLDLINE · COUNTRIES</span><h1 id="cTitle">ملف الدولة</h1><p id="cLead" class="wp-muted"></p></section>
   <div id="cNotice" aria-live="polite"></div>
-  <div id="cApp"><noscript><p class="wp-notice">تحتاج هذه الصفحة إلى JavaScript. This page needs JavaScript.</p></noscript></div>
+  <section class="ten-cm" id="tenCountryLive" aria-live="polite"></section>
+<div id="cApp"><noscript><p class="wp-notice">تحتاج هذه الصفحة إلى JavaScript. This page needs JavaScript.</p></noscript></div>
 </main>
 <footer id="siteFooter"></footer>
 </body>

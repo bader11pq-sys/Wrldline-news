@@ -131,6 +131,7 @@
       arIntro: "ملخصات يومية وملفات أحداث ونشرات.",
       enIntro: "Daily summaries, event dossiers and editions.",
       items: [
+        { key: "live-event", kind: "knowledge", href: "live-event.html", ar: "حدث حي", en: "Live event", arNote: "آخر تطور وخط زمني لحدث جارٍ.", enNote: "Latest development and timeline of a running event." },
         { key: "daily-briefing", kind: "knowledge", href: "daily-briefing.html", ar: "الملخص اليومي", en: "Daily Briefing", arNote: "ما حدث وما يعنيه، في قراءة واحدة.", enNote: "What happened and why it matters, in one read." },
         { key: "dossiers", kind: "knowledge", href: "dossier/index.html", ar: "ملفات الأحداث", en: "Event dossiers", arNote: "ملفات مرجعية لأحداث جارية.", enNote: "Reference files for running events." },
         { key: "watchlist", kind: "knowledge", href: "dossier/watchlist.html", ar: "ما نراقبه", en: "Watchlist", arNote: "المواعيد والقرارات القادمة.", enNote: "Upcoming dates and decisions." },
@@ -153,8 +154,9 @@
         { key: "impact", kind: "knowledge", href: "impact.html", ar: "أطلس التأثير", en: "Impact atlas", arNote: "أثر القرارات على الناس والاقتصاد.", enNote: "How decisions land on people and economies." },
         { key: "claims", kind: "knowledge", href: "dossier/claims.html", ar: "ميزان الادعاءات", en: "Claim ledger", arNote: "ما تقوله المصادر وما لم يثبت بعد.", enNote: "What the sources say and what is not yet established." },
         { key: "explainers", kind: "knowledge", href: "explainers.html", ar: "افهمها في دقيقة", en: "Explained in a minute", arNote: "شرح موجز لقضية معقدة.", enNote: "A short explanation of a complex issue." },
-        { key: "promises", kind: "knowledge", href: "promises.html", ar: "ذاكرة الوعود", en: "Promise ledger", arNote: "ما وُعد به وما تحقق.", enNote: "What was promised and what was delivered." },
+        { key: "promises", kind: "knowledge", href: "promises.html", ar: "وعد ومتابعة", en: "Promise tracker", arNote: "من وعد، بموعد، وهل تحقق.", enNote: "What was promised and what was delivered." },
         { key: "reading", kind: "knowledge", href: "reading.html", ar: "مسارات القراءة", en: "Reading paths", arNote: "مسارات متتابعة لفهم موضوع.", enNote: "Sequenced paths through a topic." },
+        { key: "ask", kind: "knowledge", href: "ask.html", ar: "اسأل وردلاين", en: "Ask WRLDLINE", arNote: "سؤالك يتحول إلى شرح محرر.", enNote: "Your question becomes an edited explainer." },
         { key: "reader-guide", kind: "knowledge", href: "reader-guide.html", ar: "كيف تقرأ الخبر؟", en: "How to read the news", arNote: "دليل عملي للأخبار والخرائط والأرقام والمصادر.", enNote: "Practical reading guides for news, maps, figures and sources." }
       ]
     },
@@ -228,6 +230,7 @@
     items: [
       { key: "about", kind: "site", href: "about.html", ar: "المعايير التحريرية", en: "Editorial standards", arNote: "كيف نعمل ومن يمثل الصحيفة.", enNote: "How we work and who speaks for the paper." },
       { key: "corrections", kind: "site", href: "corrections.html", ar: "التصحيحات وحق الرد", en: "Corrections & right of reply", arNote: "ما نصححه وكيف تطلب مراجعة.", enNote: "What we correct and how to request a review." },
+      { key: "how-we-edit", kind: "site", href: "how-we-edit.html", ar: "كيف نحرر", en: "How we edit", arNote: "أخبارنا مكتوبة عندنا ومصادرها مذكورة.", enNote: "Our stories are written in-house with sources named." },
       { key: "contact", kind: "site", href: "contact.html", ar: "التواصل", en: "Contact", arNote: "التحرير والحقوق والشراكات.", enNote: "Editorial, rights and partnerships." },
       { key: "advertise", kind: "site", href: "advertise.html", ar: "الإعلان والرعاية", en: "Advertising & sponsorship", arNote: "قواعد المحتوى المدعوم.", enNote: "The rules for sponsored content." },
       { key: "privacy", kind: "site", href: "privacy.html", ar: "الخصوصية", en: "Privacy", arNote: "ما نجمعه ولماذا.", enNote: "What we collect and why." },
@@ -247,8 +250,8 @@
     { key: "news", ar: "الأقسام الإخبارية", en: "News sections", items: NEWS_SECTIONS.map(section => section.key) },
     { key: "knowledge", ar: "المعرفة والتحليل", en: "Knowledge & analysis", items: ["daily-briefing", "history", "analysis", "context-room", "explainers", "reading", "reader-guide"] },
     { key: "tools", ar: "الأدوات والبيانات", en: "Tools & data", items: TOOL_GROUP.items.map(entry => entry.key) },
-    { key: "services", ar: "خدمات القارئ", en: "Reader services", items: ["for-you", "saved", "preferences", "account", "newsletter"] },
-    { key: "about", ar: "عن الموقع", en: "About", items: ["about", "corrections", "contact", "advertise", "privacy", "terms"] }
+    { key: "services", ar: "خدمات القارئ", en: "Reader services", items: ["for-you", "saved", "preferences", "account", "newsletter", "live-event", "ask", "promises"] },
+    { key: "about", ar: "عن الموقع", en: "About", items: ["about", "corrections", "how-we-edit", "contact", "advertise", "privacy", "terms"] }
   ];
 
   /* Public routes that are deliberately NOT navigation destinations, each with
@@ -265,6 +268,7 @@
     { path: "history-atlas.html", reason: "Standalone interactive time-map atlas; linked from history-explore.html and intentionally kept outside the shared shell." },
     { path: "about-en.html", reason: "English edition of about.html, served through the language switch." },
     { path: "corrections-en.html", reason: "English edition of corrections.html, served through the language switch." },
+    { path: "quality.html", reason: "Editorial quality dashboard for the editor-in-chief; noindex and deliberately outside reader navigation." },
     { path: "admin.html", reason: "Editorial administration, authenticated; deliberately outside reader navigation." },
     { path: "audience.html", reason: "Editorial analytics dashboard, authenticated; deliberately outside reader navigation." },
     { path: "dossier/review.html", reason: "Internal review queue for dossier updates; not a reader destination." },
