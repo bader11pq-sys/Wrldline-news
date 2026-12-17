@@ -207,7 +207,7 @@ test("cluster popup is navy/gold with readable titles above the chips", () => {
   assert.match(css, /body\.wr-popup-open \.wr-controls/);
   // war-room.css loads after wl-modern.css under a fresh version string,
   // so no stale cached sheet can serve the pre-fix rules
-  assert.ok(html.indexOf("wl-modern.css") < html.indexOf("war-room.css?v=20261217-legendfix"));
+  assert.ok(html.indexOf("wl-modern.css") < html.indexOf("war-room.css?v=20261217-active-states"));
 });
 
 test("narrow map: one tap opens the cluster list, legend reads whole", () => {
@@ -233,8 +233,8 @@ test("narrow map: one tap opens the cluster list, legend reads whole", () => {
   assert.match(css, /\.wr-legend-decay\{white-space:normal\}/);
   assert.match(css, /\.leaflet-top\.leaflet-left\{top:auto;bottom:64px;left:8px\}/);
   // fresh version strings so no cached pre-fix sheet/script is served
-  assert.match(html, /war-room\.css\?v=20261217-legendfix/);
-  assert.match(html, /war-room\.js\?v=20261217-narrow-cluster/);
+  assert.match(html, /war-room\.css\?v=20261217-active-states/);
+  assert.match(html, /war-room\.js\?v=20261217-active-states/);
 });
 
 test("region/world buttons clear of zoom, unclipped, RTL and LTR, wide and narrow", () => {
@@ -255,5 +255,34 @@ test("region/world buttons clear of zoom, unclipped, RTL and LTR, wide and narro
   // the fix block must come after the rules it overrides, and ship under
   // a fresh version string so no cached pre-fix sheet is served
   assert.ok(css.indexOf("left:56px;right:auto") > css.indexOf(".wr-viewbtns{top:50px;inset-inline-end:8px}"));
-  assert.match(html, /war-room\.css\?v=20261217-legendfix/);
+  assert.match(html, /war-room\.css\?v=20261217-active-states/);
+});
+
+test("selected view/scope reads gold, sections icon stays light", () => {
+  // initial state in HTML: map view + region scope are the open ones
+  assert.match(html, /class="wr-btn is-active"[^>]*data-view-btn="map" aria-pressed="true"/);
+  assert.match(html, /data-view-btn="side" aria-pressed="false"/);
+  assert.match(html, /class="wr-chip is-active" id="wrRegion"[^>]*aria-pressed="true"/);
+  assert.match(html, /id="wrWorld"[^>]*aria-pressed="false"/);
+  // tapping updates class + aria-pressed for both pairs
+  assert.match(js, /const setScope = name =>/);
+  assert.match(js, /setScope\("region"\)/);
+  assert.match(js, /setScope\("world"\)/);
+  assert.match(js, /const syncViewBtns = \(\) =>/);
+  assert.match(js, /syncViewBtns\(\);\n    setTimeout\(\(\) => map\.invalidateSize\(\), 60\);/);
+  // gold fill + navy bold = selected; inactive scope label stays readable
+  assert.match(css, /\.wr-tabs \.wr-btn\.is-active\{background:linear-gradient\(180deg,var\(--gold-strong\),var\(--wr-gold\)\);[^}]*color:#0d1d36;font-weight:800/);
+  assert.match(css, /\.wr-viewbtns \.wr-chip\.is-active\{background:linear-gradient\(180deg,var\(--gold-strong\),var\(--wr-gold\)\);[^}]*color:#0d1d36;font-weight:800;opacity:1/);
+  assert.match(css, /\.wr-viewbtns \.wr-chip\[aria-pressed="false"\]\{opacity:\.78\}/);
+  // root cause pinned: war room redefines --gold-soft dark, so the
+  // sections grid icon must use explicit cream, never that variable;
+  // its active state still flips to navy on gold
+  const modern = readFileSync(new URL("../wl-modern.css", import.meta.url), "utf8");
+  assert.match(modern, /\.wlm-tab--sections svg\{[^}]*color:#f2e6cc/);
+  assert.doesNotMatch(modern, /\.wlm-tab--sections svg\{[^}]*var\(--gold-soft/);
+  assert.match(modern, /\.wlm-tab--sections\.is-active svg\{background:var\(--gold,#a97f35\);color:var\(--navy,#0d1a2b\)\}/);
+  // fresh version strings so no cached pre-fix sheet/script is served
+  assert.match(html, /wl-modern\.css\?v=20261217-sections-icon/);
+  assert.match(html, /war-room\.css\?v=20261217-active-states/);
+  assert.match(html, /war-room\.js\?v=20261217-active-states/);
 });

@@ -192,3 +192,15 @@ body.wr-popup-open .wr-controls,body.wr-popup-open .wr-viewbtns{opacity:0;pointe
 [dir="ltr"] .wr-controls{inset-inline-start:8px}
 .wr-viewbtns{top:50px;left:auto;right:8px;max-width:calc(100% - 16px)}
 }
+
+/* Selected state must read at a glance on mobile. The Map/Latest tabs
+   and the Region/World buttons used to render identically whichever
+   was chosen, so the reader could not tell the current view/scope.
+   Gold fill + navy bold text = selected; the other stays muted navy.
+   aria-pressed mirrors the class for assistive tech, and the inactive
+   scope chip keeps .78 opacity (not the .42 of switched-off layers)
+   so its label stays readable. */
+.wr-tabs .wr-btn{color:var(--wr-muted)}
+.wr-tabs .wr-btn.is-active{background:linear-gradient(180deg,var(--gold-strong),var(--wr-gold));border-color:var(--gold-strong);color:#0d1d36;font-weight:800;box-shadow:0 4px 14px rgba(201,164,92,.35)}
+.wr-viewbtns .wr-chip[aria-pressed="false"]{opacity:.78}
+.wr-viewbtns .wr-chip.is-active{background:linear-gradient(180deg,var(--gold-strong),var(--wr-gold));border-color:var(--gold-strong);color:#0d1d36;font-weight:800;opacity:1;box-shadow:0 4px 14px rgba(201,164,92,.35)}

@@ -138,8 +138,15 @@
         autoPanPaddingTopLeft: [8, 12], autoPanPaddingBottomRight: [8, 12] }
     : { maxWidth, className: "wr-popup",
         autoPanPaddingTopLeft: [12, 96], autoPanPaddingBottomRight: [12, 96] };
-  $("wrRegion").onclick = () => map.fitBounds(REGION_BOUNDS, { padding: [8, 8] });
-  $("wrWorld").onclick = () => map.fitBounds(WORLD_BOUNDS, { padding: [4, 4] });
+  // Selected framing reads gold at a glance; the map opens on Region.
+  const setScope = name => {
+    $("wrRegion").classList.toggle("is-active", name === "region");
+    $("wrRegion").setAttribute("aria-pressed", name === "region");
+    $("wrWorld").classList.toggle("is-active", name === "world");
+    $("wrWorld").setAttribute("aria-pressed", name === "world");
+  };
+  $("wrRegion").onclick = () => { setScope("region"); map.fitBounds(REGION_BOUNDS, { padding: [8, 8] }); };
+  $("wrWorld").onclick = () => { setScope("world"); map.fitBounds(WORLD_BOUNDS, { padding: [4, 4] }); };
   fetch("vendor/natural-earth-countries-110m-v5.1.2.geojson").then(r => r.json()).then(geo => {
     L.geoJSON(geo, { style: { color: "#2c4a7c", weight: .7, fillColor: "#12294d", fillOpacity: 1 } }).addTo(map);
     render();
@@ -447,10 +454,18 @@
     localStorage.setItem("wrldline:language", lang);
     location.reload();
   };
+  // Mobile Map / Latest-changes tabs: gold fill marks the open view.
+  const syncViewBtns = () => document.querySelectorAll("[data-view-btn]").forEach(b => {
+    const active = b.dataset.viewBtn === document.body.dataset.view;
+    b.classList.toggle("is-active", active);
+    b.setAttribute("aria-pressed", active);
+  });
   document.querySelectorAll("[data-view-btn]").forEach(btn => btn.onclick = () => {
     document.body.dataset.view = btn.dataset.viewBtn;
+    syncViewBtns();
     setTimeout(() => map.invalidateSize(), 60);
   });
+  syncViewBtns();
 
   if (lang === "en") {
     document.documentElement.lang = "en"; document.documentElement.dir = "ltr";

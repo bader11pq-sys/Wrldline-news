@@ -18,7 +18,11 @@ html,body{overflow-x:clip}
 .wlm-tab--live svg{color:#c4362d}
 /* Centre Sections slot: raised navy/gold grid button, distinct at a glance */
 .wlm-tab--sections{color:var(--ink,#101b2b);font-weight:700}
-.wlm-tab--sections svg{width:40px;height:40px;box-sizing:border-box;padding:9px;border-radius:14px;background:var(--navy,#0d1a2b);color:var(--gold-soft,#f2e6cc);border:1px solid color-mix(in srgb,var(--gold,#a97f35) 45%,transparent);box-shadow:0 8px 18px #06101a33;transform:translateY(-9px);transition:transform .18s,background .18s,color .18s}
+/* Icon colour is explicit cream, never var(--gold-soft): the war room
+   redefines --gold-soft to a dark brown, which made this grid icon
+   faint gold-on-navy inside its frame there. Active/expanded states
+   below still flip it to navy on gold. */
+.wlm-tab--sections svg{width:40px;height:40px;box-sizing:border-box;padding:9px;border-radius:14px;background:var(--navy,#0d1a2b);color:#f2e6cc;stroke-width:2.1;border:1px solid color-mix(in srgb,var(--gold,#a97f35) 70%,transparent);box-shadow:0 8px 18px #06101a33;transform:translateY(-9px);transition:transform .18s,background .18s,color .18s}
 .wlm-tab--sections span{margin-top:-7px}
 .wlm-tab--sections:active svg,.wlm-tab--sections[aria-expanded="true"] svg{transform:translateY(-6px) scale(.96);background:var(--gold,#a97f35);color:var(--navy,#0d1a2b)}
 .wlm-tab--sections.is-active{background:none;color:var(--gold-strong,#7d5a1f)}

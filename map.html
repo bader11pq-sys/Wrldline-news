@@ -12,8 +12,8 @@
   <title>غرفة الحرب الحية | WRLDLINE NEWS</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;600;700;800&display=swap">
   <link rel="stylesheet" href="vendor/leaflet-1.9.4.css" integrity="sha256-M3v8pcq9A7OYFbJwD+vis7ft9VkhxZzUn4jssyghIwM=">
-  <link rel="stylesheet" href="wl-modern.css?v=20261217-map-tab-active">
-  <link rel="stylesheet" href="war-room.css?v=20261217-legendfix">
+  <link rel="stylesheet" href="wl-modern.css?v=20261217-sections-icon">
+  <link rel="stylesheet" href="war-room.css?v=20261217-active-states">
 </head>
 <body data-view="map">
   <header class="wr-head">
@@ -28,8 +28,8 @@
     <button id="wrLang" class="wr-btn" type="button">English</button>
   </header>
   <nav class="wr-tabs" aria-label="العرض">
-    <button class="wr-btn" data-view-btn="map" data-en="Map">الخريطة</button>
-    <button class="wr-btn" data-view-btn="side" data-en="Latest changes">آخر التغيرات</button>
+    <button class="wr-btn is-active" type="button" data-view-btn="map" aria-pressed="true" data-en="Map">الخريطة</button>
+    <button class="wr-btn" type="button" data-view-btn="side" aria-pressed="false" data-en="Latest changes">آخر التغيرات</button>
   </nav>
   <main class="wr-layout">
     <section class="wr-mapwrap" aria-label="خريطة الأحداث الحية">
@@ -42,8 +42,8 @@
         <button class="wr-chip" data-layer="breaking" aria-pressed="true"><i style="background:#ff7847"></i><span data-en="Breaking">عاجل</span><b data-count="breaking">…</b></button>
       </div>
       <div class="wr-viewbtns" role="group" aria-label="نطاق الخريطة">
-        <button class="wr-chip" id="wrRegion" type="button" data-en="Region">المنطقة</button>
-        <button class="wr-chip" id="wrWorld" type="button" data-en="World">العالم</button>
+        <button class="wr-chip is-active" id="wrRegion" type="button" aria-pressed="true" data-en="Region">المنطقة</button>
+        <button class="wr-chip" id="wrWorld" type="button" aria-pressed="false" data-en="World">العالم</button>
       </div>
       <div class="wr-legend" role="group" aria-label="مفتاح مؤشر الخطورة">
         <span class="wr-legend-title" data-en="Severity">مؤشر الخطورة</span>
@@ -95,7 +95,7 @@
   <noscript><p style="padding:20px">غرفة الحرب الحية تحتاج جافاسكريبت. <a href="index.html">تصفح الأخبار</a></p></noscript>
   <script src="vendor/leaflet-1.9.4.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="></script>
   <script src="verification-grade.js?v=20261217-honest-grades"></script>
-  <script src="war-room.js?v=20261217-narrow-cluster"></script>
+  <script src="war-room.js?v=20261217-active-states"></script>
   <script src="wl-modern.js?v=20261217-map-tab-active" defer></script>
 </body>
 </html>
