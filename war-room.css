@@ -163,3 +163,29 @@ body.wr-popup-open .wr-controls,body.wr-popup-open .wr-viewbtns{opacity:0;pointe
 .wr-card{width:min(320px,calc(100vw - 76px))}
 .wr-cluster-list{max-height:40dvh}
 }
+
+/* Region/World buttons must never clip or sit behind the zoom buttons.
+   Root cause: .wr-viewbtns was anchored with inset-inline-end, which in
+   RTL is the physical left edge — the same column Leaflet parks its
+   +/- zoom control in (top-left on wide screens, painting above the
+   z-800 overlays), so «العالم» was clipped at the edge behind zoom.
+   In LTR the section chips (inset-inline-start = left) had the same
+   collision with zoom on wide screens. Fix is physical, not logical:
+   wide RTL parks Region/World beside the zoom column (left:56px, the
+   same gutter the narrow legend reserves), wide LTR parks them at the
+   free right edge and shifts the chips right of zoom; the chips' width
+   is capped so their row can never grow under Region/World. Narrow
+   screens keep zoom at bottom-left, so Region/World sit below the
+   scrolling chip row at the physical right edge in both directions.
+   width:max-content pins the box to its buttons so neither can spill
+   past the map edge. */
+.wr-viewbtns{top:12px;left:56px;right:auto;inset-inline:auto;width:max-content;max-width:calc(100% - 68px)}
+.wr-viewbtns .wr-chip{flex:none;white-space:nowrap}
+[dir="ltr"] .wr-viewbtns{left:auto;right:12px}
+[dir="ltr"] .wr-controls{inset-inline-start:56px}
+.wr-controls{max-width:min(720px,calc(100% - 248px))}
+@media(max-width:860px){
+.wr-controls{max-width:none}
+[dir="ltr"] .wr-controls{inset-inline-start:8px}
+.wr-viewbtns{top:50px;left:auto;right:8px;max-width:calc(100% - 16px)}
+}
