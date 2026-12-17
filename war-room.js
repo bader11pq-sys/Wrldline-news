@@ -1,13 +1,77 @@
 (() => {
   const SUPABASE_URL = "https://vmaxbnogmmfyrcucapnq.supabase.co";
   const ANON = "sb_publishable_D3c88u75_LcEN460Y3Jcpw__EfqUnBx";
+  // Section decides pin SIZE only (and stays in the card + filter chips);
+  // colour is the severity index below, so red always means danger.
   const CATS = {
-    politics:  { ar: "سياسة", en: "Politics", color: "#e8b64c" },
-    rights:    { ar: "حقوق وحريات", en: "Rights & freedoms", color: "#e5484d" },
-    economy:   { ar: "اقتصاد", en: "Economy", color: "#3fb68b" },
-    tech:      { ar: "تقنية", en: "Tech", color: "#5b8def" },
-    breaking:  { ar: "عاجل", en: "Breaking", color: "#ff7847" }
+    politics:  { ar: "سياسة", en: "Politics", size: 22 },
+    rights:    { ar: "حقوق وحريات", en: "Rights & freedoms", size: 20 },
+    economy:   { ar: "اقتصاد", en: "Economy", size: 17 },
+    tech:      { ar: "تقنية", en: "Tech", size: 14 },
+    breaking:  { ar: "عاجل", en: "Breaking", size: 22 }
   };
+  /*
+   * Severity index (0-100), declared rule — also explained to readers in
+   * "How to read signals". Computed only from fields the story carries:
+   *   base by event_type (conflict/strike/violence 45, military 40,
+   *     humanitarian 32, security/defence 30, detention/protest 26,
+   *     policy/diplomacy/decision/report 12, economy/trade/financing 8…);
+   *     if event_type is missing or low but the text itself reports
+   *     strikes/drones/clashes/shooting, the base rises to 30;
+   *   + casualties parsed from title/summary (deaths ≥100:+35, ≥20:+28,
+   *     ≥5:+20, ≥1 or death reported:+12-14; wounded up to +18);
+   *   + famine/displacement/refugees +18; torture/execution +10;
+   *   + escalation signals (war, airstrike, missile, drone, clashes,
+   *     attack, escalation, nuclear, blockade, threat) +5 each, cap +20;
+   *   + breaking +15, exclusive +5, stored risk_level high/critical +10/+18.
+   * Bands: ≥70 critical (red), ≥45 high (orange), ≥25 elevated (yellow),
+   * below that calm (blue). It is an editorial signal from the text,
+   * not a field assessment.
+   */
+  const SEVERITY = [
+    { key: "critical", min: 70, ar: "خطورة قصوى", en: "Critical", color: "#e5484d" },
+    { key: "high",     min: 45, ar: "خطورة عالية", en: "High", color: "#ff7847" },
+    { key: "elevated", min: 25, ar: "خطورة متوسطة", en: "Elevated", color: "#e8b64c" },
+    { key: "calm",     min: 0,  ar: "هادئ", en: "Calm", color: "#5b8def" }
+  ];
+  const EVENT_BASE = { conflict: 45, strike: 45, violence: 45, military: 40,
+    humanitarian: 32, security: 30, defense: 30, defence: 30, detention: 26,
+    protest: 26, exchange: 14, policy: 12, diplomacy: 12, decision: 12,
+    report: 12, statement: 10, summit: 10, agreement: 10, court: 10,
+    judicial: 10, markets: 10, economy: 8, trade: 8, financing: 8,
+    regulation: 8, licence: 6, license: 6 };
+  const ESCALATION = [/حرب|\bwar\b/i, /غار[ةه]|قصف|airstrike|bomb/i,
+    /صاروخ|missile|rocket/i, /مسيّ?ر|drone/i, /اشتباك|clash|fighting/i,
+    /هجوم|attack|اجتياح|invasion/i, /تصعيد|escalat/i, /نووي|nuclear/i,
+    /حصار|blockade/i, /تهديد|يهدد|threat/i];
+  function severityOf(it) {
+    const text = [it.title, it.title_en, it.summary, it.latest_update,
+      ...(Array.isArray(it.topics) ? it.topics : [])].join(" ").toLowerCase();
+    let score = EVENT_BASE[String(it.event_type || "").toLowerCase()] ?? 10;
+    if (score <= 12 && /غار[ةه]|قصف|مسيّ?ر|اشتباك|إطلاق النار|يُطلق عليهم النار|airstrike|drone|clash|shooting/i.test(text))
+      score = 30;
+    const num = re => { let m, best = 0;
+      while ((m = re.exec(text))) best = Math.max(best, parseInt(m[1].replace(/,/g, ""), 10) || 0);
+      return best; };
+    const deaths = Math.max(
+      num(/(\d[\d,]*)\s*(?:قتيل|قتلى|شهيد|killed|dead|deaths?)/g),
+      num(/(?:قتلت|قتل|مقتل|killed)\s*(\d+)/g));
+    const wounded = num(/(\d[\d,]*)\s*(?:جريح|مصاب|wounded|injured)/g);
+    score += deaths >= 100 ? 35 : deaths >= 20 ? 28 : deaths >= 5 ? 20
+      : deaths >= 1 ? 14 : /قتيل|قتلى|مقتل|يموت|وفاة|killed|deaths?/.test(text) ? 12 : 0;
+    score += wounded >= 100 ? 18 : wounded >= 20 ? 14 : wounded >= 5 ? 10 : wounded >= 1 ? 6 : 0;
+    if (/مجاعة|famine|نزوح|نازح|تهجير|displac|لاجئ/.test(text)) score += 18;
+    if (/تعذيب|torture|إعدام|execution/.test(text)) score += 10;
+    score += Math.min(20, 5 * ESCALATION.filter(re => re.test(text)).length);
+    if (it.is_breaking) score += 15;
+    if (it.is_exclusive) score += 5;
+    const risk = String(it.risk_level || "").toLowerCase();
+    if (risk === "critical") score += 18; else if (risk === "high") score += 10;
+    score = Math.min(100, score);
+    const band = SEVERITY.find(b => score >= b.min);
+    return { score, ...band };
+  }
+  const sizeOf = it => (CATS[it.category] || { size: 16 }).size;
   // Breaking-signal room: a candidate is under watch, never confirmed news.
   const SIGNAL_LAYERS = {
     primary:     { ar: "الطبقة الأولية", en: "Primary layer" },
@@ -182,7 +246,7 @@
 
   const visible = () => state.items.filter(it =>
     state.layers.has(it.category) || (it.is_breaking && state.layers.has("breaking")));
-  const catOf = it => it.is_breaking ? "breaking" : (CATS[it.category] ? it.category : "politics");
+  const catOf = it => CATS[it.category] && it.category !== "breaking" ? it.category : "politics";
   const titleOf = it => lang === "en" && it.title_en ? it.title_en : it.title;
   const stampOf = (it, options) => {
     const at = Date.parse(it.published_at || "");
@@ -199,7 +263,9 @@
     return `<div class="wr-card" dir="${lang === "en" ? "ltr" : "rtl"}">
       ${it.image_url ? `<img src="${esc(it.image_url)}" alt="">` : ""}
       <h3>${esc(titleOf(it))}</h3>
-      <p>${esc(it.location_name || it.country || "")} · <span class="${grade.className}" data-verification-state="${grade.state}">${esc(grade.label)}</span> ·
+      <p>${esc(it.location_name || it.country || "")} · ${esc(t(CATS[catOf(it)].ar, CATS[catOf(it)].en))} ·
+      <span class="wr-sev" style="color:${severityOf(it).color}">● ${esc(t(severityOf(it).ar, severityOf(it).en))} ${severityOf(it).score}</span> ·
+      <span class="${grade.className}" data-verification-state="${grade.state}">${esc(grade.label)}</span> ·
       ${stampOf(it, { dateStyle: "short", timeStyle: "short" })}</p>
       ${upd}
       <div class="links"><a href="https://al-ghaib.us.ci/news/${it.id}">${t("اقرأ الخبر", "Read story")}</a>${dossier}</div></div>`;
@@ -231,16 +297,16 @@
       if (group.length > 1) {
         const lat = group.reduce((s, i) => s + i.latitude, 0) / group.length;
         const lng = group.reduce((s, i) => s + i.longitude, 0) / group.length;
-        const cats = [...new Set(group.map(i => CATS[catOf(i)].color))].slice(0, 4)
-          .map(c => `<i style="background:${c}"></i>`).join("");
-        L.marker([lat, lng], { icon: L.divIcon({ className: "", iconSize: [28, 28],
-          html: `<div class="wr-cluster" style="width:28px;height:28px">${group.length}<span class="cats">${cats}</span></div>` }) })
+        const sevs = group.map(severityOf).sort((a, b) => b.score - a.score);
+        const dots = sevs.slice(0, 4).map(v => `<i style="background:${v.color}"></i>`).join("");
+        L.marker([lat, lng], { icon: L.divIcon({ className: "", iconSize: [30, 30],
+          html: `<div class="wr-cluster" title="${esc(t(sevs[0].ar, sevs[0].en))} ${sevs[0].score}" style="width:30px;height:30px;border-color:${sevs[0].color};color:${sevs[0].color}">${group.length}<span class="cats">${dots}</span></div>` }) })
           .on("click", () => map.setView([lat, lng], Math.min(map.getZoom() + 2, 7)))
           .addTo(markerLayer);
       } else {
-        const it = group[0], color = CATS[catOf(it)].color;
-        L.marker([it.latitude, it.longitude], { icon: L.divIcon({ className: "", iconSize: [18, 18],
-          html: `<div class="wr-pin" style="width:18px;height:18px;color:${color}"><span class="ring"></span><span class="core" style="background:${color}"></span></div>` }) })
+        const it = group[0], sev = severityOf(it), size = sizeOf(it);
+        L.marker([it.latitude, it.longitude], { icon: L.divIcon({ className: "", iconSize: [size, size],
+          html: `<div class="wr-pin" title="${esc(t(sev.ar, sev.en))} ${sev.score} · ${esc(t(CATS[catOf(it)].ar, CATS[catOf(it)].en))}" style="width:${size}px;height:${size}px;color:${sev.color}"><span class="ring"></span><span class="core" style="background:${sev.color}"></span></div>` }) })
           .bindPopup(card(it), { maxWidth: 340 }).addTo(markerLayer);
       }
     }
@@ -263,8 +329,8 @@
     }
     $("wrList").innerHTML = list.map(it => `
       <button class="wr-item" data-id="${it.id}">
-        <span class="wr-meta"><span class="wr-dot" style="background:${CATS[catOf(it)].color}"></span>
-        ${esc(t(CATS[catOf(it)].ar, CATS[catOf(it)].en))}
+        <span class="wr-meta"><span class="wr-dot" style="background:${severityOf(it).color};width:${Math.round(sizeOf(it) / 2)}px;height:${Math.round(sizeOf(it) / 2)}px"></span>
+        ${esc(t(CATS[catOf(it)].ar, CATS[catOf(it)].en))} · <span style="color:${severityOf(it).color}">${esc(t(severityOf(it).ar, severityOf(it).en))} ${severityOf(it).score}</span>
         ${it.is_breaking ? `<span class="wr-badge breaking">${t("عاجل", "Breaking")}</span>` : ""}
         <span>${stampOf(it, { hour: "2-digit", minute: "2-digit" })}</span></span>
         <h3>${esc(titleOf(it))}</h3>
