@@ -295,7 +295,10 @@ html[data-theme="dark"] .wl-product-link:hover{background:var(--surface-2)}
  .wl-home{--reader-anchor:84px}
  .wl-home .wlm-chips{position:static}
  .wl-home .wlm-chip{min-height:44px}
- .wl-home .back-to-top{inset-block-end:calc(80px + env(safe-area-inset-bottom))}
+ /* Park at inline-end (left in RTL), clear of the source line that starts
+    at inline-start under each card; smaller and translucent so the card
+    text stays readable where it passes beneath. */
+ .wl-home .back-to-top{inset-block-end:calc(80px + env(safe-area-inset-bottom));inset-inline-start:auto;inset-inline-end:12px;width:34px;height:34px;background:color-mix(in srgb,var(--navy,#0d1a2b) 88%,transparent);backdrop-filter:blur(8px)}
 }
 @media(max-width:760px){
  .wl-home .wl-hero-top{align-items:start;text-align:start;gap:8px;margin-block-end:12px}

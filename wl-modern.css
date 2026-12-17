@@ -12,11 +12,13 @@ html,body{overflow-x:clip}
 .wlm-tabbar{position:fixed;inset-inline:0;bottom:0;z-index:95;display:none;grid-template-columns:repeat(5,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--paper,#f5f2ea) 92%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line,#e2dccf);box-shadow:0 -8px 24px #06101a14}
 .wlm-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:50px;border:0;background:none;border-radius:12px;color:var(--muted,#5f6b7a);font:600 11px/1.1 "IBM Plex Sans Arabic",system-ui,sans-serif;text-decoration:none;cursor:pointer}
 .wlm-tab svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.wlm-tab.is-active{color:var(--gold-strong,#7d5a1f);background:var(--gold-soft,#f2e6cc)}
+/* Active tab must out-shout the raised centre button: gold frame + bold.
+   Without it, on the war-room page Sections looked selected instead. */
+.wlm-tab.is-active{color:var(--gold-strong,#7d5a1f);background:var(--gold-soft,#f2e6cc);font-weight:800;box-shadow:inset 0 0 0 1.5px var(--gold,#a97f35)}
 .wlm-tab--live svg{color:#c4362d}
 /* Centre Sections slot: raised navy/gold grid button, distinct at a glance */
 .wlm-tab--sections{color:var(--ink,#101b2b);font-weight:700}
-.wlm-tab--sections svg{width:40px;height:40px;box-sizing:border-box;padding:9px;border-radius:14px;background:var(--navy,#0d1a2b);color:var(--gold-soft,#f2e6cc);border:1px solid var(--gold,#a97f35);box-shadow:0 8px 18px #06101a33;transform:translateY(-9px);transition:transform .18s,background .18s,color .18s}
+.wlm-tab--sections svg{width:40px;height:40px;box-sizing:border-box;padding:9px;border-radius:14px;background:var(--navy,#0d1a2b);color:var(--gold-soft,#f2e6cc);border:1px solid color-mix(in srgb,var(--gold,#a97f35) 45%,transparent);box-shadow:0 8px 18px #06101a33;transform:translateY(-9px);transition:transform .18s,background .18s,color .18s}
 .wlm-tab--sections span{margin-top:-7px}
 .wlm-tab--sections:active svg,.wlm-tab--sections[aria-expanded="true"] svg{transform:translateY(-6px) scale(.96);background:var(--gold,#a97f35);color:var(--navy,#0d1a2b)}
 .wlm-tab--sections.is-active{background:none;color:var(--gold-strong,#7d5a1f)}

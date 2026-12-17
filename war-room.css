@@ -154,7 +154,10 @@ body.wr-popup-open .wr-controls,body.wr-popup-open .wr-viewbtns{opacity:0;pointe
    left of a physical 56px gutter reserved for those buttons (physical,
    so English LTR keeps the same clear column), and nothing scrolls. */
 @media(max-width:860px){
-.wr-legend{left:56px;right:8px;inset-inline:auto;bottom:62px;max-width:none;flex-wrap:wrap;overflow:visible;gap:4px 10px;padding:7px 10px}
+/* inset-inline:auto must come FIRST: as a logical shorthand after the
+   physical left/right it reset both to auto, so the legend shrink-wrapped
+   and its tail slid back under the zoom buttons. */
+.wr-legend{inset-inline:auto;left:56px;right:8px;bottom:62px;max-width:none;flex-wrap:wrap;overflow:visible;gap:4px 10px;padding:7px 10px}
 .wr-legend-decay{white-space:normal}
 .leaflet-top.leaflet-left{top:auto;bottom:64px;left:8px}
 /* Cluster card fits the narrow map without forcing a big auto-pan:
@@ -179,7 +182,7 @@ body.wr-popup-open .wr-controls,body.wr-popup-open .wr-viewbtns{opacity:0;pointe
    scrolling chip row at the physical right edge in both directions.
    width:max-content pins the box to its buttons so neither can spill
    past the map edge. */
-.wr-viewbtns{top:12px;left:56px;right:auto;inset-inline:auto;width:max-content;max-width:calc(100% - 68px)}
+.wr-viewbtns{top:12px;inset-inline:auto;left:56px;right:auto;width:max-content;max-width:calc(100% - 68px)}
 .wr-viewbtns .wr-chip{flex:none;white-space:nowrap}
 [dir="ltr"] .wr-viewbtns{left:auto;right:12px}
 [dir="ltr"] .wr-controls{inset-inline-start:56px}

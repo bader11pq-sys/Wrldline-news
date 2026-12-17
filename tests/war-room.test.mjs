@@ -207,7 +207,7 @@ test("cluster popup is navy/gold with readable titles above the chips", () => {
   assert.match(css, /body\.wr-popup-open \.wr-controls/);
   // war-room.css loads after wl-modern.css under a fresh version string,
   // so no stale cached sheet can serve the pre-fix rules
-  assert.ok(html.indexOf("wl-modern.css") < html.indexOf("war-room.css?v=20261217-viewbtns"));
+  assert.ok(html.indexOf("wl-modern.css") < html.indexOf("war-room.css?v=20261217-legendfix"));
 });
 
 test("narrow map: one tap opens the cluster list, legend reads whole", () => {
@@ -227,11 +227,13 @@ test("narrow map: one tap opens the cluster list, legend reads whole", () => {
   assert.match(css, /\.wr-card\{width:min\(320px,calc\(100vw - 76px\)\)\}/);
   // legend wraps whole, clear of the bottom-left zoom buttons: physical
   // 56px gutter, no nowrap scroll row to clip at the left edge
-  assert.match(css, /\.wr-legend\{left:56px;right:8px;inset-inline:auto;bottom:62px;max-width:none;flex-wrap:wrap;overflow:visible/);
+  // inset-inline:auto FIRST: after left/right it reset both to auto and
+  // the legend tail slid back under the zoom buttons (Pages check)
+  assert.match(css, /\.wr-legend\{inset-inline:auto;left:56px;right:8px;bottom:62px;max-width:none;flex-wrap:wrap;overflow:visible/);
   assert.match(css, /\.wr-legend-decay\{white-space:normal\}/);
   assert.match(css, /\.leaflet-top\.leaflet-left\{top:auto;bottom:64px;left:8px\}/);
   // fresh version strings so no cached pre-fix sheet/script is served
-  assert.match(html, /war-room\.css\?v=20261217-viewbtns/);
+  assert.match(html, /war-room\.css\?v=20261217-legendfix/);
   assert.match(html, /war-room\.js\?v=20261217-narrow-cluster/);
 });
 
@@ -239,7 +241,7 @@ test("region/world buttons clear of zoom, unclipped, RTL and LTR, wide and narro
   // root cause pinned: inset-inline-end put the buttons on the physical
   // left in RTL, under Leaflet's top-left zoom column which paints above
   // the z-800 overlays; anchoring is physical now, beside that column
-  assert.match(css, /\.wr-viewbtns\{top:12px;left:56px;right:auto;inset-inline:auto;width:max-content;max-width:calc\(100% - 68px\)\}/);
+  assert.match(css, /\.wr-viewbtns\{top:12px;inset-inline:auto;left:56px;right:auto;width:max-content;max-width:calc\(100% - 68px\)\}/);
   assert.match(css, /\.wr-viewbtns \.wr-chip\{flex:none;white-space:nowrap\}/);
   // LTR wide: buttons at the free right edge, section chips shifted
   // right of the zoom column they used to collide with
@@ -253,5 +255,5 @@ test("region/world buttons clear of zoom, unclipped, RTL and LTR, wide and narro
   // the fix block must come after the rules it overrides, and ship under
   // a fresh version string so no cached pre-fix sheet is served
   assert.ok(css.indexOf("left:56px;right:auto") > css.indexOf(".wr-viewbtns{top:50px;inset-inline-end:8px}"));
-  assert.match(html, /war-room\.css\?v=20261217-viewbtns/);
+  assert.match(html, /war-room\.css\?v=20261217-legendfix/);
 });
