@@ -1,0 +1,719 @@
+diff --git a/briefing-model.js b/briefing-model.js
+index ab2bfed..427c3b4 100644
+--- a/briefing-model.js
++++ b/briefing-model.js
+@@ -102,11 +102,11 @@
+     sorted.forEach(item => add(item, false));
+     return selected;
+   }
+-  async function publicRows(start, end, limit, fetcher = fetch) {
++  async function publicRows(start, end, limit, fetcher = fetch, timeout = 9000) {
+     const response = await fetcher(`${base}/rest/v1/rpc/public_home_news_recent_v3`, {
+       method: "POST", headers: { apikey, "Content-Type": "application/json", Accept: "application/json" },
+       body: JSON.stringify({ p_limit: limit, p_since: new Date(start).toISOString(), p_before: new Date(end - 1).toISOString().replace(".999Z", ".999999Z") }),
+-      credentials: "omit", cache: "no-store", signal: AbortSignal.timeout(9000)
++      credentials: "omit", cache: "no-store", signal: AbortSignal.timeout(timeout)
+     });
+     return read(response);
+   }
+@@ -126,12 +126,15 @@
+       { start: time.start - 7 * dayMs, end: widenedEnd, limit: 96, exact: false },
+       { start: time.start - 30 * dayMs, end: widenedEnd, limit: 200, exact: false }
+     ];
+-    let lastError = null, succeeded = false;
++    let lastError = null;
++    // A shared deadline stops three serial timeouts from delaying the reader.
++    const deadline = Date.now() + 16000;
+     for (const attempt of attempts) {
++      const remaining = deadline - Date.now();
++      if (remaining <= 0) break;
+       let rows;
+       try {
+-        rows = await publicRows(attempt.start, attempt.end, attempt.limit, fetcher);
+-        succeeded = true;
++        rows = await publicRows(attempt.start, attempt.end, attempt.limit, fetcher, Math.max(1000, Math.min(9000, remaining)));
+       } catch (error) {
+         lastError = error;
+         continue;
+@@ -141,7 +144,8 @@
+       const days = items.map(item => new Date(item.published).toISOString().slice(0, 10)).sort();
+       return { items, exact: attempt.exact, fromDay: days[0], toDay: days[days.length - 1] };
+     }
+-    if (lastError && !succeeded) throw lastError;
++    // Never report an error-only run as a valid empty news day.
++    if (lastError) throw lastError;
+     return { items: [], exact: false, fromDay: day, toDay: day };
+   }
+   return { base, apikey, previousDay, windowOf, accountReturn, link, fingerprint, edition, publicItems, selectPublic, publicEdition, latestPublic };
+diff --git a/cloudflare/workers/wrldline-public/worker.js b/cloudflare/workers/wrldline-public/worker.js
+index 0544fcf..ab81088 100644
+--- a/cloudflare/workers/wrldline-public/worker.js
++++ b/cloudflare/workers/wrldline-public/worker.js
+@@ -302,12 +302,16 @@ function topicNormalize(value) {
+     .replace(/[\u06f0-\u06f9]/g, c => String(c.charCodeAt(0) - 0x6f0))
+     .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+ }
+-/** @param {string} word */
++/** Mark derived ة/plural stems so منطقة/منطق and جامعة/جامع stay distinct while
++ * ناقلة and الناقلات share the marked stem. Keep in step with reader-discovery.js.
++ * @param {string} word */
+ function topicStem(word) {
+   let w = word;
+   if (w.length > 4) w = w.replace(/^(?:و|ف|ب|ك|ل)?ال/, "");
+-  w = w.replace(/ة$/, "");
+-  if (w.length > 5) w = w.replace(/(?:ات|ون|ين|ان|ها|هم|هن)$/, "");
++  const feminine = w.match(/^(.*)ة$/);
++  if (feminine && feminine[1].length >= 4) return feminine[1] + "~";
++  const plural = w.match(/^(.*)(?:ات|ون|ين|ان|ها|هم|هن)$/);
++  if (plural && plural[1].length >= 4) return plural[1] + "~";
+   return w;
+ }
+ /** @param {string} value */
+@@ -321,15 +325,24 @@ function topicTokens(value) {
+ export function topicRelated(article, related) {
+   const mine = topicTokens(`${text(article.title, 1000)} ${text(article.summary, 2000)}`);
+   if (!mine.size) return [];
++  const currentTitle = topicNormalize(text(article.title, 1000));
++  const pool = related.filter(item => item && item.id !== article.id && topicNormalize(text(item.title, 1000)) !== currentTitle);
+   // Words carried by a large share of the whole related pool are scenery, not
+   // a shared subject; drop them before counting, like the browser reader.
+   const df = new Map();
+-  for (const item of related) for (const w of topicTokens(text(item.title, 1000))) df.set(w, (df.get(w) || 0) + 1);
+-  const ceiling = Math.max(3, Math.ceil(related.length * 0.25));
+-  return related.map(item => ({ item,
+-      shared: [...topicTokens(text(item.title, 1000))].filter(w => mine.has(w) && (df.get(w) || 0) <= ceiling).length }))
++  for (const item of pool) for (const w of topicTokens(text(item.title, 1000))) df.set(w, (df.get(w) || 0) + 1);
++  const ceiling = Math.max(3, Math.ceil(pool.length * 0.25));
++  const category = text(article.category, 120).toLowerCase();
++  return pool.map(item => {
++      const shared = [...topicTokens(text(item.title, 1000))].filter(w => mine.has(w) && (df.get(w) || 0) <= ceiling).length;
++      // Same order and limit (3) as reader-discovery.related. The RPC projection
++      // has no event country, so only the section tie-breaker is available here.
++      const score = shared * 2 + (category && category !== "uncategorized" && text(item.category, 120).toLowerCase() === category ? 0.5 : 0);
++      return { item, shared, score };
++    })
+     .filter(x => x.shared >= 2)
+-    .sort((a, b) => b.shared - a.shared)
++    .sort((a, b) => b.score - a.score || (Date.parse(b.item.published_at) || 0) - (Date.parse(a.item.published_at) || 0))
++    .slice(0, 3)
+     .map(x => x.item);
+ }
+ 
+@@ -711,7 +724,7 @@ export function createWorker({ fetchImpl = globalThis.fetch.bind(globalThis), no
+         const intelligencePromise = rpc("public_news_article_intelligence", { p_id: id }, 1)
+           .then(/** @param {Record<string, unknown>[]} rows */ rows => (rows[0] && rows[0].id === id ? rows[0] : null))
+           .catch(() => null);
+-        const relatedPromise = rpc("public_related_articles", { p_id: id, p_limit: 4 }, 4)
++        const relatedPromise = rpc("public_related_articles", { p_id: id, p_limit: 8 }, 8)
+           .then(/** @param {Record<string, unknown>[]} rows */ rows => rows.map(row => projectArticle(row, clock)).filter(/** @returns {a is PublicArticle} */ a => Boolean(a && a.id !== id)))
+           .catch(() => []);
+         const [trust, intelligence, related] = await Promise.all([trustPromise, intelligencePromise, relatedPromise]);
+diff --git a/dossiers.html b/dossiers.html
+index 4b442bf..599d748 100644
+--- a/dossiers.html
++++ b/dossiers.html
+@@ -4,62 +4,12 @@
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <meta name="referrer" content="strict-origin-when-cross-origin">
++  <meta name="robots" content="noindex,follow">
+   <title>ملفات الأحداث | WRLDLINE NEWS</title>
+   <meta http-equiv="refresh" content="0; url=/dossier/">
+   <link rel="canonical" href="https://al-ghaib.us.ci/dossier/">
+-  <link rel="alternate" hreflang="ar" href="https://al-ghaib.us.ci/dossier/">
+-  <link rel="alternate" hreflang="x-default" href="https://al-ghaib.us.ci/dossiers.html">
+-  <meta property="og:locale" content="ar_AR">
+   <script>location.replace("/dossier/");</script>
+   <link rel="stylesheet" href="/quality.css?v=quality-2">
+-  <script type="application/ld+json">
+-{
+-  "@context": "https://schema.org",
+-  "@graph": [
+-    {
+-      "@type": "WebPage",
+-      "@id": "https://al-ghaib.us.ci/dossier/#webpage",
+-      "url": "https://al-ghaib.us.ci/dossier/",
+-      "name": "ملفات الأحداث | WRLDLINE NEWS",
+-      "inLanguage": "ar",
+-      "isPartOf": {
+-        "@id": "https://al-ghaib.us.ci/#website"
+-      },
+-      "breadcrumb": {
+-        "@id": "https://al-ghaib.us.ci/dossier/#breadcrumb"
+-      }
+-    },
+-    {
+-      "@type": "BreadcrumbList",
+-      "@id": "https://al-ghaib.us.ci/dossier/#breadcrumb",
+-      "itemListElement": [
+-        {
+-          "@type": "ListItem",
+-          "position": 1,
+-          "name": "الرئيسية",
+-          "item": "https://al-ghaib.us.ci/"
+-        },
+-        {
+-          "@type": "ListItem",
+-          "position": 2,
+-          "name": "ملفات الأحداث",
+-          "item": "https://al-ghaib.us.ci/dossier/"
+-        }
+-      ]
+-    },
+-    {
+-      "@type": "WebSite",
+-      "@id": "https://al-ghaib.us.ci/#website",
+-      "url": "https://al-ghaib.us.ci/",
+-      "name": "WRLDLINE NEWS",
+-      "inLanguage": [
+-        "ar",
+-        "en"
+-      ]
+-    }
+-  ]
+-}
+-  </script>
+ </head>
+ <body>
+   <p>انتقلت ملفات الأحداث إلى <a href="/dossier/">ملفات الأحداث</a>.</p>
+diff --git a/encyclopedia.html b/encyclopedia.html
+index e7b71d3..276a770 100644
+--- a/encyclopedia.html
++++ b/encyclopedia.html
+@@ -4,62 +4,12 @@
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <meta name="referrer" content="strict-origin-when-cross-origin">
++  <meta name="robots" content="noindex,follow">
+   <title>الموسوعة التاريخية | WRLDLINE NEWS</title>
+   <meta http-equiv="refresh" content="0; url=/history.html">
+   <link rel="canonical" href="https://al-ghaib.us.ci/history.html">
+-  <link rel="alternate" hreflang="ar" href="https://al-ghaib.us.ci/history.html">
+-  <link rel="alternate" hreflang="x-default" href="https://al-ghaib.us.ci/encyclopedia.html">
+-  <meta property="og:locale" content="ar_AR">
+   <script>location.replace("/history.html");</script>
+   <link rel="stylesheet" href="/quality.css?v=quality-2">
+-  <script type="application/ld+json">
+-{
+-  "@context": "https://schema.org",
+-  "@graph": [
+-    {
+-      "@type": "WebPage",
+-      "@id": "https://al-ghaib.us.ci/history.html#webpage",
+-      "url": "https://al-ghaib.us.ci/history.html",
+-      "name": "الموسوعة التاريخية | WRLDLINE NEWS",
+-      "inLanguage": "ar",
+-      "isPartOf": {
+-        "@id": "https://al-ghaib.us.ci/#website"
+-      },
+-      "breadcrumb": {
+-        "@id": "https://al-ghaib.us.ci/history.html#breadcrumb"
+-      }
+-    },
+-    {
+-      "@type": "BreadcrumbList",
+-      "@id": "https://al-ghaib.us.ci/history.html#breadcrumb",
+-      "itemListElement": [
+-        {
+-          "@type": "ListItem",
+-          "position": 1,
+-          "name": "الرئيسية",
+-          "item": "https://al-ghaib.us.ci/"
+-        },
+-        {
+-          "@type": "ListItem",
+-          "position": 2,
+-          "name": "الموسوعة التاريخية",
+-          "item": "https://al-ghaib.us.ci/history.html"
+-        }
+-      ]
+-    },
+-    {
+-      "@type": "WebSite",
+-      "@id": "https://al-ghaib.us.ci/#website",
+-      "url": "https://al-ghaib.us.ci/",
+-      "name": "WRLDLINE NEWS",
+-      "inLanguage": [
+-        "ar",
+-        "en"
+-      ]
+-    }
+-  ]
+-}
+-  </script>
+ </head>
+ <body>
+   <p>انتقلت الموسوعة التاريخية إلى <a href="/history.html">الموسوعة التاريخية</a>.</p>
+diff --git a/history-mirror.html b/history-mirror.html
+index 88deb3c..30860ea 100644
+--- a/history-mirror.html
++++ b/history-mirror.html
+@@ -4,62 +4,12 @@
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <meta name="referrer" content="strict-origin-when-cross-origin">
++  <meta name="robots" content="noindex,follow">
+   <title>مرآة التاريخ | WRLDLINE NEWS</title>
+   <meta http-equiv="refresh" content="0; url=/mirror.html">
+   <link rel="canonical" href="https://al-ghaib.us.ci/mirror.html">
+-  <link rel="alternate" hreflang="ar" href="https://al-ghaib.us.ci/mirror.html">
+-  <link rel="alternate" hreflang="x-default" href="https://al-ghaib.us.ci/history-mirror.html">
+-  <meta property="og:locale" content="ar_AR">
+   <script>location.replace("/mirror.html");</script>
+   <link rel="stylesheet" href="/quality.css?v=quality-2">
+-  <script type="application/ld+json">
+-{
+-  "@context": "https://schema.org",
+-  "@graph": [
+-    {
+-      "@type": "WebPage",
+-      "@id": "https://al-ghaib.us.ci/mirror.html#webpage",
+-      "url": "https://al-ghaib.us.ci/mirror.html",
+-      "name": "مرآة التاريخ | WRLDLINE NEWS",
+-      "inLanguage": "ar",
+-      "isPartOf": {
+-        "@id": "https://al-ghaib.us.ci/#website"
+-      },
+-      "breadcrumb": {
+-        "@id": "https://al-ghaib.us.ci/mirror.html#breadcrumb"
+-      }
+-    },
+-    {
+-      "@type": "BreadcrumbList",
+-      "@id": "https://al-ghaib.us.ci/mirror.html#breadcrumb",
+-      "itemListElement": [
+-        {
+-          "@type": "ListItem",
+-          "position": 1,
+-          "name": "الرئيسية",
+-          "item": "https://al-ghaib.us.ci/"
+-        },
+-        {
+-          "@type": "ListItem",
+-          "position": 2,
+-          "name": "مرآة التاريخ",
+-          "item": "https://al-ghaib.us.ci/mirror.html"
+-        }
+-      ]
+-    },
+-    {
+-      "@type": "WebSite",
+-      "@id": "https://al-ghaib.us.ci/#website",
+-      "url": "https://al-ghaib.us.ci/",
+-      "name": "WRLDLINE NEWS",
+-      "inLanguage": [
+-        "ar",
+-        "en"
+-      ]
+-    }
+-  ]
+-}
+-  </script>
+ </head>
+ <body>
+   <p>انتقلت مرآة التاريخ إلى <a href="/mirror.html">مرآة التاريخ</a>.</p>
+diff --git a/live-event.html b/live-event.html
+index 3857c8f..f680caf 100644
+--- a/live-event.html
++++ b/live-event.html
+@@ -89,7 +89,7 @@
+   </div>
+   <noscript><div class="le-state"><strong>هذه الصفحة تحتاج تفعيل الجافاسكربت لعرض التحديثات الحية.</strong><span lang="en" dir="ltr">This page needs JavaScript to show live updates.</span></div></noscript>
+ </main>
+-<script src="live-event.js?v=20261217-canonical-surfaces" defer></script>
++<script src="live-event.js?v=20261217-event-canonical" defer></script>
+   <script src="home-nav.js?v=20261217-home-nav" defer></script>
+ </body>
+ </html>
+diff --git a/live-event.js b/live-event.js
+index 962e8c0..0243a4e 100644
+--- a/live-event.js
++++ b/live-event.js
+@@ -4,6 +4,7 @@
+ (() => {
+   "use strict";
+   const API = "https://vmaxbnogmmfyrcucapnq.supabase.co/rest/v1";
++  const ORIGIN = "https://al-ghaib.us.ci";
+   const KEY = "sb_publishable_D3c88u75_LcEN460Y3Jcpw__EfqUnBx";
+   const params = new URLSearchParams(location.search);
+   const lang = params.get("lang") === "en" ? "en" : "ar";
+@@ -77,6 +78,49 @@
+   };
+   const langSuffix = lang === "en" ? "&lang=en" : "";
+ 
++  // The static page is the event list. Distinct event views (?slug=/?id= and
++  // the English ?lang=en edition) must not canonicalize to the list URL.
++  function applySeo() {
++    const baseQuery = new URLSearchParams();
++    if (slug) baseQuery.set("slug", slug);
++    else if (id) baseQuery.set("id", id);
++    const base = ORIGIN + "/live-event.html" + (baseQuery.toString() ? "?" + baseQuery.toString() : "");
++    const english = base + (baseQuery.toString() ? "&" : "?") + "lang=en";
++    const canonical = lang === "en" ? english : base;
++    let link = document.querySelector('link[rel="canonical"]');
++    if (!link) {
++      link = document.createElement("link");
++      link.rel = "canonical";
++      document.head.appendChild(link);
++    }
++    link.href = canonical;
++    document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((node) => node.remove());
++    for (const [hreflang, href] of [["ar", base], ["en", english], ["x-default", base]]) {
++      const alt = document.createElement("link");
++      alt.rel = "alternate";
++      alt.hreflang = hreflang;
++      alt.href = href;
++      document.head.appendChild(alt);
++    }
++    const script = document.querySelector('script[type="application/ld+json"]');
++    if (script) {
++      try {
++        const data = JSON.parse(script.textContent);
++        const graph = Array.isArray(data["@graph"]) ? data["@graph"] : [];
++        const page = graph.find((node) => node["@type"] === "WebPage");
++        const trail = graph.find((node) => node["@type"] === "BreadcrumbList");
++        if (page) { page.url = canonical; page["@id"] = canonical + "#webpage"; }
++        if (trail) {
++          trail["@id"] = canonical + "#breadcrumb";
++          const last = Array.isArray(trail.itemListElement) ? trail.itemListElement.at(-1) : null;
++          if (last) last.item = canonical;
++        }
++        if (page && page.breadcrumb) page.breadcrumb["@id"] = canonical + "#breadcrumb";
++        script.textContent = JSON.stringify(data);
++      } catch { /* Keep the static structured data if parsing fails. */ }
++    }
++  }
++
+   function applyChrome() {
+     document.documentElement.lang = lang;
+     document.documentElement.dir = t.dir;
+@@ -286,6 +330,7 @@
+   }
+ 
+   async function init() {
++    applySeo();
+     applyChrome();
+     const root = $("#leRoot");
+     try {
+diff --git a/reader-discovery.js b/reader-discovery.js
+index 0b8344a..9302d3e 100644
+--- a/reader-discovery.js
++++ b/reader-discovery.js
+@@ -73,10 +73,25 @@
+   // worker): current story title + summary, candidate title only, no
+   // translated/original titles on either side — those shared generic
+   // words and called a Saudi tourism story "related" to Hormuz.
+-  const subjectTokens = a => new Set(normalize([a.title,a.summary].join(" "))
+-    .split(" ").filter(w => w.length >= 3 && !STOP.has(w) && !/^\d+$/.test(w)));
+-  const titleTokens = a => new Set(normalize(a.title)
+-    .split(" ").filter(w => w.length >= 3 && !STOP.has(w) && !/^\d+$/.test(w)));
++  // Fold the definite article, then map only long-enough ة/plural/possessive
++  // stems to a marked form. The marker keeps a derived stem (منطقة → منطق~,
++  // جامعة → جامع~) separate from the plain word (منطق، جامع), so distinct words
++  // never collapse, while ناقلة and الناقلات still share ناقل~. Keep this in
++  // step with topicStem in cloudflare/workers/wrldline-public/worker.js.
++  function topicStem(word) {
++    let w = word;
++    if (w.length > 4) w = w.replace(/^(?:و|ف|ب|ك|ل)?ال/, "");
++    const feminine = w.match(/^(.*)ة$/);
++    if (feminine && feminine[1].length >= 4) return feminine[1] + "~";
++    const plural = w.match(/^(.*)(?:ات|ون|ين|ان|ها|هم|هن)$/);
++    if (plural && plural[1].length >= 4) return plural[1] + "~";
++    return w;
++  }
++  const tokenize = value => normalize(value).split(" ")
++    .filter(w => w.length >= 3 && !STOP.has(w) && !/^\d+$/.test(w))
++    .map(topicStem).filter(w => w.length >= 3);
++  const subjectTokens = a => new Set(tokenize([a.title, a.summary].join(" ")));
++  const titleTokens = a => new Set(tokenize(a.title));
+   function related(articles, current, limit = 3) {
+     const mine = subjectTokens(current);
+     if (!mine.size) return [];
+diff --git a/tests/editorial-desk-browser.cjs b/tests/editorial-desk-browser.cjs
+index 2187239..5802752 100644
+--- a/tests/editorial-desk-browser.cjs
++++ b/tests/editorial-desk-browser.cjs
+@@ -35,10 +35,11 @@ async function run(browser, base, shots) {
+       if(url.searchParams.get("mode")==="fx") return json({quote:{ok:true,from:"USD",to:"SAR",price:3.75,provider:"Test Feed",currency:"SAR",timestamp:Date.now(),asOf:iso(30).slice(0,19).replace("T"," "),timeZone:"UTC"}});
+       return json({quotes:["AAPL","SPY","BTC"].map((symbol,i)=>({ok:true,symbol,price:i+10,currency:"USD",provider:"Test Feed",category:["stock","etf","crypto"][i],timestamp:Date.now()-i*1000}))});
+     }
+-    if(url.pathname.endsWith("/public_world_monitor_feed")) return json([
+-      {id:"report-one",title:"Report one",ai_country_code:"SAU",ai_risk_level:"critical",published_at:iso(10),source_name:"Publisher"},
+-      {id:"report-two",title:"Report two",ai_country_code:"JPN",ai_risk_level:"low",published_at:iso(90),source_name:"Publisher"}
++    if(url.pathname.endsWith("/public_war_room_feed")) return json([
++      {id:"00000000-0000-4000-8000-000000000101",title:"Signal one",title_en:"Signal one",category:"politics",event_type:"conflict",summary:"Fixture signal",published_at:iso(10),latitude:24.7,longitude:46.7,location_name:"Riyadh"},
++      {id:"00000000-0000-4000-8000-000000000102",title:"Signal two",title_en:"Signal two",category:"economy",event_type:"report",summary:"Fixture signal",published_at:iso(20),latitude:35.6,longitude:139.7,location_name:"Tokyo"}
+     ]);
++    if(url.pathname.endsWith("/public_breaking_candidates")) return json([]);
+     if(url.hostname==="s3.tradingview.com"){trackerCalls++;return route.abort();}
+     if(url.hostname.endsWith(".supabase.co")){
+       if(req.postDataJSON?.() && req.postDataJSON().action==="config") return json({email_ready:false});
+@@ -151,15 +152,19 @@ async function run(browser, base, shots) {
+     mode="healthy";
+ 
+     await go("/map.html?lang=en");
+-    await page.locator("#monitorCompareFirst option[value='SAU']").waitFor({state:"attached"});
+-    await page.locator("#monitorCompareFirst").selectOption("SAU");
+-    await page.locator("#monitorCompareSecond").selectOption("JPN");
+-    assert.deepEqual(await page.locator("#monitorCompareResult article h3").allTextContents(),["Saudi Arabia","Japan"]);
+-    await page.locator("#countryFilter").selectOption("SAU");
+-    await page.locator("#timeFilter").selectOption("1");
+-    assert.match(await page.locator("#monitorCompareResult article").last().innerText(),/No matching signal/);
+-    await page.locator("#monitorCompareTitle").scrollIntoViewIfNeeded();
+-    await screenshot("monitor-compare");
++    await visible("#wrList .wr-item");
++    assert.deepEqual(await page.locator("#wrList .wr-item h3").allTextContents(),["Signal one","Signal two"]);
++    assert.equal(await page.locator("#wrRegion").getAttribute("aria-pressed"),"true");
++    await page.locator("#wrWorld").click();
++    assert.equal(await page.locator("#wrWorld").getAttribute("aria-pressed"),"true");
++    await page.locator("[data-view-btn='side']").click();
++    await visible("#wrList");
++    await page.locator("[data-window='day']").click();
++    await visible("#wrList .wr-item");
++    await page.locator("#wrKnow").click();
++    await visible("#wk-page-map");
++    await page.locator("#wrKnow").click();
++    await screenshot("war-room");
+ 
+     await go("/newsletter.html");
+     await page.locator("#nlEmail").fill("not-sent@example.com");
+diff --git a/tests/editorial-desk.test.cjs b/tests/editorial-desk.test.cjs
+index 4719c9a..0127493 100644
+--- a/tests/editorial-desk.test.cjs
++++ b/tests/editorial-desk.test.cjs
+@@ -114,3 +114,97 @@ test("briefing falls back to newest published edited stories when the exact day
+   assert.match(css, /input\[type="date"\]\{color-scheme:light/);
+   assert.match(css, /data-theme="dark"\] \.briefing-controls input\[type="date"\]\{color-scheme:dark/);
+ });
++
++test("latestPublic handles exact success, fallback, partial failure, cutoff and unsafe rows", async () => {
++  const exactNow = Date.parse("2026-11-23T02:00:00Z");
++  // Exact day success: one request, no auth header, guest credentials only.
++  let calls = [];
++  const exact = await B.latestPublic(day, { now: exactNow }, async (url, opts) => {
++    const body = JSON.parse(opts.body); calls.push(body);
++    assert.equal(opts.headers.Authorization, undefined);
++    assert.equal(opts.credentials, "omit");
++    assert.match(url, /\/rpc\/public_home_news_recent_v3$/);
++    assert.deepEqual(body, { p_limit: 24, p_since: day + "T00:00:00.000Z", p_before: day + "T23:59:59.999999Z" });
++    return Response.json([article("خبر اليوم الكامل")]);
++  });
++  assert.equal(calls.length, 1);
++  assert.deepEqual([exact.exact, exact.fromDay, exact.toDay, exact.items.length], [true, day, day, 1]);
++
++  // Empty exact day widens once and returns the newer edited story.
++  calls = [];
++  const fallback = await B.latestPublic(day, { now: exactNow }, async (url, opts) => {
++    const body = JSON.parse(opts.body); calls.push(body);
++    if (calls.length === 1) return Response.json([]);
++    return Response.json([article("خبر من يوم سابق", { published_at: "2026-11-21T09:00:00Z" })]);
++  });
++  assert.equal(calls.length, 2);
++  assert.equal(fallback.exact, false);
++  assert.deepEqual([fallback.fromDay, fallback.toDay], ["2026-11-21", "2026-11-21"]);
++  assert.equal(calls[1].p_before, day + "T23:59:59.999999Z", "historical dates do not read ahead");
++
++  // Partial failure with usable data still returns the data.
++  calls = [];
++  const rescued = await B.latestPublic(day, { now: exactNow }, async (url, opts) => {
++    calls.push(JSON.parse(opts.body));
++    if (calls.length === 2) return new Response("{}", { status: 503 });
++    if (calls.length === 3) return Response.json([article("خبر ضمن نافذة الثلاثين", { published_at: "2026-11-01T10:00:00Z" })]);
++    return Response.json([]);
++  });
++  assert.equal(calls.length, 3);
++  assert.equal(rescued.exact, false);
++  assert.equal(rescued.items.length, 1);
++
++  // Exact success with no rows, then wider failures: must reject, not look empty.
++  calls = [];
++  await assert.rejects(B.latestPublic(day, { now: exactNow }, async (url, opts) => {
++    calls.push(JSON.parse(opts.body));
++    if (calls.length === 1) return Response.json([]);
++    return new Response("{}", { status: 503 });
++  }), { status: 503 });
++  assert.equal(calls.length, 3);
++
++  // One failure and later empty successes must also reject instead of returning empty.
++  calls = [];
++  await assert.rejects(B.latestPublic(day, { now: exactNow }, async () => {
++    calls.push(1);
++    if (calls.length === 1) return new Response("{}", { status: 503 });
++    return Response.json([]);
++  }), { status: 503 });
++
++  // Total failure rejects with the last backend error.
++  calls = [];
++  await assert.rejects(B.latestPublic(day, { now: exactNow }, async () => {
++    calls.push(1);
++    return new Response("{}", { status: calls.length === 1 ? 500 : 503 });
++  }), { status: 503 });
++  assert.equal(calls.length, 3);
++
++  // Invalid dates never call the backend.
++  for (const bad of ["2026-02-29", "2026-13-01", "", "not-a-date"]) {
++    const result = await B.latestPublic(bad, { now: exactNow }, () => assert.fail("invalid date must not fetch"));
++    assert.deepEqual(result, { items: [], exact: false, fromDay: bad, toDay: bad });
++  }
++
++  // Unsafe stories are excluded; no error means a genuine empty answer.
++  calls = [];
++  const unsafe = await B.latestPublic(day, { now: exactNow }, async () => {
++    calls.push(1);
++    return Response.json([
++      article("خبر متنازع عليه", { editorial_trust_status: "disputed" }),
++      article("خبر مستقبلي", { published_at: "2026-11-24T00:00:00Z" }),
++      article("خبر برعاية", { content_type: "sponsored" })
++    ]);
++  });
++  assert.equal(calls.length, 3);
++  assert.deepEqual(unsafe.items, []);
++
++  // The final window starts exactly 30 days before the selected day and drops older rows.
++  calls = [];
++  const cutoff = await B.latestPublic(day, { now: exactNow }, async (url, opts) => {
++    calls.push(JSON.parse(opts.body));
++    return Response.json([article("خبر قديم خارج النافذة", { published_at: "2026-10-22T23:59:59Z" })]);
++  });
++  assert.equal(calls.length, 3);
++  assert.equal(calls[2].p_since, "2026-10-23T00:00:00.000Z");
++  assert.deepEqual(cutoff, { items: [], exact: false, fromDay: day, toDay: day });
++});
+diff --git a/tests/legacy-redirects.test.mjs b/tests/legacy-redirects.test.mjs
+index 74d74ab..216b29a 100644
+--- a/tests/legacy-redirects.test.mjs
++++ b/tests/legacy-redirects.test.mjs
+@@ -20,6 +20,16 @@ test("legacy 404 paths are bare redirects (meta refresh + JS + canonical + visib
+   }
+ });
+ 
++test("legacy redirects are noindex and carry no conflicting hreflang or structured data", () => {
++  for (const [file, target] of Object.entries(REDIRECTS)) {
++    const html = readFileSync(join(root, file), "utf8");
++    assert.match(html, /<meta name="robots" content="noindex,follow">/, file);
++    assert.doesNotMatch(html, /rel="alternate"[^>]*hreflang=/i, `${file}: redirect must not declare hreflang`);
++    assert.doesNotMatch(html, /application\/ld\+json/i, `${file}: redirect must not carry destination structured data`);
++    assert.ok(html.includes(`<link rel="canonical" href="https://al-ghaib.us.ci${target}">`), file);
++  }
++});
++
+ test("no source file links to the legacy wrong paths", () => {
+   const skipDir = name => name === ".git" || name === "node_modules" || name === "vendor";
+   const files = [];
+diff --git a/tests/public-news.test.js b/tests/public-news.test.js
+index f860b8a..162762d 100644
+--- a/tests/public-news.test.js
++++ b/tests/public-news.test.js
+@@ -368,6 +368,23 @@ test('a real category still names its section in Arabic', async () => {
+   assert.match(html, /href="\/section\/economy"/);
+ });
+ 
++test('worker topic related matches browser matching, ordering, false-match safety and the 3-item limit', async () => {
++  const { topicRelated } = await modulePromise;
++  const discovery = require('../reader-discovery.js');
++  const current = { id: id(1), category: 'politics', cat: 'politics', eventCountryCode: null, title: 'ناقلة تصاب بمقذوف قرب مضيق هرمز تطورات', summary: 'ناقلة أخرى تعبر المضيق', published_at: NOW.toISOString() };
++  const related = [
++    { id: id(2), category: 'politics', cat: 'politics', title: 'منطق تطورات', published_at: '2026-11-15T03:05:00Z' },
++    { id: id(3), category: 'world', cat: 'world', title: 'الناقلات في مضيق هرمز', published_at: '2026-11-15T03:10:00Z' },
++    { id: id(4), category: 'politics', cat: 'politics', title: 'ناقلة قرب مضيق', published_at: '2026-11-15T03:20:00Z' },
++    { id: id(5), category: 'politics', cat: 'politics', title: 'إصابة ناقلة قرب مضيق هرمز', published_at: '2026-11-15T03:30:00Z' }
++  ];
++  const workerOut = topicRelated(current, related).map(row => row.id);
++  const browserOut = discovery.related(related, current).map(row => row.id);
++  assert.equal(workerOut.length, 3, 'worker related list is limited to 3');
++  assert.deepEqual(workerOut, browserOut);
++  assert.ok(!workerOut.includes(id(2)), 'false match منطق must not appear related to المنطقة');
++});
++
+ test('a guessed section slug redirects to the section that covers it', async () => {
+   const worker = await workerFor(fixture());
+   for (const [slug, target] of [['energy', 'economy'], ['defence', 'security'], ['technology', 'tech'], ['human-rights', 'rights']]) {
+diff --git a/tests/reader-discovery.test.js b/tests/reader-discovery.test.js
+index e25c13d..b301ff8 100644
+--- a/tests/reader-discovery.test.js
++++ b/tests/reader-discovery.test.js
+@@ -118,6 +118,31 @@ test("related coverage ignores generic summary overlap and feed-wide scenery wor
+   assert.deepEqual(related(rows,current).map(row=>row.id), ["hormuz-2"]);
+ });
+ 
++test("related coverage keeps ة and never turns unrelated Arabic words into a match", () => {
++  const pairs = [
++    ["المنطقة تطورات", "منطق تطورات"],
++    ["الجامعة تطورات", "الجامع تطورات"],
++    ["السلطة تطورات", "السلط تطورات"]
++  ];
++  for (const [currentTitle, candidateTitle] of pairs) {
++    const current = story("current", { cat: "politics", eventCountryCode: "SAU", title: currentTitle });
++    const candidate = story("candidate", { cat: "politics", eventCountryCode: "SAU", title: candidateTitle });
++    assert.deepEqual(related([current, candidate], current), [], `${currentTitle} / ${candidateTitle}`);
++  }
++});
++
++test("related coverage folds Arabic prefixes and sound plurals without short stems", () => {
++  const current = story("current", { title: "بالناقلات ملفات" });
++  const prefix = story("prefix", { title: "الناقلات ملفات" });
++  assert.deepEqual(related([current, prefix], current).map(row => row.id), ["prefix"]);
++  const singular = story("singular", { title: "ناقلات ملفات" });
++  assert.deepEqual(related([singular, prefix], singular).map(row => row.id), ["prefix"]);
++  // Short stems are not produced, so unrelated short words keep their ending.
++  const shortCurrent = story("short-current", { title: "سلطات ملفات" });
++  const shortCandidate = story("short-candidate", { title: "سلط ملفات" });
++  assert.deepEqual(related([shortCurrent, shortCandidate], shortCurrent), []);
++});
++
+ test("related coverage shows nothing rather than an unrelated tourism story", () => {
+   const current = story("hormuz-main",{eventCountryCode:"OMN",cat:"politics",
+     title:"هيئة بريطانية: ناقلة أصيبت بمقذوف مجهول في هرمز أمس والطاقم سالم",
+diff --git a/tests/security-headers.test.cjs b/tests/security-headers.test.cjs
+index ad1cb0d..36ad5fe 100644
+--- a/tests/security-headers.test.cjs
++++ b/tests/security-headers.test.cjs
+@@ -63,4 +63,6 @@ test("the worker sends the same hardening for article responses", () => {
+     assert.ok(csp.includes(directive), `worker CSP missing ${directive}`);
+   }
+   assert.ok(/camera=\(\), microphone=\(\), geolocation=\(\)/.test(WORKER), "worker should deny sensor permissions");
++  assert.doesNotMatch(WORKER, /sb_secret_/, "worker must never embed a secret key");
++  assert.match(WORKER, /redirect: "manual"/, "worker RPC calls must not follow cross-origin redirects");
+ });
+diff --git a/tests/ten-live-ask.test.mjs b/tests/ten-live-ask.test.mjs
+index 9b75b89..3f5d2d7 100644
+--- a/tests/ten-live-ask.test.mjs
++++ b/tests/ten-live-ask.test.mjs
+@@ -130,6 +130,18 @@ test('ask spam friction: honeypot unsent, min fill time, link cap, cooldown', ()
+   assert.match(askJs, /localStorage\.getItem\(COOLDOWN_KEY\)/);
+ });
+ 
++test('live event page canonicalizes each event URL instead of collapsing all views to the list', () => {
++  assert.match(liveJs, /function applySeo\(\)/);
++  assert.match(liveJs, /if \(slug\) baseQuery\.set\("slug", slug\)/);
++  assert.match(liveJs, /else if \(id\) baseQuery\.set\("id", id\)/);
++  assert.match(liveJs, /const canonical = lang === "en" \? english : base/);
++  assert.match(liveJs, /link\.href = canonical/);
++  assert.match(liveJs, /\[\["ar", base\], \["en", english\], \["x-default", base\]\]/);
++  assert.match(liveJs, /page\.url = canonical/);
++  assert.match(liveJs, /trail\["@id"\] = canonical \+ "#breadcrumb"/);
++  assert.match(liveHtml, /<script src="live-event\.js\?v=20261217-event-canonical" defer><\/script>/);
++});
++
+ test('both pages are Arabic RTL by default with ?lang=en, publishable key only', () => {
+   for (const html of [liveHtml, askHtml]) {
+     assert.match(html, /<html lang="ar" dir="rtl">/);
+diff --git a/tests/world-monitor-public-rpc.test.js b/tests/world-monitor-public-rpc.test.js
+index 6d4ebf6..a18dc6b 100644
+--- a/tests/world-monitor-public-rpc.test.js
++++ b/tests/world-monitor-public-rpc.test.js
+@@ -20,6 +20,14 @@ test("war room map uses restricted public RPCs and local boundary data without d
+   assert.match(room, /setInterval\(load, 60000\)/);
+ });
+ 
++test("war room public RPC requests use only the publishable key and never caller credentials", () => {
++  const room = read("war-room.js");
++  assert.match(room, /headers: \{ apikey: ANON, "Content-Type": "application\/json" \}/);
++  assert.doesNotMatch(room, /Authorization|Bearer|access_token|service_role|sb_secret_/);
++  assert.match(room, /fetch\(SUPABASE_URL \+ "\/rest\/v1\/rpc\/public_war_room_feed"/);
++  assert.match(room, /fetch\(SUPABASE_URL \+ "\/rest\/v1\/rpc\/public_breaking_candidates"/);
++});
++
+ test("source directory uses database-side aggregation and safe external links", () => {
+   const script = read("intelligence-sources.js");
+   const html = read("sources.html");

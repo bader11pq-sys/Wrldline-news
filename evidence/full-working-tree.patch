@@ -1,0 +1,1338 @@
+diff --git a/404.html b/404.html
+index 5a953f5..23dffdd 100644
+--- a/404.html
++++ b/404.html
+@@ -4,6 +4,7 @@
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="referrer" content="strict-origin-when-cross-origin">
++<meta name="robots" content="noindex">
+ <title>الصفحة غير موجودة | WRLDLINE NEWS</title>
+ <style>
+ body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0d1d36;color:#eef3fb;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+@@ -14,6 +15,7 @@ p{line-height:1.9;color:#c9d6ea}
+ a{display:inline-block;margin-top:18px;padding:12px 22px;border:1px solid #d4af37;border-radius:999px;color:#eef3fb;text-decoration:none}
+ a:hover{background:#d4af37;color:#0d1d36}
+ </style>
++  <link rel="stylesheet" href="/quality.css?v=quality-2">
+ </head>
+ <body>
+ <main>
+diff --git a/article.html b/article.html
+index 68a3610..369d88c 100644
+--- a/article.html
++++ b/article.html
+@@ -1,10 +1,13 @@
+ <!doctype html>
+ <html lang="ar" dir="rtl"><head><meta charset="utf-8">
++  <meta name="referrer" content="strict-origin-when-cross-origin">
++
+ <title>WRLDLINE NEWS</title>
+ <meta name="robots" content="noindex">
+ <script>
+ (function(){var id=new URLSearchParams(location.search).get("id")||"";
+ var target=/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(id)?"/news/"+id.toLowerCase():"/";
+ location.replace(target);})();
+-</script></head>
++</script>  <link rel="stylesheet" href="/quality.css?v=quality-2">
++</head>
+ <body><p>جارٍ تحويلك إلى الخبر… <a href="/">الرئيسية</a></p></body></html>
+diff --git a/ask.html b/ask.html
+index a2982a9..2b95613 100644
+--- a/ask.html
++++ b/ask.html
+@@ -6,6 +6,10 @@
+ <meta name="referrer" content="strict-origin-when-cross-origin">
+ <title>اسأل وردلاين — WRLDLINE NEWS</title>
+ <meta name="description" content="اسأل وردلاين: أرسل سؤالك عن خبر أو ملف، ويختار المحررون أسئلة لشرح أسبوعي موثق. لا يُنشر أي سؤال تلقائياً.">
++<link rel="canonical" href="https://al-ghaib.us.ci/ask.html">
++  <link rel="alternate" hreflang="ar" href="https://al-ghaib.us.ci/ask.html">
++  <link rel="alternate" hreflang="x-default" href="https://al-ghaib.us.ci/ask.html">
++  <meta property="og:locale" content="ar_AR">
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@500;700;800&display=swap">
+ <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@500;700;800&display=swap" media="print" onload="this.media='all'">
+@@ -13,6 +17,56 @@
+ <link rel="stylesheet" href="design.css">
+ <link rel="stylesheet" href="ask.css">
+ <link rel="icon" href="favicon.svg" type="image/svg+xml">
++  <link rel="stylesheet" href="/quality.css?v=quality-2">
++  <script type="application/ld+json">
++{
++  "@context": "https://schema.org",
++  "@graph": [
++    {
++      "@type": "WebPage",
++      "@id": "https://al-ghaib.us.ci/ask.html#webpage",
++      "url": "https://al-ghaib.us.ci/ask.html",
++      "name": "اسأل وردلاين — WRLDLINE NEWS",
++      "description": "اسأل وردلاين: أرسل سؤالك عن خبر أو ملف، ويختار المحررون أسئلة لشرح أسبوعي موثق. لا يُنشر أي سؤال تلقائياً.",
++      "inLanguage": "ar",
++      "isPartOf": {
++        "@id": "https://al-ghaib.us.ci/#website"
++      },
++      "breadcrumb": {
++        "@id": "https://al-ghaib.us.ci/ask.html#breadcrumb"
++      }
++    },
++    {
++      "@type": "BreadcrumbList",
++      "@id": "https://al-ghaib.us.ci/ask.html#breadcrumb",
++      "itemListElement": [
++        {
++          "@type": "ListItem",
++          "position": 1,
++          "name": "الرئيسية",
++          "item": "https://al-ghaib.us.ci/"
++        },
++        {
++          "@type": "ListItem",
++          "position": 2,
++          "name": "اسأل وردلاين — WRLDLINE NEWS",
++          "item": "https://al-ghaib.us.ci/ask.html"
++        }
++      ]
++    },
++    {
++      "@type": "WebSite",
++      "@id": "https://al-ghaib.us.ci/#website",
++      "url": "https://al-ghaib.us.ci/",
++      "name": "WRLDLINE NEWS",
++      "inLanguage": [
++        "ar",
++        "en"
++      ]
++    }
++  ]
++}
++  </script>
+ </head>
+ <body>
+ <header class="ask-top"><div class="ask-top-in">
+diff --git a/briefing-model.js b/briefing-model.js
+index 3ec73df..427c3b4 100644
+--- a/briefing-model.js
++++ b/briefing-model.js
+@@ -57,16 +57,15 @@
+     return rows[0] && windowOf(rows[0].briefing_date) &&
+       (latest ? rows[0].briefing_date <= day : rows[0].briefing_date === day) ? rows[0] : null;
+   }
+-  function publicItems(rows, day) {
+-    const time = windowOf(day);
+-    if (!time) return [];
++  function publicItemsIn(rows, start, end, now) {
++    if (!Number.isFinite(start) || !Number.isFinite(end) || end <= start) return [];
+     const seen = new Set(), ids = new Set();
+     return rows.flatMap(row => {
+       if (!row || ["retracted", "disputed"].includes(row.editorial_trust_status) ||
+           Number(row.verification_retraction_count) > 0 || Number(row.verification_conflict_count) > 0 ||
+           String(row.content_type || "").toLowerCase() === "sponsored") return [];
+       const published = Date.parse(row.published_at);
+-      if (!Number.isFinite(published) || published < time.start || published >= time.end || published > Date.now()) return [];
++      if (!Number.isFinite(published) || published < start || published >= end || published > now) return [];
+       const translated = String(row.lang || "").startsWith("ar") ? null : Array.isArray(row.article_translations) &&
+         row.article_translations.find(t => t?.lang === "ar" && t.translation_status === "published" && t.title);
+       const title = String(translated?.title || row.title || "").trim();
+@@ -84,6 +83,10 @@
+       }];
+     });
+   }
++  function publicItems(rows, day, now = Date.now()) {
++    const time = windowOf(day);
++    return time ? publicItemsIn(rows, time.start, time.end, now) : [];
++  }
+   function selectPublic(items, limit = 10) {
+     const selected = [], counts = new Map(), sections = new Set();
+     function add(item, varied) {
+@@ -99,15 +102,51 @@
+     sorted.forEach(item => add(item, false));
+     return selected;
+   }
+-  async function publicEdition(day, fetcher = fetch) {
+-    const time = windowOf(day);
+-    if (!time) return [];
++  async function publicRows(start, end, limit, fetcher = fetch, timeout = 9000) {
+     const response = await fetcher(`${base}/rest/v1/rpc/public_home_news_recent_v3`, {
+       method: "POST", headers: { apikey, "Content-Type": "application/json", Accept: "application/json" },
+-      body: JSON.stringify({ p_limit: 24, p_since: new Date(time.start).toISOString(), p_before: new Date(time.end - 1).toISOString().replace(".999Z", ".999999Z") }),
+-      credentials: "omit", cache: "no-store", signal: AbortSignal.timeout(9000)
++      body: JSON.stringify({ p_limit: limit, p_since: new Date(start).toISOString(), p_before: new Date(end - 1).toISOString().replace(".999Z", ".999999Z") }),
++      credentials: "omit", cache: "no-store", signal: AbortSignal.timeout(timeout)
+     });
+-    return selectPublic(publicItems(await read(response), day));
++    return read(response);
++  }
++  async function publicEdition(day, fetcher = fetch) {
++    const time = windowOf(day);
++    if (!time) return [];
++    return selectPublic(publicItems(await publicRows(time.start, time.end, 24, fetcher), day));
++  }
++  async function latestPublic(day, { throughNow = false, now = Date.now() } = {}, fetcher = fetch) {
++    const time = windowOf(day);
++    if (!time) return { items: [], exact: false, fromDay: day, toDay: day };
++    const clock = Number.isFinite(now) ? now : Date.now();
++    // The latest edition may still be open today; historical dates never read ahead.
++    const widenedEnd = throughNow ? Math.max(time.end, clock + 1) : time.end;
++    const attempts = [
++      { start: time.start, end: time.end, limit: 24, exact: true },
++      { start: time.start - 7 * dayMs, end: widenedEnd, limit: 96, exact: false },
++      { start: time.start - 30 * dayMs, end: widenedEnd, limit: 200, exact: false }
++    ];
++    let lastError = null;
++    // A shared deadline stops three serial timeouts from delaying the reader.
++    const deadline = Date.now() + 16000;
++    for (const attempt of attempts) {
++      const remaining = deadline - Date.now();
++      if (remaining <= 0) break;
++      let rows;
++      try {
++        rows = await publicRows(attempt.start, attempt.end, attempt.limit, fetcher, Math.max(1000, Math.min(9000, remaining)));
++      } catch (error) {
++        lastError = error;
++        continue;
++      }
++      const items = selectPublic(publicItemsIn(rows, attempt.start, attempt.end, clock));
++      if (!items.length) continue;
++      const days = items.map(item => new Date(item.published).toISOString().slice(0, 10)).sort();
++      return { items, exact: attempt.exact, fromDay: days[0], toDay: days[days.length - 1] };
++    }
++    // Never report an error-only run as a valid empty news day.
++    if (lastError) throw lastError;
++    return { items: [], exact: false, fromDay: day, toDay: day };
+   }
+-  return { base, apikey, previousDay, windowOf, accountReturn, link, fingerprint, edition, publicItems, selectPublic, publicEdition };
++  return { base, apikey, previousDay, windowOf, accountReturn, link, fingerprint, edition, publicItems, selectPublic, publicEdition, latestPublic };
+ });
+diff --git a/cloudflare/workers/wrldline-public/worker.js b/cloudflare/workers/wrldline-public/worker.js
+index 322c10a..ab81088 100644
+--- a/cloudflare/workers/wrldline-public/worker.js
++++ b/cloudflare/workers/wrldline-public/worker.js
+@@ -293,23 +293,56 @@ function xmlResponse(body, type = "application/xml") {
+   return new Response(XML_HEAD + body, { headers: { "Content-Type": `${type}; charset=utf-8`, "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" } });
+ }
+ 
+-const TOPIC_STOP = new Set("في من الى علي عن ان ما لا لم لن هو هي كان كانت بعد قبل عند لدى بين غير اكثر اول خلال ضد نحو حول منذ حتى اذا كما لكن بل او ثم قد لقد يتم تكون يكون هذا هذه ذلك التي الذي مع له لها به بها فيه فيها منه منها عليه عليها عنوان الخبر خبر قال قالت اعلن اعلنت the and for with from that this after before over under into says said new".split(" "));
++const TOPIC_STOP = new Set("في من الى علي عن ان ما لا لم لن هو هي كان كانت بعد قبل عند لدى بين غير اكثر اول خلال ضد نحو حول منذ حتى اذا كما لكن بل او ثم قد لقد يتم تكون يكون هذا هذه ذلك التي الذي مع له لها به بها فيه فيها منه منها عليه عليها عنوان الخبر خبر قال قالت اعلن اعلنت اليوم امس جديد جديدة رسمي رسمية مسؤول مسؤولون حكومة دولة منطقة مدينة الف مليون مليار نسبة تقرير بيان مصادر مصدر وكالة صحيفة قناة موقع حساب منشور صورة فيديو هيئة السبت الاحد الاثنين الثلاثاء الاربعاء الخميس الجمعة السعودية سعودية السعودي the and for with from that this after before over under into says said new".split(" "));
++/** Keep in step with normalize/topicStem in reader-discovery.js. @param {string} value */
++function topicNormalize(value) {
++  return String(value ?? "").normalize("NFKD").toLowerCase()
++    .replace(/[\p{M}\p{Cf}\u0640]/gu, "").replace(/\u0671/g, "ا").replace(/ى/g, "ي")
++    .replace(/[\u0660-\u0669]/g, c => String(c.charCodeAt(0) - 0x660))
++    .replace(/[\u06f0-\u06f9]/g, c => String(c.charCodeAt(0) - 0x6f0))
++    .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
++}
++/** Mark derived ة/plural stems so منطقة/منطق and جامعة/جامع stay distinct while
++ * ناقلة and الناقلات share the marked stem. Keep in step with reader-discovery.js.
++ * @param {string} word */
++function topicStem(word) {
++  let w = word;
++  if (w.length > 4) w = w.replace(/^(?:و|ف|ب|ك|ل)?ال/, "");
++  const feminine = w.match(/^(.*)ة$/);
++  if (feminine && feminine[1].length >= 4) return feminine[1] + "~";
++  const plural = w.match(/^(.*)(?:ات|ون|ين|ان|ها|هم|هن)$/);
++  if (plural && plural[1].length >= 4) return plural[1] + "~";
++  return w;
++}
+ /** @param {string} value */
+ function topicTokens(value) {
+-  return new Set(String(value ?? "").normalize("NFKD").toLowerCase()
+-    .replace(/[\p{M}\p{Cf}\u0640]/gu, "").replace(/ى/g, "ي")
+-    .replace(/[^\p{L}\p{N}]+/gu, " ").split(" ")
+-    .filter(w => w.length >= 3 && !TOPIC_STOP.has(w) && !/^\d+$/.test(w)));
++  return new Set(topicNormalize(value).split(" ")
++    .filter(w => w.length >= 3 && !TOPIC_STOP.has(w) && !/^\d+$/.test(w))
++    .map(topicStem).filter(w => w.length >= 3));
+ }
+ /** Topic, not section: drop same-category stories sharing no subject words.
+  * @param {PublicArticle} article @param {PublicArticle[]} related */
+ export function topicRelated(article, related) {
+   const mine = topicTokens(`${text(article.title, 1000)} ${text(article.summary, 2000)}`);
+   if (!mine.size) return [];
+-  return related.map(item => ({ item,
+-      shared: [...topicTokens(text(item.title, 1000))].filter(w => mine.has(w)).length }))
++  const currentTitle = topicNormalize(text(article.title, 1000));
++  const pool = related.filter(item => item && item.id !== article.id && topicNormalize(text(item.title, 1000)) !== currentTitle);
++  // Words carried by a large share of the whole related pool are scenery, not
++  // a shared subject; drop them before counting, like the browser reader.
++  const df = new Map();
++  for (const item of pool) for (const w of topicTokens(text(item.title, 1000))) df.set(w, (df.get(w) || 0) + 1);
++  const ceiling = Math.max(3, Math.ceil(pool.length * 0.25));
++  const category = text(article.category, 120).toLowerCase();
++  return pool.map(item => {
++      const shared = [...topicTokens(text(item.title, 1000))].filter(w => mine.has(w) && (df.get(w) || 0) <= ceiling).length;
++      // Same order and limit (3) as reader-discovery.related. The RPC projection
++      // has no event country, so only the section tie-breaker is available here.
++      const score = shared * 2 + (category && category !== "uncategorized" && text(item.category, 120).toLowerCase() === category ? 0.5 : 0);
++      return { item, shared, score };
++    })
+     .filter(x => x.shared >= 2)
+-    .sort((a, b) => b.shared - a.shared)
++    .sort((a, b) => b.score - a.score || (Date.parse(b.item.published_at) || 0) - (Date.parse(a.item.published_at) || 0))
++    .slice(0, 3)
+     .map(x => x.item);
+ }
+ 
+@@ -691,7 +724,7 @@ export function createWorker({ fetchImpl = globalThis.fetch.bind(globalThis), no
+         const intelligencePromise = rpc("public_news_article_intelligence", { p_id: id }, 1)
+           .then(/** @param {Record<string, unknown>[]} rows */ rows => (rows[0] && rows[0].id === id ? rows[0] : null))
+           .catch(() => null);
+-        const relatedPromise = rpc("public_related_articles", { p_id: id, p_limit: 4 }, 4)
++        const relatedPromise = rpc("public_related_articles", { p_id: id, p_limit: 8 }, 8)
+           .then(/** @param {Record<string, unknown>[]} rows */ rows => rows.map(row => projectArticle(row, clock)).filter(/** @returns {a is PublicArticle} */ a => Boolean(a && a.id !== id)))
+           .catch(() => []);
+         const [trust, intelligence, related] = await Promise.all([trustPromise, intelligencePromise, relatedPromise]);
+diff --git a/content/knowledge/page-originals.json b/content/knowledge/page-originals.json
+index eb98efa..b2932be 100644
+--- a/content/knowledge/page-originals.json
++++ b/content/knowledge/page-originals.json
+@@ -1,6 +1,6 @@
+ {
+   "key": "page-originals",
+-  "page": "originals/index.html",
++  "page": "originals/saudi-ports-2025.html",
+   "title": [
+     "الصحافة الأصلية: ما الذي يجعل القصة أصلية؟",
+     "Original journalism: what makes a story original?"
+diff --git a/dossier/index.html b/dossier/index.html
+index cf4021a..5faa2d9 100644
+--- a/dossier/index.html
++++ b/dossier/index.html
+@@ -95,6 +95,7 @@
+     <p>نبدأ من مصادر عامة مؤرخة، نفصل وقت الحدث عن وقت نشر المعلومة، ونصنّف كل عبارة: واقعة، تصريح، تقدير، أو ادعاء غير متحقق. لا نملأ الفراغات بالتخمين، ونحفظ سجل التحديثات والتصحيحات في أسفل كل ملف.</p>
+     <a href="/about.html">اقرأ المنهجية الكاملة</a>
+     <p><a href="/originals/saudi-ports-2025.html">تحليل الموانئ السعودية: الدمام وجدة بالبيانات</a></p>
++    <p class="muted">للمحررين: <a href="/dossier/review.html">طابور مراجعة التحديثات</a> — أداة داخلية غير مفهرسة.</p>
+   </section>
+ </section><!-- WL-KNOWLEDGE:START -->
+ <link rel="stylesheet" href="/knowledge.css?v=knowledge-2">
+diff --git a/dossier/opec-plus-december-2026.html b/dossier/opec-plus-december-2026.html
+index 1953ff3..89fed61 100644
+--- a/dossier/opec-plus-december-2026.html
++++ b/dossier/opec-plus-december-2026.html
+@@ -53,7 +53,6 @@
+         <span><b>بدأ</b> <time datetime="2026-11-01T00:00:00.000Z">1 نوفمبر 2026</time></span>
+         <span><b>آخر تحديث</b> <time datetime="2026-11-22T19:48:00.000Z">22 نوفمبر 2026 · 19:48 UTC</time></span>
+         <span class="muted" data-relative-time="2026-11-22T19:48:00.000Z"></span>
+-        <span class="muted">قبل 1 ساعة</span>
+       </div>
+       <div class="hero-actions">
+         <button type="button" class="btn btn-primary" data-follow="opec-plus-december-2026" aria-pressed="false">متابعة الملف</button>
+diff --git a/dossiers.html b/dossiers.html
+index f5cb782..599d748 100644
+--- a/dossiers.html
++++ b/dossiers.html
+@@ -3,10 +3,13 @@
+ <head>
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
++  <meta name="referrer" content="strict-origin-when-cross-origin">
++  <meta name="robots" content="noindex,follow">
+   <title>ملفات الأحداث | WRLDLINE NEWS</title>
+   <meta http-equiv="refresh" content="0; url=/dossier/">
+   <link rel="canonical" href="https://al-ghaib.us.ci/dossier/">
+   <script>location.replace("/dossier/");</script>
++  <link rel="stylesheet" href="/quality.css?v=quality-2">
+ </head>
+ <body>
+   <p>انتقلت ملفات الأحداث إلى <a href="/dossier/">ملفات الأحداث</a>.</p>
+diff --git a/encyclopedia.html b/encyclopedia.html
+index 5542325..276a770 100644
+--- a/encyclopedia.html
++++ b/encyclopedia.html
+@@ -3,10 +3,13 @@
+ <head>
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
++  <meta name="referrer" content="strict-origin-when-cross-origin">
++  <meta name="robots" content="noindex,follow">
+   <title>الموسوعة التاريخية | WRLDLINE NEWS</title>
+   <meta http-equiv="refresh" content="0; url=/history.html">
+   <link rel="canonical" href="https://al-ghaib.us.ci/history.html">
+   <script>location.replace("/history.html");</script>
++  <link rel="stylesheet" href="/quality.css?v=quality-2">
+ </head>
+ <body>
+   <p>انتقلت الموسوعة التاريخية إلى <a href="/history.html">الموسوعة التاريخية</a>.</p>
+diff --git a/history-atlas.html b/history-atlas.html
+index c48564b..03eabce 100644
+--- a/history-atlas.html
++++ b/history-atlas.html
+@@ -3,9 +3,13 @@
+ <head>
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
++  <meta name="referrer" content="strict-origin-when-cross-origin">
+   <title>أطلس الخريطة الزمنية — WRLDLINE</title>
+   <meta name="description" content="أطلس زمني تفاعلي لتتبع ظهور الدول والإمبراطوريات عبر التاريخ، مع تنبيه إلى تقريبية الحدود التاريخية.">
+   <link rel="canonical" href="https://al-ghaib.us.ci/history-atlas.html">
++  <link rel="alternate" hreflang="ar" href="https://al-ghaib.us.ci/history-atlas.html">
++  <link rel="alternate" hreflang="x-default" href="https://al-ghaib.us.ci/history-atlas.html">
++  <meta property="og:locale" content="ar_AR">
+   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+   <meta name="robots" content="index,follow">
+   <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","@id":"https://al-ghaib.us.ci/history-atlas.html#webpage","url":"https://al-ghaib.us.ci/history-atlas.html","name":"أطلس الخريطة الزمنية — WRLDLINE","description":"أطلس زمني تفاعلي لتتبع ظهور الدول والإمبراطوريات عبر التاريخ، مع تنبيه إلى تقريبية الحدود التاريخية.","inLanguage":"ar","isPartOf":{"@type":"WebSite","url":"https://al-ghaib.us.ci/","name":"WRLDLINE NEWS"}}</script>
+@@ -16,6 +20,7 @@
+     .za-site-header a { color: #d6b06a; text-decoration: none; }
+     .za-site-header a:hover, .za-site-header a:focus-visible { text-decoration: underline; }
+   </style>
++  <link rel="stylesheet" href="/quality.css?v=quality-2">
+ </head>
+ <body>
+ <header class="za-site-header" aria-label="تنقل الأطلس"><a href="/history.html">الموسوعة التاريخية</a><a href="/history-explore.html">أطلس الحضارات</a><a href="/history-studies.html">الدراسات</a><a href="/history-library.html">المكتبة</a></header>
+diff --git a/history-mirror.html b/history-mirror.html
+index 1f2aa34..30860ea 100644
+--- a/history-mirror.html
++++ b/history-mirror.html
+@@ -3,10 +3,13 @@
+ <head>
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
++  <meta name="referrer" content="strict-origin-when-cross-origin">
++  <meta name="robots" content="noindex,follow">
+   <title>مرآة التاريخ | WRLDLINE NEWS</title>
+   <meta http-equiv="refresh" content="0; url=/mirror.html">
+   <link rel="canonical" href="https://al-ghaib.us.ci/mirror.html">
+   <script>location.replace("/mirror.html");</script>
++  <link rel="stylesheet" href="/quality.css?v=quality-2">
+ </head>
+ <body>
+   <p>انتقلت مرآة التاريخ إلى <a href="/mirror.html">مرآة التاريخ</a>.</p>
+diff --git a/home.bundle.css b/home.bundle.css
+index f2cf55b..257bc91 100644
+--- a/home.bundle.css
++++ b/home.bundle.css
+@@ -3,7 +3,7 @@
+ :root{--wl-focus:var(--gold,#a97f35);--wl-glass:color-mix(in srgb,var(--surface,#fff) 86%,transparent)}html{scroll-padding-top:110px}body.wl-enhanced{overflow-x:hidden}body.wl-enhanced a{transition:color .18s ease,opacity .18s ease,transform .18s ease}body.wl-enhanced:focus-visible{outline:3px solid var(--wl-focus);outline-offset:3px}.wl-page{background:linear-gradient(180deg,color-mix(in srgb,var(--surface-2) 42%,transparent),transparent 240px)}.wl-page-hero{position:relative;overflow:hidden;border:1px solid color-mix(in srgb,var(--gold) 22%,var(--line));border-radius:24px;background:linear-gradient(135deg,color-mix(in srgb,var(--surface) 92%,var(--gold-soft)),var(--surface));box-shadow:0 14px 38px color-mix(in srgb,var(--ink) 7%,transparent);padding:clamp(22px,4vw,42px);margin-bottom:28px}.wl-page-hero::after{content:"";position:absolute;inset-inline-end:-70px;inset-block-start:-90px;width:220px;height:220px;border-radius:50%;border:1px solid color-mix(in srgb,var(--gold) 28%,transparent);box-shadow:0 0 0 22px color-mix(in srgb,var(--gold) 5%,transparent),0 0 0 44px color-mix(in srgb,var(--gold) 3%,transparent);pointer-events:none}.wl-page-hero>*{position:relative;z-index:1}.wl-page-hero h1{max-width:900px}.wl-panel{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}.wl-panel:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--gold) 52%,var(--line));box-shadow:var(--shadow-sm)}.wl-reading-progress{position:fixed;z-index:9999;inset-block-start:0;inset-inline-start:0;width:0;height:3px;background:linear-gradient(90deg,var(--gold,#a97f35),var(--red,#b03a3a));box-shadow:0 0 12px color-mix(in srgb,var(--gold,#a97f35) 45%,transparent);transition:width .08s linear}.wl-top-button{position:fixed;z-index:90;inset-inline-end:22px;inset-block-end:22px;width:42px;height:42px;border:1px solid var(--line,#ddd);border-radius:50%;background:var(--wl-glass);backdrop-filter:blur(14px);color:var(--ink);box-shadow:0 8px 24px #06101a1c;opacity:0;visibility:hidden;transform:translateY(10px);transition:.22s ease;display:grid;place-items:center;font-size:17px}.wl-top-button.is-visible{opacity:1;visibility:visible;transform:none}.wl-top-button:hover{background:var(--navy,#0d1a2b);color:#fff;transform:translateY(-2px)}.wl-skip-enhanced{position:fixed;z-index:10000;inset-block-start:-50px;inset-inline-start:16px;background:var(--navy,#0d1a2b);color:#fff;padding:9px 14px;border-radius:0 0 10px 10px}.wl-skip-enhanced:focus{inset-block-start:0}.wl-reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s cubic-bezier(.16,1,.3,1)}.wl-reveal.is-revealed{opacity:1;transform:none}.wl-route-pulse{position:relative}.wl-route-pulse::after{content:"";position:absolute;inset-inline-start:0;inset-block-end:-3px;width:0;height:2px;background:var(--gold,#a97f35);transition:width .3s ease}.wl-route-pulse:hover::after{width:100%}.wl-external-link::after{content:"↗";font-size:.72em;margin-inline-start:4px;opacity:.55}.wl-signal-hub{padding:34px 0 10px}.wl-signal-hub .wl-container{border:1px solid var(--line);border-radius:24px;background:linear-gradient(135deg,var(--surface),var(--surface-2));padding:clamp(20px,3vw,34px);box-shadow:var(--shadow-sm,0 4px 14px #0000000c)}.wl-signal-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:18px}.wl-signal-head h2{font-size:clamp(22px,2.5vw,32px);margin-top:6px}.wl-signal-head p{color:var(--muted);font-size:12.5px;max-width:620px}.wl-signal-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.wl-signal-card{min-height:132px;display:flex;flex-direction:column;justify-content:space-between;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--surface);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}.wl-signal-card:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:var(--shadow-md,0 12px 30px #0001)}.wl-signal-icon{font-size:21px;color:var(--gold-strong,#8d6827)}.wl-signal-card strong{font-size:13px}.wl-signal-card small{font-size:10.5px;line-height:1.5;color:var(--muted)}.wl-command-hint{position:fixed;z-index:89;inset-inline-start:22px;inset-block-end:22px;font-size:10px;color:var(--muted);opacity:.7;pointer-events:none}@media(max-width:980px){.wl-signal-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.wl-signal-head{align-items:start;flex-direction:column}}@media(max-width:600px){.wl-signal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.wl-signal-card{min-height:116px;padding:13px}.wl-top-button{inset-inline-end:14px;inset-block-end:14px}.wl-command-hint{display:none}.wl-signal-hub{padding-top:24px}}@media(prefers-reduced-motion:reduce){.wl-reveal{opacity:1;transform:none;transition:none}.wl-signal-card,.wl-top-button{transition:none}}.honeypot{position:fixed!important;top:-2px!important;left:-2px!important;right:auto!important;width:1px!important;height:1px!important;max-width:1px!important;overflow:hidden!important;opacity:0!important;pointer-events:none!important}.honeypot label,.honeypot input{position:absolute!important;inset:0!important;width:1px!important;min-width:1px!important;max-width:1px!important;height:1px!important}.wl-newsletter-banner{display:flex;align-items:center;justify-content:space-between;gap:22px;margin:30px 0;padding:24px 26px;border:1px solid var(--line);border-inline-start:4px solid var(--gold);border-radius:18px;background:linear-gradient(115deg,var(--surface),var(--surface-2))}.wl-newsletter-banner h2{margin:5px 0 8px;font-size:clamp(20px,2.4vw,27px);line-height:1.5}.wl-newsletter-banner p{margin:0;max-width:720px;color:var(--muted);font-size:13px;line-height:1.9}.wl-newsletter-banner .wl-btn{flex:0 0 auto;white-space:nowrap}.ai-impact{margin:16px 0;padding:15px;border:1px solid var(--line);border-inline-start:4px solid var(--gold);border-radius:12px;background:var(--surface-2)}.ai-impact h3{font-size:14px;margin:0 0 7px}.ai-impact p{font-size:13px;line-height:1.9;margin:0}.ai-impact small{display:block;color:var(--muted);font-size:10px;margin-top:8px;line-height:1.7}.ai-impact--watch{border-inline-start-color:var(--accent)}@media(max-width:680px){.wl-newsletter-banner{display:block;padding:18px}.wl-newsletter-banner .wl-btn{margin-top:15px;display:inline-flex;white-space:normal}}.wl-popular-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.wl-popular-item{display:flex;align-items:center;gap:13px;min-width:0;padding:15px;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--text);text-align:start;cursor:pointer}.wl-popular-item:hover{border-color:var(--gold)}.wl-popular-rank{font:800 25px/1 Manrope,sans-serif;color:var(--gold);min-width:30px}.wl-popular-copy{display:grid;gap:5px;min-width:0}.wl-popular-copy strong{font-size:13px;line-height:1.75}.wl-popular-copy small{color:var(--muted);font-size:10px}.wl-popular-arrow{margin-inline-start:auto;color:var(--gold);font-size:18px}.wl-popular-empty{grid-column:1/-1;margin:0;padding:16px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);font-size:12px;line-height:1.9}@media(max-width:680px){.wl-popular-grid{grid-template-columns:1fr}}.wl-dossier-strip{padding:clamp(28px,5vw,54px) 0;background:linear-gradient(180deg,var(--surface-2),transparent)}.dossier-strip-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.dossier-strip-card{display:flex;flex-direction:column;gap:9px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg,20px);padding:18px;box-shadow:var(--shadow-sm);transition:transform .2s,box-shadow .2s,border-color .2s}.dossier-strip-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:var(--gold)}.dossier-strip-status{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;font-size:10.5px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--surface-2);color:var(--muted)}.dossier-strip-status i{width:7px;height:7px;border-radius:50%;background:currentColor}.dossier-strip-status--active{background:#e4f2ea;color:#1d6b45}.dossier-strip-status--monitoring{background:#fbf0d9;color:#8a5a12}.dossier-strip-card strong{font-family:var(--font-display);font-size:17px;line-height:1.5;color:var(--ink)}.dossier-strip-summary{font-size:12.5px;line-height:1.8;color:var(--muted)}.dossier-strip-foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:9px;border-top:1px solid var(--line);font-size:10.5px;color:var(--muted-2)}.dossier-strip-loading{grid-column:1/-1;padding:20px;border:1px dashed var(--line-strong);border-radius:14px;color:var(--muted);font-size:12px;text-align:center}.dossier-strip-loading a{color:var(--gold-strong);font-weight:700}@media(max-width:860px){.dossier-strip-grid{grid-template-columns:1fr}}@media(prefers-color-scheme:dark){.dossier-strip-status--active{background:#122a21;color:#7cc9a2}.dossier-strip-status--monitoring{background:#2a2314;color:#e0b878}}.wl-intel-band{padding:clamp(26px,4vw,44px) 0}.wl-intel-band-inner{display:flex;align-items:center;justify-content:space-between;gap:22px;background:linear-gradient(120deg,var(--navy),var(--navy-2));color:#eef3f9;border-radius:22px;padding:clamp(20px,3vw,32px)}.wl-intel-band h2{font-size:clamp(20px,2.6vw,28px);color:#fff;margin:6px 0 8px}.wl-intel-band p{font-size:13px;line-height:1.9;color:#c4d2e2;max-width:70ch}.wl-intel-band .wl-kicker{color:#e3c489}.wl-intel-band .wl-btn{white-space:nowrap;flex-shrink:0}@media(max-width:760px){.wl-intel-band-inner{flex-direction:column;align-items:flex-start}}@media print{.wl-reveal{opacity:1!important;transform:none!important;transition:none!important}}
+ .intel-hub{margin:0 0 36px;padding:24px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(135deg,var(--surface),var(--surface-2));box-shadow:0 10px 32px rgba(15,31,52,.05)}.intel-hub-head{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;margin-bottom:18px}.intel-hub-head h2{margin:4px 0;font-size:24px}.intel-hub-head p{margin:0;color:var(--muted);font-size:12px;max-width:650px}.intel-grid{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:12px}.intel-card{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--surface);min-height:142px}.intel-card--wide{grid-column:span 1}.intel-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-size:11px}.intel-card strong{display:block;font:800 30px Manrope,sans-serif;color:var(--accent);margin:10px 0 2px}.intel-card p,.intel-card small{font-size:11px;color:var(--muted);margin:0;line-height:1.7}.intel-card button,.intel-card form button{border:1px solid var(--line);border-radius:9px;background:var(--navy);color:#fff;padding:8px 12px;font-size:11px}.intel-card button{margin-top:12px}.intel-reading{display:flex;gap:5px;margin-top:13px}.intel-reading button{margin:0;background:var(--surface-2);color:var(--text);font-size:10px}.intel-reading button.is-active{background:var(--accent);color:#fff;border-color:var(--accent)}.intel-country-form{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}.intel-country-form input{min-width:0;border:1px solid var(--line);border-radius:8px;background:var(--surface-2);color:var(--text);padding:8px;font-size:11px}.intel-country-form button{grid-column:1/-1;margin:0}.intel-country-result{margin-top:10px;padding:9px;border-radius:9px;background:var(--surface-2);font-size:11px}.intel-country-result[hidden]{display:none}.intel-country-result p{margin:3px 0}.intel-reliability{margin:18px 0;padding:13px 15px;border:1px solid var(--line);border-inline-start:4px solid var(--accent);border-radius:12px;background:var(--surface-2)}.intel-reliability>div:first-child{display:flex;justify-content:space-between;gap:12px;align-items:center}.intel-reliability strong{font-size:13px}.intel-reliability span,.intel-reliability small{display:block;color:var(--muted);font-size:10px}.intel-steps{display:flex;gap:5px;margin:10px 0 4px}.intel-steps i{height:5px;flex:1;border-radius:9px;background:var(--line)}.intel-steps i.is-on{background:var(--accent)}.intel-reliability--confirmed{border-inline-start-color:#2e7d4f}.intel-reliability--multi{border-inline-start-color:#2563eb}.intel-reliability--unconfirmed{border-inline-start-color:#b8860b}.intel-reliability--disputed{border-inline-start-color:#b03a3a}.intel-reliability--official{border-inline-start-color:#258b64}.intel-reliability--disputed,.intel-reliability--retracted{border-inline-start-color:var(--red)}.intel-analysis{margin:18px 0;padding:15px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(135deg,var(--surface-2),var(--surface))}.intel-analysis-head{display:flex;justify-content:space-between;gap:10px}.intel-analysis-head span{font-size:10px;color:var(--accent)}.intel-analysis p{font-size:12px;line-height:1.85;margin:8px 0}.intel-analysis small{color:var(--muted);font-size:10px}.intel-ask{margin-top:18px;padding:15px;border:1px solid var(--line);border-radius:12px}.intel-ask>div{display:flex;justify-content:space-between;gap:10px;align-items:center}.intel-ask>div span{font-size:10px;color:var(--muted)}.intel-ask form{display:flex;gap:7px;margin-top:10px}.intel-ask input{flex:1;min-width:0;border:1px solid var(--line);border-radius:8px;background:var(--surface-2);color:var(--text);padding:10px;font-size:11px}.intel-ask button{border:0;border-radius:8px;background:var(--navy);color:#fff;padding:0 14px;font-size:11px}.intel-ask-answer{font-size:12px;line-height:1.8;padding:10px;background:var(--surface-2);border-radius:8px}.intel-ask-answer[hidden]{display:none}.is-new-since-visit{outline:2px solid var(--accent);outline-offset:3px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(max-width:900px){.intel-grid{grid-template-columns:1fr 1fr}.intel-card--wide{grid-column:1/-1}}@media(max-width:620px){.intel-hub{padding:16px;border-radius:17px}.intel-hub-head{display:block}.intel-hub-head h2{font-size:20px}.intel-grid{grid-template-columns:1fr}.intel-card--wide{grid-column:auto}.intel-country-form{grid-template-columns:1fr}.intel-country-form button{grid-column:auto}.intel-ask>div{display:block}.intel-ask>div span{display:block;margin-top:3px}.intel-ask form{flex-direction:column}.intel-ask button{min-height:38px}}.coverage-gap-section{padding:28px 0 36px}.coverage-gap-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.gap-card{padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);min-height:140px}.gap-card-top{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:11px}.gap-card-top strong{font:800 22px var(--font-latin);color:var(--red)}.gap-bar{height:5px;background:var(--surface-2);border-radius:9px;margin:13px 0 9px;overflow:hidden}.gap-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--red));border-radius:inherit}.gap-card p{font-size:11px;line-height:1.7;margin:0 0 7px}.gap-card small,.coverage-gap-note{display:block;color:var(--muted);font-size:10px;line-height:1.7}.coverage-gap-note{margin-top:12px}.intel-change-log{margin:18px 0;padding:15px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}.intel-change-items{display:grid;gap:8px;margin-top:10px}.intel-change-item{display:grid;grid-template-columns:auto auto 1fr;gap:8px;align-items:baseline;padding:8px;border-radius:8px;background:var(--surface)}.intel-change-item strong{font-size:11px}.intel-change-item span,.intel-change-item p,.intel-change-items>small{font-size:10px;color:var(--muted)}.intel-change-item p{margin:0}@media(max-width:1000px){.coverage-gap-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:620px){.coverage-gap-grid{grid-template-columns:1fr 1fr}.intel-change-item{grid-template-columns:1fr}.intel-change-item p{margin-top:-5px}}
+ .wl-home{--home-glow:color-mix(in srgb,var(--gold) 12%,transparent);--home-card-shadow:0 10px 28px color-mix(in srgb,var(--ink) 7%,transparent)}body.wl-home{background:var(--paper)}.wl-home .wl-hero{position:relative;isolation:isolate;padding-top:clamp(24px,3.5vw,42px)}.wl-home .wl-hero{background:linear-gradient(180deg,color-mix(in srgb,var(--surface) 38%,transparent),transparent 78%);border-bottom:1px solid color-mix(in srgb,var(--gold) 20%,var(--line))}.wl-home .wl-hero-grid{padding:18px;border:1px solid color-mix(in srgb,var(--gold) 22%,var(--line));border-radius:28px;background:color-mix(in srgb,var(--surface) 72%,transparent);box-shadow:0 18px 55px color-mix(in srgb,var(--ink) 8%,transparent)}.wl-home .lead-story{border:3px solid color-mix(in srgb,var(--gold) 62%,transparent);border-radius:22px;min-height:530px}.wl-home .lead-rail{border-inline-start:4px solid var(--gold);border-radius:22px}.wl-home .wl-rooms{padding:10px;border:1px solid color-mix(in srgb,var(--gold) 18%,var(--line));border-radius:18px;background:color-mix(in srgb,var(--surface) 76%,transparent)}.wl-home .wl-dossier-strip{border-top:4px solid var(--navy);background:linear-gradient(180deg,var(--surface-2),var(--paper))}.wl-home .wl-band{border-block:1px solid color-mix(in srgb,var(--gold) 25%,transparent)}.wl-home .wl-hero::before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:460px;pointer-events:none;background:radial-gradient(ellipse at 12% 8%,var(--home-glow),transparent 52%),radial-gradient(ellipse at 88% 0%,color-mix(in srgb,var(--blue) 7%,transparent),transparent 48%)}.wl-home .wl-hero-title h1{animation:home-title-in .7s cubic-bezier(.16,1,.3,1) both}.wl-home .wl-hero-title p{max-width:660px}.wl-home .wl-hero-motto{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:15px;color:var(--muted);font-size:11px;font-weight:600;min-height:30px}.wl-home .wl-hero-motto .motto-mark{display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border-radius:99px;color:var(--gold-strong);background:var(--gold-soft);border:1px solid color-mix(in srgb,var(--gold) 24%,var(--line))}.wl-home .wl-hero-motto .motto-mark i{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 14%,transparent)}.wl-home .wl-motto-word{display:inline-block;min-width:10ch;color:var(--ink-2);transition:opacity .24s ease,transform .24s ease}.wl-home .wl-motto-word.is-changing{opacity:0;transform:translateY(5px)}.wl-home .wl-edition{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}.wl-home .wl-edition:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:var(--home-card-shadow)}.wl-home .wl-hero-grid{position:relative}.wl-home .lead-story{box-shadow:var(--home-card-shadow);transition:box-shadow .3s ease,transform .3s ease}.wl-home .lead-story:hover{transform:translateY(-3px);box-shadow:0 22px 48px color-mix(in srgb,var(--ink) 16%,transparent)}.wl-home .lead-rail{box-shadow:var(--home-card-shadow)}.wl-home .rail-story{transition:background .2s ease,transform .2s ease}.wl-home .rail-story:hover{transform:translateX(-3px)}.wl-home .wl-room{box-shadow:0 2px 8px color-mix(in srgb,var(--ink) 3%,transparent)}.wl-home .wl-room:active{transform:translateY(0) scale(.98)}.wl-home .wl-section,.wl-home .wl-feature,.wl-home .wl-band,.wl-home .wl-watch-strip,.wl-home .wl-dossier-strip,.wl-home .wl-signal-hub,.wl-home .coverage-pulse{scroll-margin-top:130px}.wl-home .wl-home-reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s cubic-bezier(.16,1,.3,1)}.wl-home .wl-home-reveal.is-visible{opacity:1;transform:none}.wl-home .wl-home-reveal:nth-child(2){transition-delay:45ms}.wl-home .wl-home-reveal:nth-child(3){transition-delay:90ms}.wl-home .wl-home-reveal:nth-child(4){transition-delay:135ms}.wl-home .wl-nav-link,.wl-home .wl-icon-btn,.wl-home .wl-search-trigger,.wl-home .wl-account{transition:background .2s ease,color .2s ease,border-color .2s ease,transform .2s ease}.wl-home .wl-nav-link:hover{transform:translateY(-1px)}.wl-home .wl-icon-btn:active,.wl-home .wl-search-trigger:active{transform:scale(.96)}.wl-home #themeButton{position:relative;overflow:hidden}.wl-home #themeButton::after{content:"";position:absolute;inset:5px;border:1px solid color-mix(in srgb,var(--gold) 30%,transparent);border-radius:8px;opacity:0;transform:scale(.7);transition:opacity .25s,transform .25s}.wl-home #themeButton:hover::after{opacity:1;transform:scale(1)}.wl-home .wl-icon-btn svg{transition:transform .35s cubic-bezier(.16,1,.3,1)}.wl-home #themeButton:hover svg{transform:rotate(-14deg)}.wl-home .news-card,.wl-home .wl-context-card,.wl-home .wl-promise,.wl-home .wl-signal-card,.wl-home .dossier-strip-card,.wl-home .watch-strip-card{transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease,background-color .24s ease}html[data-theme="light"] .wl-home{--paper:#f7f7f4;--paper-2:#f0f1ed;--surface:#fff;--surface-2:#f4f5f1;--surface-3:#e9ece7;--ink:#172333;--ink-2:#354456;--muted:#5f6e80;--muted-2:#65707c;--line:#e2e7e3;--line-strong:#cbd4ce;--gold:#a77a32;--gold-strong:#886322;--gold-soft:#f4ecd9;--blue:#376d91;--blue-soft:#e8f0f5}html[data-theme="dark"] .wl-home{--paper:#09121e;--paper-2:#0c1724;--surface:#111f30;--surface-2:#17283b;--surface-3:#20354b;--ink:#edf2f7;--ink-2:#d2dce7;--muted:#9aaabd;--muted-2:#7f92a8;--line:#24384d;--line-strong:#38516a;--gold:#d8b46f;--gold-strong:#e7ca91;--gold-soft:#2a251a;--blue:#8db9dc;--blue-soft:#172d40;--shadow-xs:0 1px 2px rgba(0,0,0,.28);--shadow-sm:0 5px 16px rgba(0,0,0,.28);--shadow-md:0 16px 42px rgba(0,0,0,.38);--shadow-lg:0 30px 80px rgba(0,0,0,.52)}html[data-theme="dark"] .wl-home .wl-header{background:color-mix(in srgb,#09121e 88%,transparent);border-bottom-color:#263b51}html[data-theme="dark"] .wl-home .wl-utility{background:#050b13}html[data-theme="dark"] .wl-home .wl-breaking{background:#a9323a}html[data-theme="dark"] .wl-home .news-card{background:linear-gradient(145deg,var(--surface),color-mix(in srgb,var(--surface) 88%,#d8b46f 12%));box-shadow:0 8px 26px #0003}html[data-theme="dark"] .wl-home .wl-room,html[data-theme="dark"] .wl-home .wl-edition,html[data-theme="dark"] .wl-home .wl-frame-card,html[data-theme="dark"] .wl-home .wl-balance-stat{box-shadow:0 5px 18px #0002}html[data-theme="dark"] .wl-home .dossier-strip-status--active{background:#163328;color:#91d6b3}html[data-theme="dark"] .wl-home .dossier-strip-status--monitoring{background:#352b18;color:#e9c982}html[data-theme="dark"] .wl-home .wl-dossier-strip{background:linear-gradient(180deg,#142235,transparent)}html[data-theme="dark"] .wl-home .wl-watch-strip{background:linear-gradient(180deg,#152438,#101e2e)}html[data-theme="dark"] .wl-home .wl-feature--paper{background:#0d1a29}html[data-theme="dark"] .wl-home .wl-band{background:#07111d}html[data-theme="dark"] .wl-home .wl-signal-hub .wl-container{background:linear-gradient(135deg,#142438,#0f1d2d)}html[data-theme="dark"] .wl-home .wl-newsletter-banner{background:linear-gradient(115deg,#142438,#101d2c)}html[data-theme="dark"] .wl-home .coverage-pulse{background:transparent}@keyframes home-title-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@media(max-width:760px){.wl-home .wl-hero{padding-top:22px}.wl-home .wl-hero-top{gap:12px}.wl-home .wl-hero-motto{font-size:10px;margin-top:12px}.wl-home .wl-home-reveal{transform:translateY(10px)}}@media(prefers-reduced-motion:reduce){.wl-home *,.wl-home *::before,.wl-home *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.wl-home .wl-home-reveal{opacity:1;transform:none}}.wl-home .wl-hero{padding-block:clamp(18px,2.6vw,30px) 6px}.wl-home .wl-hero-top{margin-bottom:16px}.wl-home .wl-hero-title h1{font-size:clamp(28px,3.7vw,48px)}.wl-home .wl-hero-title p{max-width:570px;line-height:1.75}.wl-home .wl-hero-grid{gap:16px}.wl-home .hero-layout{gap:16px}.wl-home .wl-rooms{margin-top:14px;gap:8px}.wl-home .wl-room{padding:11px 6px 10px;min-height:88px}.wl-home .wl-room small{font-size:10px}.wl-home .wl-section-head{gap:16px;margin-bottom:14px}.wl-home .wl-section-head p{max-width:640px;line-height:1.7}.wl-home .wl-dossier-strip,.wl-home .wl-watch-strip,.wl-home .wl-band,.wl-home .wl-feature{padding-block:clamp(24px,3.4vw,40px)}.wl-home .intel-hub{padding-block:26px}.wl-home .shorts-preview-section{margin-top:26px}.wl-home .wl-main{padding-top:28px}.wl-home .wl-signal-hub{padding-top:24px}@media(max-width:760px){.wl-home .wl-hero-title h1{font-size:clamp(27px,8vw,35px)}.wl-home .wl-hero-grid{padding:8px;border-radius:19px}.wl-home .lead-story{min-height:390px;border-width:2px;border-radius:17px}.wl-home .wl-hero-title p{font-size:12px;line-height:1.8}.wl-home .wl-rooms{grid-template-columns:repeat(4,minmax(0,1fr));overflow-x:visible}.wl-home .wl-room{min-height:78px}.wl-home .wl-section-head h2{font-size:22px}.wl-home .wl-section-head p{font-size:11px}}.wl-product-rail{display:flex;align-items:center;gap:14px;margin-top:16px;padding:10px 0 2px;border-top:1px solid color-mix(in srgb,var(--line) 72%,transparent)}.wl-product-rail-label{flex:none;color:var(--muted);font-size:10px;font-weight:700;white-space:nowrap}.wl-product-links{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;flex:1;min-width:0}.wl-product-link{display:flex;align-items:center;gap:8px;min-width:0;padding:8px 9px;border:1px solid transparent;border-radius:11px;color:var(--ink-2);transition:background .2s var(--ease),border-color .2s var(--ease),transform .2s var(--ease)}.wl-product-link:hover{background:var(--surface);border-color:var(--line);transform:translateY(-2px);box-shadow:var(--shadow-xs)}.wl-product-icon{display:grid;place-items:center;width:27px;height:27px;flex:none;border-radius:8px;background:var(--gold-soft);color:var(--gold-strong)}.wl-product-icon svg{width:14px;height:14px}.wl-product-link span:nth-child(2){display:flex;flex-direction:column;min-width:0;line-height:1.35}.wl-product-link strong{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wl-product-link small{font-size:9px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}.wl-product-link>b{margin-inline-start:auto;color:var(--muted-2);font:700 13px var(--font-latin);line-height:1}html[data-theme="dark"] .wl-product-link:hover{background:var(--surface-2)}@media(max-width:1000px){.wl-product-rail{align-items:flex-start;flex-direction:column;gap:7px}.wl-product-links{width:100%;grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:560px){.wl-product-rail{margin-top:12px;padding-top:9px}.wl-product-links{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:4px;scrollbar-width:none}.wl-product-links::-webkit-scrollbar{display:none}.wl-product-link{flex:0 0 156px;scroll-snap-align:start;background:var(--surface);border-color:var(--line);padding:8px}.wl-product-link:hover{transform:none}.wl-product-rail-label{font-size:9.5px}}.wl-home{background:linear-gradient(180deg,#151b23 0 18px,var(--paper) 18px 100%)}.wl-home .wl-utility{border-bottom:1px solid #ffffff1c}.wl-home .wl-header{background:var(--surface);border-bottom:2px solid var(--navy)}.wl-home .wl-masthead{min-height:84px}.wl-home .wl-brand-copy strong{font-size:clamp(23px,2.3vw,34px);letter-spacing:.15em}.wl-home .wl-brand-copy small{letter-spacing:.28em}.wl-home .wl-nav-wrap{border-top:1px solid var(--line);background:var(--surface)}.wl-home .wl-nav{min-height:48px}.wl-home .wl-hero{padding-block:clamp(34px,5vw,66px) 28px;background:var(--paper);border-bottom:0}.wl-home .wl-hero-top{align-items:flex-end;margin-bottom:28px}.wl-home .wl-hero-title{max-width:900px}.wl-home .wl-hero-title h1{font-size:clamp(38px,5.8vw,78px);font-weight:800;line-height:1.12}.wl-home .wl-hero-title p{font-size:clamp(14px,1.4vw,18px);line-height:1.9;max-width:760px}.wl-home .wl-hero-grid{padding:12px;border:2px solid var(--navy);border-radius:4px;background:var(--navy);box-shadow:10px 10px 0 color-mix(in srgb,var(--gold) 50%,transparent)}.wl-home .hero-layout{gap:12px}.wl-home .lead-story{min-height:570px;border:1px solid #ffffff45;border-radius:2px;box-shadow:none}.wl-home .lead-rail{border:1px solid var(--line);border-inline-start:5px solid var(--gold);border-radius:2px;box-shadow:none}.wl-home .lead-rail-head{padding:17px 20px;border-bottom:2px solid var(--navy)}.wl-home .rail-story{padding:18px 20px}.wl-home .wl-rooms{padding:12px 0 0;border:0;border-radius:0;background:transparent}.wl-home .wl-room{border-radius:2px;border:1px solid var(--navy);box-shadow:none}.wl-home .wl-dossier-strip{border-top:1px solid var(--navy);background:var(--surface)}@media(max-width:760px){.wl-home{background:var(--paper)}.wl-home .wl-masthead{min-height:72px}.wl-home .wl-brand-copy strong{font-size:18px;letter-spacing:.12em}.wl-home .wl-brand-copy small{font-size:7px;letter-spacing:.15em}.wl-home .wl-hero{padding-block:28px 20px}.wl-home .wl-hero-top{align-items:center;text-align:center;margin-bottom:20px}.wl-home .wl-hero-title{max-width:100%}.wl-home .wl-hero-title .wl-kicker{font-size:8px;letter-spacing:.16em}.wl-home .wl-hero-title h1{font-size:clamp(31px,9.5vw,43px);line-height:1.24}.wl-home .wl-hero-title p{font-size:13px;line-height:1.9;margin-inline:auto}.wl-home .wl-hero-side{justify-content:center}.wl-home .wl-hero-grid{padding:7px;border-radius:5px;box-shadow:6px 6px 0 color-mix(in srgb,var(--gold) 48%,transparent)}.wl-home .hero-layout{display:block}.wl-home .lead-story{min-height:540px;border-radius:2px}.wl-home .lead-overlay{padding:22px 18px}.wl-home .lead-overlay h2{font-size:clamp(23px,6.5vw,30px);line-height:1.55;-webkit-line-clamp:5}.wl-home .lead-overlay p{display:-webkit-box;font-size:12px;line-height:1.85;-webkit-line-clamp:3}.wl-home .lead-rail{display:block;margin-top:12px;border-inline-start:0;border-top:4px solid var(--gold)}.wl-home .lead-rail-head{padding:13px 15px}.wl-home .rail-story{grid-template-columns:86px minmax(0,1fr);gap:13px;padding:15px;border-inline:0;border-bottom:1px solid var(--line)}.wl-home .rail-image{width:86px;height:74px;grid-row:1/3}.wl-home .rail-story h3{font-size:15px;line-height:1.75;-webkit-line-clamp:3}.wl-home .wl-rooms{margin-top:18px;padding:9px;border:1px solid var(--line);background:var(--surface)}.wl-home .wl-room{min-height:84px;border-radius:2px;border-color:var(--line);padding:12px 4px}.wl-home .wl-product-rail{border-top:2px solid var(--navy);padding-top:12px}}.wl-reader-root{scroll-padding-top:0}.wl-home{--reader-gap:16px;--reader-anchor:144px}.wl-home:is(#mainContent,#newsSection,#breakingSection,#missedNewsSection,#exclusiveSection){scroll-margin-block-start:var(--reader-anchor)}.wl-home .wl-hero{padding-block:clamp(20px,3.4vw,40px) 24px}.wl-home .wl-hero-top{margin-block-end:20px}.wl-home .wl-hero-title h1{font-size:clamp(34px,4.5vw,58px);animation:none;text-wrap:balance}.wl-home .wl-hero-title h1 em{color:var(--gold-strong)}.wl-home .wl-hero-grid{display:block;padding:0;border:0;border-radius:0;box-shadow:none;background:none}.wl-home .hero-layout{align-items:stretch;gap:var(--reader-gap)}.wl-home .lead-story{min-height:clamp(360px,36vw,465px);border:0;border-radius:var(--radius-sm)}.wl-home .lead-story--text{align-items:center;background:linear-gradient(145deg,#172b42,#0d1a2b)}.wl-home .lead-story--text .image-placeholder,.wl-home .lead-story--text::after{display:none}.wl-home .lead-story--text .lead-overlay h2{max-width:26ch}.wl-home .lead-story--text .lead-overlay p{-webkit-line-clamp:3;font-size:15px}.wl-home .lead-rail{border:1px solid var(--line);border-block-start:3px solid var(--gold);border-radius:var(--radius-sm)}.wl-home .lead-rail-head{border-block-end:1px solid var(--line)}.wl-home .rail-story{grid-template-columns:minmax(0,1fr) 82px;padding:var(--reader-gap)}.wl-home .rail-image{grid-column:2;grid-row:1;width:82px}.wl-home .rail-story h3{font-size:15px}.wl-home .reader-failure{grid-column:1/-1;padding:28px var(--reader-gap);background:var(--surface);color:var(--ink)}.reader-failure>div{display:flex;align-items:center;justify-content:center;gap:var(--reader-gap);flex-wrap:wrap}.reader-failure a,.reader-search-scope a{color:var(--gold-strong);text-decoration:underline;text-underline-offset:.2em}.wl-reader-links{display:flex;gap:8px;flex-wrap:wrap;margin-block-start:12px}.wl-reader-links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding-inline:12px;border:1px solid var(--line);border-radius:var(--radius-xs);background:var(--surface);font-size:14px;font-weight:700}.wl-reader-links a:first-child{background:var(--navy-2);border-color:var(--navy-2);color:#fff}.wl-reader-links a:hover{border-color:var(--gold)}.wl-home .wl-main{padding-block:24px 36px;border-block-start:1px solid var(--line)}.wl-home .wl-feed{min-width:0}.wl-home .wl-feed-head{align-items:start;gap:12px}.wl-home:is(.wl-select,.wl-feed-controls button,.category-chips button){min-height:44px}.wl-home .category-chips{padding:4px;scroll-padding-inline:4px}.wl-home .wl-room.active,.wl-home .topic-list button.active{color:var(--gold-strong);border-color:var(--gold);background:var(--gold-soft)}.wl-home .wl-sticky-filters{position:static;margin-block-end:8px}.reader-feed-meta,.reader-feed-footer{display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;align-items:center;color:var(--muted)}.reader-feed-meta{font-size:13px;margin-block:8px 16px}.reader-feed-footer{justify-content:flex-start;padding-block:16px}.reader-feed-footer p:not(:empty){flex-basis:100%;font-size:13px}.reader-feed-footer p:empty{display:none}.reader-feed-footer:is(button,a),.reader-refresh{min-height:44px}.reader-feed-footer button[aria-disabled=true],.reader-refresh[aria-disabled=true]{opacity:.65;cursor:wait}.wl-home .reader-card{background:var(--surface);border-radius:var(--radius-sm);box-shadow:none;transform:none}.wl-home .reader-card::before{content:none}.wl-home .reader-card:hover .card-image{transform:none}.wl-home .reader-card:is(.card-image,.image-placeholder){min-height:0}.wl-home .reader-card h3{display:block;overflow:visible;line-height:1.65}.wl-home .reader-card .card-content>p{font-size:14px;line-height:1.8}.reader-story-link{font:inherit;color:inherit;text-align:start;width:100%;min-height:44px;overflow-wrap:anywhere}.reader-story-link:hover{text-decoration:underline;text-underline-offset:.2em}.wl-home .reader-card .story-meta{font-size:12px}.wl-home .reader-card:is(.card-save,.translation-button){min-height:44px}.wl-home .reader-card .card-save{min-width:44px}.wl-home .reader-card .translation-panel{margin:0 16px 16px}.wl-home dialog:is(.search-overlay,.modal-overlay){margin:0;border:0;max-width:none;max-height:none;width:100%;height:100%;color:var(--ink);opacity:1;visibility:visible}.wl-home dialog:is(.search-overlay,.modal-overlay):not([open]){display:none}.wl-home dialog:is(.search-overlay,.modal-overlay)::backdrop{background:transparent}.wl-home .search-overlay{padding-block-start:min(8dvh,64px)}.wl-home .search-dialog{max-height:100%;display:flex;flex-direction:column}.wl-home .search-top{padding:8px 16px}.wl-home .search-top .icon-button,.wl-home .modal-close{width:44px;height:44px}.wl-home #searchInput{background:var(--surface-2);color:var(--ink)}.wl-home #searchInput:focus-visible{outline:2px solid var(--gold);outline-offset:-3px}.reader-search-scope{padding:8px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;font-size:13px;color:var(--muted)}.reader-search-scope a{display:inline-flex;align-items:center;min-height:44px}.wl-home .search-results{min-height:0;overscroll-behavior:contain}.reader-search-count{padding:8px 16px;color:var(--muted);font-size:13px}.wl-home .search-result{width:100%;text-align:start;min-height:44px}.wl-home .search-result strong,.wl-home .search-empty{font-size:15px}.wl-home .search-result small{font-size:12px}.wl-home .search-result:focus-visible{outline-offset:-3px}.wl-home .article-dialog{position:relative;flex:none;overflow-wrap:anywhere}.wl-home .modal-article-body{padding:clamp(20px,4vw,36px);padding-block-start:56px}.wl-home .modal-close{position:absolute;z-index:2;inset-block-start:8px;inset-inline-end:8px;border-radius:50%;background:var(--navy-2);color:#fff;font-size:24px;line-height:1}.wl-home .modal-summary{font-size:clamp(16px,2vw,18px);line-height:1.9;margin-block:16px;max-width:68ch}.wl-home .modal-article-body h1{font-size:clamp(25px,4vw,40px);line-height:1.45;margin-block:12px}.wl-home.wlm-has-tabbar .mobile-dock{display:none}@media(max-width:900px){.wl-home{--reader-anchor:84px}.wl-home .wlm-chips{position:static}.wl-home .wlm-chip{min-height:44px}.wl-home .back-to-top{inset-block-end:calc(80px + env(safe-area-inset-bottom));inset-inline-start:auto;inset-inline-end:12px;width:34px;height:34px;background:color-mix(in srgb,var(--navy,#0d1a2b) 88%,transparent);backdrop-filter:blur(8px)}}@media(max-width:760px){.wl-home .wl-hero-top{align-items:start;text-align:start;gap:8px;margin-block-end:12px}.wl-home .wl-hero-title h1{font-size:clamp(28px,8vw,37px)}.wl-home .wl-hero-title p{font-size:14px;margin-inline:0}.wl-home .wl-hero-side{display:none}.wl-home .lead-story{min-height:clamp(282px,83vw,380px)}.wl-home .lead-rail{margin-block-start:8px}.wl-home .rail-story{padding:10px 12px}.wl-home .lead-overlay h2{font-size:clamp(21px,6vw,28px);overflow-wrap:anywhere}.wl-home:is(.wl-mobile-menu,.wl-search-trigger,#themeButton,.wl-account){min-width:44px;min-height:44px}.wl-home .wl-masthead{gap:4px}.wl-home .wl-brand{gap:6px}.wl-home .wl-head-actions .wl-account{display:none}.wl-home #savedButton{display:grid;min-width:44px;min-height:44px}.wl-home .wl-brand-copy strong{font-size:clamp(14px,4.2vw,18px)}.wl-home .search-overlay,.wl-home .modal-overlay{padding:8px}.wl-home .modal-article-body{padding-inline:16px}}@media(max-width:366px){.wl-home .wl-masthead{width:calc(100% - 16px);gap:2px}.wl-home .wl-masthead .wl-brand{gap:4px}.wl-home .wl-masthead .wl-brand-mark{width:32px;height:32px}.wl-home .wl-masthead .wl-brand-copy strong{font-size:14px;letter-spacing:.05em}.wl-home .wl-masthead .wl-brand-copy small{display:none}.wl-home .reader-feed-meta{display:block}}.wl-home #articleModal.article-reading-mode{padding:24px 18px 36px;overscroll-behavior:contain;scroll-padding-block-start:76px}.wl-home .article-dialog.reader-article{width:min(830px,100%);margin-block:0;overflow:visible;isolation:isolate}.reader-topbar{position:sticky;inset-block-start:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px clamp(15px,4vw,30px);background:var(--surface);border-block-end:1px solid var(--line);border-start-start-radius:inherit;border-start-end-radius:inherit}.reader-wordmark{display:inline-flex;align-items:center;gap:7px;color:var(--ink);font:800 .76rem/1 var(--font-latin);letter-spacing:.15em;white-space:nowrap}.reader-wordmark::before{content:"";inline-size:3px;block-size:.9rem;border-radius:3px;background:var(--gold)}.reader-top-actions{display:flex;gap:6px;align-items:center}.reader-tool{min-inline-size:44px;min-block-size:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:4px 10px;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:8px;font-weight:650;font-size:.84rem;line-height:1.35;white-space:nowrap}.reader-tool:hover,.reader-tool[aria-pressed="true"]{border-color:var(--gold);color:var(--gold-strong)}.reader-tool:focus-visible{outline:2px solid var(--gold-strong);outline-offset:2px}.reader-close span:first-child{font-size:1.35rem;font-weight:400;line-height:1}.wl-home .reader-article .modal-article-body{inline-size:100%;max-inline-size:45rem;margin-inline:auto;padding:clamp(23px,4.5vw,48px) clamp(20px,6vw,48px) clamp(28px,6vw,58px)}.reader-article-header{padding-block-end:18px;border-block-end:1px solid var(--line)}.reader-article-header .story-meta{gap:6px 10px;font-size:.82rem;line-height:1.6}.reader-article-header .category-label{padding:3px 9px;border-radius:5px;background:var(--gold-soft);font-size:inherit}.wl-home .reader-article .modal-article-body h1{color:var(--ink);font-size:clamp(1.43rem,5.9vw,2.45rem);line-height:1.48;margin-block:13px 15px;text-align:start;text-wrap:balance}.reader-byline{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 14px;font-size:.87rem;line-height:1.65;color:var(--muted)}.reader-byline span{color:var(--ink);font-weight:650}.reader-byline time{unicode-bidi:isolate}.reader-article-media{margin:22px 0 0}.reader-article-media .modal-image{display:block;inline-size:100%;aspect-ratio:16/9;max-height:370px;object-fit:cover;border-radius:10px;background:var(--surface-2)}.reader-article-media video.modal-image{object-fit:contain}.reader-article-media .image-placeholder{display:none}.reader-article-media:has(img[data-failed]){display:none}.wl-home .reader-article .reader-prose{--reader-prose-size:clamp(1.075rem,2vw,1.25rem);font-family:var(--font-body);color:var(--ink);font-size:var(--reader-prose-size);line-height:2.05;text-align:start;max-inline-size:39rem;margin:23px auto 0;white-space:normal;overflow-wrap:anywhere}.wl-home .reader-article .reader-prose:lang(en){line-height:1.78}.wl-home .reader-article.reader-text-large .reader-prose{--reader-prose-size:clamp(1.28rem,2.5vw,1.53rem)}.wl-home .reader-article .reader-prose.is-plain{white-space:pre-line}.reader-prose>*{margin:0}.reader-prose>* + *{margin-block-start:1.13em}.reader-prose>p:first-child{font-weight:550}.reader-prose>:is(h2,h3){margin-block-start:1.85em;padding-block-start:.65em;border-block-start:1px solid var(--line);font-size:1.16em;line-height:1.55;color:var(--ink);text-align:start}.reader-prose>:is(h2,h3) + *{margin-block-start:.5em}.reader-prose ul{padding-inline-start:1.4em;list-style:disc}.reader-prose li+li{margin-block-start:.4em}.reader-prose li::marker{color:var(--gold-strong)}.reader-article .source-box{display:grid;gap:5px;margin-block:28px 13px;padding:16px 18px;border:1px solid var(--line);border-inline-start:3px solid var(--gold);border-radius:9px;background:var(--surface-2)}.reader-article .source-box strong{font-size:1rem;color:var(--ink)}.reader-article .source-box:is(span,small,.disclaimer){color:var(--muted);font-size:.82rem}.reader-article .source-box a,.reader-article .disclaimer a{color:var(--gold-strong);text-decoration:underline;text-underline-offset:.23em}.reader-article .source-box a{display:inline-flex;align-items:center;min-block-size:44px;font-size:.92rem}.reader-article .disclaimer{font-size:.83rem;line-height:1.8;color:var(--muted);margin-block:12px}.reader-article:is(.correction-note,.ai-insight,.ai-impact){font-size:.96rem;line-height:1.8;margin-block:24px}.reader-article .ai-insight strong{font-size:.9rem}.reader-step{margin-block:var(--space-5,1.25rem);padding-block-start:var(--space-3,.75rem);border-block-start:1px solid var(--line)}.reader-step>h2{font-size:clamp(1.05rem,2vw,1.2rem);line-height:1.45;margin-block:0 .45rem;color:var(--ink)}.reader-step>p,.reader-context small{margin:0;color:var(--ink-2);line-height:1.8}.reader-context small{display:block;margin-block-start:.28rem;color:var(--muted);font-size:.8rem}.reader-step .reader-prose:empty{display:none}.reader-step .correction-note{margin-block:.65rem 0}.reader-step .ai-insight h3{font-size:1rem}.reader-article .reader-step .reader-lead,.reader-article .reader-step .reader-full{margin-inline:0}.wl-home .reader-article .reader-step .reader-lead{margin-block-start:0}.reader-article .reader-step .reader-prose h3[id]{scroll-margin-block-start:65px}.reader-article-header:has(+ .reader-step){border-block-end:0;padding-block-end:0}.reader-article .article-actions{gap:8px;border-block-start:1px solid var(--line);padding-block-start:16px;margin-block-start:20px}.reader-article .article-actions .outline-button{min-block-size:44px;display:inline-flex;align-items:center;justify-content:center;line-height:1.4;text-align:center}.reader-article .edition-related button strong{font-size:.94rem;line-height:1.6}.reader-article .edition-related button small{font-size:.79rem}.wl-home:is(.reader-card,.missed-news-card,.exclusive-news-card) .card-content{padding:clamp(14px,2vw,21px)}.wl-home:is(.reader-card,.missed-news-card,.exclusive-news-card) .card-content h3{font-size:clamp(1rem,1.4vw,1.12rem);line-height:1.58;margin-block:8px}.wl-home:is(.reader-card,.missed-news-card,.exclusive-news-card) .card-content>p{font-size:.91rem;line-height:1.75;margin-block:6px 12px;color:var(--ink-2)}.wl-home:is(.reader-card,.missed-news-card,.exclusive-news-card) .story-source{gap:4px 9px;font-size:.75rem}.wl-home .breaking-news-copy h3{line-height:1.55}.wl-home .breaking-news-copy p{line-height:1.72}@media(max-width:660px){.wl-home #articleModal.article-reading-mode{padding:0;background:var(--surface);scroll-padding-block-start:70px}.wl-home .article-dialog.reader-article{min-block-size:100%;border:0;border-radius:0;box-shadow:none}.reader-topbar{padding-block-start:max(7px,env(safe-area-inset-top));padding-inline:16px;border-radius:0}.wl-home .reader-article .modal-article-body{padding-inline:clamp(17px,5vw,24px);padding-block-end:calc(32px + env(safe-area-inset-bottom))}.reader-article-media{margin-block-start:18px}.reader-article .article-actions .outline-button{flex:1 1 8.4rem}}@media(prefers-reduced-motion:reduce){.wl-home #articleModal.article-reading-mode{scroll-behavior:auto}}.reader-prose .reader-contents{border:1px solid var(--line);border-radius:10px;background:var(--surface-2);padding:0 14px;color:var(--ink);font-size:.9em}.reader-contents>summary{min-block-size:44px;padding-block:7px;cursor:pointer;font-weight:700}.reader-contents ol{margin:0 0 .75em;padding-inline-start:1.3em}.reader-contents a,.long-article-status button{color:var(--gold-strong);text-decoration:underline;text-underline-offset:.24em}.reader-prose h2[id]{scroll-margin-block-start:65px}.long-article-status{margin-block:14px 0;color:var(--muted);font-size:.85rem;line-height:1.8}.long-article-status button{min-block-size:44px;font:inherit}.reader-prose .reader-dense-lines{white-space:pre-line}.reader-prose>p:nth-of-type(n+7){content-visibility:auto;contain-intrinsic-size:auto 6em}.wl-home #languageButton,.article-editions button{min-height:36px;padding:4px 12px;border:1px solid var(--line-strong);border-radius:7px;color:var(--gold-strong);font-weight:700;white-space:nowrap}.wl-home #languageButton{color:#f6dfa9;border-color:#9c8356}.wl-home #languageButton:focus-visible,.article-editions button:focus-visible{outline:2px solid var(--gold-strong);outline-offset:3px}.article-editions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.article-editions button[aria-pressed="true"]{border-color:var(--gold-strong);background:var(--surface-2);color:var(--ink)}.article-edition-status{margin:8px 0 0;font-size:.84rem;line-height:1.7;color:var(--muted)}.article-edition-status:empty{display:none}.reader-article-editions{margin-block:16px}.reader-start{padding:16px clamp(14px,3vw,22px);border:1px solid var(--line);border-inline-start:3px solid var(--gold-strong);border-radius:12px;background:var(--surface)}.reader-start[hidden],.news-grid:empty{display:none}.reader-start h3{margin:0 0 4px;font-size:1rem}.reader-start p{margin:0;color:var(--muted);font-size:.875rem;line-height:1.65}.reader-start ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0 0;padding-inline-start:20px}.reader-start a{display:inline-block;padding-block:4px;color:inherit;text-decoration:underline;text-underline-offset:3px;line-height:1.65}.reader-start a:focus-visible{outline:2px solid var(--gold-strong);outline-offset:3px}html:not([lang="en"]) .reader-start [lang="en"],html[lang="en"] .reader-start [lang="ar"]{display:none}
+-html,body{overflow-x:clip}.wlm-chips{position:sticky;top:0;z-index:70;background:color-mix(in srgb,var(--paper,#f5f2ea) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line,#e2dccf)}.wlm-chips-in{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px 16px;scroll-snap-type:x proximity}.wlm-chips-in::-webkit-scrollbar{display:none}.wlm-chip{flex:none;scroll-snap-align:start;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line,#e2dccf);background:var(--card,#fff);color:var(--ink,#101b2b);font:600 13.5px/1 "IBM Plex Sans Arabic",system-ui,sans-serif;text-decoration:none;white-space:nowrap;transition:background .18s,color .18s,border-color .18s}.wlm-chip:hover{border-color:var(--gold,#a97f35)}.wlm-chip.is-active{background:var(--navy,#0d1a2b);border-color:var(--navy,#0d1a2b);color:var(--gold-soft,#f2e6cc)}.wlm-chip--live{color:#c4362d}.wlm-chip--live i{width:7px;height:7px;border-radius:50%;background:currentColor;animation:wlmPulse 1.4s infinite}@keyframes wlmPulse{50%{opacity:.3}}.wlm-tabbar{position:fixed;inset-inline:0;bottom:0;z-index:95;display:none;grid-template-columns:repeat(5,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--paper,#f5f2ea) 92%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line,#e2dccf);box-shadow:0 -8px 24px #06101a14}.wlm-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:50px;border:0;background:none;border-radius:12px;color:var(--muted,#5f6b7a);font:600 11px/1.1 "IBM Plex Sans Arabic",system-ui,sans-serif;text-decoration:none;cursor:pointer}.wlm-tab svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.wlm-tab.is-active{color:var(--gold-strong,#7d5a1f);background:var(--gold-soft,#f2e6cc);font-weight:800;box-shadow:inset 0 0 0 1.5px var(--gold,#a97f35)}.wlm-tab--live svg{color:#c4362d}.wlm-tab--sections{color:var(--ink,#101b2b);font-weight:700}.wlm-tab--sections svg{width:40px;height:40px;box-sizing:border-box;padding:9px;border-radius:14px;background:var(--navy,#0d1a2b);color:var(--gold-soft,#f2e6cc);border:1px solid color-mix(in srgb,var(--gold,#a97f35) 45%,transparent);box-shadow:0 8px 18px #06101a33;transform:translateY(-9px);transition:transform .18s,background .18s,color .18s}.wlm-tab--sections span{margin-top:-7px}.wlm-tab--sections:active svg,.wlm-tab--sections[aria-expanded="true"] svg{transform:translateY(-6px) scale(.96);background:var(--gold,#a97f35);color:var(--navy,#0d1a2b)}.wlm-tab--sections.is-active{background:none;color:var(--gold-strong,#7d5a1f)}.wlm-tab--sections.is-active svg{background:var(--gold,#a97f35);color:var(--navy,#0d1a2b)}.wlm-sheet{position:fixed;inset:0;margin:0;border:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;background:transparent;color:inherit}.wlm-sheet:not([open]){display:none}.wlm-sheet::backdrop{background:#06101a8c}body.wlm-sheet-open{overflow:hidden}.wlm-sheet-panel{position:absolute;inset-inline:0;bottom:0;max-height:84dvh;overflow-y:auto;overscroll-behavior:contain;background:var(--paper,#f5f2ea);color:var(--ink,#101b2b);border-radius:22px 22px 0 0;padding:10px 18px calc(24px + env(safe-area-inset-bottom));animation:wlmUp .26s cubic-bezier(.2,.8,.2,1)}.wlm-sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.wlm-sheet-head h2{margin:0;font:800 20px/1.3 "Noto Kufi Arabic",system-ui,sans-serif}.wlm-close{width:44px;height:44px;border-radius:50%;border:1px solid var(--line,#e2dccf);background:var(--card,#fff);color:inherit;font-size:20px;cursor:pointer}.wlm-group{margin:16px 0 8px;font:700 12px/1 "IBM Plex Sans Arabic",sans-serif;color:var(--gold-strong,#7d5a1f);letter-spacing:.02em}.wlm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;list-style:none;padding:0;margin:0}.wlm-item{display:flex;flex-direction:column;gap:4px;padding:13px;border-radius:14px;border:1px solid var(--line,#e2dccf);background:var(--card,#fff);color:inherit;text-decoration:none;min-height:70px}.wlm-item strong{font:700 14px/1.35 "IBM Plex Sans Arabic",sans-serif}.wlm-item small{font:400 12px/1.45 "IBM Plex Sans Arabic",sans-serif;color:var(--muted,#5f6b7a)}.wlm-item:active{transform:scale(.98)}.wlm-group--first{margin-top:2px}.wlm-feat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.wlm-feat{border:1px solid var(--line,#e2dccf);border-radius:14px;background:var(--card,#fff);padding:12px}.wlm-feat--wide{grid-column:1/-1}.wlm-feat-main{display:flex;align-items:flex-start;gap:10px;color:inherit;text-decoration:none}.wlm-feat-ico{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:color-mix(in srgb,var(--feat-tone,#d9a441) 20%,var(--navy,#0d1a2b));color:var(--feat-tone,#e8c877);border:1px solid color-mix(in srgb,var(--feat-tone,#d9a441) 55%,var(--gold,#a97f35))}.wlm-feat-ico svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.wlm-feat-text{display:flex;flex-direction:column;gap:4px;min-width:0}.wlm-feat-text strong,.wlm-feat-text small{display:block}.wlm-feat-text strong{font:800 14px/1.35 "IBM Plex Sans Arabic",system-ui,sans-serif}.wlm-feat-text small{font:400 11.5px/1.5 "IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--muted,#5f6b7a)}.wlm-feat:active{transform:scale(.99);border-color:var(--gold,#a97f35)}.wlm-feat .wlm-sec-sub{gap:5px;padding-top:9px;margin-top:9px}.wlm-feat .wlm-sec-sub a{min-height:30px;padding:0 9px;font-size:11.5px;border-color:color-mix(in srgb,var(--feat-tone,#d9a441) 38%,var(--line,#e2dccf))}.wlm-feat .wlm-sec-sub a:active{border-color:var(--feat-tone,#a97f35);color:var(--feat-tone,#7d5a1f)}.wlm-sheet-panel::before{content:"";display:block;width:44px;height:4px;border-radius:99px;background:var(--line,#e2dccf);margin:0 auto 12px}.wlm-briefing{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;background:var(--navy,#0d1a2b);color:var(--gold-soft,#f2e6cc);text-decoration:none;border:1px solid var(--gold,#a97f35)}.wlm-briefing svg{flex:none;width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}.wlm-briefing span{flex:1;display:flex;flex-direction:column;gap:3px}.wlm-briefing strong{font:800 16px/1.3 "IBM Plex Sans Arabic",system-ui,sans-serif}.wlm-briefing small{font:400 12.5px/1.5 "IBM Plex Sans Arabic",system-ui,sans-serif;opacity:.85}.wlm-briefing b{font-size:18px}.wlm-briefing:active{transform:scale(.99)}.wlm-sec-grid{display:grid;grid-template-columns:1fr;gap:8px}@media(min-width:560px){.wlm-sec-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}.wlm-sec{border:1px solid var(--line,#e2dccf);border-radius:14px;background:var(--card,#fff);padding:13px}.wlm-sec-main{display:flex;flex-direction:column;gap:4px;color:inherit;text-decoration:none}.wlm-sec-main strong{font:800 15px/1.35 "IBM Plex Sans Arabic",system-ui,sans-serif}.wlm-sec-main small{font:400 12px/1.55 "IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--muted,#5f6b7a)}.wlm-sec-sub{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:10px 0 0;margin:10px 0 0;border-top:1px dashed var(--line,#e2dccf)}.wlm-sec-sub a{display:inline-flex;align-items:center;min-height:32px;padding:0 11px;border-radius:999px;border:1px solid var(--line,#e2dccf);color:var(--ink,#101b2b);font:600 12.5px/1 "IBM Plex Sans Arabic",system-ui,sans-serif;text-decoration:none}.wlm-sec-sub a:active{border-color:var(--gold,#a97f35);color:var(--gold-strong,#7d5a1f)}.wlm-directory{display:flex;align-items:center;justify-content:center;min-height:46px;margin-top:14px;border-radius:12px;border:1px dashed var(--gold,#a97f35);color:var(--gold-strong,#7d5a1f);font:700 14px/1 "IBM Plex Sans Arabic",system-ui,sans-serif;text-decoration:none}@keyframes wlmUp{from{transform:translateY(100%)}}html.dark .wlm-chip,html.dark .wlm-item,html.dark .wlm-close,html.dark .wlm-sec,html.dark .wlm-feat,[data-theme=dark] .wlm-chip,[data-theme=dark] .wlm-item,[data-theme=dark] .wlm-close,[data-theme=dark] .wlm-sec,[data-theme=dark] .wlm-feat{background:#0f1c2d}html.dark .wlm-sec-sub a,[data-theme=dark] .wlm-sec-sub a{color:var(--ink,#e8e2d2)}@media(max-width:900px){.wlm-tabbar{display:grid}body.wlm-has-tabbar{padding-bottom:calc(68px + env(safe-area-inset-bottom))}body.wlm-has-tabbar .wl-top-button{inset-block-end:calc(80px + env(safe-area-inset-bottom))}.wrldline-consent{inset-block-end:calc(74px + env(safe-area-inset-bottom))!important;max-height:34vh;overflow-y:auto;font-size:12px;padding:12px!important;line-height:1.6}.wrldline-consent p{margin:0 0 6px}.wrldline-consent .actions{display:flex;flex-wrap:wrap;gap:6px}.wrldline-consent .actions button{min-height:38px;padding:0 12px;font-size:12.5px}}@media(min-width:901px){.wlm-chips{display:none}}@media(prefers-reduced-motion:reduce){.wlm-sheet-panel,.wlm-chip--live i{animation:none}}
++html,body{overflow-x:clip}.wlm-chips{position:sticky;top:0;z-index:70;background:color-mix(in srgb,var(--paper,#f5f2ea) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line,#e2dccf)}.wlm-chips-in{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px 16px;scroll-snap-type:x proximity}.wlm-chips-in::-webkit-scrollbar{display:none}.wlm-chip{flex:none;scroll-snap-align:start;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line,#e2dccf);background:var(--card,#fff);color:var(--ink,#101b2b);font:600 13.5px/1 "IBM Plex Sans Arabic",system-ui,sans-serif;text-decoration:none;white-space:nowrap;transition:background .18s,color .18s,border-color .18s}.wlm-chip:hover{border-color:var(--gold,#a97f35)}.wlm-chip.is-active{background:var(--navy,#0d1a2b);border-color:var(--navy,#0d1a2b);color:var(--gold-soft,#f2e6cc)}.wlm-chip--live{color:#c4362d}.wlm-chip--live i{width:7px;height:7px;border-radius:50%;background:currentColor;animation:wlmPulse 1.4s infinite}@keyframes wlmPulse{50%{opacity:.3}}.wlm-tabbar{position:fixed;inset-inline:0;bottom:0;z-index:95;display:none;grid-template-columns:repeat(5,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--paper,#f5f2ea) 92%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line,#e2dccf);box-shadow:0 -8px 24px #06101a14}.wlm-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:50px;border:0;background:none;border-radius:12px;color:var(--muted,#5f6b7a);font:600 11px/1.1 "IBM Plex Sans Arabic",system-ui,sans-serif;text-decoration:none;cursor:pointer}.wlm-tab svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.wlm-tab.is-active{color:var(--gold-strong,#7d5a1f);background:var(--gold-soft,#f2e6cc);font-weight:800;box-shadow:inset 0 0 0 1.5px var(--gold,#a97f35)}.wlm-tab--live svg{color:#c4362d}.wlm-tab--sections{color:var(--ink,#101b2b);font-weight:700}.wlm-tab--sections svg{width:40px;height:40px;box-sizing:border-box;padding:9px;border-radius:14px;background:var(--navy,#0d1a2b);color:#f2e6cc;stroke-width:2.1;border:1px solid color-mix(in srgb,var(--gold,#a97f35) 70%,transparent);box-shadow:0 8px 18px #06101a33;transform:translateY(-9px);transition:transform .18s,background .18s,color .18s}.wlm-tab--sections span{margin-top:-7px}.wlm-tab--sections:active svg,.wlm-tab--sections[aria-expanded="true"] svg{transform:translateY(-6px) scale(.96);background:var(--gold,#a97f35);color:var(--navy,#0d1a2b)}.wlm-tab--sections.is-active{background:none;color:var(--gold-strong,#7d5a1f)}.wlm-tab--sections.is-active svg{background:var(--gold,#a97f35);color:var(--navy,#0d1a2b)}.wlm-sheet{position:fixed;inset:0;margin:0;border:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;background:transparent;color:inherit}.wlm-sheet:not([open]){display:none}.wlm-sheet::backdrop{background:#06101a8c}body.wlm-sheet-open{overflow:hidden}.wlm-sheet-panel{position:absolute;inset-inline:0;bottom:0;max-height:84dvh;overflow-y:auto;overscroll-behavior:contain;background:var(--paper,#f5f2ea);color:var(--ink,#101b2b);border-radius:22px 22px 0 0;padding:10px 18px calc(24px + env(safe-area-inset-bottom));animation:wlmUp .26s cubic-bezier(.2,.8,.2,1)}.wlm-sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.wlm-sheet-head h2{margin:0;font:800 20px/1.3 "Noto Kufi Arabic",system-ui,sans-serif}.wlm-close{width:44px;height:44px;border-radius:50%;border:1px solid var(--line,#e2dccf);background:var(--card,#fff);color:inherit;font-size:20px;cursor:pointer}.wlm-group{margin:16px 0 8px;font:700 12px/1 "IBM Plex Sans Arabic",sans-serif;color:var(--gold-strong,#7d5a1f);letter-spacing:.02em}.wlm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;list-style:none;padding:0;margin:0}.wlm-item{display:flex;flex-direction:column;gap:4px;padding:13px;border-radius:14px;border:1px solid var(--line,#e2dccf);background:var(--card,#fff);color:inherit;text-decoration:none;min-height:70px}.wlm-item strong{font:700 14px/1.35 "IBM Plex Sans Arabic",sans-serif}.wlm-item small{font:400 12px/1.45 "IBM Plex Sans Arabic",sans-serif;color:var(--muted,#5f6b7a)}.wlm-item:active{transform:scale(.98)}.wlm-group--first{margin-top:2px}.wlm-feat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.wlm-feat{border:1px solid var(--line,#e2dccf);border-radius:14px;background:var(--card,#fff);padding:12px}.wlm-feat--wide{grid-column:1/-1}.wlm-feat-main{display:flex;align-items:flex-start;gap:10px;color:inherit;text-decoration:none}.wlm-feat-ico{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:color-mix(in srgb,var(--feat-tone,#d9a441) 20%,var(--navy,#0d1a2b));color:var(--feat-tone,#e8c877);border:1px solid color-mix(in srgb,var(--feat-tone,#d9a441) 55%,var(--gold,#a97f35))}.wlm-feat-ico svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.wlm-feat-text{display:flex;flex-direction:column;gap:4px;min-width:0}.wlm-feat-text strong,.wlm-feat-text small{display:block}.wlm-feat-text strong{font:800 14px/1.35 "IBM Plex Sans Arabic",system-ui,sans-serif}.wlm-feat-text small{font:400 11.5px/1.5 "IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--muted,#5f6b7a)}.wlm-feat:active{transform:scale(.99);border-color:var(--gold,#a97f35)}.wlm-feat .wlm-sec-sub{gap:5px;padding-top:9px;margin-top:9px}.wlm-feat .wlm-sec-sub a{min-height:30px;padding:0 9px;font-size:11.5px;border-color:color-mix(in srgb,var(--feat-tone,#d9a441) 38%,var(--line,#e2dccf))}.wlm-feat .wlm-sec-sub a:active{border-color:var(--feat-tone,#a97f35);color:var(--feat-tone,#7d5a1f)}.wlm-sheet-panel::before{content:"";display:block;width:44px;height:4px;border-radius:99px;background:var(--line,#e2dccf);margin:0 auto 12px}.wlm-briefing{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;background:var(--navy,#0d1a2b);color:var(--gold-soft,#f2e6cc);text-decoration:none;border:1px solid var(--gold,#a97f35)}.wlm-briefing svg{flex:none;width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}.wlm-briefing span{flex:1;display:flex;flex-direction:column;gap:3px}.wlm-briefing strong{font:800 16px/1.3 "IBM Plex Sans Arabic",system-ui,sans-serif}.wlm-briefing small{font:400 12.5px/1.5 "IBM Plex Sans Arabic",system-ui,sans-serif;opacity:.85}.wlm-briefing b{font-size:18px}.wlm-briefing:active{transform:scale(.99)}.wlm-sec-grid{display:grid;grid-template-columns:1fr;gap:8px}@media(min-width:560px){.wlm-sec-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}.wlm-sec{border:1px solid var(--line,#e2dccf);border-radius:14px;background:var(--card,#fff);padding:13px}.wlm-sec-main{display:flex;flex-direction:column;gap:4px;color:inherit;text-decoration:none}.wlm-sec-main strong{font:800 15px/1.35 "IBM Plex Sans Arabic",system-ui,sans-serif}.wlm-sec-main small{font:400 12px/1.55 "IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--muted,#5f6b7a)}.wlm-sec-sub{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:10px 0 0;margin:10px 0 0;border-top:1px dashed var(--line,#e2dccf)}.wlm-sec-sub a{display:inline-flex;align-items:center;min-height:32px;padding:0 11px;border-radius:999px;border:1px solid var(--line,#e2dccf);color:var(--ink,#101b2b);font:600 12.5px/1 "IBM Plex Sans Arabic",system-ui,sans-serif;text-decoration:none}.wlm-sec-sub a:active{border-color:var(--gold,#a97f35);color:var(--gold-strong,#7d5a1f)}.wlm-directory{display:flex;align-items:center;justify-content:center;min-height:46px;margin-top:14px;border-radius:12px;border:1px dashed var(--gold,#a97f35);color:var(--gold-strong,#7d5a1f);font:700 14px/1 "IBM Plex Sans Arabic",system-ui,sans-serif;text-decoration:none}@keyframes wlmUp{from{transform:translateY(100%)}}html.dark .wlm-chip,html.dark .wlm-item,html.dark .wlm-close,html.dark .wlm-sec,html.dark .wlm-feat,[data-theme=dark] .wlm-chip,[data-theme=dark] .wlm-item,[data-theme=dark] .wlm-close,[data-theme=dark] .wlm-sec,[data-theme=dark] .wlm-feat{background:#0f1c2d}html.dark .wlm-sec-sub a,[data-theme=dark] .wlm-sec-sub a{color:var(--ink,#e8e2d2)}@media(max-width:900px){.wlm-tabbar{display:grid}body.wlm-has-tabbar{padding-bottom:calc(68px + env(safe-area-inset-bottom))}body.wlm-has-tabbar .wl-top-button{inset-block-end:calc(80px + env(safe-area-inset-bottom))}.wrldline-consent{inset-block-end:calc(74px + env(safe-area-inset-bottom))!important;max-height:34vh;overflow-y:auto;font-size:12px;padding:12px!important;line-height:1.6}.wrldline-consent p{margin:0 0 6px}.wrldline-consent .actions{display:flex;flex-wrap:wrap;gap:6px}.wrldline-consent .actions button{min-height:38px;padding:0 12px;font-size:12.5px}}@media(min-width:901px){.wlm-chips{display:none}}@media(prefers-reduced-motion:reduce){.wlm-sheet-panel,.wlm-chip--live i{animation:none}}
+ .wl-home{--edition-gap:clamp(.75rem,1.6vw,1.5rem);--edition-small:clamp(.75rem,.72rem + .18vw,.875rem);--edition-body:clamp(.875rem,.825rem + .25vw,1rem)}.wl-home .wl-hero{background:var(--paper)}.wl-home .wl-hero::before{display:none}.wl-home .wl-hero-title h1{animation:none}.wl-home .wl-hero-top{padding-block-end:var(--edition-gap);border-block-end:1px solid var(--line-strong)}.wl-home .wl-hero-grid{padding:0;background:none;box-shadow:none;border:0}.wl-home .hero-layout{gap:var(--edition-gap);grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.wl-home .lead-story,.wl-home .lead-rail{border:1px solid var(--line);box-shadow:none;border-radius:.625rem}.wl-home .lead-story{min-height:clamp(21.5rem,35vw,33rem)}.wl-home .lead-story:hover,.wl-home .rail-story:hover{transform:none;box-shadow:none}.wl-home .lead-rail-head{border-block-start:.1875rem solid var(--gold)}.wl-home .rail-story h3{font-size:clamp(.9375rem,.86rem + .35vw,1.125rem)}.wl-home .rail-source{font-size:var(--edition-small)}.wl-home .wl-hero-title p{font-size:var(--edition-body)}.wl-home .wl-nav-monitor{color:var(--gold-strong)}:root[data-theme="dark"] .wl-home .wl-nav-scroll .wl-nav-link.is-active{color:var(--gold-strong);background:var(--gold-soft)}.wl-home .back-to-top svg{inline-size:1.125rem;block-size:1.125rem}.wl-home .wl-feed-head{align-items:end}.wl-home .wl-feed-controls{justify-content:flex-end}.wl-home .wl-feed-controls:is(select,button){min-block-size:2.75rem;font-size:var(--edition-small)}.wl-home #clearEditionFilters{border:0;padding:.25rem .5rem;min-block-size:2.75rem;background:none;color:var(--gold-strong);font:inherit;font-size:var(--edition-small);font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:.2em}.wl-home #clearEditionFilters[hidden]{display:none}.wl-home .story-country{overflow-wrap:anywhere}.wl-home .edition-monitor{background:#142538;color:#eef4f7;border-color:#334658;border-radius:.625rem;padding:var(--edition-gap)}.wl-home .edition-monitor .panel-heading{border-color:#526373}.wl-home .edition-monitor .wl-kicker{color:#edcc94}.wl-home .edition-monitor h3{color:#fff;font-size:clamp(1.125rem,1.01rem + .5vw,1.375rem)}.wl-home .edition-monitor .panel-copy,.wl-home .edition-monitor-status,.wl-home .edition-monitor-metrics dt{color:#c1d0dc;font-size:var(--edition-small);line-height:1.65}.edition-monitor-status{margin:.625rem 0}.edition-monitor #editionMonitorRetry{min-block-size:2.75rem;inline-size:auto;margin-inline-end:.375rem}.edition-monitor-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.375rem;margin-block:.75rem}.edition-monitor-metrics[hidden]{display:none}.edition-monitor-metrics>div{border-block-start:1px solid #526373;padding-block:.5rem}.edition-monitor-metrics dd{margin:0;font-weight:700;font-size:1.375rem;font-variant-numeric:tabular-nums}.edition-monitor-link{display:inline-flex;align-items:center;min-block-size:2.75rem;padding-inline:.75rem;background:#edcc94;color:#172333;border-radius:.25rem;font-weight:700;font-size:var(--edition-body)}.edition-monitor-link:hover{background:#ffe5b7;color:#172333}.edition-monitor-link:focus-visible{outline:2px solid #fff;outline-offset:3px}.edition-related{border-block-start:1px solid var(--line-strong);margin-block-start:1.75rem;padding-block:1rem}.edition-related h2{margin-block:0 .5rem;font-size:1.25rem}.edition-related ul{list-style:none;margin:0;padding:0}.edition-related li + li{border-block-start:1px solid var(--line)}.edition-related button{inline-size:100%;min-block-size:2.75rem;display:grid;gap:.125rem;padding:.625rem .5rem;cursor:pointer;background:transparent;border:0;text-align:start;color:var(--ink);font:inherit;overflow-wrap:anywhere}.edition-related button:hover{background:var(--surface-2)}.edition-related button strong{font-size:var(--edition-body);line-height:1.55}.edition-related small{color:var(--muted);font-size:var(--edition-small)}.edition-related>a{display:inline-flex;align-items:center;min-block-size:2.75rem;color:var(--gold-strong);text-decoration:underline;text-underline-offset:.2em}@media (max-width:900px){.wl-home .hero-layout{grid-template-columns:minmax(0,1fr)}.wl-home .wl-feed-controls{justify-content:flex-start}}@media (max-width:540px){.wl-home .wl-feed-head{align-items:stretch}.wl-home .wl-feed-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.wl-home .wl-feed-controls:is(select,button){min-inline-size:0;max-inline-size:100%;inline-size:100%}.wl-home .reader-feed-meta{flex-wrap:wrap}}
+ .wl-home .editorial-focus{margin-block:18px;padding-block:14px 2px;border-block-start:1px solid var(--line,currentColor)}.editorial-focus-head,.reader-brief-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.35rem 1rem;margin-block-end:.7rem}.editorial-focus-head h2,.reader-brief h2{margin:0;font-size:clamp(1.05rem,2.3vw,1.35rem)}.editorial-focus-head a{padding-block:.4rem;font-weight:700}.editorial-focus a:focus-visible,.reader-brief a:focus-visible{outline:2px solid currentColor;outline-offset:3px}.editorial-focus-head a,.reader-brief dt a,.originals-main p a,.originals-main figcaption a,.originals-main li a{text-decoration:underline;text-underline-offset:.24em}.editorial-focus-links,.reader-brief dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.editorial-focus-links a,.reader-brief dl>div{min-width:0;border:1px solid var(--line,currentColor);border-radius:12px;background:var(--surface);padding:.6rem .85rem}.editorial-focus-links a{display:grid;gap:2px;text-decoration:none;color:inherit}.editorial-focus-links a:hover{border-color:currentColor}.editorial-focus-links a strong{font-size:.91rem}.editorial-focus-links a span,.reader-brief-head p{font-size:.82rem;color:var(--ink-2,currentColor)}.reader-brief{padding-block:1.4rem 0;scroll-margin-block-start:5.5rem}.reader-brief dl>div{border-block-start:3px solid var(--gold)}.reader-brief dt{font-weight:700;margin-block-end:.3rem}.reader-brief dd{color:var(--ink-2);font-size:.95rem}.reader-brief dd .src-refs{display:flex;margin:.45rem 0 0}.reader-brief dd time{font-weight:700}.originals-main{--measure:45rem;padding-block-end:3rem}.originals-header .site-nav a{display:inline-flex;align-items:center;min-height:44px}.originals-measure{width:min(var(--measure),calc(100% - 32px));margin-inline:auto}.originals-main .dossier-hero h1{max-width:23ch}.originals-body{padding-block-start:clamp(1.6rem,4vw,3rem);display:grid;gap:1.8rem}.originals-body section{display:grid;gap:.65rem}.originals-body h2{font-size:clamp(1.2rem,3vw,1.55rem)}.originals-body h2 a:hover{text-decoration:underline}.originals-card{background:var(--surface);border:1px solid var(--line);border-block-start:3px solid var(--gold);border-radius:14px;padding:clamp(1rem,4vw,1.7rem)}.originals-card>a{justify-self:start;font-weight:700;text-decoration:underline;text-underline-offset:.2em}.originals-main figure{margin:0}.originals-main figcaption{margin-block-start:.7rem;font-size:.9rem;color:var(--ink-2)}.originals-main table{width:100%;border-collapse:collapse;font-size:clamp(.84rem,2.5vw,1rem)}.originals-main:is(th,td){padding:.55rem .4rem;text-align:start;border-block-end:1px solid var(--line-strong)}.originals-main thead,.originals-main tfoot{background:var(--surface-2)}.originals-main table bdi{white-space:nowrap;font-variant-numeric:tabular-nums}.originals-main code{word-break:break-word}.originals-main footer{padding-block:1rem 0;border-block-start:1px solid var(--line)}@media (max-width:700px){.editorial-focus-links,.reader-brief dl{grid-template-columns:minmax(0,1fr)}}@media (max-width:720px){.originals-header .header-inner{flex-wrap:wrap;gap:0 .6rem;padding-block:.4rem}.originals-header .site-nav{display:flex;flex-wrap:wrap;justify-content:flex-end;min-width:min(100%,12.5rem)}.originals-header .site-nav a{padding-inline:.35rem}}@media print{.reader-brief{color:#000;break-inside:avoid}.reader-brief dd,.reader-brief-head p{color:#000}.reader-brief dl>div{border:1pt solid #999}}
+ .wl-nav-dossiers{box-shadow:inset 0 -2px 0 var(--gold)}.front-edition{margin-block:.35rem 1.4rem}.front-edition span[lang="en"],html[data-lang="en"] .front-edition span[lang="ar"]{display:none}html[data-lang="en"] .front-edition span[lang="en"]{display:inline}.front-edition-masthead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:.55rem 1.25rem;padding-block:.65rem .85rem;border-block-start:3px solid var(--gold)}.front-edition-masthead h2{font-size:clamp(1.35rem,2.6vw,2rem);line-height:1.4;margin:0}.front-edition-masthead p{color:var(--ink-2);font-size:.87rem;margin:.2rem 0 0}.front-edition-index{display:grid;justify-items:end;gap:.25rem;align-self:center}.front-edition-index a{font-weight:750;text-decoration:underline;text-underline-offset:.23em}.front-edition-index>span{color:var(--ink-2);font-size:.73rem}.front-edition-grid{display:grid;grid-template-columns:minmax(0,1.35fr) repeat(2,minmax(0,1fr));list-style:none;margin:0;padding:0;border:1px solid var(--line);background:var(--line);gap:1px}.front-pick{min-width:0;position:relative;isolation:isolate;color:var(--ink);background:var(--surface);overflow-wrap:anywhere}.front-pick--lead{grid-row:span 2;color:#faf7f0;background:radial-gradient(ellipse at 3% 110%,#2b4358 0%,transparent 62%),#162736}.front-pick-link{display:flex;flex-direction:column;align-items:flex-start;gap:.55rem;height:100%;color:inherit;padding:clamp(.85rem,1.8vw,1.35rem);text-decoration:none}.front-pick--lead .front-pick-link{gap:.8rem;min-height:19rem;justify-content:center;padding:clamp(1.15rem,3vw,2rem)}.front-pick-meta,.front-pick-foot{display:flex;align-items:center;flex-wrap:wrap;gap:.26rem .55rem;font-size:.73rem}.front-pick-type{padding:.13rem .43rem;border:1px solid var(--line);border-radius:2px;font-weight:750;background:var(--surface-2);color:var(--ink)}.front-pick--dossier .front-pick-type{border-color:#d8b575}.front-pick--lead .front-pick-type{background:#efcf8b;color:#172736;border-color:#efcf8b}.front-pick--analysis .front-pick-type{border-color:#8395bd}.front-pick--reported .front-pick-type{border-color:#7e9c93}.front-pick h3{margin:0;font-size:clamp(1rem,1.65vw,1.26rem);line-height:1.48}.front-pick--lead h3{font-size:clamp(1.55rem,3.65vw,2.65rem);line-height:1.35;max-width:24ch}.front-pick p{font-size:.86rem;line-height:1.65;margin:0;color:var(--ink-2)}.front-pick--lead p{font-size:.95rem;color:#d9e2e8;max-width:49ch}.front-pick-cta{font-weight:750}.front-pick--lead .front-pick-cta{color:#f3d395}.front-pick:not(.front-pick--lead) .front-pick-foot{margin-block-start:auto}.front-pick-link:hover h3{text-decoration:underline;text-underline-offset:.18em}.front-pick-link:focus-visible,.front-edition-index a:focus-visible,.event-stack:is(a,summary):focus-visible{outline:2px solid currentColor;outline-offset:3px}.front-pick-link:focus-visible{outline-offset:-4px}html:not([data-lang="en"]) .front-pick-original-lang{display:none}.event-stack{min-width:0;grid-column:1 / -1;padding:.9rem 1rem;border:1px solid var(--line);border-inline-start:4px solid var(--gold);background:var(--surface)}.event-stack-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem .9rem}.event-stack h3{margin:.35rem 0;font-size:1.08rem}.event-stack-link{text-decoration:underline;text-underline-offset:.25em;font-size:.85rem;font-weight:700}.event-stack summary{cursor:pointer;padding:.35rem 0;font-size:.83rem;color:var(--ink-2)}.event-stack summary:hover{text-decoration:underline}.event-stack-items{display:grid;gap:.25rem 1rem;grid-template-columns:repeat(2,minmax(0,1fr))}.event-stack .reader-card{min-width:0;border:0;border-block-start:1px solid var(--line);border-radius:0;box-shadow:none;background:none}.event-stack .reader-card:is(.card-image,.card-content>p,.newsdata-meta,.story-meta .story-country,.story-meta .read-time){display:none}.event-stack .reader-card .card-content{padding:.66rem .2rem}.event-stack .reader-card h3{font-size:.93rem}.content-badge.content-original{box-shadow:inset 0 0 0 1px #9a823b}.content-badge.content-reported{box-shadow:inset 0 0 0 1px #778f86}@media (max-width:900px){.front-edition-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.front-pick--lead{grid-row:auto;grid-column:1 / -1}.front-pick--lead .front-pick-link{min-height:0}}@media (max-width:610px){.front-edition-grid,.event-stack-items{grid-template-columns:minmax(0,1fr)}.front-edition-index{width:100%;grid-template-columns:1fr auto;justify-items:start;align-items:center}}.wl-front-group-heading{grid-column:1/-1;margin:18px 0 2px;font-size:20px;font-weight:800;color:var(--navy,#0b1f3a);border-bottom:2px solid #c9a45c;padding-bottom:6px}.wl-front-group-heading:first-child{margin-top:0}.news-grid .wl-lead-card{grid-column:span 2}@media (max-width:700px){.news-grid .wl-lead-card{grid-column:span 1}.wl-front-group-heading{font-size:18px}}.home-doors{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin:26px auto 6px}.home-door{display:flex;flex-direction:column;gap:8px;padding:22px;border-radius:16px;text-decoration:none;border:1px solid var(--line)}.home-door--war{background:linear-gradient(135deg,#0b1f3a,#122c4f);color:#f2ead8;border-color:#274a75}.home-door--briefing{background:var(--surface);color:var(--ink)}.home-door-kicker{font-size:12px;font-weight:800;letter-spacing:.04em;color:#c9a45c;display:inline-flex;align-items:center;gap:7px}.home-door-kicker i{width:8px;height:8px;border-radius:50%;background:#e5484d;animation:homeDoorPulse 1.6s infinite}@keyframes homeDoorPulse{0%{box-shadow:0 0 0 0 rgba(229,72,77,.55)}70%{box-shadow:0 0 0 9px rgba(229,72,77,0)}100%{box-shadow:0 0 0 0 rgba(229,72,77,0)}}.home-door strong{font-size:26px;line-height:1.25}.home-door-deck{font-size:14.5px;line-height:1.7;opacity:.88;max-width:52ch}.home-door-cta{margin-top:auto;font-weight:800;color:#c9a45c}.home-door:hover strong{text-decoration:underline;text-underline-offset:.18em}@media (max-width:760px){.home-doors{grid-template-columns:1fr}.home-door strong{font-size:22px}}.category-chips .chip[data-category="security"],.category-chips .chip[data-category="tech"],.category-chips .chip[data-category="sports"],.category-chips .chip[data-category="culture"],.category-chips .chip[data-category="health"],.category-chips .chip[data-category="science"],.category-chips .chip[data-category="environment"],.category-chips .chip[data-category="society"],.category-chips .chip[data-category="world"],.category-chips .chip[data-category="uncategorized"]{display:none}.category-chips.show-all .chip{display:inline-flex}.category-chips .chip--more{border-style:dashed}
+diff --git a/how-we-edit.html b/how-we-edit.html
+index 0b1792e..9af2a91 100644
+--- a/how-we-edit.html
++++ b/how-we-edit.html
+@@ -8,14 +8,66 @@
+   <title>كيف نحرر | WRLDLINE NEWS</title>
+   <meta name="description" content="أخبار WRLDLINE مكتوبة في غرفة تحريرها لا منسوخة: مصادرنا مذكورة، تحققنا معلن، وتصحيحاتنا علنية.">
+   <link rel="canonical" href="https://al-ghaib.us.ci/how-we-edit.html">
++  <link rel="alternate" hreflang="ar" href="https://al-ghaib.us.ci/how-we-edit.html">
++  <link rel="alternate" hreflang="x-default" href="https://al-ghaib.us.ci/how-we-edit.html">
+   <meta property="og:type" content="website">
+   <meta property="og:title" content="كيف نحرر | WRLDLINE NEWS">
+   <meta property="og:description" content="How we edit: our stories are written in our newsroom, not copied. Sources named, verification labelled, corrections public.">
+   <meta property="og:url" content="https://al-ghaib.us.ci/how-we-edit.html">
++  <meta property="og:locale" content="ar_AR">
+   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+   <link rel="stylesheet" href="/policy.css?v=20261114-2">
+   <link rel="stylesheet" href="/editorial-policy.css?v=20261123-standards">
+   <link rel="stylesheet" href="/quality.css?v=quality-2">
++  <script type="application/ld+json">
++{
++  "@context": "https://schema.org",
++  "@graph": [
++    {
++      "@type": "WebPage",
++      "@id": "https://al-ghaib.us.ci/how-we-edit.html#webpage",
++      "url": "https://al-ghaib.us.ci/how-we-edit.html",
++      "name": "كيف نحرر | WRLDLINE NEWS",
++      "description": "أخبار WRLDLINE مكتوبة في غرفة تحريرها لا منسوخة: مصادرنا مذكورة، تحققنا معلن، وتصحيحاتنا علنية.",
++      "inLanguage": "ar",
++      "isPartOf": {
++        "@id": "https://al-ghaib.us.ci/#website"
++      },
++      "breadcrumb": {
++        "@id": "https://al-ghaib.us.ci/how-we-edit.html#breadcrumb"
++      }
++    },
++    {
++      "@type": "BreadcrumbList",
++      "@id": "https://al-ghaib.us.ci/how-we-edit.html#breadcrumb",
++      "itemListElement": [
++        {
++          "@type": "ListItem",
++          "position": 1,
++          "name": "الرئيسية",
++          "item": "https://al-ghaib.us.ci/"
++        },
++        {
++          "@type": "ListItem",
++          "position": 2,
++          "name": "كيف نحرر",
++          "item": "https://al-ghaib.us.ci/how-we-edit.html"
++        }
++      ]
++    },
++    {
++      "@type": "WebSite",
++      "@id": "https://al-ghaib.us.ci/#website",
++      "url": "https://al-ghaib.us.ci/",
++      "name": "WRLDLINE NEWS",
++      "inLanguage": [
++        "ar",
++        "en"
++      ]
++    }
++  ]
++}
++  </script>
+ </head>
+ <body class="editorial-policy">
+   <a class="ed-skip" href="#editorial-main">تجاوز إلى المحتوى</a>
+diff --git a/live-event.html b/live-event.html
+index a2ea87e..f680caf 100644
+--- a/live-event.html
++++ b/live-event.html
+@@ -6,6 +6,10 @@
+ <meta name="referrer" content="strict-origin-when-cross-origin">
+ <title>حدث حي — WRLDLINE NEWS</title>
+ <meta name="description" content="صفحة حدث حي من WRLDLINE NEWS: آخر تطور في الأعلى، وش تغيّر من آخر تحديث، وخط زمني بالمصادر.">
++<link rel="canonical" href="https://al-ghaib.us.ci/live-event.html">
++  <link rel="alternate" hreflang="ar" href="https://al-ghaib.us.ci/live-event.html">
++  <link rel="alternate" hreflang="x-default" href="https://al-ghaib.us.ci/live-event.html">
++  <meta property="og:locale" content="ar_AR">
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@500;700;800&display=swap">
+ <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@500;700;800&display=swap" media="print" onload="this.media='all'">
+@@ -13,6 +17,56 @@
+ <link rel="stylesheet" href="design.css">
+ <link rel="stylesheet" href="live-event.css">
+ <link rel="icon" href="favicon.svg" type="image/svg+xml">
++  <link rel="stylesheet" href="/quality.css?v=quality-2">
++  <script type="application/ld+json">
++{
++  "@context": "https://schema.org",
++  "@graph": [
++    {
++      "@type": "WebPage",
++      "@id": "https://al-ghaib.us.ci/live-event.html#webpage",
++      "url": "https://al-ghaib.us.ci/live-event.html",
++      "name": "حدث حي — WRLDLINE NEWS",
++      "description": "صفحة حدث حي من WRLDLINE NEWS: آخر تطور في الأعلى، وش تغيّر من آخر تحديث، وخط زمني بالمصادر.",
++      "inLanguage": "ar",
++      "isPartOf": {
++        "@id": "https://al-ghaib.us.ci/#website"
++      },
++      "breadcrumb": {
++        "@id": "https://al-ghaib.us.ci/live-event.html#breadcrumb"
++      }
++    },
++    {
++      "@type": "BreadcrumbList",
++      "@id": "https://al-ghaib.us.ci/live-event.html#breadcrumb",
++      "itemListElement": [
++        {
++          "@type": "ListItem",
++          "position": 1,
++          "name": "الرئيسية",
++          "item": "https://al-ghaib.us.ci/"
++        },
++        {
++          "@type": "ListItem",
++          "position": 2,
++          "name": "حدث حي — WRLDLINE NEWS",
++          "item": "https://al-ghaib.us.ci/live-event.html"
++        }
++      ]
++    },
++    {
++      "@type": "WebSite",
++      "@id": "https://al-ghaib.us.ci/#website",
++      "url": "https://al-ghaib.us.ci/",
++      "name": "WRLDLINE NEWS",
++      "inLanguage": [
++        "ar",
++        "en"
++      ]
++    }
++  ]
++}
++  </script>
+ </head>
+ <body>
+ <header class="le-top"><div class="le-top-in">
+@@ -35,7 +89,7 @@
+   </div>
+   <noscript><div class="le-state"><strong>هذه الصفحة تحتاج تفعيل الجافاسكربت لعرض التحديثات الحية.</strong><span lang="en" dir="ltr">This page needs JavaScript to show live updates.</span></div></noscript>
+ </main>
+-<script src="live-event.js?v=20261217-canonical-surfaces" defer></script>
++<script src="live-event.js?v=20261217-event-canonical" defer></script>
+   <script src="home-nav.js?v=20261217-home-nav" defer></script>
+ </body>
+ </html>
+diff --git a/live-event.js b/live-event.js
+index 962e8c0..0243a4e 100644
+--- a/live-event.js
++++ b/live-event.js
+@@ -4,6 +4,7 @@
+ (() => {
+   "use strict";
+   const API = "https://vmaxbnogmmfyrcucapnq.supabase.co/rest/v1";
++  const ORIGIN = "https://al-ghaib.us.ci";
+   const KEY = "sb_publishable_D3c88u75_LcEN460Y3Jcpw__EfqUnBx";
+   const params = new URLSearchParams(location.search);
+   const lang = params.get("lang") === "en" ? "en" : "ar";
+@@ -77,6 +78,49 @@
+   };
+   const langSuffix = lang === "en" ? "&lang=en" : "";
+ 
++  // The static page is the event list. Distinct event views (?slug=/?id= and
++  // the English ?lang=en edition) must not canonicalize to the list URL.
++  function applySeo() {
++    const baseQuery = new URLSearchParams();
++    if (slug) baseQuery.set("slug", slug);
++    else if (id) baseQuery.set("id", id);
++    const base = ORIGIN + "/live-event.html" + (baseQuery.toString() ? "?" + baseQuery.toString() : "");
++    const english = base + (baseQuery.toString() ? "&" : "?") + "lang=en";
++    const canonical = lang === "en" ? english : base;
++    let link = document.querySelector('link[rel="canonical"]');
++    if (!link) {
++      link = document.createElement("link");
++      link.rel = "canonical";
++      document.head.appendChild(link);
++    }
++    link.href = canonical;
++    document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((node) => node.remove());
++    for (const [hreflang, href] of [["ar", base], ["en", english], ["x-default", base]]) {
++      const alt = document.createElement("link");
++      alt.rel = "alternate";
++      alt.hreflang = hreflang;
++      alt.href = href;
++      document.head.appendChild(alt);
++    }
++    const script = document.querySelector('script[type="application/ld+json"]');
++    if (script) {
++      try {
++        const data = JSON.parse(script.textContent);
++        const graph = Array.isArray(data["@graph"]) ? data["@graph"] : [];
++        const page = graph.find((node) => node["@type"] === "WebPage");
++        const trail = graph.find((node) => node["@type"] === "BreadcrumbList");
++        if (page) { page.url = canonical; page["@id"] = canonical + "#webpage"; }
++        if (trail) {
++          trail["@id"] = canonical + "#breadcrumb";
++          const last = Array.isArray(trail.itemListElement) ? trail.itemListElement.at(-1) : null;
++          if (last) last.item = canonical;
++        }
++        if (page && page.breadcrumb) page.breadcrumb["@id"] = canonical + "#breadcrumb";
++        script.textContent = JSON.stringify(data);
++      } catch { /* Keep the static structured data if parsing fails. */ }
++    }
++  }
++
+   function applyChrome() {
+     document.documentElement.lang = lang;
+     document.documentElement.dir = t.dir;
+@@ -286,6 +330,7 @@
+   }
+ 
+   async function init() {
++    applySeo();
+     applyChrome();
+     const root = $("#leRoot");
+     try {
+diff --git a/map.html b/map.html
+index 261363b..28cdb09 100644
+--- a/map.html
++++ b/map.html
+@@ -3,17 +3,73 @@
+ <head>
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
++  <meta name="referrer" content="strict-origin-when-cross-origin">
+   <meta name="theme-color" content="#081426">
+   <meta name="description" content="غرفة الحرب الحية في WRLDLINE NEWS: خريطة عالم تفاعلية بأحداث محررة حية، نقاط نابضة بلون مؤشر خطورة الخبر وحجم حسب قسمه، وآخر ما تغيّر كل ساعة.">
+   <link rel="canonical" href="https://al-ghaib.us.ci/map.html">
++  <link rel="alternate" hreflang="ar" href="https://al-ghaib.us.ci/map.html">
++  <link rel="alternate" hreflang="x-default" href="https://al-ghaib.us.ci/map.html">
+   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+   <meta property="og:type" content="website">
++  <meta property="og:locale" content="ar_AR">
+   <meta property="og:title" content="غرفة الحرب الحية | WRLDLINE NEWS">
+   <title>غرفة الحرب الحية | WRLDLINE NEWS</title>
+-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;600;700;800&display=swap">
++  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;600;700;800&display=swap">
++  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;600;700;800&display=swap" media="print" onload="this.media='all'">
++  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;600;700;800&display=swap"></noscript>
+   <link rel="stylesheet" href="vendor/leaflet-1.9.4.css" integrity="sha256-M3v8pcq9A7OYFbJwD+vis7ft9VkhxZzUn4jssyghIwM=">
+-  <link rel="stylesheet" href="wl-modern.css?v=20261217-sections-icon">
++  <link rel="stylesheet" href="wl-modern.css?v=20261217-map-tab-active">
+   <link rel="stylesheet" href="war-room.css?v=20261217-visual-fix2">
++  <link rel="stylesheet" href="/quality.css?v=quality-2">
++  <script type="application/ld+json">
++{
++  "@context": "https://schema.org",
++  "@graph": [
++    {
++      "@type": "WebPage",
++      "@id": "https://al-ghaib.us.ci/map.html#webpage",
++      "url": "https://al-ghaib.us.ci/map.html",
++      "name": "غرفة الحرب الحية | WRLDLINE NEWS",
++      "description": "غرفة الحرب الحية في WRLDLINE NEWS: خريطة عالم تفاعلية بأحداث محررة حية، نقاط نابضة بلون مؤشر خطورة الخبر وحجم حسب قسمه، وآخر ما تغيّر كل ساعة.",
++      "inLanguage": "ar",
++      "isPartOf": {
++        "@id": "https://al-ghaib.us.ci/#website"
++      },
++      "breadcrumb": {
++        "@id": "https://al-ghaib.us.ci/map.html#breadcrumb"
++      }
++    },
++    {
++      "@type": "BreadcrumbList",
++      "@id": "https://al-ghaib.us.ci/map.html#breadcrumb",
++      "itemListElement": [
++        {
++          "@type": "ListItem",
++          "position": 1,
++          "name": "الرئيسية",
++          "item": "https://al-ghaib.us.ci/"
++        },
++        {
++          "@type": "ListItem",
++          "position": 2,
++          "name": "غرفة الحرب الحية",
++          "item": "https://al-ghaib.us.ci/map.html"
++        }
++      ]
++    },
++    {
++      "@type": "WebSite",
++      "@id": "https://al-ghaib.us.ci/#website",
++      "url": "https://al-ghaib.us.ci/",
++      "name": "WRLDLINE NEWS",
++      "inLanguage": [
++        "ar",
++        "en"
++      ]
++    }
++  ]
++}
++  </script>
+ </head>
+ <body data-view="map">
+   <header class="wr-head">
+diff --git a/originals/saudi-ports-2025.html b/originals/saudi-ports-2025.html
+index a4e6dc0..18981cc 100644
+--- a/originals/saudi-ports-2025.html
++++ b/originals/saudi-ports-2025.html
+@@ -64,6 +64,24 @@
+     <footer class="originals-measure originals-body">
+       <p><a href="/section/economy">العودة إلى الاقتصاد والطاقة</a> · <a href="/contact.html">أبلغنا عن خطأ</a> · <a href="/corrections.html">سياسة التصحيح</a></p>
+     </footer>
++  <!-- WL-KNOWLEDGE:START -->
++<link rel="stylesheet" href="/knowledge.css?v=knowledge-2">
++<section class="wk" id="wk-page-originals" aria-labelledby="wk-page-originals-title" data-i18n-skip data-knowledge="page-originals">
++<div class="wk-inner">
++<header class="wk-head"><p class="wk-kicker"><span class="wk-ar" lang="ar">المرجع المعمّق</span><span class="wk-en" lang="en">In-depth reference</span></p><h2 id="wk-page-originals-title"><span class="wk-ar" lang="ar">الصحافة الأصلية: ما الذي يجعل القصة أصلية؟</span><span class="wk-en" lang="en">Original journalism: what makes a story original?</span></h2><p class="wk-ar wk-lead" lang="ar" dir="rtl">القصص الأصلية تنشر نتائج يمكن تتبعها إلى بيانات أو وثائق أو مقابلات. هذا المرجع يشرح أنواع العمل الأصلي، من صحافة البيانات إلى التحقيق مفتوح المصدر، ومعايير الشفافية في المنهج.</p><p class="wk-en wk-lead" lang="en" dir="ltr">Original stories publish findings traceable to data, documents or interviews. This reference explains kinds of original work, from data journalism to open-source investigation, and standards for methodological transparency.</p></header>
++<div class="wk-overview"><h3><span class="wk-ar" lang="ar">الصورة الكاملة</span><span class="wk-en" lang="en">The full picture</span></h3><p class="wk-ar" lang="ar" dir="rtl">القصة الأصلية لا تعيد صياغة ما نشره الآخرون، بل تضيف معلومة جديدة: تحليل بيانات لم يُحلل، أو وثيقة لم تُنشر، أو شهادة لم تُسمع. وأهم ما يميزها الشفافية في المنهج؛ أي أن نشرح كيف وصلنا إلى النتيجة، وما مصادرها، وما حدودها، حتى يستطيع غيرنا التحقق منها.</p><p class="wk-en" lang="en" dir="ltr">An original story does not repackage what others published; it adds something new: analysis of unexamined data, an unpublished document or testimony not yet heard. Its key feature is methodological transparency: explaining how we reached the finding, its sources and its limits, so others can check it.</p><p class="wk-ar" lang="ar" dir="rtl">من أبرز أشكال العمل الأصلي اليوم صحافة البيانات التي تحلل مجموعات بيانات كبيرة، والتحقيق مفتوح المصدر الذي يستخدم صور الأقمار الصناعية والبيانات العامة للتحقق من الأحداث، والتحقيقات التعاونية العابرة للحدود مثل وثائق بنما التي شارك فيها مئات الصحفيين عام 2016.</p><p class="wk-en" lang="en" dir="ltr">Leading forms of original work today include data journalism analysing large datasets; open-source investigation using satellite imagery and public data to verify events; and cross-border collaborative investigations such as the Panama Papers, involving hundreds of journalists in 2016.</p></div>
++<div class="wk-panels">
++<details class="wk-panel" id="wk-page-originals-concepts" open><summary><span class="wk-panel-title"><span class="wk-ar" lang="ar">مفاهيم أساسية</span><span class="wk-en" lang="en">Key concepts</span></span><span class="wk-count" aria-hidden="true">6</span></summary><div class="wk-panel-body"><dl class="wk-concepts"><div class="wk-concept"><dt><span class="wk-ar" lang="ar">صحافة البيانات</span><span class="wk-en" lang="en">Data journalism</span></dt><dd><span class="wk-ar wk-def" lang="ar" dir="rtl">استخدام تحليل البيانات لاكتشاف القصص وإثباتها.</span><span class="wk-en wk-def" lang="en" dir="ltr">Using data analysis to find and support stories.</span></dd></div><div class="wk-concept"><dt><span class="wk-ar" lang="ar">الاستخبارات مفتوحة المصدر</span><span class="wk-en" lang="en">Open-source intelligence (OSINT)</span></dt><dd><span class="wk-ar wk-def" lang="ar" dir="rtl">جمع المعلومات من مصادر متاحة علنًا كالصور والخرائط والسجلات.</span><span class="wk-en wk-def" lang="en" dir="ltr">Gathering information from public sources such as images, maps and records.</span></dd></div><div class="wk-concept"><dt><span class="wk-ar" lang="ar">ملاحظة المنهج</span><span class="wk-en" lang="en">Methodology note</span></dt><dd><span class="wk-ar wk-def" lang="ar" dir="rtl">شرح طريقة جمع البيانات وتحليلها وحدودها.</span><span class="wk-en wk-def" lang="en" dir="ltr">An explanation of how data was gathered and analysed and its limits.</span></dd></div><div class="wk-concept"><dt><span class="wk-ar" lang="ar">التحقيق التعاوني</span><span class="wk-en" lang="en">Collaborative investigation</span></dt><dd><span class="wk-ar wk-def" lang="ar" dir="rtl">عمل مشترك بين وسائل إعلام متعددة على قضية واحدة.</span><span class="wk-en wk-def" lang="en" dir="ltr">Joint work by several outlets on one story.</span></dd></div><div class="wk-concept"><dt><span class="wk-ar" lang="ar">قابلية التكرار</span><span class="wk-en" lang="en">Reproducibility</span></dt><dd><span class="wk-ar wk-def" lang="ar" dir="rtl">نشر البيانات أو الشيفرة حتى يتمكن الآخرون من تكرار التحليل.</span><span class="wk-en wk-def" lang="en" dir="ltr">Publishing data or code so others can repeat the analysis.</span></dd></div><div class="wk-concept"><dt><span class="wk-ar" lang="ar">حماية المصادر</span><span class="wk-en" lang="en">Source protection</span></dt><dd><span class="wk-ar wk-def" lang="ar" dir="rtl">إجراءات تقنية وقانونية لحماية هوية من يزودون الصحفيين بالمعلومات.</span><span class="wk-en wk-def" lang="en" dir="ltr">Technical and legal steps to protect the identity of those who give journalists information.</span></dd></div></dl></div></details>
++<details class="wk-panel" id="wk-page-originals-timeline"><summary><span class="wk-panel-title"><span class="wk-ar" lang="ar">محطات مرجعية</span><span class="wk-en" lang="en">Reference milestones</span></span><span class="wk-count" aria-hidden="true">5</span></summary><div class="wk-panel-body"><ol class="wk-timeline"><li><span class="wk-year" lang="en" dir="ltr">1967</span><span class="wk-ar wk-event" lang="ar" dir="rtl">فيليب ماير يستخدم استطلاعًا وتحليلًا حاسوبيًا لتغطية أحداث ديترويت، بداية الصحافة الدقيقة.</span><span class="wk-en wk-event" lang="en" dir="ltr">Philip Meyer uses a survey and computer analysis to cover the Detroit riots, starting precision journalism.</span></li><li><span class="wk-year" lang="en" dir="ltr">1997</span><span class="wk-ar wk-event" lang="ar" dir="rtl">تأسيس الاتحاد الدولي للصحفيين الاستقصائيين.</span><span class="wk-en wk-event" lang="en" dir="ltr">The International Consortium of Investigative Journalists is founded.</span></li><li><span class="wk-year" lang="en" dir="ltr">2005</span><span class="wk-ar wk-event" lang="ar" dir="rtl">تأسيس شبكة أريج للصحافة الاستقصائية العربية.</span><span class="wk-en wk-event" lang="en" dir="ltr">ARIJ, Arab Reporters for Investigative Journalism, is founded.</span></li><li><span class="wk-year" lang="en" dir="ltr">2014</span><span class="wk-ar wk-event" lang="ar" dir="rtl">تأسيس بلينغكات للتحقيق مفتوح المصدر.</span><span class="wk-en wk-event" lang="en" dir="ltr">Bellingcat is founded for open-source investigation.</span></li><li><span class="wk-year" lang="en" dir="ltr">2016</span><span class="wk-ar wk-event" lang="ar" dir="rtl">نشر وثائق بنما بمشاركة أكثر من 370 صحفيًا.</span><span class="wk-en wk-event" lang="en" dir="ltr">The Panama Papers are published with more than 370 journalists.</span></li></ol></div></details>
++<details class="wk-panel" id="wk-page-originals-tips"><summary><span class="wk-panel-title"><span class="wk-ar" lang="ar">كيف تقرأ أخبار هذا المجال</span><span class="wk-en" lang="en">How to read news in this field</span></span><span class="wk-count" aria-hidden="true">4</span></summary><div class="wk-panel-body"><ol class="wk-tips"><li><span class="wk-ar" lang="ar" dir="rtl">ابحث عن ملاحظة المنهج في نهاية القصة.</span><span class="wk-en" lang="en" dir="ltr">Look for the methodology note at the end of the story.</span></li><li><span class="wk-ar" lang="ar" dir="rtl">افحص هل البيانات متاحة للتحميل.</span><span class="wk-en" lang="en" dir="ltr">Check whether the data is available to download.</span></li><li><span class="wk-ar" lang="ar" dir="rtl">لاحظ ما تقول القصة إنها لا تستطيع إثباته.</span><span class="wk-en" lang="en" dir="ltr">Note what the story says it cannot prove.</span></li><li><span class="wk-ar" lang="ar" dir="rtl">قارن النتيجة بمصادر رسمية أو مستقلة أخرى.</span><span class="wk-en" lang="en" dir="ltr">Compare the finding with other official or independent sources.</span></li></ol></div></details>
++<details class="wk-panel" id="wk-page-originals-myths"><summary><span class="wk-panel-title"><span class="wk-ar" lang="ar">التباسات شائعة</span><span class="wk-en" lang="en">Common misreadings</span></span><span class="wk-count" aria-hidden="true">2</span></summary><div class="wk-panel-body"><div class="wk-myths"><div class="wk-myth"><p class="wk-myth-m"><b><span class="wk-ar" lang="ar">الالتباس</span><span class="wk-en" lang="en">Misreading</span></b><span class="wk-ar" lang="ar" dir="rtl">البيانات لا تكذب.</span><span class="wk-en" lang="en" dir="ltr">Data does not lie.</span></p><p class="wk-myth-f"><b><span class="wk-ar" lang="ar">التصحيح</span><span class="wk-en" lang="en">Correction</span></b><span class="wk-ar" lang="ar" dir="rtl">البيانات تعتمد على طريقة جمعها وتحليلها، ويمكن أن تُستخدم بشكل مضلل.</span><span class="wk-en" lang="en" dir="ltr">Data depends on how it is collected and analysed, and can be used misleadingly.</span></p></div><div class="wk-myth"><p class="wk-myth-m"><b><span class="wk-ar" lang="ar">الالتباس</span><span class="wk-en" lang="en">Misreading</span></b><span class="wk-ar" lang="ar" dir="rtl">التحقيق يحتاج إلى مصادر سرية دائمًا.</span><span class="wk-en" lang="en" dir="ltr">Investigation always needs secret sources.</span></p><p class="wk-myth-f"><b><span class="wk-ar" lang="ar">التصحيح</span><span class="wk-en" lang="en">Correction</span></b><span class="wk-ar" lang="ar" dir="rtl">كثير من التحقيقات تعتمد على بيانات عامة متاحة لم يحللها أحد.</span><span class="wk-en" lang="en" dir="ltr">Many investigations rely on public data nobody had analysed.</span></p></div></div></div></details>
++<details class="wk-panel" id="wk-page-originals-faq"><summary><span class="wk-panel-title"><span class="wk-ar" lang="ar">أسئلة متكررة</span><span class="wk-en" lang="en">Frequently asked questions</span></span><span class="wk-count" aria-hidden="true">2</span></summary><div class="wk-panel-body"><div class="wk-faq"><div class="wk-qa"><h4><span class="wk-ar" lang="ar">هل يمكنني الحصول على البيانات؟</span><span class="wk-en" lang="en">Can I get the data?</span></h4><p class="wk-ar" lang="ar" dir="rtl">ننشرها حين لا تمس الخصوصية أو سلامة المصادر.</p><p class="wk-en" lang="en" dir="ltr">We publish it where it does not compromise privacy or source safety.</p></div><div class="wk-qa"><h4><span class="wk-ar" lang="ar">كيف أقترح قصة؟</span><span class="wk-en" lang="en">How do I suggest a story?</span></h4><p class="wk-ar" lang="ar" dir="rtl">عبر صفحة التواصل، مع أي وثائق أو بيانات متاحة.</p><p class="wk-en" lang="en" dir="ltr">Via the contact page, with any documents or data available.</p></div></div></div></details>
++<details class="wk-panel" id="wk-page-originals-refs"><summary><span class="wk-panel-title"><span class="wk-ar" lang="ar">مراجع للاستزادة</span><span class="wk-en" lang="en">Further reference</span></span><span class="wk-count" aria-hidden="true">4</span></summary><div class="wk-panel-body"><ul class="wk-refs"><li><a href="https://www.icij.org/" target="_blank" rel="noopener noreferrer" class="wk-ref"><span class="wk-ar" lang="ar">الاتحاد الدولي للصحفيين الاستقصائيين</span><span class="wk-en" lang="en">ICIJ</span><span class="wk-host" lang="en" dir="ltr">icij.org</span></a><span class="wk-ar wk-ref-d" lang="ar" dir="rtl">تحقيقات تعاونية عابرة للحدود.</span><span class="wk-en wk-ref-d" lang="en" dir="ltr">Cross-border collaborative investigations.</span></li><li><a href="https://arij.net/" target="_blank" rel="noopener noreferrer" class="wk-ref"><span class="wk-ar" lang="ar">أريج</span><span class="wk-en" lang="en">ARIJ</span><span class="wk-host" lang="en" dir="ltr">arij.net</span></a><span class="wk-ar wk-ref-d" lang="ar" dir="rtl">الصحافة الاستقصائية في العالم العربي.</span><span class="wk-en wk-ref-d" lang="en" dir="ltr">Investigative journalism in the Arab world.</span></li><li><a href="https://www.bellingcat.com/" target="_blank" rel="noopener noreferrer" class="wk-ref"><span class="wk-ar" lang="ar">بلينغكات</span><span class="wk-en" lang="en">Bellingcat</span><span class="wk-host" lang="en" dir="ltr">bellingcat.com</span></a><span class="wk-ar wk-ref-d" lang="ar" dir="rtl">تحقيقات وأدلة المصادر المفتوحة.</span><span class="wk-en wk-ref-d" lang="en" dir="ltr">Open-source investigations and guides.</span></li><li><a href="https://datajournalism.com/read/handbook/two" target="_blank" rel="noopener noreferrer" class="wk-ref"><span class="wk-ar" lang="ar">دليل صحافة البيانات</span><span class="wk-en" lang="en">Data Journalism Handbook</span><span class="wk-host" lang="en" dir="ltr">datajournalism.com</span></a><span class="wk-ar wk-ref-d" lang="ar" dir="rtl">مرجع شامل في صحافة البيانات.</span><span class="wk-en wk-ref-d" lang="en" dir="ltr">A comprehensive data journalism reference.</span></li></ul><p class="wk-ar wk-note" lang="ar" dir="rtl">المراجع روابط خارجية لجهات رسمية أو أكاديمية أو مرجعية؛ تُفتح في نافذة جديدة ولا تعني أن الجهة تتبنى محتوى WRLDLINE. التواريخ والأرقام هنا خلفية عامة، وتبقى الأخبار الحية في صفحات الأقسام.</p><p class="wk-en wk-note" lang="en" dir="ltr">References are external links to official, academic or reference bodies; they open in a new tab and do not imply endorsement of WRLDLINE content. Dates and figures here are general background; live news stays on the section pages.</p></div></details>
++</div>
++<nav class="wk-related" aria-label="اقرأ أيضًا داخل WRLDLINE"><span class="wk-related-label"><span class="wk-ar" lang="ar">اقرأ أيضًا داخل WRLDLINE</span><span class="wk-en" lang="en">Also on WRLDLINE</span></span><a href="../about.html"><span class="wk-ar" lang="ar">المعايير التحريرية</span><span class="wk-en" lang="en">Editorial standards</span></a><a href="../sources.html"><span class="wk-ar" lang="ar">دليل المصادر</span><span class="wk-en" lang="en">Source guide</span></a><a href="../analysis.html"><span class="wk-ar" lang="ar">الفهم والتحليل</span><span class="wk-en" lang="en">Understanding and analysis</span></a></nav>
++</div>
++</section>
++<!-- WL-KNOWLEDGE:END -->
+   </main>
+   <script src="../home-nav.js?v=20261217-home-nav" defer></script>
+ </body>
+diff --git a/quality.html b/quality.html
+index cd2f775..7ff3254 100644
+--- a/quality.html
++++ b/quality.html
+@@ -53,6 +53,7 @@ h1{font-size:clamp(28px,4.5vw,40px);letter-spacing:-.03em;margin:8px 0 8px}
+ :where(a,button):focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+ @media(max-width:720px){.q-grid{grid-template-columns:1fr}.q-wrap{padding:22px 14px 44px}.q-card strong{font-size:25px}}
+ </style>
++  <link rel="stylesheet" href="/quality.css?v=quality-2">
+ </head>
+ <body>
+ <main class="q-wrap">
+diff --git a/reader-discovery.js b/reader-discovery.js
+index 0b8344a..9302d3e 100644
+--- a/reader-discovery.js
++++ b/reader-discovery.js
+@@ -73,10 +73,25 @@
+   // worker): current story title + summary, candidate title only, no
+   // translated/original titles on either side — those shared generic
+   // words and called a Saudi tourism story "related" to Hormuz.
+-  const subjectTokens = a => new Set(normalize([a.title,a.summary].join(" "))
+-    .split(" ").filter(w => w.length >= 3 && !STOP.has(w) && !/^\d+$/.test(w)));
+-  const titleTokens = a => new Set(normalize(a.title)
+-    .split(" ").filter(w => w.length >= 3 && !STOP.has(w) && !/^\d+$/.test(w)));
++  // Fold the definite article, then map only long-enough ة/plural/possessive
++  // stems to a marked form. The marker keeps a derived stem (منطقة → منطق~,
++  // جامعة → جامع~) separate from the plain word (منطق، جامع), so distinct words
++  // never collapse, while ناقلة and الناقلات still share ناقل~. Keep this in
++  // step with topicStem in cloudflare/workers/wrldline-public/worker.js.
++  function topicStem(word) {
++    let w = word;
++    if (w.length > 4) w = w.replace(/^(?:و|ف|ب|ك|ل)?ال/, "");
++    const feminine = w.match(/^(.*)ة$/);
++    if (feminine && feminine[1].length >= 4) return feminine[1] + "~";
++    const plural = w.match(/^(.*)(?:ات|ون|ين|ان|ها|هم|هن)$/);
++    if (plural && plural[1].length >= 4) return plural[1] + "~";
++    return w;
++  }
++  const tokenize = value => normalize(value).split(" ")
++    .filter(w => w.length >= 3 && !STOP.has(w) && !/^\d+$/.test(w))
++    .map(topicStem).filter(w => w.length >= 3);
++  const subjectTokens = a => new Set(tokenize([a.title, a.summary].join(" ")));
++  const titleTokens = a => new Set(tokenize(a.title));
+   function related(articles, current, limit = 3) {
+     const mine = subjectTokens(current);
+     if (!mine.size) return [];
+diff --git a/scripts/apply-quality-css.mjs b/scripts/apply-quality-css.mjs
+index cb626d8..c21b9c4 100644
+--- a/scripts/apply-quality-css.mjs
++++ b/scripts/apply-quality-css.mjs
+@@ -19,21 +19,25 @@ import { fileURLToPath } from "node:url";
+ 
+ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+ export const HREF = "/quality.css?v=quality-2";
+-const MARKER = "quality.css";
+ 
+ export function htmlFiles() {
+   const out = [];
+   for (const dir of [".", "dossier"]) {
+     for (const file of fs.readdirSync(path.join(ROOT, dir))) {
+-      if (file.endsWith(".html")) out.push(dir === "." ? file : `${dir}/${file}`);
++      // The homepage bundles quality.css inside home.bundle.css; a second
++      // direct link there would duplicate the layer and break the bundle test.
++      if (file.endsWith(".html") && !(dir === "." && file === "index.html")) out.push(dir === "." ? file : `${dir}/${file}`);
+     }
+   }
+   return out.sort();
+ }
+ 
++const QUALITY_LINK = /<link\b[^>]*href=["'][^"']*quality\.css[^"']*["']/i;
++const BUNDLE_LINK = /<link\b[^>]*href=["'][^"']*home\.bundle\.css[^"']*["']/i;
++
+ /** @param {string} html */
+ export function applyToHtml(html) {
+-  if (html.includes(MARKER)) return html;
++  if (QUALITY_LINK.test(html) || BUNDLE_LINK.test(html)) return html;
+   const lines = html.split("\n");
+   const idx = lines.findIndex((line) => /<\/head>/i.test(line));
+   if (idx === -1) return html;
+diff --git a/scripts/build-dossiers.mjs b/scripts/build-dossiers.mjs
+index cf049f5..baa2203 100644
+--- a/scripts/build-dossiers.mjs
++++ b/scripts/build-dossiers.mjs
+@@ -75,16 +75,6 @@ function arabicDate(value, withTime = false) {
+   const mm = String(d.getUTCMinutes()).padStart(2, "0");
+   return `${base} · ${hh}:${mm} UTC`;
+ }
+-function relative(value, now) {
+-  const t = Date.parse(value || "");
+-  if (!Number.isFinite(t)) return "";
+-  const mins = Math.max(0, Math.round((now - t) / 60000));
+-  if (mins < 60) return `قبل ${mins} دقيقة`;
+-  const hours = Math.round(mins / 60);
+-  if (hours < 24) return `قبل ${hours} ساعة`;
+-  const days = Math.round(hours / 24);
+-  return `قبل ${days} يوماً`;
+-}
+ 
+ class DossierError extends Error {}
+ 
+@@ -348,7 +338,8 @@ ${renderHeader(activeNav)}
+ <main id="main">${body}</main>
+ ${renderFooter()}
+ ${detail ? `<script src="/event-desk.js?v=20261122-event" defer></script>
+-<script src="/dossier.js?v=20261122-event" defer></script>` : `<script src="/dossier.js?v=${livePublications ? "20261124-live-sync" : "20261119-1"}" defer></script>${livePublications ? '\n<script src="/editorial-publications.js?v=20261124-live-sync" defer></script>' : ''}`}
++<script src="/dossier.js?v=20261217-relative" defer></script>` : `<script src="/dossier.js?v=${livePublications ? (activeNav === "/dossier/" ? "20261217-relative-time" : "20261124-live-sync") : "20261119-1"}" defer></script>${livePublications ? '\n<script src="/editorial-publications.js?v=20261124-live-sync" defer></script>' : ''}`}
++  <script src="../home-nav.js?v=${livePublications && activeNav === "/dossier/" ? "20261217-unified-sheet" : "20261217-home-nav"}" defer></script>
+ </body>
+ </html>`;
+ }
+@@ -430,7 +421,7 @@ function renderDossier(d, now, catalog = []) {
+         <span><b>الموقع</b> ${esc(d.location)}</span>
+         <span><b>بدأ</b> <time datetime="${attr(d.startedAt)}">${esc(arabicDate(d.startedAt))}</time></span>
+         <span><b>آخر تحديث</b> <time datetime="${attr(d.updatedAt)}">${esc(arabicDate(d.updatedAt, true))}</time></span>
+-        <span class="muted">${esc(relative(d.updatedAt, now))}</span>
++        <span class="muted" data-relative-time="${attr(d.updatedAt)}"></span>
+       </div>
+       <div class="hero-actions">
+         <button type="button" class="btn btn-primary" data-follow="${attr(d.slug)}" aria-pressed="false">متابعة الملف</button>
+@@ -590,7 +581,7 @@ function renderIndex(list, now) {
+     <h2>كيف نبني الملف؟</h2>
+     <p>نبدأ من مصادر عامة مؤرخة، نفصل وقت الحدث عن وقت نشر المعلومة، ونصنّف كل عبارة: واقعة، تصريح، تقدير، أو ادعاء غير متحقق. لا نملأ الفراغات بالتخمين، ونحفظ سجل التحديثات والتصحيحات في أسفل كل ملف.</p>
+     <a href="/about.html">اقرأ المنهجية الكاملة</a>
+-    <p><a href="/originals/">من تحرير WRLDLINE: قصص مبنية على وثائق وبيانات</a></p>
++    <p><a href="/originals/saudi-ports-2025.html">تحليل الموانئ السعودية: الدمام وجدة بالبيانات</a></p>
+     <p class="muted">للمحررين: <a href="/dossier/review.html">طابور مراجعة التحديثات</a> — أداة داخلية غير مفهرسة.</p>
+   </section>
+ </section>`;
+diff --git a/scripts/build-rights-cases.cjs b/scripts/build-rights-cases.cjs
+index 3d1f09a..b171d78 100644
+--- a/scripts/build-rights-cases.cjs
++++ b/scripts/build-rights-cases.cjs
+@@ -107,6 +107,7 @@ function frame(title, description, filename, content, opts = {}) {
+ ${content}
+   </main>
+   <footer class="rd-footer"><div class="rd-wrap"><span lang="en" dir="ltr">WRLDLINE News</span><nav aria-label="سياسات الصحيفة"><a href="../about.html#mission">الرؤية والرسالة</a><a href="../corrections.html">التصحيحات وحق الرد</a><a href="../privacy.html">الخصوصية</a></nav></div></footer>
++  <script src="../home-nav.js?v=20261217-home-nav" defer></script>
+ </body>
+ </html>
+ `;
+diff --git a/site-sections.js b/site-sections.js
+index ee9c29d..3a75d9a 100644
+--- a/site-sections.js
++++ b/site-sections.js
+@@ -333,6 +333,8 @@
+     { path: "dossier/qatarenergy-lng-2026.html", reason: "Event dossier article, reached from dossier/index.html." },
+     { path: "originals/saudi-ports-2025.html", reason: "Single data-analysis article, not a subsection; reached from economy.html related links, dossier/index.html and the sitemap." },
+     { path: "originals/index.html", reason: "Permanent redirect to /section/economy; the former Originals desk was retired 2026-12-17 and its story remains reachable from the economy dashboards page, dossiers and search/sitemap, not as a section branch." },
++    { path: "404.html", reason: "Static not-found page with its own home link; not a destination in the data or reference directory." },
++    { path: "article.html", reason: "Legacy article deep-link redirect to /news/<id>; noindex and not a navigation destination." },
+     { path: "rights-cases/egypt-press-freedom-2026-11.html", reason: "Case file, reached from rights-cases/index.html." },
+     { path: "rights-cases/gaza-children-rights-2026-11.html", reason: "Case file, reached from rights-cases/index.html." },
+     { path: "rights-cases/jordan-expression.html", reason: "Case file, reached from rights-cases/index.html." },
+diff --git a/tests/editorial-desk-browser.cjs b/tests/editorial-desk-browser.cjs
+index 2187239..5802752 100644
+--- a/tests/editorial-desk-browser.cjs
++++ b/tests/editorial-desk-browser.cjs
+@@ -35,10 +35,11 @@ async function run(browser, base, shots) {
+       if(url.searchParams.get("mode")==="fx") return json({quote:{ok:true,from:"USD",to:"SAR",price:3.75,provider:"Test Feed",currency:"SAR",timestamp:Date.now(),asOf:iso(30).slice(0,19).replace("T"," "),timeZone:"UTC"}});
+       return json({quotes:["AAPL","SPY","BTC"].map((symbol,i)=>({ok:true,symbol,price:i+10,currency:"USD",provider:"Test Feed",category:["stock","etf","crypto"][i],timestamp:Date.now()-i*1000}))});
+     }
+-    if(url.pathname.endsWith("/public_world_monitor_feed")) return json([
+-      {id:"report-one",title:"Report one",ai_country_code:"SAU",ai_risk_level:"critical",published_at:iso(10),source_name:"Publisher"},
+-      {id:"report-two",title:"Report two",ai_country_code:"JPN",ai_risk_level:"low",published_at:iso(90),source_name:"Publisher"}
++    if(url.pathname.endsWith("/public_war_room_feed")) return json([
++      {id:"00000000-0000-4000-8000-000000000101",title:"Signal one",title_en:"Signal one",category:"politics",event_type:"conflict",summary:"Fixture signal",published_at:iso(10),latitude:24.7,longitude:46.7,location_name:"Riyadh"},
++      {id:"00000000-0000-4000-8000-000000000102",title:"Signal two",title_en:"Signal two",category:"economy",event_type:"report",summary:"Fixture signal",published_at:iso(20),latitude:35.6,longitude:139.7,location_name:"Tokyo"}
+     ]);
++    if(url.pathname.endsWith("/public_breaking_candidates")) return json([]);
+     if(url.hostname==="s3.tradingview.com"){trackerCalls++;return route.abort();}
+     if(url.hostname.endsWith(".supabase.co")){
+       if(req.postDataJSON?.() && req.postDataJSON().action==="config") return json({email_ready:false});
+@@ -151,15 +152,19 @@ async function run(browser, base, shots) {
+     mode="healthy";
+ 
+     await go("/map.html?lang=en");
+-    await page.locator("#monitorCompareFirst option[value='SAU']").waitFor({state:"attached"});
+-    await page.locator("#monitorCompareFirst").selectOption("SAU");
+-    await page.locator("#monitorCompareSecond").selectOption("JPN");
+-    assert.deepEqual(await page.locator("#monitorCompareResult article h3").allTextContents(),["Saudi Arabia","Japan"]);
+-    await page.locator("#countryFilter").selectOption("SAU");
+-    await page.locator("#timeFilter").selectOption("1");
+-    assert.match(await page.locator("#monitorCompareResult article").last().innerText(),/No matching signal/);
+-    await page.locator("#monitorCompareTitle").scrollIntoViewIfNeeded();
+-    await screenshot("monitor-compare");
++    await visible("#wrList .wr-item");
++    assert.deepEqual(await page.locator("#wrList .wr-item h3").allTextContents(),["Signal one","Signal two"]);
++    assert.equal(await page.locator("#wrRegion").getAttribute("aria-pressed"),"true");
++    await page.locator("#wrWorld").click();
++    assert.equal(await page.locator("#wrWorld").getAttribute("aria-pressed"),"true");
++    await page.locator("[data-view-btn='side']").click();
++    await visible("#wrList");
++    await page.locator("[data-window='day']").click();
++    await visible("#wrList .wr-item");
++    await page.locator("#wrKnow").click();
++    await visible("#wk-page-map");
++    await page.locator("#wrKnow").click();
++    await screenshot("war-room");
+ 
+     await go("/newsletter.html");
+     await page.locator("#nlEmail").fill("not-sent@example.com");
+diff --git a/tests/editorial-desk.test.cjs b/tests/editorial-desk.test.cjs
+index 4719c9a..0127493 100644
+--- a/tests/editorial-desk.test.cjs
++++ b/tests/editorial-desk.test.cjs
+@@ -114,3 +114,97 @@ test("briefing falls back to newest published edited stories when the exact day
+   assert.match(css, /input\[type="date"\]\{color-scheme:light/);
+   assert.match(css, /data-theme="dark"\] \.briefing-controls input\[type="date"\]\{color-scheme:dark/);
+ });
++
++test("latestPublic handles exact success, fallback, partial failure, cutoff and unsafe rows", async () => {
++  const exactNow = Date.parse("2026-11-23T02:00:00Z");
++  // Exact day success: one request, no auth header, guest credentials only.
++  let calls = [];
++  const exact = await B.latestPublic(day, { now: exactNow }, async (url, opts) => {
++    const body = JSON.parse(opts.body); calls.push(body);
++    assert.equal(opts.headers.Authorization, undefined);
++    assert.equal(opts.credentials, "omit");
++    assert.match(url, /\/rpc\/public_home_news_recent_v3$/);
++    assert.deepEqual(body, { p_limit: 24, p_since: day + "T00:00:00.000Z", p_before: day + "T23:59:59.999999Z" });
++    return Response.json([article("خبر اليوم الكامل")]);
++  });
++  assert.equal(calls.length, 1);
++  assert.deepEqual([exact.exact, exact.fromDay, exact.toDay, exact.items.length], [true, day, day, 1]);
++
++  // Empty exact day widens once and returns the newer edited story.
++  calls = [];
++  const fallback = await B.latestPublic(day, { now: exactNow }, async (url, opts) => {
++    const body = JSON.parse(opts.body); calls.push(body);
++    if (calls.length === 1) return Response.json([]);
++    return Response.json([article("خبر من يوم سابق", { published_at: "2026-11-21T09:00:00Z" })]);
++  });
++  assert.equal(calls.length, 2);
++  assert.equal(fallback.exact, false);
++  assert.deepEqual([fallback.fromDay, fallback.toDay], ["2026-11-21", "2026-11-21"]);
++  assert.equal(calls[1].p_before, day + "T23:59:59.999999Z", "historical dates do not read ahead");
++
++  // Partial failure with usable data still returns the data.
++  calls = [];
++  const rescued = await B.latestPublic(day, { now: exactNow }, async (url, opts) => {
++    calls.push(JSON.parse(opts.body));
++    if (calls.length === 2) return new Response("{}", { status: 503 });
++    if (calls.length === 3) return Response.json([article("خبر ضمن نافذة الثلاثين", { published_at: "2026-11-01T10:00:00Z" })]);
++    return Response.json([]);
++  });
++  assert.equal(calls.length, 3);
++  assert.equal(rescued.exact, false);
++  assert.equal(rescued.items.length, 1);
++
++  // Exact success with no rows, then wider failures: must reject, not look empty.
++  calls = [];
++  await assert.rejects(B.latestPublic(day, { now: exactNow }, async (url, opts) => {
++    calls.push(JSON.parse(opts.body));
++    if (calls.length === 1) return Response.json([]);
++    return new Response("{}", { status: 503 });
++  }), { status: 503 });
++  assert.equal(calls.length, 3);
++
++  // One failure and later empty successes must also reject instead of returning empty.
++  calls = [];
++  await assert.rejects(B.latestPublic(day, { now: exactNow }, async () => {
++    calls.push(1);
++    if (calls.length === 1) return new Response("{}", { status: 503 });
++    return Response.json([]);
++  }), { status: 503 });
++
++  // Total failure rejects with the last backend error.
++  calls = [];
++  await assert.rejects(B.latestPublic(day, { now: exactNow }, async () => {
++    calls.push(1);
++    return new Response("{}", { status: calls.length === 1 ? 500 : 503 });
++  }), { status: 503 });
++  assert.equal(calls.length, 3);
++
++  // Invalid dates never call the backend.
++  for (const bad of ["2026-02-29", "2026-13-01", "", "not-a-date"]) {
++    const result = await B.latestPublic(bad, { now: exactNow }, () => assert.fail("invalid date must not fetch"));
++    assert.deepEqual(result, { items: [], exact: false, fromDay: bad, toDay: bad });
++  }
++
++  // Unsafe stories are excluded; no error means a genuine empty answer.
++  calls = [];
++  const unsafe = await B.latestPublic(day, { now: exactNow }, async () => {
++    calls.push(1);
++    return Response.json([
++      article("خبر متنازع عليه", { editorial_trust_status: "disputed" }),
++      article("خبر مستقبلي", { published_at: "2026-11-24T00:00:00Z" }),
++      article("خبر برعاية", { content_type: "sponsored" })
++    ]);
++  });
++  assert.equal(calls.length, 3);
++  assert.deepEqual(unsafe.items, []);
++
++  // The final window starts exactly 30 days before the selected day and drops older rows.
++  calls = [];
++  const cutoff = await B.latestPublic(day, { now: exactNow }, async (url, opts) => {
++    calls.push(JSON.parse(opts.body));
++    return Response.json([article("خبر قديم خارج النافذة", { published_at: "2026-10-22T23:59:59Z" })]);
++  });
++  assert.equal(calls.length, 3);
++  assert.equal(calls[2].p_since, "2026-10-23T00:00:00.000Z");
++  assert.deepEqual(cutoff, { items: [], exact: false, fromDay: day, toDay: day });
++});
+diff --git a/tests/editorial-draft-review.test.cjs b/tests/editorial-draft-review.test.cjs
+index 7dbd94f..2049a84 100644
+--- a/tests/editorial-draft-review.test.cjs
++++ b/tests/editorial-draft-review.test.cjs
+@@ -48,10 +48,14 @@ test("editor sees drafts rendered as text, unsafe links are not clickable, appro
+   assert.deepEqual(JSON.parse(JSON.stringify(rpc[2])), { p_id: "p1", p_decision: "approve", p_note: "راجعت المصدرين وتطابقت الوقائع" });
+ });
+ 
+-test("the autopublisher stores AI output as drafts and never publishes or creates newsroom articles", () => {
++test("the retired autopublisher records an explicit skipped run and never generates or publishes articles", () => {
+   const src = fs.readFileSync(path.join(root, "supabase/functions/editorial-autopublisher/index.ts"), "utf8");
+-  assert.match(src, /status: "draft"/);
+-  assert.doesNotMatch(src, /status: "published", content/);
++  assert.match(src, /AI editorial generation was removed/);
++  assert.match(src, /editorial_run_log/);
++  assert.match(src, /status: "skipped"/);
++  assert.match(src, /skipped: true/);
++  assert.match(src, /reason: "ai_generation_removed"/);
++  assert.doesNotMatch(src, /status: "published"/);
+   assert.doesNotMatch(src, /from\("articles"\)\.insert/);
+-  assert.match(src, /obj\.action !== "publish"/);
++  assert.doesNotMatch(src, /generateContent|GEMINI_API_KEY|OPENAI|ANTHROPIC|GROQ/i);
+ });
+diff --git a/tests/home-nav.test.mjs b/tests/home-nav.test.mjs
+index 618d5a6..b7ab712 100644
+--- a/tests/home-nav.test.mjs
++++ b/tests/home-nav.test.mjs
+@@ -18,9 +18,11 @@ test("every page can reach Home and the sections panel in one clear press", () =
+     const rel = relative(root, file);
+     const html = readFileSync(file, "utf8");
+     // site-shell pages render the five-door header; index is Home itself and
+-    // map.html carries the same wl-modern tab bar; originals/index.html and
+-    // the legacy encyclopedia/dossiers/history-mirror pages are redirects.
+-    if (rel === "index.html" || rel === "map.html" || rel === "originals/index.html" ||
++    // map.html carries the same wl-modern tab bar; 404.html is a standalone
++    // error page and article.html is a legacy redirect. originals/index.html
++    // and the legacy encyclopedia/dossiers/history-mirror pages are redirects.
++    if (rel === "index.html" || rel === "map.html" || rel === "404.html" || rel === "article.html" ||
++        rel === "originals/index.html" ||
+         ["encyclopedia.html", "dossiers.html", "history-mirror.html"].includes(rel) ||
+         html.includes("site-shell.js")) continue;
+     if (!html.includes("home-nav.js")) missing.push(rel);
+diff --git a/tests/human-news.test.cjs b/tests/human-news.test.cjs
+index 7e89835..afc74df 100644
+--- a/tests/human-news.test.cjs
++++ b/tests/human-news.test.cjs
+@@ -23,9 +23,10 @@ test("dossier outputs are reproducible and fictional example stays out of search
+     assert.equal(sitemap.includes(href), row.type !== "example");
+     assert.equal(file.includes('content="noindex,follow"'), row.type === "example");
+     assert.equal(file.includes('class="hn-source-link"'), row.type !== "example");
+-    assert.equal(file.match(/<script\b/gi)?.length, 2);
++    assert.equal(file.match(/<script\b/gi)?.length, 3);
+     assert.ok(file.includes('<script src="../wl-i18n.js" data-i18n-packs="core"></script>'));
+     assert.ok(file.includes('<script src="../rights-cases.js?v=premium-1" defer></script>'));
++    assert.ok(file.includes('<script src="../home-nav.js?v=20261217-home-nav" defer></script>'));
+     assert.doesNotMatch(file, /<(iframe|form)\b/i);
+   }
+ });
+diff --git a/tests/legacy-redirects.test.mjs b/tests/legacy-redirects.test.mjs
+index 74d74ab..216b29a 100644
+--- a/tests/legacy-redirects.test.mjs
++++ b/tests/legacy-redirects.test.mjs
+@@ -20,6 +20,16 @@ test("legacy 404 paths are bare redirects (meta refresh + JS + canonical + visib
+   }
+ });
+ 
++test("legacy redirects are noindex and carry no conflicting hreflang or structured data", () => {
++  for (const [file, target] of Object.entries(REDIRECTS)) {
++    const html = readFileSync(join(root, file), "utf8");
++    assert.match(html, /<meta name="robots" content="noindex,follow">/, file);
++    assert.doesNotMatch(html, /rel="alternate"[^>]*hreflang=/i, `${file}: redirect must not declare hreflang`);
++    assert.doesNotMatch(html, /application\/ld\+json/i, `${file}: redirect must not carry destination structured data`);
++    assert.ok(html.includes(`<link rel="canonical" href="https://al-ghaib.us.ci${target}">`), file);
++  }
++});
++
+ test("no source file links to the legacy wrong paths", () => {
+   const skipDir = name => name === ".git" || name === "node_modules" || name === "vendor";
+   const files = [];
+diff --git a/tests/public-news.test.js b/tests/public-news.test.js
+index f860b8a..162762d 100644
+--- a/tests/public-news.test.js
++++ b/tests/public-news.test.js
+@@ -368,6 +368,23 @@ test('a real category still names its section in Arabic', async () => {
+   assert.match(html, /href="\/section\/economy"/);
+ });
+ 
++test('worker topic related matches browser matching, ordering, false-match safety and the 3-item limit', async () => {
++  const { topicRelated } = await modulePromise;
++  const discovery = require('../reader-discovery.js');
++  const current = { id: id(1), category: 'politics', cat: 'politics', eventCountryCode: null, title: 'ناقلة تصاب بمقذوف قرب مضيق هرمز تطورات', summary: 'ناقلة أخرى تعبر المضيق', published_at: NOW.toISOString() };
++  const related = [
++    { id: id(2), category: 'politics', cat: 'politics', title: 'منطق تطورات', published_at: '2026-11-15T03:05:00Z' },
++    { id: id(3), category: 'world', cat: 'world', title: 'الناقلات في مضيق هرمز', published_at: '2026-11-15T03:10:00Z' },
++    { id: id(4), category: 'politics', cat: 'politics', title: 'ناقلة قرب مضيق', published_at: '2026-11-15T03:20:00Z' },
++    { id: id(5), category: 'politics', cat: 'politics', title: 'إصابة ناقلة قرب مضيق هرمز', published_at: '2026-11-15T03:30:00Z' }
++  ];
++  const workerOut = topicRelated(current, related).map(row => row.id);
++  const browserOut = discovery.related(related, current).map(row => row.id);
++  assert.equal(workerOut.length, 3, 'worker related list is limited to 3');
++  assert.deepEqual(workerOut, browserOut);
++  assert.ok(!workerOut.includes(id(2)), 'false match منطق must not appear related to المنطقة');
++});
++
+ test('a guessed section slug redirects to the section that covers it', async () => {
+   const worker = await workerFor(fixture());
+   for (const [slug, target] of [['energy', 'economy'], ['defence', 'security'], ['technology', 'tech'], ['human-rights', 'rights']]) {
+diff --git a/tests/quality-layer.test.cjs b/tests/quality-layer.test.cjs
+index f708a3c..461bd33 100644
+--- a/tests/quality-layer.test.cjs
++++ b/tests/quality-layer.test.cjs
+@@ -11,15 +11,21 @@ const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
+ 
+ const generator = () => import("../scripts/apply-quality-css.mjs");
+ 
+-test("every page links quality.css exactly once", async () => {
++test("every page links quality.css exactly once, directly or via the homepage bundle", async () => {
+   const { htmlFiles, HREF } = await generator();
+   const files = htmlFiles();
+   assert.ok(files.length >= 40, `expected the full page set, found ${files.length}`);
++  assert.ok(!files.includes("index.html"), "homepage is covered by its quality.css bundle");
+   for (const file of files) {
+     const html = read(file);
+     const count = html.split(HREF).length - 1;
+     assert.strictEqual(count, 1, `${file}: expected one quality.css link, found ${count}`);
+   }
++  const home = read("index.html");
++  assert.match(home, /href="home\.bundle\.css\?v=/);
++  assert.strictEqual(home.split(HREF).length - 1, 0, "index.html must not duplicate the bundled quality layer");
++  const bundle = read("home.bundle.css");
++  assert.ok(bundle.includes(".source-link"), "homepage bundle must carry the quality layer rules");
+ });
+ 
+ test("quality.css loads after the page's own stylesheets", async () => {
+diff --git a/tests/reader-discovery.test.js b/tests/reader-discovery.test.js
+index e25c13d..b301ff8 100644
+--- a/tests/reader-discovery.test.js
++++ b/tests/reader-discovery.test.js
+@@ -118,6 +118,31 @@ test("related coverage ignores generic summary overlap and feed-wide scenery wor
+   assert.deepEqual(related(rows,current).map(row=>row.id), ["hormuz-2"]);
+ });
+ 
++test("related coverage keeps ة and never turns unrelated Arabic words into a match", () => {
++  const pairs = [
++    ["المنطقة تطورات", "منطق تطورات"],
++    ["الجامعة تطورات", "الجامع تطورات"],
++    ["السلطة تطورات", "السلط تطورات"]
++  ];
++  for (const [currentTitle, candidateTitle] of pairs) {
++    const current = story("current", { cat: "politics", eventCountryCode: "SAU", title: currentTitle });
++    const candidate = story("candidate", { cat: "politics", eventCountryCode: "SAU", title: candidateTitle });
++    assert.deepEqual(related([current, candidate], current), [], `${currentTitle} / ${candidateTitle}`);
++  }
++});
++
++test("related coverage folds Arabic prefixes and sound plurals without short stems", () => {
++  const current = story("current", { title: "بالناقلات ملفات" });
++  const prefix = story("prefix", { title: "الناقلات ملفات" });
++  assert.deepEqual(related([current, prefix], current).map(row => row.id), ["prefix"]);
++  const singular = story("singular", { title: "ناقلات ملفات" });
++  assert.deepEqual(related([singular, prefix], singular).map(row => row.id), ["prefix"]);
++  // Short stems are not produced, so unrelated short words keep their ending.
++  const shortCurrent = story("short-current", { title: "سلطات ملفات" });
++  const shortCandidate = story("short-candidate", { title: "سلط ملفات" });
++  assert.deepEqual(related([shortCurrent, shortCandidate], shortCurrent), []);
++});
++
+ test("related coverage shows nothing rather than an unrelated tourism story", () => {
+   const current = story("hormuz-main",{eventCountryCode:"OMN",cat:"politics",
+     title:"هيئة بريطانية: ناقلة أصيبت بمقذوف مجهول في هرمز أمس والطاقم سالم",
+diff --git a/tests/reader-impact.test.js b/tests/reader-impact.test.js
+index 41068dc..01198cd 100644
+--- a/tests/reader-impact.test.js
++++ b/tests/reader-impact.test.js
+@@ -5,14 +5,17 @@ const fs = require("node:fs");
+ const path = require("node:path");
+ const read = (file) => fs.readFileSync(path.join(__dirname, "..", file), "utf8");
+ 
+-test("classification schema and prompt require bounded reader relevance and non-speculative next signals", () => {
++test("provider-free classification uses rules and leaves reader-impact and watch-next claims empty", () => {
+   const classifier = read("supabase/functions/classify-news/index.ts");
+-  assert.match(classifier, /reader_impact:\s*\{\s*type:\s*"string"/);
+-  assert.match(classifier, /watch_next:\s*\{\s*type:\s*"string"/);
+-  assert.match(classifier, /ai_reader_impact:\s*String\(parsed\.reader_impact\s*\|\|\s*""\)\.slice\(0,\s*900\)/);
+-  assert.match(classifier, /ai_watch_next:\s*String\(parsed\.watch_next\s*\|\|\s*""\)\.slice\(0,\s*900\)/);
+-  assert.match(classifier, /لا تقدم نصيحة استثمارية أو شخصية/);
+-  assert.match(classifier, /لا تخترع موعداً أو حدثاً مستقبلياً/);
++  assert.match(classifier, /Provider-free classification/);
++  assert.match(classifier, /classifyByRules/);
++  assert.match(classifier, /extractiveSummary/);
++  assert.match(classifier, /ai_summary:\s*summary/);
++  assert.match(classifier, /ai_reader_impact:\s*""/);
++  assert.match(classifier, /ai_watch_next:\s*""/);
++  assert.match(classifier, /ai_risk_level:\s*"unknown"/);
++  assert.match(classifier, /ai_confidence:\s*ruled\.confidence/);
++  assert.doesNotMatch(classifier, /generateContent|GEMINI_API_KEY|OPENAI|ANTHROPIC|GROQ/i);
+ });
+ 
+ test("public pages disclose that model context is not human verification or advice", () => {
+diff --git a/tests/security-headers.test.cjs b/tests/security-headers.test.cjs
+index ad1cb0d..36ad5fe 100644
+--- a/tests/security-headers.test.cjs
++++ b/tests/security-headers.test.cjs
+@@ -63,4 +63,6 @@ test("the worker sends the same hardening for article responses", () => {
+     assert.ok(csp.includes(directive), `worker CSP missing ${directive}`);
+   }
+   assert.ok(/camera=\(\), microphone=\(\), geolocation=\(\)/.test(WORKER), "worker should deny sensor permissions");
++  assert.doesNotMatch(WORKER, /sb_secret_/, "worker must never embed a secret key");
++  assert.match(WORKER, /redirect: "manual"/, "worker RPC calls must not follow cross-origin redirects");
+ });
+diff --git a/tests/ten-live-ask.test.mjs b/tests/ten-live-ask.test.mjs
+index 9b75b89..3f5d2d7 100644
+--- a/tests/ten-live-ask.test.mjs
++++ b/tests/ten-live-ask.test.mjs
+@@ -130,6 +130,18 @@ test('ask spam friction: honeypot unsent, min fill time, link cap, cooldown', ()
+   assert.match(askJs, /localStorage\.getItem\(COOLDOWN_KEY\)/);
+ });
+ 
++test('live event page canonicalizes each event URL instead of collapsing all views to the list', () => {
++  assert.match(liveJs, /function applySeo\(\)/);
++  assert.match(liveJs, /if \(slug\) baseQuery\.set\("slug", slug\)/);
++  assert.match(liveJs, /else if \(id\) baseQuery\.set\("id", id\)/);
++  assert.match(liveJs, /const canonical = lang === "en" \? english : base/);
++  assert.match(liveJs, /link\.href = canonical/);
++  assert.match(liveJs, /\[\["ar", base\], \["en", english\], \["x-default", base\]\]/);
++  assert.match(liveJs, /page\.url = canonical/);
++  assert.match(liveJs, /trail\["@id"\] = canonical \+ "#breadcrumb"/);
++  assert.match(liveHtml, /<script src="live-event\.js\?v=20261217-event-canonical" defer><\/script>/);
++});
++
+ test('both pages are Arabic RTL by default with ?lang=en, publishable key only', () => {
+   for (const html of [liveHtml, askHtml]) {
+     assert.match(html, /<html lang="ar" dir="rtl">/);
+diff --git a/tests/war-room.test.mjs b/tests/war-room.test.mjs
+index e38996e..751d5f3 100644
+--- a/tests/war-room.test.mjs
++++ b/tests/war-room.test.mjs
+@@ -282,7 +282,7 @@ test("selected view/scope reads gold, sections icon stays light", () => {
+   assert.doesNotMatch(modern, /\.wlm-tab--sections svg\{[^}]*var\(--gold-soft/);
+   assert.match(modern, /\.wlm-tab--sections\.is-active svg\{background:var\(--gold,#a97f35\);color:var\(--navy,#0d1a2b\)\}/);
+   // fresh version strings so no cached pre-fix sheet/script is served
+-  assert.match(html, /wl-modern\.css\?v=20261217-sections-icon/);
++  assert.match(html, /wl-modern\.css\?v=20261217-map-tab-active/);
+   assert.match(html, /war-room\.css\?v=20261217-visual-fix2/);
+   assert.match(html, /war-room\.js\?v=20261217-quake-ar/);
+ });
+diff --git a/tests/world-monitor-public-rpc.test.js b/tests/world-monitor-public-rpc.test.js
+index aa0a8b9..a18dc6b 100644
+--- a/tests/world-monitor-public-rpc.test.js
++++ b/tests/world-monitor-public-rpc.test.js
+@@ -6,22 +6,26 @@ const path = require("node:path");
+ 
+ const read = file => fs.readFileSync(path.join(__dirname, "..", file), "utf8");
+ 
+-test("world monitor uses a restricted public RPC and keeps boundaries independent from feed availability", () => {
+-  const map = read("map.js");
+-  const model = read("map-model.js");
++test("war room map uses restricted public RPCs and local boundary data without direct article access", () => {
+   const html = read("map.html");
+-  assert.match(model, /\/rest\/v1\/rpc\/public_world_monitor_feed/);
+-  assert.match(model, /p_hours:24,p_limit:maxRows/);
+-  assert.match(model, /const maxRows = 1000/);
+-  assert.doesNotMatch(map+model, /\/rest\/v1\/articles\?|WRLDLINE_AUTH|getAccessToken/);
+-  assert.match(model, /credentials:"omit"/);
+-  assert.match(map, /map boundaries unavailable/i);
+-  assert.match(html, /editorial-display\.js\?v=[\w-]+[\s\S]*map-model\.js\?v=[\w-]+[\s\S]*map\.js\?v=[\w-]+/);
+-  assert.match(map, /loadBoundaries\(\);\s*loadFeed\(\);/);
+-  assert.match(model, /editorial\.codeOf\(row\.ai_country_code\)/);
+-  assert.match(map, /M\.fetchFeed\(\)/);
+-  assert.match(read("newsroom-edition.js"), /monitor\.fetchFeed\(\)/);
+-  assert.match(map, /E\.eventTypeLabel/);
++  const room = read("war-room.js");
++  assert.match(room, /\/rest\/v1\/rpc\/public_war_room_feed/);
++  assert.match(room, /\/rest\/v1\/rpc\/public_breaking_candidates/);
++  assert.match(room, /p_limit: 300/);
++  assert.doesNotMatch(html + room, /\/rest\/v1\/articles\?|WRLDLINE_AUTH|getAccessToken/);
++  assert.match(room, /vendor\/natural-earth-countries/);
++  assert.match(html, /verification-grade\.js\?v=[\w-]+[^>]*>[\s\S]*war-room\.js\?v=[\w-]+/);
++  assert.match(html, /wl-modern\.js\?v=[\w-]+/);
++  assert.doesNotMatch(html, /map-model\.js|src="map\.js/);
++  assert.match(room, /setInterval\(load, 60000\)/);
++});
++
++test("war room public RPC requests use only the publishable key and never caller credentials", () => {
++  const room = read("war-room.js");
++  assert.match(room, /headers: \{ apikey: ANON, "Content-Type": "application\/json" \}/);
++  assert.doesNotMatch(room, /Authorization|Bearer|access_token|service_role|sb_secret_/);
++  assert.match(room, /fetch\(SUPABASE_URL \+ "\/rest\/v1\/rpc\/public_war_room_feed"/);
++  assert.match(room, /fetch\(SUPABASE_URL \+ "\/rest\/v1\/rpc\/public_breaking_candidates"/);
+ });
+ 
+ test("source directory uses database-side aggregation and safe external links", () => {
