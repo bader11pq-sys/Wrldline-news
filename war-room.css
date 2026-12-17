@@ -99,3 +99,13 @@ body[data-view="side"] .wr-mapwrap{display:none}body[data-view="map"] .wr-side{d
 .wr-cand-map,.wr-cand-article{background:#0a1a33;border:1px solid var(--wr-line);border-radius:9px;color:var(--wr-text);cursor:pointer;font:inherit;font-size:12.5px;padding:6px 11px;text-decoration:none}
 .wr-cand-map:hover,.wr-cand-article:hover{border-color:var(--wr-gold);color:var(--wr-gold)}
 @media(prefers-reduced-motion:reduce){.wr-cand-score-fill{animation:none}}
+
+/* Knowledge reference must never cover the map: hidden overlay, reader-opened */
+.wr-layout>.wk{display:none}
+body.wr-know-open .wr-layout>.wk{display:block;position:fixed;inset:0;z-index:1200;overflow-y:auto;background:var(--wr-bg);padding:18px}
+.wr-know-close{position:sticky;top:0;z-index:2}
+@media(max-width:860px){
+.wr-controls{flex-wrap:nowrap;overflow-x:auto}
+.wr-timebar{flex-wrap:nowrap;overflow-x:auto;max-width:calc(100vw - 16px)}
+.wr-chip{white-space:nowrap}
+}

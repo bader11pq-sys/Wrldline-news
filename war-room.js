@@ -316,3 +316,11 @@
   load();
   setInterval(load, 60000);
 })();
+
+// Knowledge overlay toggle: map first, reference only on reader request
+(function(){var b=document.getElementById('wrKnow');if(!b)return;
+var wk=document.querySelector('.wr-layout>.wk');
+if(wk&&!wk.querySelector('.wr-know-close')){var c=document.createElement('button');c.type='button';c.className='wr-btn wr-know-close';c.textContent='✕ إغلاق';c.addEventListener('click',function(){document.body.classList.remove('wr-know-open');b.setAttribute('aria-expanded','false');});wk.prepend(c);}
+b.addEventListener('click',function(){var open=document.body.classList.toggle('wr-know-open');b.setAttribute('aria-expanded',open?'true':'false');});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.body.classList.remove('wr-know-open');b.setAttribute('aria-expanded','false');}});
+})();
