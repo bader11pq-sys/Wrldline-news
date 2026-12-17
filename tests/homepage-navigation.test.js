@@ -35,6 +35,13 @@ test("the mobile tab bar puts Sections in the centre and keeps the briefing reac
     assert.ok(mobile.includes(`h:'${href}'`), href);
   }
   assert.ok(!mobile.includes("h:'/daily-briefing.html'"), "the briefing leaves the tab bar itself");
+  // Clean and file routes select the same tab: /map, /map/ and /map.html
+  // are War Room, while /news-map.html must not match by suffix and the
+  // centre Sections button must not read as the current page there.
+  assert.ok(mobile.includes("const page=(path.replace(/\\/+$/,'').split('/').pop()||'').replace(/\\.html$/,'');"));
+  assert.match(mobile, /\{k:'map',l:\['غرفة الحرب','War Room'\],h:'\/map\.html',active:page==='map'\}/);
+  assert.match(mobile, /active:inSection\|\|page==='sections'/);
+  assert.doesNotMatch(mobile, /active:\/map\\\.html\$\/\.test\(path\)/);
   // The sheet opens with the platform features as icon cards (Badr meant
   // features and their branches, not only the news desks), then the desks.
   assert.match(mobile, /registry\.PLATFORM_FEATURES\.map/);

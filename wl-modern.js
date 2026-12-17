@@ -154,13 +154,17 @@
  // then every news desk and branch, so Shorts and the rest are never buried.
  // Wide screens keep the five-door primary bar untouched.
  const tab=document.createElement('nav');tab.className='wlm-tabbar';tab.dataset.languageManaged='';
+ /* Clean routes and file routes are the same page: /map, /map/ and
+  * /map.html must all select War Room. Match the exact final segment so
+  * /news-map.html (coverage map) never selects it by suffix. */
+ const page=(path.replace(/\/+$/,'').split('/').pop()||'').replace(/\.html$/,'');
  const inSection=/\/section\//.test(path)&&!/section\/rights/.test(path);
  const items=[
   {k:'home',l:['الرئيسية','Home'],h:'/',active:isHome},
-  {k:'map',l:['غرفة الحرب','War Room'],h:'/map.html',active:/map\.html$/.test(path)},
-  {k:'grid',l:['الأقسام','Sections'],btn:openSheet,cls:'wlm-tab--sections',dialog:'wlmSectionsSheet',active:inSection||/sections\.html$/.test(path)},
-  {k:'scale',l:['الحقوق','Rights'],h:'/section/rights',active:/section\/rights/.test(path)||/rights\.html$/.test(path)},
-  {k:'book',l:['الموسوعة','Encyclopedia'],h:'/history.html',active:/history/.test(path)}
+  {k:'map',l:['غرفة الحرب','War Room'],h:'/map.html',active:page==='map'},
+  {k:'grid',l:['الأقسام','Sections'],btn:openSheet,cls:'wlm-tab--sections',dialog:'wlmSectionsSheet',active:inSection||page==='sections'},
+  {k:'scale',l:['الحقوق','Rights'],h:'/section/rights',active:/section\/rights/.test(path)||page==='rights'},
+  {k:'book',l:['الموسوعة','Encyclopedia'],h:'/history.html',active:/^history(?:-|$)/.test(page)}
  ];
  items.forEach(i=>{
   const el=document.createElement(i.btn?'button':'a');el.className='wlm-tab'+(i.cls?' '+i.cls:'')+(i.active?' is-active':'');
