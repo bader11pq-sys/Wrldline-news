@@ -130,6 +130,18 @@ test('ask spam friction: honeypot unsent, min fill time, link cap, cooldown', ()
   assert.match(askJs, /localStorage\.getItem\(COOLDOWN_KEY\)/);
 });
 
+test('live event page canonicalizes each event URL instead of collapsing all views to the list', () => {
+  assert.match(liveJs, /function applySeo\(\)/);
+  assert.match(liveJs, /if \(slug\) baseQuery\.set\("slug", slug\)/);
+  assert.match(liveJs, /else if \(id\) baseQuery\.set\("id", id\)/);
+  assert.match(liveJs, /const canonical = lang === "en" \? english : base/);
+  assert.match(liveJs, /link\.href = canonical/);
+  assert.match(liveJs, /\[\["ar", base\], \["en", english\], \["x-default", base\]\]/);
+  assert.match(liveJs, /page\.url = canonical/);
+  assert.match(liveJs, /trail\["@id"\] = canonical \+ "#breadcrumb"/);
+  assert.match(liveHtml, /<script src="live-event\.js\?v=20261217-event-canonical" defer><\/script>/);
+});
+
 test('both pages are Arabic RTL by default with ?lang=en, publishable key only', () => {
   for (const html of [liveHtml, askHtml]) {
     assert.match(html, /<html lang="ar" dir="rtl">/);

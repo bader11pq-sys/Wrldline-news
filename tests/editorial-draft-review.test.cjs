@@ -48,10 +48,14 @@ test("editor sees drafts rendered as text, unsafe links are not clickable, appro
   assert.deepEqual(JSON.parse(JSON.stringify(rpc[2])), { p_id: "p1", p_decision: "approve", p_note: "راجعت المصدرين وتطابقت الوقائع" });
 });
 
-test("the autopublisher stores AI output as drafts and never publishes or creates newsroom articles", () => {
+test("the retired autopublisher records an explicit skipped run and never generates or publishes articles", () => {
   const src = fs.readFileSync(path.join(root, "supabase/functions/editorial-autopublisher/index.ts"), "utf8");
-  assert.match(src, /status: "draft"/);
-  assert.doesNotMatch(src, /status: "published", content/);
+  assert.match(src, /AI editorial generation was removed/);
+  assert.match(src, /editorial_run_log/);
+  assert.match(src, /status: "skipped"/);
+  assert.match(src, /skipped: true/);
+  assert.match(src, /reason: "ai_generation_removed"/);
+  assert.doesNotMatch(src, /status: "published"/);
   assert.doesNotMatch(src, /from\("articles"\)\.insert/);
-  assert.match(src, /obj\.action !== "publish"/);
+  assert.doesNotMatch(src, /generateContent|GEMINI_API_KEY|OPENAI|ANTHROPIC|GROQ/i);
 });

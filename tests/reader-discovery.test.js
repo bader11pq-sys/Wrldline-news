@@ -118,6 +118,31 @@ test("related coverage ignores generic summary overlap and feed-wide scenery wor
   assert.deepEqual(related(rows,current).map(row=>row.id), ["hormuz-2"]);
 });
 
+test("related coverage keeps ة and never turns unrelated Arabic words into a match", () => {
+  const pairs = [
+    ["المنطقة تطورات", "منطق تطورات"],
+    ["الجامعة تطورات", "الجامع تطورات"],
+    ["السلطة تطورات", "السلط تطورات"]
+  ];
+  for (const [currentTitle, candidateTitle] of pairs) {
+    const current = story("current", { cat: "politics", eventCountryCode: "SAU", title: currentTitle });
+    const candidate = story("candidate", { cat: "politics", eventCountryCode: "SAU", title: candidateTitle });
+    assert.deepEqual(related([current, candidate], current), [], `${currentTitle} / ${candidateTitle}`);
+  }
+});
+
+test("related coverage folds Arabic prefixes and sound plurals without short stems", () => {
+  const current = story("current", { title: "بالناقلات ملفات" });
+  const prefix = story("prefix", { title: "الناقلات ملفات" });
+  assert.deepEqual(related([current, prefix], current).map(row => row.id), ["prefix"]);
+  const singular = story("singular", { title: "ناقلات ملفات" });
+  assert.deepEqual(related([singular, prefix], singular).map(row => row.id), ["prefix"]);
+  // Short stems are not produced, so unrelated short words keep their ending.
+  const shortCurrent = story("short-current", { title: "سلطات ملفات" });
+  const shortCandidate = story("short-candidate", { title: "سلط ملفات" });
+  assert.deepEqual(related([shortCurrent, shortCandidate], shortCurrent), []);
+});
+
 test("related coverage shows nothing rather than an unrelated tourism story", () => {
   const current = story("hormuz-main",{eventCountryCode:"OMN",cat:"politics",
     title:"هيئة بريطانية: ناقلة أصيبت بمقذوف مجهول في هرمز أمس والطاقم سالم",

@@ -35,10 +35,11 @@ async function run(browser, base, shots) {
       if(url.searchParams.get("mode")==="fx") return json({quote:{ok:true,from:"USD",to:"SAR",price:3.75,provider:"Test Feed",currency:"SAR",timestamp:Date.now(),asOf:iso(30).slice(0,19).replace("T"," "),timeZone:"UTC"}});
       return json({quotes:["AAPL","SPY","BTC"].map((symbol,i)=>({ok:true,symbol,price:i+10,currency:"USD",provider:"Test Feed",category:["stock","etf","crypto"][i],timestamp:Date.now()-i*1000}))});
     }
-    if(url.pathname.endsWith("/public_world_monitor_feed")) return json([
-      {id:"report-one",title:"Report one",ai_country_code:"SAU",ai_risk_level:"critical",published_at:iso(10),source_name:"Publisher"},
-      {id:"report-two",title:"Report two",ai_country_code:"JPN",ai_risk_level:"low",published_at:iso(90),source_name:"Publisher"}
+    if(url.pathname.endsWith("/public_war_room_feed")) return json([
+      {id:"00000000-0000-4000-8000-000000000101",title:"Signal one",title_en:"Signal one",category:"politics",event_type:"conflict",summary:"Fixture signal",published_at:iso(10),latitude:24.7,longitude:46.7,location_name:"Riyadh"},
+      {id:"00000000-0000-4000-8000-000000000102",title:"Signal two",title_en:"Signal two",category:"economy",event_type:"report",summary:"Fixture signal",published_at:iso(20),latitude:35.6,longitude:139.7,location_name:"Tokyo"}
     ]);
+    if(url.pathname.endsWith("/public_breaking_candidates")) return json([]);
     if(url.hostname==="s3.tradingview.com"){trackerCalls++;return route.abort();}
     if(url.hostname.endsWith(".supabase.co")){
       if(req.postDataJSON?.() && req.postDataJSON().action==="config") return json({email_ready:false});
@@ -151,15 +152,19 @@ async function run(browser, base, shots) {
     mode="healthy";
 
     await go("/map.html?lang=en");
-    await page.locator("#monitorCompareFirst option[value='SAU']").waitFor({state:"attached"});
-    await page.locator("#monitorCompareFirst").selectOption("SAU");
-    await page.locator("#monitorCompareSecond").selectOption("JPN");
-    assert.deepEqual(await page.locator("#monitorCompareResult article h3").allTextContents(),["Saudi Arabia","Japan"]);
-    await page.locator("#countryFilter").selectOption("SAU");
-    await page.locator("#timeFilter").selectOption("1");
-    assert.match(await page.locator("#monitorCompareResult article").last().innerText(),/No matching signal/);
-    await page.locator("#monitorCompareTitle").scrollIntoViewIfNeeded();
-    await screenshot("monitor-compare");
+    await visible("#wrList .wr-item");
+    assert.deepEqual(await page.locator("#wrList .wr-item h3").allTextContents(),["Signal one","Signal two"]);
+    assert.equal(await page.locator("#wrRegion").getAttribute("aria-pressed"),"true");
+    await page.locator("#wrWorld").click();
+    assert.equal(await page.locator("#wrWorld").getAttribute("aria-pressed"),"true");
+    await page.locator("[data-view-btn='side']").click();
+    await visible("#wrList");
+    await page.locator("[data-window='day']").click();
+    await visible("#wrList .wr-item");
+    await page.locator("#wrKnow").click();
+    await visible("#wk-page-map");
+    await page.locator("#wrKnow").click();
+    await screenshot("war-room");
 
     await go("/newsletter.html");
     await page.locator("#nlEmail").fill("not-sent@example.com");

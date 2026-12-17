@@ -6,22 +6,26 @@ const path = require("node:path");
 
 const read = file => fs.readFileSync(path.join(__dirname, "..", file), "utf8");
 
-test("world monitor uses a restricted public RPC and keeps boundaries independent from feed availability", () => {
-  const map = read("map.js");
-  const model = read("map-model.js");
+test("war room map uses restricted public RPCs and local boundary data without direct article access", () => {
   const html = read("map.html");
-  assert.match(model, /\/rest\/v1\/rpc\/public_world_monitor_feed/);
-  assert.match(model, /p_hours:24,p_limit:maxRows/);
-  assert.match(model, /const maxRows = 1000/);
-  assert.doesNotMatch(map+model, /\/rest\/v1\/articles\?|WRLDLINE_AUTH|getAccessToken/);
-  assert.match(model, /credentials:"omit"/);
-  assert.match(map, /map boundaries unavailable/i);
-  assert.match(html, /editorial-display\.js\?v=[\w-]+[\s\S]*map-model\.js\?v=[\w-]+[\s\S]*map\.js\?v=[\w-]+/);
-  assert.match(map, /loadBoundaries\(\);\s*loadFeed\(\);/);
-  assert.match(model, /editorial\.codeOf\(row\.ai_country_code\)/);
-  assert.match(map, /M\.fetchFeed\(\)/);
-  assert.match(read("newsroom-edition.js"), /monitor\.fetchFeed\(\)/);
-  assert.match(map, /E\.eventTypeLabel/);
+  const room = read("war-room.js");
+  assert.match(room, /\/rest\/v1\/rpc\/public_war_room_feed/);
+  assert.match(room, /\/rest\/v1\/rpc\/public_breaking_candidates/);
+  assert.match(room, /p_limit: 300/);
+  assert.doesNotMatch(html + room, /\/rest\/v1\/articles\?|WRLDLINE_AUTH|getAccessToken/);
+  assert.match(room, /vendor\/natural-earth-countries/);
+  assert.match(html, /verification-grade\.js\?v=[\w-]+[^>]*>[\s\S]*war-room\.js\?v=[\w-]+/);
+  assert.match(html, /wl-modern\.js\?v=[\w-]+/);
+  assert.doesNotMatch(html, /map-model\.js|src="map\.js/);
+  assert.match(room, /setInterval\(load, 60000\)/);
+});
+
+test("war room public RPC requests use only the publishable key and never caller credentials", () => {
+  const room = read("war-room.js");
+  assert.match(room, /headers: \{ apikey: ANON, "Content-Type": "application\/json" \}/);
+  assert.doesNotMatch(room, /Authorization|Bearer|access_token|service_role|sb_secret_/);
+  assert.match(room, /fetch\(SUPABASE_URL \+ "\/rest\/v1\/rpc\/public_war_room_feed"/);
+  assert.match(room, /fetch\(SUPABASE_URL \+ "\/rest\/v1\/rpc\/public_breaking_candidates"/);
 });
 
 test("source directory uses database-side aggregation and safe external links", () => {

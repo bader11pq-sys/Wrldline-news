@@ -11,15 +11,21 @@ const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 
 const generator = () => import("../scripts/apply-quality-css.mjs");
 
-test("every page links quality.css exactly once", async () => {
+test("every page links quality.css exactly once, directly or via the homepage bundle", async () => {
   const { htmlFiles, HREF } = await generator();
   const files = htmlFiles();
   assert.ok(files.length >= 40, `expected the full page set, found ${files.length}`);
+  assert.ok(!files.includes("index.html"), "homepage is covered by its quality.css bundle");
   for (const file of files) {
     const html = read(file);
     const count = html.split(HREF).length - 1;
     assert.strictEqual(count, 1, `${file}: expected one quality.css link, found ${count}`);
   }
+  const home = read("index.html");
+  assert.match(home, /href="home\.bundle\.css\?v=/);
+  assert.strictEqual(home.split(HREF).length - 1, 0, "index.html must not duplicate the bundled quality layer");
+  const bundle = read("home.bundle.css");
+  assert.ok(bundle.includes(".source-link"), "homepage bundle must carry the quality layer rules");
 });
 
 test("quality.css loads after the page's own stylesheets", async () => {

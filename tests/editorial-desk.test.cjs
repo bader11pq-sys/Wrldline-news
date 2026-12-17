@@ -114,3 +114,97 @@ test("briefing falls back to newest published edited stories when the exact day 
   assert.match(css, /input\[type="date"\]\{color-scheme:light/);
   assert.match(css, /data-theme="dark"\] \.briefing-controls input\[type="date"\]\{color-scheme:dark/);
 });
+
+test("latestPublic handles exact success, fallback, partial failure, cutoff and unsafe rows", async () => {
+  const exactNow = Date.parse("2026-11-23T02:00:00Z");
+  // Exact day success: one request, no auth header, guest credentials only.
+  let calls = [];
+  const exact = await B.latestPublic(day, { now: exactNow }, async (url, opts) => {
+    const body = JSON.parse(opts.body); calls.push(body);
+    assert.equal(opts.headers.Authorization, undefined);
+    assert.equal(opts.credentials, "omit");
+    assert.match(url, /\/rpc\/public_home_news_recent_v3$/);
+    assert.deepEqual(body, { p_limit: 24, p_since: day + "T00:00:00.000Z", p_before: day + "T23:59:59.999999Z" });
+    return Response.json([article("خبر اليوم الكامل")]);
+  });
+  assert.equal(calls.length, 1);
+  assert.deepEqual([exact.exact, exact.fromDay, exact.toDay, exact.items.length], [true, day, day, 1]);
+
+  // Empty exact day widens once and returns the newer edited story.
+  calls = [];
+  const fallback = await B.latestPublic(day, { now: exactNow }, async (url, opts) => {
+    const body = JSON.parse(opts.body); calls.push(body);
+    if (calls.length === 1) return Response.json([]);
+    return Response.json([article("خبر من يوم سابق", { published_at: "2026-11-21T09:00:00Z" })]);
+  });
+  assert.equal(calls.length, 2);
+  assert.equal(fallback.exact, false);
+  assert.deepEqual([fallback.fromDay, fallback.toDay], ["2026-11-21", "2026-11-21"]);
+  assert.equal(calls[1].p_before, day + "T23:59:59.999999Z", "historical dates do not read ahead");
+
+  // Partial failure with usable data still returns the data.
+  calls = [];
+  const rescued = await B.latestPublic(day, { now: exactNow }, async (url, opts) => {
+    calls.push(JSON.parse(opts.body));
+    if (calls.length === 2) return new Response("{}", { status: 503 });
+    if (calls.length === 3) return Response.json([article("خبر ضمن نافذة الثلاثين", { published_at: "2026-11-01T10:00:00Z" })]);
+    return Response.json([]);
+  });
+  assert.equal(calls.length, 3);
+  assert.equal(rescued.exact, false);
+  assert.equal(rescued.items.length, 1);
+
+  // Exact success with no rows, then wider failures: must reject, not look empty.
+  calls = [];
+  await assert.rejects(B.latestPublic(day, { now: exactNow }, async (url, opts) => {
+    calls.push(JSON.parse(opts.body));
+    if (calls.length === 1) return Response.json([]);
+    return new Response("{}", { status: 503 });
+  }), { status: 503 });
+  assert.equal(calls.length, 3);
+
+  // One failure and later empty successes must also reject instead of returning empty.
+  calls = [];
+  await assert.rejects(B.latestPublic(day, { now: exactNow }, async () => {
+    calls.push(1);
+    if (calls.length === 1) return new Response("{}", { status: 503 });
+    return Response.json([]);
+  }), { status: 503 });
+
+  // Total failure rejects with the last backend error.
+  calls = [];
+  await assert.rejects(B.latestPublic(day, { now: exactNow }, async () => {
+    calls.push(1);
+    return new Response("{}", { status: calls.length === 1 ? 500 : 503 });
+  }), { status: 503 });
+  assert.equal(calls.length, 3);
+
+  // Invalid dates never call the backend.
+  for (const bad of ["2026-02-29", "2026-13-01", "", "not-a-date"]) {
+    const result = await B.latestPublic(bad, { now: exactNow }, () => assert.fail("invalid date must not fetch"));
+    assert.deepEqual(result, { items: [], exact: false, fromDay: bad, toDay: bad });
+  }
+
+  // Unsafe stories are excluded; no error means a genuine empty answer.
+  calls = [];
+  const unsafe = await B.latestPublic(day, { now: exactNow }, async () => {
+    calls.push(1);
+    return Response.json([
+      article("خبر متنازع عليه", { editorial_trust_status: "disputed" }),
+      article("خبر مستقبلي", { published_at: "2026-11-24T00:00:00Z" }),
+      article("خبر برعاية", { content_type: "sponsored" })
+    ]);
+  });
+  assert.equal(calls.length, 3);
+  assert.deepEqual(unsafe.items, []);
+
+  // The final window starts exactly 30 days before the selected day and drops older rows.
+  calls = [];
+  const cutoff = await B.latestPublic(day, { now: exactNow }, async (url, opts) => {
+    calls.push(JSON.parse(opts.body));
+    return Response.json([article("خبر قديم خارج النافذة", { published_at: "2026-10-22T23:59:59Z" })]);
+  });
+  assert.equal(calls.length, 3);
+  assert.equal(calls[2].p_since, "2026-10-23T00:00:00.000Z");
+  assert.deepEqual(cutoff, { items: [], exact: false, fromDay: day, toDay: day });
+});

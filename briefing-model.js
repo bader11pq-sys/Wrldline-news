@@ -57,16 +57,15 @@
     return rows[0] && windowOf(rows[0].briefing_date) &&
       (latest ? rows[0].briefing_date <= day : rows[0].briefing_date === day) ? rows[0] : null;
   }
-  function publicItems(rows, day) {
-    const time = windowOf(day);
-    if (!time) return [];
+  function publicItemsIn(rows, start, end, now) {
+    if (!Number.isFinite(start) || !Number.isFinite(end) || end <= start) return [];
     const seen = new Set(), ids = new Set();
     return rows.flatMap(row => {
       if (!row || ["retracted", "disputed"].includes(row.editorial_trust_status) ||
           Number(row.verification_retraction_count) > 0 || Number(row.verification_conflict_count) > 0 ||
           String(row.content_type || "").toLowerCase() === "sponsored") return [];
       const published = Date.parse(row.published_at);
-      if (!Number.isFinite(published) || published < time.start || published >= time.end || published > Date.now()) return [];
+      if (!Number.isFinite(published) || published < start || published >= end || published > now) return [];
       const translated = String(row.lang || "").startsWith("ar") ? null : Array.isArray(row.article_translations) &&
         row.article_translations.find(t => t?.lang === "ar" && t.translation_status === "published" && t.title);
       const title = String(translated?.title || row.title || "").trim();
@@ -84,6 +83,10 @@
       }];
     });
   }
+  function publicItems(rows, day, now = Date.now()) {
+    const time = windowOf(day);
+    return time ? publicItemsIn(rows, time.start, time.end, now) : [];
+  }
   function selectPublic(items, limit = 10) {
     const selected = [], counts = new Map(), sections = new Set();
     function add(item, varied) {
@@ -99,15 +102,51 @@
     sorted.forEach(item => add(item, false));
     return selected;
   }
+  async function publicRows(start, end, limit, fetcher = fetch, timeout = 9000) {
+    const response = await fetcher(`${base}/rest/v1/rpc/public_home_news_recent_v3`, {
+      method: "POST", headers: { apikey, "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ p_limit: limit, p_since: new Date(start).toISOString(), p_before: new Date(end - 1).toISOString().replace(".999Z", ".999999Z") }),
+      credentials: "omit", cache: "no-store", signal: AbortSignal.timeout(timeout)
+    });
+    return read(response);
+  }
   async function publicEdition(day, fetcher = fetch) {
     const time = windowOf(day);
     if (!time) return [];
-    const response = await fetcher(`${base}/rest/v1/rpc/public_home_news_recent_v3`, {
-      method: "POST", headers: { apikey, "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ p_limit: 24, p_since: new Date(time.start).toISOString(), p_before: new Date(time.end - 1).toISOString().replace(".999Z", ".999999Z") }),
-      credentials: "omit", cache: "no-store", signal: AbortSignal.timeout(9000)
-    });
-    return selectPublic(publicItems(await read(response), day));
+    return selectPublic(publicItems(await publicRows(time.start, time.end, 24, fetcher), day));
   }
-  return { base, apikey, previousDay, windowOf, accountReturn, link, fingerprint, edition, publicItems, selectPublic, publicEdition };
+  async function latestPublic(day, { throughNow = false, now = Date.now() } = {}, fetcher = fetch) {
+    const time = windowOf(day);
+    if (!time) return { items: [], exact: false, fromDay: day, toDay: day };
+    const clock = Number.isFinite(now) ? now : Date.now();
+    // The latest edition may still be open today; historical dates never read ahead.
+    const widenedEnd = throughNow ? Math.max(time.end, clock + 1) : time.end;
+    const attempts = [
+      { start: time.start, end: time.end, limit: 24, exact: true },
+      { start: time.start - 7 * dayMs, end: widenedEnd, limit: 96, exact: false },
+      { start: time.start - 30 * dayMs, end: widenedEnd, limit: 200, exact: false }
+    ];
+    let lastError = null;
+    // A shared deadline stops three serial timeouts from delaying the reader.
+    const deadline = Date.now() + 16000;
+    for (const attempt of attempts) {
+      const remaining = deadline - Date.now();
+      if (remaining <= 0) break;
+      let rows;
+      try {
+        rows = await publicRows(attempt.start, attempt.end, attempt.limit, fetcher, Math.max(1000, Math.min(9000, remaining)));
+      } catch (error) {
+        lastError = error;
+        continue;
+      }
+      const items = selectPublic(publicItemsIn(rows, attempt.start, attempt.end, clock));
+      if (!items.length) continue;
+      const days = items.map(item => new Date(item.published).toISOString().slice(0, 10)).sort();
+      return { items, exact: attempt.exact, fromDay: days[0], toDay: days[days.length - 1] };
+    }
+    // Never report an error-only run as a valid empty news day.
+    if (lastError) throw lastError;
+    return { items: [], exact: false, fromDay: day, toDay: day };
+  }
+  return { base, apikey, previousDay, windowOf, accountReturn, link, fingerprint, edition, publicItems, selectPublic, publicEdition, latestPublic };
 });

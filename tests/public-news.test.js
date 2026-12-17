@@ -368,6 +368,23 @@ test('a real category still names its section in Arabic', async () => {
   assert.match(html, /href="\/section\/economy"/);
 });
 
+test('worker topic related matches browser matching, ordering, false-match safety and the 3-item limit', async () => {
+  const { topicRelated } = await modulePromise;
+  const discovery = require('../reader-discovery.js');
+  const current = { id: id(1), category: 'politics', cat: 'politics', eventCountryCode: null, title: 'ناقلة تصاب بمقذوف قرب مضيق هرمز تطورات', summary: 'ناقلة أخرى تعبر المضيق', published_at: NOW.toISOString() };
+  const related = [
+    { id: id(2), category: 'politics', cat: 'politics', title: 'منطق تطورات', published_at: '2026-11-15T03:05:00Z' },
+    { id: id(3), category: 'world', cat: 'world', title: 'الناقلات في مضيق هرمز', published_at: '2026-11-15T03:10:00Z' },
+    { id: id(4), category: 'politics', cat: 'politics', title: 'ناقلة قرب مضيق', published_at: '2026-11-15T03:20:00Z' },
+    { id: id(5), category: 'politics', cat: 'politics', title: 'إصابة ناقلة قرب مضيق هرمز', published_at: '2026-11-15T03:30:00Z' }
+  ];
+  const workerOut = topicRelated(current, related).map(row => row.id);
+  const browserOut = discovery.related(related, current).map(row => row.id);
+  assert.equal(workerOut.length, 3, 'worker related list is limited to 3');
+  assert.deepEqual(workerOut, browserOut);
+  assert.ok(!workerOut.includes(id(2)), 'false match منطق must not appear related to المنطقة');
+});
+
 test('a guessed section slug redirects to the section that covers it', async () => {
   const worker = await workerFor(fixture());
   for (const [slug, target] of [['energy', 'economy'], ['defence', 'security'], ['technology', 'tech'], ['human-rights', 'rights']]) {

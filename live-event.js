@@ -4,6 +4,7 @@
 (() => {
   "use strict";
   const API = "https://vmaxbnogmmfyrcucapnq.supabase.co/rest/v1";
+  const ORIGIN = "https://al-ghaib.us.ci";
   const KEY = "sb_publishable_D3c88u75_LcEN460Y3Jcpw__EfqUnBx";
   const params = new URLSearchParams(location.search);
   const lang = params.get("lang") === "en" ? "en" : "ar";
@@ -76,6 +77,49 @@
       { dateStyle: "medium", timeStyle: "short" });
   };
   const langSuffix = lang === "en" ? "&lang=en" : "";
+
+  // The static page is the event list. Distinct event views (?slug=/?id= and
+  // the English ?lang=en edition) must not canonicalize to the list URL.
+  function applySeo() {
+    const baseQuery = new URLSearchParams();
+    if (slug) baseQuery.set("slug", slug);
+    else if (id) baseQuery.set("id", id);
+    const base = ORIGIN + "/live-event.html" + (baseQuery.toString() ? "?" + baseQuery.toString() : "");
+    const english = base + (baseQuery.toString() ? "&" : "?") + "lang=en";
+    const canonical = lang === "en" ? english : base;
+    let link = document.querySelector('link[rel="canonical"]');
+    if (!link) {
+      link = document.createElement("link");
+      link.rel = "canonical";
+      document.head.appendChild(link);
+    }
+    link.href = canonical;
+    document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((node) => node.remove());
+    for (const [hreflang, href] of [["ar", base], ["en", english], ["x-default", base]]) {
+      const alt = document.createElement("link");
+      alt.rel = "alternate";
+      alt.hreflang = hreflang;
+      alt.href = href;
+      document.head.appendChild(alt);
+    }
+    const script = document.querySelector('script[type="application/ld+json"]');
+    if (script) {
+      try {
+        const data = JSON.parse(script.textContent);
+        const graph = Array.isArray(data["@graph"]) ? data["@graph"] : [];
+        const page = graph.find((node) => node["@type"] === "WebPage");
+        const trail = graph.find((node) => node["@type"] === "BreadcrumbList");
+        if (page) { page.url = canonical; page["@id"] = canonical + "#webpage"; }
+        if (trail) {
+          trail["@id"] = canonical + "#breadcrumb";
+          const last = Array.isArray(trail.itemListElement) ? trail.itemListElement.at(-1) : null;
+          if (last) last.item = canonical;
+        }
+        if (page && page.breadcrumb) page.breadcrumb["@id"] = canonical + "#breadcrumb";
+        script.textContent = JSON.stringify(data);
+      } catch { /* Keep the static structured data if parsing fails. */ }
+    }
+  }
 
   function applyChrome() {
     document.documentElement.lang = lang;
@@ -286,6 +330,7 @@
   }
 
   async function init() {
+    applySeo();
     applyChrome();
     const root = $("#leRoot");
     try {

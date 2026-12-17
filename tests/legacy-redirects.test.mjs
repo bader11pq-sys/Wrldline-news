@@ -20,6 +20,16 @@ test("legacy 404 paths are bare redirects (meta refresh + JS + canonical + visib
   }
 });
 
+test("legacy redirects are noindex and carry no conflicting hreflang or structured data", () => {
+  for (const [file, target] of Object.entries(REDIRECTS)) {
+    const html = readFileSync(join(root, file), "utf8");
+    assert.match(html, /<meta name="robots" content="noindex,follow">/, file);
+    assert.doesNotMatch(html, /rel="alternate"[^>]*hreflang=/i, `${file}: redirect must not declare hreflang`);
+    assert.doesNotMatch(html, /application\/ld\+json/i, `${file}: redirect must not carry destination structured data`);
+    assert.ok(html.includes(`<link rel="canonical" href="https://al-ghaib.us.ci${target}">`), file);
+  }
+});
+
 test("no source file links to the legacy wrong paths", () => {
   const skipDir = name => name === ".git" || name === "node_modules" || name === "vendor";
   const files = [];

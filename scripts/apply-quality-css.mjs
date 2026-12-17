@@ -19,21 +19,25 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const HREF = "/quality.css?v=quality-2";
-const MARKER = "quality.css";
 
 export function htmlFiles() {
   const out = [];
   for (const dir of [".", "dossier"]) {
     for (const file of fs.readdirSync(path.join(ROOT, dir))) {
-      if (file.endsWith(".html")) out.push(dir === "." ? file : `${dir}/${file}`);
+      // The homepage bundles quality.css inside home.bundle.css; a second
+      // direct link there would duplicate the layer and break the bundle test.
+      if (file.endsWith(".html") && !(dir === "." && file === "index.html")) out.push(dir === "." ? file : `${dir}/${file}`);
     }
   }
   return out.sort();
 }
 
+const QUALITY_LINK = /<link\b[^>]*href=["'][^"']*quality\.css[^"']*["']/i;
+const BUNDLE_LINK = /<link\b[^>]*href=["'][^"']*home\.bundle\.css[^"']*["']/i;
+
 /** @param {string} html */
 export function applyToHtml(html) {
-  if (html.includes(MARKER)) return html;
+  if (QUALITY_LINK.test(html) || BUNDLE_LINK.test(html)) return html;
   const lines = html.split("\n");
   const idx = lines.findIndex((line) => /<\/head>/i.test(line));
   if (idx === -1) return html;

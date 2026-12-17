@@ -293,23 +293,56 @@ function xmlResponse(body, type = "application/xml") {
   return new Response(XML_HEAD + body, { headers: { "Content-Type": `${type}; charset=utf-8`, "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" } });
 }
 
-const TOPIC_STOP = new Set("في من الى علي عن ان ما لا لم لن هو هي كان كانت بعد قبل عند لدى بين غير اكثر اول خلال ضد نحو حول منذ حتى اذا كما لكن بل او ثم قد لقد يتم تكون يكون هذا هذه ذلك التي الذي مع له لها به بها فيه فيها منه منها عليه عليها عنوان الخبر خبر قال قالت اعلن اعلنت the and for with from that this after before over under into says said new".split(" "));
+const TOPIC_STOP = new Set("في من الى علي عن ان ما لا لم لن هو هي كان كانت بعد قبل عند لدى بين غير اكثر اول خلال ضد نحو حول منذ حتى اذا كما لكن بل او ثم قد لقد يتم تكون يكون هذا هذه ذلك التي الذي مع له لها به بها فيه فيها منه منها عليه عليها عنوان الخبر خبر قال قالت اعلن اعلنت اليوم امس جديد جديدة رسمي رسمية مسؤول مسؤولون حكومة دولة منطقة مدينة الف مليون مليار نسبة تقرير بيان مصادر مصدر وكالة صحيفة قناة موقع حساب منشور صورة فيديو هيئة السبت الاحد الاثنين الثلاثاء الاربعاء الخميس الجمعة السعودية سعودية السعودي the and for with from that this after before over under into says said new".split(" "));
+/** Keep in step with normalize/topicStem in reader-discovery.js. @param {string} value */
+function topicNormalize(value) {
+  return String(value ?? "").normalize("NFKD").toLowerCase()
+    .replace(/[\p{M}\p{Cf}\u0640]/gu, "").replace(/\u0671/g, "ا").replace(/ى/g, "ي")
+    .replace(/[\u0660-\u0669]/g, c => String(c.charCodeAt(0) - 0x660))
+    .replace(/[\u06f0-\u06f9]/g, c => String(c.charCodeAt(0) - 0x6f0))
+    .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+}
+/** Mark derived ة/plural stems so منطقة/منطق and جامعة/جامع stay distinct while
+ * ناقلة and الناقلات share the marked stem. Keep in step with reader-discovery.js.
+ * @param {string} word */
+function topicStem(word) {
+  let w = word;
+  if (w.length > 4) w = w.replace(/^(?:و|ف|ب|ك|ل)?ال/, "");
+  const feminine = w.match(/^(.*)ة$/);
+  if (feminine && feminine[1].length >= 4) return feminine[1] + "~";
+  const plural = w.match(/^(.*)(?:ات|ون|ين|ان|ها|هم|هن)$/);
+  if (plural && plural[1].length >= 4) return plural[1] + "~";
+  return w;
+}
 /** @param {string} value */
 function topicTokens(value) {
-  return new Set(String(value ?? "").normalize("NFKD").toLowerCase()
-    .replace(/[\p{M}\p{Cf}\u0640]/gu, "").replace(/ى/g, "ي")
-    .replace(/[^\p{L}\p{N}]+/gu, " ").split(" ")
-    .filter(w => w.length >= 3 && !TOPIC_STOP.has(w) && !/^\d+$/.test(w)));
+  return new Set(topicNormalize(value).split(" ")
+    .filter(w => w.length >= 3 && !TOPIC_STOP.has(w) && !/^\d+$/.test(w))
+    .map(topicStem).filter(w => w.length >= 3));
 }
 /** Topic, not section: drop same-category stories sharing no subject words.
  * @param {PublicArticle} article @param {PublicArticle[]} related */
 export function topicRelated(article, related) {
   const mine = topicTokens(`${text(article.title, 1000)} ${text(article.summary, 2000)}`);
   if (!mine.size) return [];
-  return related.map(item => ({ item,
-      shared: [...topicTokens(text(item.title, 1000))].filter(w => mine.has(w)).length }))
+  const currentTitle = topicNormalize(text(article.title, 1000));
+  const pool = related.filter(item => item && item.id !== article.id && topicNormalize(text(item.title, 1000)) !== currentTitle);
+  // Words carried by a large share of the whole related pool are scenery, not
+  // a shared subject; drop them before counting, like the browser reader.
+  const df = new Map();
+  for (const item of pool) for (const w of topicTokens(text(item.title, 1000))) df.set(w, (df.get(w) || 0) + 1);
+  const ceiling = Math.max(3, Math.ceil(pool.length * 0.25));
+  const category = text(article.category, 120).toLowerCase();
+  return pool.map(item => {
+      const shared = [...topicTokens(text(item.title, 1000))].filter(w => mine.has(w) && (df.get(w) || 0) <= ceiling).length;
+      // Same order and limit (3) as reader-discovery.related. The RPC projection
+      // has no event country, so only the section tie-breaker is available here.
+      const score = shared * 2 + (category && category !== "uncategorized" && text(item.category, 120).toLowerCase() === category ? 0.5 : 0);
+      return { item, shared, score };
+    })
     .filter(x => x.shared >= 2)
-    .sort((a, b) => b.shared - a.shared)
+    .sort((a, b) => b.score - a.score || (Date.parse(b.item.published_at) || 0) - (Date.parse(a.item.published_at) || 0))
+    .slice(0, 3)
     .map(x => x.item);
 }
 
@@ -691,7 +724,7 @@ export function createWorker({ fetchImpl = globalThis.fetch.bind(globalThis), no
         const intelligencePromise = rpc("public_news_article_intelligence", { p_id: id }, 1)
           .then(/** @param {Record<string, unknown>[]} rows */ rows => (rows[0] && rows[0].id === id ? rows[0] : null))
           .catch(() => null);
-        const relatedPromise = rpc("public_related_articles", { p_id: id, p_limit: 4 }, 4)
+        const relatedPromise = rpc("public_related_articles", { p_id: id, p_limit: 8 }, 8)
           .then(/** @param {Record<string, unknown>[]} rows */ rows => rows.map(row => projectArticle(row, clock)).filter(/** @returns {a is PublicArticle} */ a => Boolean(a && a.id !== id)))
           .catch(() => []);
         const [trust, intelligence, related] = await Promise.all([trustPromise, intelligencePromise, relatedPromise]);

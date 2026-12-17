@@ -63,4 +63,6 @@ test("the worker sends the same hardening for article responses", () => {
     assert.ok(csp.includes(directive), `worker CSP missing ${directive}`);
   }
   assert.ok(/camera=\(\), microphone=\(\), geolocation=\(\)/.test(WORKER), "worker should deny sensor permissions");
+  assert.doesNotMatch(WORKER, /sb_secret_/, "worker must never embed a secret key");
+  assert.match(WORKER, /redirect: "manual"/, "worker RPC calls must not follow cross-origin redirects");
 });

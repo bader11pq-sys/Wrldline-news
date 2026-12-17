@@ -73,10 +73,25 @@
   // worker): current story title + summary, candidate title only, no
   // translated/original titles on either side — those shared generic
   // words and called a Saudi tourism story "related" to Hormuz.
-  const subjectTokens = a => new Set(normalize([a.title,a.summary].join(" "))
-    .split(" ").filter(w => w.length >= 3 && !STOP.has(w) && !/^\d+$/.test(w)));
-  const titleTokens = a => new Set(normalize(a.title)
-    .split(" ").filter(w => w.length >= 3 && !STOP.has(w) && !/^\d+$/.test(w)));
+  // Fold the definite article, then map only long-enough ة/plural/possessive
+  // stems to a marked form. The marker keeps a derived stem (منطقة → منطق~,
+  // جامعة → جامع~) separate from the plain word (منطق، جامع), so distinct words
+  // never collapse, while ناقلة and الناقلات still share ناقل~. Keep this in
+  // step with topicStem in cloudflare/workers/wrldline-public/worker.js.
+  function topicStem(word) {
+    let w = word;
+    if (w.length > 4) w = w.replace(/^(?:و|ف|ب|ك|ل)?ال/, "");
+    const feminine = w.match(/^(.*)ة$/);
+    if (feminine && feminine[1].length >= 4) return feminine[1] + "~";
+    const plural = w.match(/^(.*)(?:ات|ون|ين|ان|ها|هم|هن)$/);
+    if (plural && plural[1].length >= 4) return plural[1] + "~";
+    return w;
+  }
+  const tokenize = value => normalize(value).split(" ")
+    .filter(w => w.length >= 3 && !STOP.has(w) && !/^\d+$/.test(w))
+    .map(topicStem).filter(w => w.length >= 3);
+  const subjectTokens = a => new Set(tokenize([a.title, a.summary].join(" ")));
+  const titleTokens = a => new Set(tokenize(a.title));
   function related(articles, current, limit = 3) {
     const mine = subjectTokens(current);
     if (!mine.size) return [];

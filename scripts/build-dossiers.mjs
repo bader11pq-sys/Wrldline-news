@@ -75,16 +75,6 @@ function arabicDate(value, withTime = false) {
   const mm = String(d.getUTCMinutes()).padStart(2, "0");
   return `${base} · ${hh}:${mm} UTC`;
 }
-function relative(value, now) {
-  const t = Date.parse(value || "");
-  if (!Number.isFinite(t)) return "";
-  const mins = Math.max(0, Math.round((now - t) / 60000));
-  if (mins < 60) return `قبل ${mins} دقيقة`;
-  const hours = Math.round(mins / 60);
-  if (hours < 24) return `قبل ${hours} ساعة`;
-  const days = Math.round(hours / 24);
-  return `قبل ${days} يوماً`;
-}
 
 class DossierError extends Error {}
 
@@ -348,7 +338,8 @@ ${renderHeader(activeNav)}
 <main id="main">${body}</main>
 ${renderFooter()}
 ${detail ? `<script src="/event-desk.js?v=20261122-event" defer></script>
-<script src="/dossier.js?v=20261122-event" defer></script>` : `<script src="/dossier.js?v=${livePublications ? "20261124-live-sync" : "20261119-1"}" defer></script>${livePublications ? '\n<script src="/editorial-publications.js?v=20261124-live-sync" defer></script>' : ''}`}
+<script src="/dossier.js?v=20261217-relative" defer></script>` : `<script src="/dossier.js?v=${livePublications ? (activeNav === "/dossier/" ? "20261217-relative-time" : "20261124-live-sync") : "20261119-1"}" defer></script>${livePublications ? '\n<script src="/editorial-publications.js?v=20261124-live-sync" defer></script>' : ''}`}
+  <script src="../home-nav.js?v=${livePublications && activeNav === "/dossier/" ? "20261217-unified-sheet" : "20261217-home-nav"}" defer></script>
 </body>
 </html>`;
 }
@@ -430,7 +421,7 @@ function renderDossier(d, now, catalog = []) {
         <span><b>الموقع</b> ${esc(d.location)}</span>
         <span><b>بدأ</b> <time datetime="${attr(d.startedAt)}">${esc(arabicDate(d.startedAt))}</time></span>
         <span><b>آخر تحديث</b> <time datetime="${attr(d.updatedAt)}">${esc(arabicDate(d.updatedAt, true))}</time></span>
-        <span class="muted">${esc(relative(d.updatedAt, now))}</span>
+        <span class="muted" data-relative-time="${attr(d.updatedAt)}"></span>
       </div>
       <div class="hero-actions">
         <button type="button" class="btn btn-primary" data-follow="${attr(d.slug)}" aria-pressed="false">متابعة الملف</button>
@@ -590,7 +581,7 @@ function renderIndex(list, now) {
     <h2>كيف نبني الملف؟</h2>
     <p>نبدأ من مصادر عامة مؤرخة، نفصل وقت الحدث عن وقت نشر المعلومة، ونصنّف كل عبارة: واقعة، تصريح، تقدير، أو ادعاء غير متحقق. لا نملأ الفراغات بالتخمين، ونحفظ سجل التحديثات والتصحيحات في أسفل كل ملف.</p>
     <a href="/about.html">اقرأ المنهجية الكاملة</a>
-    <p><a href="/originals/">من تحرير WRLDLINE: قصص مبنية على وثائق وبيانات</a></p>
+    <p><a href="/originals/saudi-ports-2025.html">تحليل الموانئ السعودية: الدمام وجدة بالبيانات</a></p>
     <p class="muted">للمحررين: <a href="/dossier/review.html">طابور مراجعة التحديثات</a> — أداة داخلية غير مفهرسة.</p>
   </section>
 </section>`;
