@@ -204,3 +204,26 @@ body.wr-popup-open .wr-controls,body.wr-popup-open .wr-viewbtns{opacity:0;pointe
 .wr-tabs .wr-btn.is-active{background:linear-gradient(180deg,var(--gold-strong),var(--wr-gold));border-color:var(--gold-strong);color:#0d1d36;font-weight:800;box-shadow:0 4px 14px rgba(201,164,92,.35)}
 .wr-viewbtns .wr-chip[aria-pressed="false"]{opacity:.78}
 .wr-viewbtns .wr-chip.is-active{background:linear-gradient(180deg,var(--gold-strong),var(--wr-gold));border-color:var(--gold-strong);color:#0d1d36;font-weight:800;opacity:1;box-shadow:0 4px 14px rgba(201,164,92,.35)}
+
+/* Time window selected state matches Map/Region: gold fill, navy bold.
+   It used to rely on aria-pressed alone, which only lifted opacity from
+   the .42 of switched-off layers, so «الأسبوع» barely read as chosen.
+   Inactive windows keep .78 opacity so their labels stay readable. */
+.wr-timebar .wr-chip[aria-pressed="false"]{opacity:.78}
+.wr-timebar .wr-chip.is-active{background:linear-gradient(180deg,var(--gold-strong),var(--wr-gold));border-color:var(--gold-strong);color:#0d1d36;font-weight:800;opacity:1;box-shadow:0 4px 14px rgba(201,164,92,.35)}
+
+/* Narrow chip row scroll hint: the section chips scroll sideways with
+   no scrollbar, so the clipped last chip read as cut off, not as
+   «more this way». A gold chevron over a fade at the inline-end edge
+   (physical left in RTL, right in LTR) says scroll; JS adds
+   .is-visible only while more chips remain, and removes it at the
+   end of the row or when everything fits. Pointer-events none, so
+   taps and swipes pass through to the chip underneath. */
+.wr-controls-more{display:none}
+@media(max-width:860px){
+.wr-controls-more{position:absolute;z-index:801;top:8px;inset-inline-end:8px;width:46px;height:29px;display:flex;align-items:center;justify-content:flex-end;padding-inline-end:5px;color:var(--gold-strong);background:linear-gradient(to right,rgba(8,20,38,.94) 55%,rgba(8,20,38,0));pointer-events:none;opacity:0;transition:opacity .18s}
+[dir="ltr"] .wr-controls-more{background:linear-gradient(to left,rgba(8,20,38,.94) 55%,rgba(8,20,38,0))}
+[dir="ltr"] .wr-controls-more svg{transform:scaleX(-1)}
+.wr-controls-more.is-visible{opacity:1}
+body.wr-popup-open .wr-controls-more{opacity:0}
+}

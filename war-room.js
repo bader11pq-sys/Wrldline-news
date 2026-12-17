@@ -443,12 +443,42 @@
     return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
   $("wrDay").value = todayStr();
   $("wrDay").max = todayStr();
+  // Time window: gold fill marks the chosen period, like Map/Region.
+  // Picking a specific day clears the window choice, so no period
+  // chip reads selected while a single day is showing.
+  const syncWindowBtns = () => document.querySelectorAll("[data-window]").forEach(b => {
+    const active = !state.day && b.dataset.window === state.window;
+    b.classList.toggle("is-active", active);
+    b.setAttribute("aria-pressed", active);
+  });
   document.querySelectorAll("[data-window]").forEach(btn => btn.onclick = () => {
     state.window = btn.dataset.window; state.day = null; $("wrDay").value = todayStr();
-    document.querySelectorAll("[data-window]").forEach(b => b.setAttribute("aria-pressed", b === btn));
+    syncWindowBtns();
     load();
   });
-  $("wrDay").onchange = e => { state.day = e.target.value || null; load(); };
+  syncWindowBtns();
+  $("wrDay").onchange = e => { state.day = e.target.value || null; syncWindowBtns(); load(); };
+  // Chip-row scroll hint (narrow): show the chevron only while more
+  // section chips remain past the edge; hide it at the end of the
+  // row and when everything fits. RTL scrollLeft runs negative, so
+  // distance travelled is its absolute value in both directions.
+  const chipsRow = document.querySelector(".wr-controls");
+  const chipsMore = $("wrControlsMore");
+  const syncChipsMore = () => {
+    if (!chipsRow || !chipsMore) return;
+    const remaining = chipsRow.scrollWidth - chipsRow.clientWidth - Math.abs(chipsRow.scrollLeft);
+    chipsMore.classList.toggle("is-visible", remaining > 2);
+  };
+  if (chipsRow) {
+    chipsRow.addEventListener("scroll", syncChipsMore, { passive: true });
+    window.addEventListener("resize", syncChipsMore);
+    if (window.ResizeObserver) new ResizeObserver(syncChipsMore).observe(chipsRow);
+    // counts landing in the chips change the row's scroll width
+    if (window.MutationObserver) new MutationObserver(syncChipsMore)
+      .observe(chipsRow, { childList: true, characterData: true, subtree: true });
+    syncChipsMore();
+    setTimeout(syncChipsMore, 600);
+  }
   $("wrLang").onclick = () => {
     lang = lang === "en" ? "ar" : "en";
     localStorage.setItem("wrldline:language", lang);
