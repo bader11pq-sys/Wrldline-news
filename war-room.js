@@ -325,6 +325,10 @@
       ? `<p><b>${t("آخر تطور: ", "Latest: ")}</b>${esc(it.latest_update)}</p>` : "";
     const dossier = it.dossier_slug
       ? `<a class="alt" href="dossier/${encodeURIComponent(it.dossier_slug)}.html">${t("ملف الحدث", "Event dossier")}</a>` : "";
+    const live = it.live_event_slug
+      ? `<a class="alt" href="live-event.html?slug=${encodeURIComponent(it.live_event_slug)}">${t("الحدث الحي", "Live event")}</a>` : "";
+    const correction = it.correction_note
+      ? `<p class="wr-correction"><b>${t("تصحيح منشور: ", "Published correction: ")}</b>${esc(it.correction_note)}</p>` : "";
     return `<div class="wr-card" dir="${lang === "en" ? "ltr" : "rtl"}">
       ${it.image_url ? `<img src="${esc(it.image_url)}" alt="">` : ""}
       <h3>${esc(titleOf(it))}</h3>
@@ -332,8 +336,8 @@
       <span class="wr-sev" style="color:${sev.color}">● ${esc(sevText)}</span> ·
       <span class="${grade.className}" data-verification-state="${grade.state}">${esc(grade.label)}</span> ·
       ${stampOf(it, { dateStyle: "short", timeStyle: "short" })}</p>
-      ${upd}
-      <div class="links"><a href="https://al-ghaib.us.ci/news/${it.id}">${t("اقرأ الخبر", "Read story")}</a>${dossier}</div></div>`;
+      ${upd}${correction}
+      <div class="links"><a href="https://al-ghaib.us.ci/news/${it.id}">${t("اقرأ الخبر", "Read story")}</a>${dossier}${live}</div></div>`;
   }
 
   // Cluster click lists every story in the cluster, severity then time.
@@ -421,6 +425,7 @@
         ${it.is_breaking ? `<span class="wr-badge breaking">${t("عاجل", "Breaking")}</span>` : ""}
         <span>${stampOf(it, { hour: "2-digit", minute: "2-digit" })}</span></span>
         <h3>${esc(titleOf(it))}</h3>
+        ${it.correction_note ? `<span class="wr-meta wr-correction">${t("تم التصحيح", "Corrected")}</span>` : ""}
         <span class="wr-meta">${esc(it.location_name || it.country || "")}</span>
       </button>`; }).join("") ||
       `<p class="sub">${t("لا أحداث في هذه الفترة.", "No events in this period.")}</p>`;

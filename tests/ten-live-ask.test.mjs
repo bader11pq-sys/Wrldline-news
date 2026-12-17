@@ -92,14 +92,14 @@ test('live page: slug/id detail, active list, what-changed, timeline, sources, s
   assert.match(liveJs, /params\.get\("slug"\)/);
   assert.match(liveJs, /params\.get\("id"\)/);
   assert.match(liveJs, /status: "eq\.active"/);
-  assert.match(liveJs, /order: "published_at\.desc"/);
+  assert.match(liveJs, /rpc\/public_live_event_updates/);
   assert.ok(liveJs.includes('وش تغيّر من آخر تحديث؟'));
   assert.ok(liveJs.includes('What changed since the last update?'));
   assert.ok(liveJs.includes('لا يوجد حدث حي نشط الآن'));
   assert.ok(liveJs.includes('No active live event right now'));
   assert.ok(liveJs.includes('تعذّر تحميل الحدث الحي'));
   assert.match(liveJs, /\/ten_live_events/);
-  assert.match(liveJs, /\/ten_live_event_updates/);
+  assert.doesNotMatch(liveJs, /\/ten_live_event_updates/);
   assert.doesNotMatch(liveJs, /innerHTML/);
 });
 

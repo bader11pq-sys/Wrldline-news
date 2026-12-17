@@ -155,6 +155,7 @@
           </div>
           <h2 id="shorts-title-${index}" dir="auto" lang="${storyLanguage}">${esc(title)}</h2>
           ${summary ? `<p class="shorts-summary" dir="auto" lang="${storyLanguage}">${esc(summary)}</p>` : ""}
+          ${story.correction_note ? `<p class="shorts-correction" dir="auto"><strong>${t("تصحيح منشور: ", "Published correction: ")}</strong>${esc(story.correction_note)}</p>` : ""}
           <div class="shorts-footer">
             <span class="shorts-credit" dir="auto">${esc(story.source_name || t("مصدر إخباري", "News source"))}</span>
             <div class="shorts-actions">

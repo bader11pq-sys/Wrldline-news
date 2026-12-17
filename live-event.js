@@ -28,7 +28,9 @@
       notFoundBody: "ربما أُغلق الرابط أو تغيّر. جرّب قائمة الأحداث الحية.",
       error: "تعذّر تحميل الحدث الحي",
       errorBody: "حدث خطأ أثناء جلب البيانات. حدّث الصفحة بعد قليل؛ لن نعرض بيانات قديمة على أنها حية.",
-      back: "← كل الأحداث الحية", openEvent: "افتح المتابعة الحية ←"
+      back: "← كل الأحداث الحية", openEvent: "افتح المتابعة الحية ←",
+      correction: "تصحيح منشور", readStory: "اقرأ الخبر الكامل ←",
+      grades: {multi:"مصادر متعددة",confirmed:"مؤكد",official_confirmed:"مؤكد رسمياً"}
     },
     en: {
       dir: "ltr", title: "Live event — WRLDLINE NEWS", allEvents: "All live events",
@@ -47,7 +49,9 @@
       notFoundBody: "The link may have closed or changed. Try the live events list.",
       error: "Could not load the live event",
       errorBody: "Something went wrong while fetching the data. Refresh shortly; we will not present stale data as live.",
-      back: "← All live events", openEvent: "Open live coverage →"
+      back: "← All live events", openEvent: "Open live coverage →",
+      correction: "Published correction", readStory: "Read the full story →",
+      grades: {multi:"Multiple sources",confirmed:"Confirmed",official_confirmed:"Officially confirmed"}
     }
   };
   const t = T[lang];
@@ -147,6 +151,20 @@
     }
     const body = pick(update, "body");
     if (body) frag.appendChild(el("p", body, "le-body"));
+    if (update.verification && t.grades[update.verification]) {
+      frag.appendChild(el("p", t.grades[update.verification], "le-grade"));
+    }
+    if (update.correction_note) {
+      const box = el("div", null, "le-correction");
+      box.appendChild(el("strong", t.correction));
+      box.appendChild(document.createTextNode(update.correction_note));
+      frag.appendChild(box);
+    }
+    if (update.article_id) {
+      const a = el("a", t.readStory, "le-read-story");
+      a.href = "/news/" + encodeURIComponent(update.article_id) + (lang === "en" ? "#lang=en" : "");
+      frag.appendChild(a);
+    }
     const src = sourceLine(update);
     if (src) frag.appendChild(src);
     return frag;
@@ -202,10 +220,16 @@
     $("#leTitle").textContent = pick(event, "title");
     $("#leSummary").textContent = pick(event, "summary");
 
-    const updates = await fetchRows("/ten_live_event_updates", {
-      select: "id,headline_ar,headline_en,body_ar,body_en,what_changed_ar,what_changed_en,source_name,source_url,published_at",
-      event_id: "eq." + event.id, order: "published_at.desc", limit: "100"
+    // Canonical RPC: headline/body/correction/grade come from the article
+    // row itself (crossed-or-above only), never from a stored copy.
+    const rpc = await fetch(API + "/rpc/public_live_event_updates", {
+      method: "POST",
+      headers: { apikey: KEY, "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ p_event_id: event.id }),
+      cache: "no-store", signal: AbortSignal.timeout(12000)
     });
+    if (!rpc.ok) throw new Error("HTTP " + rpc.status);
+    const updates = await rpc.json();
     const rows = Array.isArray(updates) ? updates : [];
     metaChips(event, rows[0] && rows[0].published_at);
 

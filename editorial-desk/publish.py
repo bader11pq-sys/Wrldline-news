@@ -16,7 +16,9 @@ never claimed), preliminary (true only when the core fact rests on a
 party/advocacy/anonymous attribution), source_url (must be one of
 sources), topics, entities, geographic_scope,
 published_at (ISO, Asia/Riyadh offset), image_url, image_credit,
-why_it_matters, what_next (Arabic «ليش يهمني؟ ووش بعد؟»; fall back to
+why_it_matters, what_next, live_event_slug + live_event_what_changed_ar/en
+(optional canonical event-file link; crossed-or-above grades only),
+dossier_slug, (Arabic «ليش يهمني؟ ووش بعد؟»; fall back to
 reader_impact/watch_next), en: {title, body, summary_short,
 why_it_matters, what_next}
 """
@@ -173,6 +175,12 @@ def upload_cover(s):
 
 def publish(s):
     grade, source_count, official_count = derive_grade(s)
+    if s.get("live_event_slug"):
+        found = q("select slug from public.ten_live_events where slug="
+                  f"{lit(s['live_event_slug'])};")
+        if not found:
+            raise SystemExit(f"live_event_slug {s['live_event_slug']!r} has no "
+                             "ten_live_events row; create the event first")
     if not s.get("image_url"):
         s["image_url"] = upload_cover(s)
         s.setdefault("image_credit", "غلاف تحريري من غرفة تحرير وردلاين نيوز")
@@ -218,6 +226,10 @@ def publish(s):
         # never silently disappears on hourly-desk stories.
         "ten_why_it_matters_ar": s.get("why_it_matters") or s.get("reader_impact"),
         "ten_what_next_ar": s.get("what_next") or s.get("watch_next"),
+        "live_event_slug": s.get("live_event_slug"),
+        "dossier_slug": s.get("dossier_slug"),
+        "live_event_what_changed_ar": s.get("live_event_what_changed_ar"),
+        "live_event_what_changed_en": s.get("live_event_what_changed_en"),
         "ten_why_it_matters_en": (s.get("en") or {}).get("why_it_matters"),
         "ten_what_next_en": (s.get("en") or {}).get("what_next"),
     }

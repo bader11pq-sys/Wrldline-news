@@ -44,3 +44,7 @@ body{margin:0;background:var(--wl-paper,#f4f6f9);color:var(--wl-ink,#102039);fon
 :focus-visible{outline:3px solid var(--wl-gold,#c99b55);outline-offset:3px}
 @media(max-width:600px){.le-wrap{padding:26px 14px 50px}.le-card{padding:18px}.le-brand{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.le-correction{margin:16px 0 0;padding:14px 16px;background:#fff4d6;border:1px solid #e8c96a;border-radius:13px;color:#5f4a20}
+.le-correction strong{display:block;margin-bottom:2px}
+.le-grade{font-weight:700;color:#2563eb}
+.le-read-story{display:inline-block;margin-top:12px;font-weight:700}

@@ -286,3 +286,4 @@ html[data-theme="light"] .shorts-body {
   .shorts-slide.has-video .shorts-copy { max-height: 51dvh; }
   .shorts-copy h2 { font-size: clamp(1.18rem, 4vw, 1.62rem); }
 }
+.shorts-correction{margin:.5rem 0;padding:.6rem .75rem;border:1px solid rgba(240,199,94,.55);border-radius:.75rem;color:#ffe9a8;font-size:.92rem;line-height:1.6}

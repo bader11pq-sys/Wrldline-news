@@ -14,6 +14,7 @@ Usage:
       [--summary-short S] [--reader-impact S] [--watch-next S]
       [--image-url U] [--image-credit C] [--category C] [--topics a,b,c]
       [--published-at ISO] [--country C] [--source-url U]
+      [--live-event-slug S] [--dossier-slug S]
       [--en-title T] [--en-body B|--en-body-file F] [--en-summary-short S]
       [--correction "public correction text"] [--note "internal note"]
   edit.py verify <id|url> confirmed|multi|preliminary|unconfirmed|disputed
@@ -159,6 +160,13 @@ def cmd_update(a):
     if a.country is not None:
         fields["country"] = fields["event_country"] = fields["source_country"] = a.country
     if a.source_url is not None: fields["source_url"] = a.source_url
+    if a.live_event_slug is not None:
+        fields["live_event_slug"] = a.live_event_slug or None
+    if a.dossier_slug is not None:
+        fields["dossier_slug"] = a.dossier_slug or None
+    if a.correction:
+        # The one canonical correction every surface reads.
+        fields["correction_note"] = a.correction
     if a.image_credit is not None:
         entities = [e for e in (art.get("entities") or [])
                     if not (isinstance(e, dict) and e.get("type") == "image_credit")]
@@ -179,6 +187,9 @@ def cmd_update(a):
     log_id = log_edit("article", art["id"], "update", before, public_note=note)
     if fields:
         sets = ",".join(f"{k}={lit(v)}" for k, v in fields.items())
+        if a.correction:
+            sets += ",corrected_at=now(),verification_correction_count="
+            sets += "coalesce(verification_correction_count,0)+1"
         q(f"update public.articles set {sets} where id={lit(art['id'])};")
     translation = None
     if a.en_title is not None or en_body is not None or a.en_summary_short is not None:
@@ -485,7 +496,8 @@ def main():
     for opt in ("title", "body", "body-file", "summary-short", "reader-impact",
                 "watch-next", "image-url", "image-credit", "category", "topics",
                 "published-at", "country", "source-url", "en-title", "en-body",
-                "en-body-file", "en-summary-short", "correction", "note"):
+                "en-body-file", "en-summary-short", "correction", "note",
+                "live-event-slug", "dossier-slug"):
         s.add_argument(f"--{opt}")
     s.set_defaults(fn=cmd_update)
 

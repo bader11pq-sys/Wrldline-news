@@ -105,10 +105,25 @@
   function storyCard(a) {
     const card = el("article", null, "ten-cm-card");
     const meta = el("p", null, "ten-cm-meta");
-    meta.textContent = [catName(a.category), a.event_country || a.country, fmtDate(a.published_at)].filter(Boolean).join(" · ");
+    const gradeAr = {multi:"مصادر متعددة",confirmed:"مؤكد",official_confirmed:"مؤكد رسمياً",single:"مصدر واحد",preliminary:"أولي",unconfirmed:"غير مؤكد"};
+    const gradeEn = {multi:"Multiple sources",confirmed:"Confirmed",official_confirmed:"Officially confirmed",single:"Single source",preliminary:"Preliminary",unconfirmed:"Unconfirmed"};
+    meta.textContent = [a.is_breaking ? t("عاجل","Breaking") : "", catName(a.category),
+      (lang === "en" ? gradeEn : gradeAr)[a.verification] || "",
+      a.event_country || a.country, fmtDate(a.published_at)].filter(Boolean).join(" · ");
     const h = el("h3"); const link = el("a", a.title); link.href = "/news/" + a.id; h.append(link);
     card.append(meta, h);
     if (a.summary) card.append(el("p", String(a.summary).slice(0, 220), "ten-cm-summary"));
+    if (a.correction_note) {
+      const corr = el("p", null, "ten-cm-correction");
+      corr.append(el("strong", t("تصحيح منشور: ", "Published correction: ")));
+      corr.append(document.createTextNode(a.correction_note));
+      card.append(corr);
+    }
+    if (a.live_event_slug) {
+      const live = el("a", t("الحدث الحي", "Live event"));
+      live.href = "live-event.html?slug=" + encodeURIComponent(a.live_event_slug) + (lang === "en" ? "&lang=en" : "");
+      card.append(live);
+    }
     return card;
   }
 
