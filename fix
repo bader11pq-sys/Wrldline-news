@@ -1,0 +1,5 @@
+nvm install 24.22.3
+nvm use 24.22.3
+npm uninstall -g @deepseek-ai/dsh
+npm install -g @deepseek-ai/dsh@alpha --allow-scripts=@deepseek-ai/dsh-subprocess-local,koffi,node-pty,@google/genai,protobufjs
+dsh web --host 127.0.0.1 --port 3080
