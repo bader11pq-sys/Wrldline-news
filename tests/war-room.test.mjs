@@ -234,7 +234,7 @@ test("narrow map: one tap opens the cluster list, legend reads whole", () => {
   assert.match(css, /\.leaflet-top\.leaflet-left\{top:auto;bottom:64px;left:8px\}/);
   // fresh version strings so no cached pre-fix sheet/script is served
   assert.match(html, /war-room\.css\?v=20261217-visual-fix2/);
-  assert.match(html, /war-room\.js\?v=20261217-visual-fix2/);
+  assert.match(html, /war-room\.js\?v=20261217-quake-ar/);
 });
 
 test("region/world buttons clear of zoom, unclipped, RTL and LTR, wide and narrow", () => {
@@ -284,7 +284,7 @@ test("selected view/scope reads gold, sections icon stays light", () => {
   // fresh version strings so no cached pre-fix sheet/script is served
   assert.match(html, /wl-modern\.css\?v=20261217-sections-icon/);
   assert.match(html, /war-room\.css\?v=20261217-visual-fix2/);
-  assert.match(html, /war-room\.js\?v=20261217-visual-fix2/);
+  assert.match(html, /war-room\.js\?v=20261217-quake-ar/);
 });
 
 test("time window reads gold, chip row hints sideways scroll", () => {
@@ -311,5 +311,5 @@ test("time window reads gold, chip row hints sideways scroll", () => {
   assert.match(js, /chipsRow\.addEventListener\("scroll", syncChipsMore, \{ passive: true \}\)/);
   // fresh version strings so no cached pre-fix sheet/script is served
   assert.match(html, /war-room\.css\?v=20261217-visual-fix2/);
-  assert.match(html, /war-room\.js\?v=20261217-visual-fix2/);
+  assert.match(html, /war-room\.js\?v=20261217-quake-ar/);
 });

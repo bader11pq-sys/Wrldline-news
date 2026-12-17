@@ -196,6 +196,20 @@ class UsgsTests(unittest.TestCase):
         big = watch.parse_usgs_geojson(USGS_FIXTURE)[1]
         self.assertIn("tsunami flag", big["detail"])
 
+    def test_arabic_title_has_no_english_geography(self):
+        cases = {
+            "64 km NE of Ossora, Russia": "في روسيا، على بعد 64 كم شمال شرق",
+            "11 km NW of Shahrud, Iran": "في إيران، على بعد 11 كم شمال غرب",
+            "southeast of Easter Island": "جنوب شرق جزيرة القيامة",
+            "south of the Fiji Islands": "جنوب جزر فيجي",
+            "Rat Islands, Aleutian Islands, Alaska": "في ألاسكا",
+        }
+        for place, expected in cases.items():
+            with self.subTest(place=place):
+                result = watch.arabic_place(place)
+                self.assertIn(expected, result)
+                self.assertNotRegex(result, r"[A-Za-z]")
+
 
 STOOQ_CSV = ("Date,Open,High,Low,Close,Volume\n"
              "2026-12-15,70,71,69,70.0,1000\n"

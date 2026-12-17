@@ -103,3 +103,17 @@ test("related coverage requires a shared topic, not just section or country", ()
   assert.deepEqual(related(rows,current).map(row=>row.id), ["hormuz"]);
   assert.deepEqual(related(rows,story("unclassified",{cat:"uncategorized",eventCountryCode:null,title:"",summary:""})), []);
 });
+
+test("related coverage ignores generic summary overlap and feed-wide scenery words", () => {
+  const current = story("hormuz-main",{eventCountryCode:"IRN",cat:"politics",
+    title:"ناقلة تصاب بمقذوف مجهول في هرمز والطاقم سالم",
+    summary:"هيئة بريطانية قالت إن ناقلة أصيبت قرب مضيق هرمز وإن إسرائيل وأميركا تراقبان الملاحة"});
+  const rows = [current,
+    story("beirut",{eventCountryCode:"LBN",cat:"politics",title:"غارة إسرائيلية على ضاحية بيروت الجنوبية",
+      summary:"إسرائيل قصفت بيروت وقالت أميركا إنها تراقب التصعيد والملاحة"}),
+    story("ambassador",{eventCountryCode:"USA",cat:"politics",title:"السفير الأميركي لدى إسرائيل يعلق على غزة",
+      summary:"قال السفير إن أميركا وإسرائيل متفقتان على مراقبة المنطقة"}),
+    story("hormuz-2",{eventCountryCode:"IRN",cat:"politics",title:"عبور الناقلات في مضيق هرمز يتباطأ بعد إصابة ناقلة",
+      summary:"شركات الشحن تراجع مسارات هرمز"})];
+  assert.deepEqual(related(rows,current).map(row=>row.id), ["hormuz-2"]);
+});

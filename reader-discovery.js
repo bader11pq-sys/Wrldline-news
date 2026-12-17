@@ -68,32 +68,38 @@
       .sort((a, b) => compareDates(a, b, sort));
   }
 
-  const TOPIC_STOP = new Set(("في من إلى على عن أن إن ما لا لم لن هو هي كان كانت يكون بعد قبل عند لدى بين غير كل أي هذا هذه ذلك التي الذي مع ضد نحو خلال عبر منذ حتى إذا أو ثم بل قد لقد يتم تم جرى قال قالت أعلن أعلنت أكد أكدت ذكر ذكرت أفاد أفادت نقل نقلت اليوم أمس غدا عنوان الخبر خبر the and for with from that this are was were has have had will would said says after before over under into about their they them its his her").split(" "));
-  function topicTokens(article) {
-    const text = normalize([article.title, article.originalTitle, article.summary].join(" "));
-    return new Set(text.split(" ").filter(w => w.length >= 4 && !TOPIC_STOP.has(w) && !/^\d+$/.test(w)));
-  }
-  // Related means same topic, not merely same section or country:
-  // require shared significant words (a long shared title word, or two
-  // shared topic words). Section/country only break ties.
+  const STOP = new Set("في من الى علي عن ان ما لا لم لن هو هي كان كانت بعد قبل عند لدى بين غير اكثر اول خلال ضد نحو حول منذ حتى اذا كما لكن بل او ثم قد لقد يتم تكون يكون هذا هذه ذلك التي الذي مع له لها به بها فيه فيها منه منها عليه عليها عنوان الخبر خبر قال قالت اعلن اعلنت اليوم امس جديد جديدة رسمي رسمية مسؤول مسؤولون حكومة دولة منطقة مدينة الف مليون مليار نسبة تقرير بيان مصادر مصدر وكالة صحيفة قناة موقع حساب منشور صورة فيديو the and for with from that this after before over under into says said new".split(" "));
+  // Current story: title + summary define its subject. Candidate: title
+  // only, like the standalone page — summary-to-summary matching shared
+  // generic newsroom words and called Beirut/Huckabee "related" to Hormuz.
+  const subjectTokens = a => new Set(normalize([a.title,a.summary,a.originalTitle,a.translationTitle].join(" "))
+    .split(" ").filter(w => w.length >= 3 && !STOP.has(w) && !/^\d+$/.test(w)));
+  const titleTokens = a => new Set(normalize([a.title,a.originalTitle,a.translationTitle].join(" "))
+    .split(" ").filter(w => w.length >= 3 && !STOP.has(w) && !/^\d+$/.test(w)));
   function related(articles, current, limit = 3) {
-    const currentTokens = topicTokens(current);
-    const currentTitle = new Set(normalize(current.title).split(" ").filter(w => w.length >= 6 && !TOPIC_STOP.has(w)));
-    if (!currentTokens.size) return [];
-    const scored = [];
-    for (const a of articles) {
-      if (a.id === current.id || a.isNewsDataOnly || a.contentType === "sponsored") continue;
-      if (a.sourceURL && a.sourceURL === current.sourceURL) continue;
-      if (normalize(a.title) === normalize(current.title)) continue;
-      const tokens = topicTokens(a);
-      let shared = 0;
-      for (const w of tokens) if (currentTokens.has(w)) shared++;
-      const titleShared = normalize(a.title).split(" ").some(w => currentTitle.has(w));
-      if (!titleShared && shared < 2) continue;
-      const tie = Number(a.cat === current.cat) + Number(!!current.eventCountryCode && a.eventCountryCode === current.eventCountryCode);
-      scored.push({ a, score: shared * 2 + (titleShared ? 3 : 0) + tie });
-    }
-    return dedupe(scored.sort((x, y) => y.score - x.score || compareDates(x.a, y.a, "newest")).map(x => x.a)).slice(0, limit);
+    const mine = subjectTokens(current);
+    if (!mine.size) return [];
+    const pool = dedupe(articles.filter(a => a.id !== current.id && !a.isNewsDataOnly && a.contentType !== "sponsored"
+      && (!a.sourceURL || a.sourceURL !== current.sourceURL)
+      && normalize(a.title) !== normalize(current.title)));
+    // Words carried by a large share of the whole feed (إسرائيل، أميركا…)
+    // are scenery, not a shared subject; drop them before counting.
+    const df = new Map();
+    for (const a of pool) for (const w of titleTokens(a)) df.set(w, (df.get(w) || 0) + 1);
+    const ceiling = Math.max(3, Math.ceil(pool.length * 0.25));
+    return pool
+      .map(a => {
+        const shared = [...titleTokens(a)].filter(w => mine.has(w) && (df.get(w) || 0) <= ceiling).length;
+        const score = shared * 2
+          + (current.eventCountryCode && a.eventCountryCode === current.eventCountryCode ? 1 : 0)
+          + (current.cat !== "uncategorized" && a.cat === current.cat ? 0.5 : 0);
+        return { a, shared, score };
+      })
+      // Topic first: a shared section or country alone is not related
+      // coverage, and one shared word is not a subject either.
+      .filter(x => x.shared >= 2)
+      .sort((x,y) => y.score - x.score || compareDates(x.a,y.a,"newest"))
+      .slice(0,limit).map(x => x.a);
   }
 
   function isPromotionalHeadline(value) {

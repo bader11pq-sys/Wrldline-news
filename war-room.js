@@ -217,6 +217,32 @@
     }
     return title;
   }
+  // Existing candidates may carry the old raw USGS place in title_ar
+  // ("زلزال بقوة 4.9 قرب 64 km NE of Ossora, Russia"). Render Arabic only:
+  // distance/direction in Arabic, country in Arabic, city dropped (the
+  // precise place stays behind the source link). New rows are already
+  // Arabic from signal_watch.py; this guards the stored ones.
+  const PLACE_AR = {"russia": "روسيا", "iran": "إيران", "turkey": "تركيا", "türkiye": "تركيا", "philippines": "الفلبين", "indonesia": "إندونيسيا", "japan": "اليابان", "japan region": "اليابان", "mexico": "المكسيك", "peru": "بيرو", "chile": "تشيلي", "argentina": "الأرجنتين", "papua new guinea": "بابوا غينيا الجديدة", "fiji islands": "جزر فيجي", "the fiji islands": "جزر فيجي", "easter island": "جزيرة القيامة", "alaska": "ألاسكا", "hawaii": "هاواي", "california": "كاليفورنيا", "nevada": "نيفادا", "greece": "اليونان", "italy": "إيطاليا", "spain": "إسبانيا", "portugal": "البرتغال", "morocco": "المغرب", "algeria": "الجزائر", "egypt": "مصر", "saudi arabia": "السعودية", "yemen": "اليمن", "iraq": "العراق", "syria": "سوريا", "lebanon": "لبنان", "jordan": "الأردن", "afghanistan": "أفغانستان", "pakistan": "باكستان", "india": "الهند", "nepal": "نيبال", "china": "الصين", "taiwan": "تايوان", "new zealand": "نيوزيلندا", "australia": "أستراليا", "solomon islands": "جزر سليمان", "vanuatu": "فانواتو", "tonga": "تونغا", "samoa": "ساموا", "guam": "غوام", "puerto rico": "بورتوريكو", "dominican republic": "الدومينيكان", "haiti": "هايتي", "guatemala": "غواتيمالا", "nicaragua": "نيكاراغوا", "costa rica": "كوستاريكا", "panama": "بنما", "colombia": "كولومبيا", "ecuador": "الإكوادور", "bolivia": "بوليفيا", "venezuela": "فنزويلا", "iceland": "آيسلندا", "romania": "رومانيا", "bulgaria": "بلغاريا", "serbia": "صربيا", "croatia": "كرواتيا", "albania": "ألبانيا", "myanmar": "ميانمار", "thailand": "تايلاند", "vietnam": "فيتنام", "south korea": "كوريا الجنوبية", "north korea": "كوريا الشمالية", "mongolia": "منغوليا", "kazakhstan": "كازاخستان", "kyrgyzstan": "قرغيزستان", "tajikistan": "طاجيكستان", "uzbekistan": "أوزبكستان", "turkmenistan": "تركمانستان", "azerbaijan": "أذربيجان", "armenia": "أرمينيا", "georgia": "جورجيا", "ethiopia": "إثيوبيا", "kenya": "كينيا", "tanzania": "تنزانيا", "south africa": "جنوب أفريقيا", "madagascar": "مدغشقر", "canada": "كندا", "united states": "الولايات المتحدة"};
+  const DIRECTION_AR = {"N": "شمال", "NNE": "شمال شمال شرق", "NE": "شمال شرق", "ENE": "شرق شمال شرق", "E": "شرق", "ESE": "شرق جنوب شرق", "SE": "جنوب شرق", "SSE": "جنوب جنوب شرق", "S": "جنوب", "SSW": "جنوب جنوب غرب", "SW": "جنوب غرب", "WSW": "غرب جنوب غرب", "W": "غرب", "WNW": "غرب شمال غرب", "NW": "شمال غرب", "NNW": "شمال شمال غرب", "north": "شمال", "northeast": "شمال شرق", "east": "شرق", "southeast": "جنوب شرق", "south": "جنوب", "southwest": "جنوب غرب", "west": "غرب", "northwest": "شمال غرب"};
+  function arabicQuakeTitle(title) {
+    const m = String(title || "").match(/^زلزال بقوة ([\d.]+) قرب (.+)$/);
+    if (!m || !/[A-Za-z]/.test(m[2])) return title;
+    const place = m[2].trim();
+    const dist = place.match(/^(\d+)\s*km\s+([NSEW]{1,3})\s+of\s+.+?,\s*(.+)$/);
+    if (dist) {
+      const country = PLACE_AR[dist[3].trim().toLowerCase()];
+      const where = country ? `في ${country}` : "في منطقة مرصودة";
+      return `زلزال بقوة ${m[1]} ${where}، على بعد ${dist[1]} كم ${DIRECTION_AR[dist[2]] || ""} من مدينة قريبة`;
+    }
+    const rel = place.match(/^(north|south|east|west|northeast|southeast|southwest|northwest)(?:ern)?\s+of\s+(?:the\s+)?(.+)$/i);
+    if (rel) {
+      const country = PLACE_AR[rel[2].trim().toLowerCase()];
+      if (country) return `زلزال بقوة ${m[1]} ${DIRECTION_AR[rel[1].toLowerCase()] || ""} ${country}`;
+    }
+    const tail = place.split(",").pop().trim().toLowerCase();
+    const country = PLACE_AR[tail] || PLACE_AR[place.toLowerCase()];
+    return `زلزال بقوة ${m[1]} ${country ? `في ${country}` : "في منطقة مرصودة"}`;
+  }
   const plural = (n, one, two, few, many) => {
     if (lang === "en") return `${n} ${n === 1 ? one : many}`;
     if (n === 1) return one;
@@ -226,7 +252,7 @@
   };
 
   function candidateCard(c) {
-    const title = humanTitle(c);
+    const title = lang === "ar" ? arabicQuakeTitle(humanTitle(c)) : humanTitle(c);
     const place = [lang === "ar" && !/[\u0600-\u06FF]/.test(c.place_name || "") ? "" : c.place_name, c.country_code].filter(Boolean).join(" · ");
     const score = Math.max(0, Math.min(100, Number(c.score) || 0));
     const status = CANDIDATE_STATUS[c.status];

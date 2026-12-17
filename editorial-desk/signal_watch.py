@@ -29,6 +29,7 @@ import csv
 import io
 import json
 import os
+import re
 import statistics
 import subprocess
 import sys
@@ -90,6 +91,75 @@ def fetch_json(url, timeout=25):
 
 
 # ---------------------------------------------------------------- USGS
+# USGS place strings are English machine geography ("64 km NE of Ossora,
+# Russia"). The Arabic candidate title must never carry them raw: keep the
+# distance and direction in Arabic and name the country in Arabic; the
+# precise place stays in place_name/source link for the editor.
+PLACE_AR = {
+    "russia": "روسيا", "iran": "إيران", "turkey": "تركيا", "türkiye": "تركيا",
+    "philippines": "الفلبين", "indonesia": "إندونيسيا", "japan": "اليابان",
+    "japan region": "اليابان", "mexico": "المكسيك", "peru": "بيرو",
+    "chile": "تشيلي", "argentina": "الأرجنتين", "papua new guinea": "بابوا غينيا الجديدة",
+    "fiji islands": "جزر فيجي", "the fiji islands": "جزر فيجي",
+    "easter island": "جزيرة القيامة", "alaska": "ألاسكا", "hawaii": "هاواي",
+    "california": "كاليفورنيا", "nevada": "نيفادا", "greece": "اليونان",
+    "italy": "إيطاليا", "spain": "إسبانيا", "portugal": "البرتغال",
+    "morocco": "المغرب", "algeria": "الجزائر", "egypt": "مصر",
+    "saudi arabia": "السعودية", "yemen": "اليمن", "iraq": "العراق",
+    "syria": "سوريا", "lebanon": "لبنان", "jordan": "الأردن",
+    "afghanistan": "أفغانستان", "pakistan": "باكستان", "india": "الهند",
+    "nepal": "نيبال", "china": "الصين", "taiwan": "تايوان",
+    "new zealand": "نيوزيلندا", "australia": "أستراليا",
+    "solomon islands": "جزر سليمان", "vanuatu": "فانواتو", "tonga": "تونغا",
+    "samoa": "ساموا", "guam": "غوام", "puerto rico": "بورتوريكو",
+    "dominican republic": "الدومينيكان", "haiti": "هايتي",
+    "guatemala": "غواتيمالا", "nicaragua": "نيكاراغوا",
+    "costa rica": "كوستاريكا", "panama": "بنما", "colombia": "كولومبيا",
+    "ecuador": "الإكوادور", "bolivia": "بوليفيا", "venezuela": "فنزويلا",
+    "iceland": "آيسلندا", "romania": "رومانيا", "bulgaria": "بلغاريا",
+    "serbia": "صربيا", "croatia": "كرواتيا", "albania": "ألبانيا",
+    "myanmar": "ميانمار", "thailand": "تايلاند", "vietnam": "فيتنام",
+    "south korea": "كوريا الجنوبية", "north korea": "كوريا الشمالية",
+    "mongolia": "منغوليا", "kazakhstan": "كازاخستان",
+    "kyrgyzstan": "قرغيزستان", "tajikistan": "طاجيكستان",
+    "uzbekistan": "أوزبكستان", "turkmenistan": "تركمانستان",
+    "azerbaijan": "أذربيجان", "armenia": "أرمينيا", "georgia": "جورجيا",
+    "ethiopia": "إثيوبيا", "kenya": "كينيا", "tanzania": "تنزانيا",
+    "south africa": "جنوب أفريقيا", "madagascar": "مدغشقر",
+    "canada": "كندا", "united states": "الولايات المتحدة",
+}
+DIRECTION_AR = {
+    "N": "شمال", "NNE": "شمال شمال شرق", "NE": "شمال شرق",
+    "ENE": "شرق شمال شرق", "E": "شرق", "ESE": "شرق جنوب شرق",
+    "SE": "جنوب شرق", "SSE": "جنوب جنوب شرق", "S": "جنوب",
+    "SSW": "جنوب جنوب غرب", "SW": "جنوب غرب", "WSW": "غرب جنوب غرب",
+    "W": "غرب", "WNW": "غرب شمال غرب", "NW": "شمال غرب",
+    "NNW": "شمال شمال غرب",
+    "north": "شمال", "northeast": "شمال شرق", "east": "شرق",
+    "southeast": "جنوب شرق", "south": "جنوب", "southwest": "جنوب غرب",
+    "west": "غرب", "northwest": "شمال غرب",
+}
+
+
+def arabic_place(place):
+    """USGS English place -> Arabic phrase with no Latin geography."""
+    text = str(place or "").strip()
+    m = re.match(r"^(\d+)\s*km\s+([NSEW]{1,3})\s+of\s+.+?,\s*(.+)$", text)
+    if m:
+        country = PLACE_AR.get(m.group(3).strip().lower())
+        direction = DIRECTION_AR.get(m.group(2), "")
+        where = f"في {country}" if country else "في منطقة مرصودة"
+        return f"{where}، على بعد {m.group(1)} كم {direction} من مدينة قريبة"
+    m = re.match(r"^(north|south|east|west|northeast|southeast|southwest|northwest)"
+                 r"(?:ern)?\s+of\s+(?:the\s+)?(.+)$", text, re.I)
+    if m:
+        country = PLACE_AR.get(m.group(2).strip().lower())
+        direction = DIRECTION_AR.get(m.group(1).lower(), "")
+        return f"{direction} {country}" if country else "في منطقة مرصودة"
+    tail = text.rsplit(",", 1)[-1].strip().lower()
+    country = PLACE_AR.get(tail) or PLACE_AR.get(text.lower())
+    return f"في {country}" if country else "في منطقة مرصودة"
+
 
 def classify_earthquake(magnitude):
     if magnitude >= 7.0:
@@ -139,7 +209,7 @@ def parse_usgs_geojson(data, min_mag=DEFAULT_MIN_MAG):
             raw={"mag": mag, "depth_km": depth, "tsunami": props.get("tsunami"),
                  "alert": props.get("alert"), "felt": props.get("felt"),
                  "place": place},
-            title_ar=f"زلزال بقوة {mag:.1f} قرب {place}",
+            title_ar=f"زلزال بقوة {mag:.1f} {arabic_place(place)}",
             title_en=f"Magnitude {mag:.1f} earthquake near {place}",
         ))
     return signals

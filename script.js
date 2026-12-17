@@ -299,7 +299,7 @@ document.addEventListener("click",e=>{const link=e.target.closest?.("[data-sourc
 
  window.addEventListener("popstate",()=>{
   const article=new URLSearchParams(location.search).get("article");
-  if(article)openArticle(article,false);else closeArticle(false);
+  if(article)void openLinkedArticle(article);else closeArticle(false);
  });
 }
 async function getPublicNewsRows(params, { url=PUBLIC_NEWS_RPC, timeout=5000 }={}){
@@ -308,6 +308,25 @@ async function getPublicNewsRows(params, { url=PUBLIC_NEWS_RPC, timeout=5000 }={
  const rows=await response.json();
  if(!Array.isArray(rows))throw new Error("Invalid response");
  return rows;
+}
+// A homepage link carrying ?article=<id> must open that story directly,
+// even when it is older than the first feed page. Fetch the single public
+// row by id instead of silently landing on the homepage.
+async function openLinkedArticle(id){
+ if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(id||"")))return;
+ if(state.articleById?.has(id)||state.articles.some(x=>x.id===id)){openArticle(id,false);return;}
+ try{
+  const rows=await getPublicNewsRows({p_id:id},
+    {url:WRLDLINE_PUBLIC_NEWS_API+"/rest/v1/rpc/public_news_article",timeout:6000});
+  const row=rows[0];
+  if(!row||row.id!==id)return;
+  const article=normalizeArticle(row);
+  if(!article.title)return;
+  state.articles=[article,...state.articles.filter(x=>x.id!==id)];
+  state.articleById?.set(id,article);
+  if(new URLSearchParams(location.search).get("article")===id&&!document.querySelector("dialog[open]"))
+   openArticle(id,false,undefined,article);
+ }catch(error){console.warn("WRLDLINE linked article unavailable:",error.message);}
 }
 function normalizeHomeRows(rows){
  return rows.filter(row=>row?.id&&(!row.audience_lane||["arabic","world"].includes(row.audience_lane))).map(normalizeArticle).filter(a=>a.title&&!BLOCKED_EDITORIAL_STATUSES.has(a.editorialStatus)&&!isLowQualityArticle(a)&&(!isTelegramArticle(a.raw)||(a.isBreaking===true&&isDedicatedBreakingSource(a.src))));
@@ -433,7 +452,7 @@ async function fetchNews(manual=false,quiet=false){
   if(restoreFocus)document.getElementById("newsSection").focus({preventScroll:true});
   if(firstLoad){
    const linkedId=new URLSearchParams(location.search).get("article");
-   if(linkedId&&!document.querySelector("dialog[open]"))openArticle(linkedId,false);
+   if(linkedId&&!document.querySelector("dialog[open]"))void openLinkedArticle(linkedId);
   }
   if(manual&&!quiet)showToast(ui("تم تحميل الموجز","Feed loaded"));
   if(state.user)void syncLocalSavedToCloud().catch(console.warn);
@@ -459,7 +478,7 @@ async function fetchNews(manual=false,quiet=false){
  for(const result of sections)if(result.status==="rejected")console.warn("WRLDLINE supplemental render failed:",result.reason);
  if(firstLoad){
   const linkedId=new URLSearchParams(location.search).get("article");
-  if(linkedId&&!document.querySelector("dialog[open]")&&state.articleById?.has(linkedId))openArticle(linkedId,false);
+  if(linkedId&&!document.querySelector("dialog[open]"))void openLinkedArticle(linkedId);
  }
 }
 async function loadOlderNews(){
