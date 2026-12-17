@@ -68,16 +68,32 @@
       .sort((a, b) => compareDates(a, b, sort));
   }
 
+  const TOPIC_STOP = new Set(("في من إلى على عن أن إن ما لا لم لن هو هي كان كانت يكون بعد قبل عند لدى بين غير كل أي هذا هذه ذلك التي الذي مع ضد نحو خلال عبر منذ حتى إذا أو ثم بل قد لقد يتم تم جرى قال قالت أعلن أعلنت أكد أكدت ذكر ذكرت أفاد أفادت نقل نقلت اليوم أمس غدا the and for with from that this are was were has have had will would said says after before over under into about their they them its his her").split(" "));
+  function topicTokens(article) {
+    const text = normalize([article.title, article.originalTitle, article.summary].join(" "));
+    return new Set(text.split(" ").filter(w => w.length >= 4 && !TOPIC_STOP.has(w) && !/^\d+$/.test(w)));
+  }
+  // Related means same topic, not merely same section or country:
+  // require shared significant words (a long shared title word, or two
+  // shared topic words). Section/country only break ties.
   function related(articles, current, limit = 3) {
-    if (current.cat === "uncategorized" && !current.eventCountryCode) return [];
-    return dedupe(articles.filter(a => a.id !== current.id && !a.isNewsDataOnly && a.contentType !== "sponsored"
-      && (!a.sourceURL || a.sourceURL !== current.sourceURL)
-      && normalize(a.title) !== normalize(current.title)
-      && ((current.cat !== "uncategorized" && a.cat === current.cat)
-        || (current.eventCountryCode && a.eventCountryCode === current.eventCountryCode))))
-      .sort((a,b) => Number(b.cat === current.cat) + Number(!!current.eventCountryCode && b.eventCountryCode === current.eventCountryCode)
-        - Number(a.cat === current.cat) - Number(!!current.eventCountryCode && a.eventCountryCode === current.eventCountryCode)
-        || compareDates(a,b,"newest")).slice(0,limit);
+    const currentTokens = topicTokens(current);
+    const currentTitle = new Set(normalize(current.title).split(" ").filter(w => w.length >= 6 && !TOPIC_STOP.has(w)));
+    if (!currentTokens.size) return [];
+    const scored = [];
+    for (const a of articles) {
+      if (a.id === current.id || a.isNewsDataOnly || a.contentType === "sponsored") continue;
+      if (a.sourceURL && a.sourceURL === current.sourceURL) continue;
+      if (normalize(a.title) === normalize(current.title)) continue;
+      const tokens = topicTokens(a);
+      let shared = 0;
+      for (const w of tokens) if (currentTokens.has(w)) shared++;
+      const titleShared = normalize(a.title).split(" ").some(w => currentTitle.has(w));
+      if (!titleShared && shared < 2) continue;
+      const tie = Number(a.cat === current.cat) + Number(!!current.eventCountryCode && a.eventCountryCode === current.eventCountryCode);
+      scored.push({ a, score: shared * 2 + (titleShared ? 3 : 0) + tie });
+    }
+    return dedupe(scored.sort((x, y) => y.score - x.score || compareDates(x.a, y.a, "newest")).map(x => x.a)).slice(0, limit);
   }
 
   function isPromotionalHeadline(value) {

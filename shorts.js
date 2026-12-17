@@ -144,7 +144,7 @@
       const art = video
         ? `<div class="shorts-video-panel"><video class="shorts-video" src="${esc(image)}" playsinline controls preload="none"></video><button class="shorts-video-play" type="button" aria-label="${t("تشغيل الفيديو", "Play video")}">▶</button></div>`
         : image ? `<img class="shorts-photo" src="${esc(image)}" alt="" decoding="async" loading="${primary ? "eager" : "lazy"}"${primary ? ' fetchpriority="high"' : ""}>` : "";
-      return `<article class="shorts-slide${video ? " has-video" : ""}" data-id="${esc(story.id)}" aria-labelledby="shorts-title-${index}">
+      return `<article class="shorts-slide${video ? " has-video" : image ? "" : " has-no-image"}" data-id="${esc(story.id)}" aria-labelledby="shorts-title-${index}">
         ${art}
         <div class="shorts-copy">
           <div class="shorts-meta">
@@ -172,7 +172,7 @@
       const story = stories[index], actions = slide.querySelector(".shorts-actions");
       const image = slide.querySelector("img.shorts-photo");
       if (image) {
-        const hideBroken = () => { image.hidden = true; };
+        const hideBroken = () => { image.hidden = true; slide.classList.add("has-no-image"); };
         image.addEventListener("error", hideBroken, { once: true });
         if (image.complete && !image.naturalWidth) hideBroken();
       }

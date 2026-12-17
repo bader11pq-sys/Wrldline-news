@@ -228,3 +228,15 @@ body.wr-popup-open .wr-controls,body.wr-popup-open .wr-viewbtns{opacity:0;pointe
 body.wr-popup-open .wr-controls-more{opacity:0}
 }
 .wr-correction{color:#f0c75e!important}
+
+/* Narrow: cards never clip at the edge; long place names wrap inside. */
+.wr-side{overflow-x:hidden}
+.wr-item,.wr-cand{max-width:100%;overflow-wrap:anywhere}
+.wr-item h3,.wr-cand h3{overflow-wrap:anywhere}
+.wr-meta{flex-wrap:wrap}
+@media(max-width:860px){
+  .wr-side{padding:12px}
+  .wr-controls{padding-inline-end:44px}
+  .wr-chip{white-space:nowrap}
+  .wr-card{width:min(300px,82vw)}
+}

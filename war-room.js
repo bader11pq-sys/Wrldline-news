@@ -197,8 +197,36 @@
       .filter(([, group]) => group.length);
   }
 
+  const EVENT_TYPES = {
+    earthquake: ["زلزال", "Earthquake"], airspace_drop: ["تراجع حركة الطيران", "Airspace drop"],
+    oil_move: ["حركة أسعار النفط", "Oil price move"], missile: ["إطلاق صاروخي", "Missile launch"],
+    airstrike: ["غارة جوية", "Airstrike"], explosion: ["انفجار", "Explosion"],
+    naval: ["حادث ملاحي", "Naval incident"], tanker: ["حادث ناقلة", "Tanker incident"],
+    protest: ["احتجاجات", "Protests"], election: ["انتخابات", "Election"],
+    ceasefire: ["وقف إطلاق نار", "Ceasefire"], sanctions: ["عقوبات", "Sanctions"],
+  };
+  const eventLabel = (type) => EVENT_TYPES[type] ? t(EVENT_TYPES[type][0], EVENT_TYPES[type][1]) : "";
+  // Raw signal titles arrive as "earthquake — 11 km NW of …": never show
+  // the machine prefix to readers; replace it with the human label.
+  function humanTitle(c) {
+    let title = (lang === "en" ? c.title_en || c.title_ar : c.title_ar || c.title_en) || "";
+    const m = title.match(/^([a-z][a-z0-9_]*)\s*[—–-]\s*(.+)$/i);
+    if (m && EVENT_TYPES[m[1].toLowerCase()]) {
+      const label = eventLabel(m[1].toLowerCase());
+      title = lang === "en" ? `${label} — ${m[2]}` : `${label}: ${m[2]}`;
+    }
+    return title;
+  }
+  const plural = (n, one, two, few, many) => {
+    if (lang === "en") return `${n} ${n === 1 ? one : many}`;
+    if (n === 1) return one;
+    if (n === 2) return two;
+    if (n >= 3 && n <= 10) return `${n} ${few}`;
+    return `${n} ${many}`;
+  };
+
   function candidateCard(c) {
-    const title = (lang === "en" ? c.title_en || c.title_ar : c.title_ar || c.title_en) || "";
+    const title = humanTitle(c);
     const place = [c.place_name, c.country_code].filter(Boolean).join(" · ");
     const score = Math.max(0, Math.min(100, Number(c.score) || 0));
     const status = CANDIDATE_STATUS[c.status];
@@ -227,16 +255,16 @@
         <span class="wr-badge wr-cand-watch">${t("مرشح قيد الرصد — ليس خبراً مؤكداً", "Candidate under watch — not confirmed news")}</span>
         ${status ? `<span class="wr-badge wr-cand-status">${esc(t(status.ar, status.en))}</span>` : ""}
       </div>
-      <h3>${esc(title)}</h3>
+      <h3 dir="auto">${esc(title)}</h3>
       <p class="wr-cand-meta">${esc(place)}${place && lastSeen ? " · " : ""}${lastSeen ? esc(t("آخر إشارة ", "Last signal ") + lastSeen) : ""}${firstSeen ? esc(t(" · أول رصد ", " · First seen ") + firstSeen) : ""}</p>
       <div class="wr-cand-score" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(score)}"
         aria-label="${t("درجة الرصد", "Watch score")}">
         <span class="wr-cand-score-fill" style="--score:${score}%"></span>
       </div>
       <p class="wr-cand-meta">${t("الدرجة", "Score")} <b>${Math.round(score)}</b> ·
-        ${Number(c.layer_count) || 0} ${t("طبقات", "layers")} ·
-        ${Number(c.signal_count) || 0} ${t("إشارات", "signals")} ·
-        ${Number(c.domain_count) || 0} ${t("نطاقات", "domains")}${c.event_type ? ` · ${esc(c.event_type)}` : ""}</p>
+        ${plural(Number(c.layer_count) || 0, t("طبقة واحدة", "layer"), "طبقتان", "طبقات", t("طبقة", "layers"))} ·
+        ${plural(Number(c.signal_count) || 0, t("إشارة واحدة", "signal"), "إشارتان", "إشارات", t("إشارة", "signals"))} ·
+        ${plural(Number(c.domain_count) || 0, t("نطاق واحد", "domain"), "نطاقان", "نطاقات", t("نطاقاً", "domains"))}${eventLabel(c.event_type) ? ` · ${esc(eventLabel(c.event_type))}` : ""}</p>
       ${groups}
       ${onMap || article ? `<div class="wr-cand-links">${onMap}${article}</div>` : ""}
     </article>`;

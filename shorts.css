@@ -287,3 +287,11 @@ html[data-theme="light"] .shorts-body {
   .shorts-copy h2 { font-size: clamp(1.18rem, 4vw, 1.62rem); }
 }
 .shorts-correction{margin:.5rem 0;padding:.6rem .75rem;border:1px solid rgba(240,199,94,.55);border-radius:.75rem;color:#ffe9a8;font-size:.92rem;line-height:1.6}
+
+/* No photo: centre the copy on the navy/gold ground instead of leaving
+   a dark empty half above bottom-anchored text. */
+.shorts-slide.has-no-image { justify-content: center; background: radial-gradient(120% 90% at 50% 0%, #24466e 0%, #12263f 55%, #0b1420 100%); }
+.shorts-slide.has-no-image::before { content: "WRLDLINE"; position: absolute; inset-block-start: 12%; inset-inline: 0; text-align: center; color: rgb(201 164 92 / .35); font-weight: 800; letter-spacing: .35em; font-size: clamp(.8rem, 2.5vw, 1.1rem); }
+.shorts-slide.has-no-image .shorts-copy { text-align: center; }
+.shorts-slide.has-no-image .shorts-meta, .shorts-slide.has-no-image .shorts-footer { justify-content: center; }
+.shorts-slide.has-no-image h2, .shorts-slide.has-no-image .shorts-summary { margin-inline: auto; }
