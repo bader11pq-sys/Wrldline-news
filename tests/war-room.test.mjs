@@ -156,7 +156,7 @@ test("pin colour is severity index, pin size is section, legend explains both", 
 
 test("cluster click lists its stories sorted by severity then time", () => {
   assert.match(js, /function clusterCard\(group, ref\)/);
-  assert.match(js, /bindPopup\(clusterCard\(group, ref\), \{ maxWidth: 360 \}\)/);
+  assert.match(js, /bindPopup\(clusterCard\(group, ref\), \{ maxWidth: 360, className: "wr-popup"/);
   // no zoom-only cluster click that strands same-city stories
   assert.doesNotMatch(js, /Math\.min\(map\.getZoom\(\) \+ 2, 7\)/);
   assert.match(js, /b\.sev\.score - a\.sev\.score/);
@@ -189,4 +189,16 @@ test("severity fades with time by the declared decay, original kept in card", ()
   assert.equal(Math.round(80 * factor(7)), 40);
   assert.equal(Math.round(80 * factor(13)), 20);
   assert.equal(Math.round(80 * factor(24)), 6);
+});
+
+test("cluster popup is navy/gold with readable titles above the chips", () => {
+  // root cause pinned: .wr-card a paints navy blocks, so cluster titles
+  // must clear that background and use light text, never navy on navy
+  assert.match(css, /\.wr-cluster-list a\{background:transparent;color:var\(--wr-text\)/);
+  assert.doesNotMatch(css, /\.wr-cluster-list a\{color:#0d2447/);
+  assert.match(css, /\.wr-popup \.leaflet-popup-content-wrapper\{[^}]*#0d1d36[^}]*var\(--wr-gold\)/);
+  assert.match(css, /\.leaflet-popup-pane\{z-index:950\}/);
+  assert.match(css, /\.wr-popup \.leaflet-popup-close-button\{[^}]*var\(--wr-gold\)/);
+  assert.match(css, /\.wr-cluster-card h3\{[^}]*color:#fff/);
+  assert.match(js, /autoPanPaddingTopLeft: \[12, 96\]/);
 });

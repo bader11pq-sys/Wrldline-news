@@ -346,13 +346,13 @@
         const dots = sevs.slice(0, 4).map(v => `<i style="background:${v.color}"></i>`).join("");
         L.marker([lat, lng], { icon: L.divIcon({ className: "", iconSize: [30, 30],
           html: `<div class="wr-cluster" title="${esc(t(sevs[0].ar, sevs[0].en))} ${sevs[0].score}" style="width:30px;height:30px;border-color:${sevs[0].color};color:${sevs[0].color}">${group.length}<span class="cats">${dots}</span></div>` }) })
-          .bindPopup(clusterCard(group, ref), { maxWidth: 360 })
+          .bindPopup(clusterCard(group, ref), { maxWidth: 360, className: "wr-popup", autoPanPaddingTopLeft: [12, 96], autoPanPaddingBottomRight: [12, 96] })
           .addTo(markerLayer);
       } else {
         const it = group[0], sev = severityOf(it, ref), size = sizeOf(it);
         L.marker([it.latitude, it.longitude], { icon: L.divIcon({ className: "", iconSize: [size, size],
           html: `<div class="wr-pin" title="${esc(t(sev.ar, sev.en))} ${sev.score} · ${esc(t(CATS[catOf(it)].ar, CATS[catOf(it)].en))}" style="width:${size}px;height:${size}px;color:${sev.color}"><span class="ring"></span><span class="core" style="background:${sev.color}"></span></div>` }) })
-          .bindPopup(card(it), { maxWidth: 340 }).addTo(markerLayer);
+          .bindPopup(card(it), { maxWidth: 340, className: "wr-popup", autoPanPaddingTopLeft: [12, 96], autoPanPaddingBottomRight: [12, 96] }).addTo(markerLayer);
       }
     }
     // sidebar: what changed in the last hour, else latest in window
@@ -387,7 +387,7 @@
       if (!it) return;
       document.body.dataset.view = "map";
       map.setView([it.latitude, it.longitude], Math.max(map.getZoom(), 5));
-      L.popup({ maxWidth: 340 }).setLatLng([it.latitude, it.longitude]).setContent(card(it)).openOn(map);
+      L.popup({ maxWidth: 340, className: "wr-popup", autoPanPaddingTopLeft: [12, 96], autoPanPaddingBottomRight: [12, 96] }).setLatLng([it.latitude, it.longitude]).setContent(card(it)).openOn(map);
     });
   }
 
