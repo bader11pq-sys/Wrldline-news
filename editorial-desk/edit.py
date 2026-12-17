@@ -425,7 +425,8 @@ def cmd_briefing_update(a):
     before = row["j"] if row else None
     log_id = log_edit("daily_briefing", a.date, "briefing-update", before)
     extra = json.load(open(a.content_file, encoding="utf-8")) if a.content_file else {}
-    allowed = {"window_start", "window_end", "title", "executive_summary",
+    allowed = {"window_start", "window_end", "title", "title_en", "executive_summary",
+               "executive_summary_en",
                "top_developments", "sections", "global_trends", "watchlist",
                "article_count", "selected_article_count", "source_count"}
     fields = {k: v for k, v in extra.items() if k in allowed}

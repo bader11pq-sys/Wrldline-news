@@ -8,7 +8,8 @@
   const dayMs = 86400000;
   const fields = [
     "briefing_date", "window_start", "window_end", "generated_at", "article_count",
-    "selected_article_count", "source_count", "executive_summary", "top_developments",
+    "selected_article_count", "source_count", "title", "title_en", "executive_summary",
+    "executive_summary_en", "top_developments",
     "sections", "global_trends", "watchlist"
   ].join(",");
   const previousDay = (now = Date.now()) => new Date(+now - dayMs).toISOString().slice(0, 10);

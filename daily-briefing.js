@@ -12,6 +12,7 @@
 
   const EN = Boolean(window.WL_I18N && window.WL_I18N.lang === "en");
   const DATE_LOCALE = EN ? "en-GB" : "ar-SA-u-ca-gregory";
+  const loc = (item, key) => (EN && item?.en?.[key]) || item?.[key] || "";
   const localTime = new Intl.DateTimeFormat(DATE_LOCALE, { timeZone: "Asia/Riyadh", hour: "2-digit", minute: "2-digit", hour12: false });
   function formatDate(value) {
     return new Intl.DateTimeFormat(DATE_LOCALE, { timeZone: "UTC", weekday: "long", year: "numeric", month: "long", day: "numeric" }).format(new Date(value + "T12:00:00Z"));
@@ -35,18 +36,18 @@
     });
     return links.length ? '<div class="briefing-sources">' + links.join("") + "</div>" : "";
   }
-  const confidenceNames = { confirmed: "مؤكد من عدة مصادر", reported: "منقول / يحتاج متابعة", developing: "تطور مستمر", unverified: "غير متحقق" };
+  const confidenceNames = EN ? { confirmed: "Confirmed", reported: "Reported", developing: "Developing", unverified: "Unverified" } : { confirmed: "مؤكد من عدة مصادر", reported: "منقول / يحتاج متابعة", developing: "تطور مستمر", unverified: "غير متحقق" };
   const categoryNames = {
     politics:"سياسة ودبلوماسية", security:"أمن ودفاع", economy:"اقتصاد وأعمال وطاقة",
     technology:"تقنية وذكاء اصطناعي", tech:"تقنية وذكاء اصطناعي", health:"صحة وطب", sports:"رياضة",
     science_environment:"علوم وبيئة", culture_society:"ثقافة ومجتمع", science:"علوم",
-    culture:"ثقافة", environment:"بيئة", society:"مجتمع", world:"حول العالم", entertainment:"ترفيه"
+    culture:"ثقافة", environment:"بيئة", society:"مجتمع", world:"حول العالم", entertainment:"ترفيه", rights:"حقوق وحريات"
   };
   function storyCard(item) {
     const confidence = Object.hasOwn(confidenceNames, item.confidence) ? item.confidence : "reported";
     return '<article class="briefing-story"><div class="briefing-meta"><span class="briefing-tag">' + escapeHTML(categoryNames[item.category] || item.category || "حول العالم") + '</span><span class="confidence-' + escapeHTML(confidence) + '">' + escapeHTML(confidenceNames[confidence] || confidenceNames.reported) + '</span></div>' +
-      '<h3>' + escapeHTML(item.headline) + '</h3><p>' + escapeHTML(item.summary) + '</p>' +
-      (item.impact ? '<p class="impact"><strong>الدلالة:</strong> ' + escapeHTML(item.impact) + '</p>' : "") +
+      '<h3>' + escapeHTML(loc(item,"headline")) + '</h3><p>' + escapeHTML(loc(item,"summary")) + '</p>' +
+      (loc(item,"impact") ? '<p class="impact"><strong>' + (EN ? "Why it matters:" : "الدلالة:") + '</strong> ' + escapeHTML(loc(item,"impact")) + '</p>' : "") +
       sourceLinks(item.sources) + '</article>';
   }
   function fingerprint(value) {
@@ -75,8 +76,8 @@
     $("#statGenerated").textContent = formatTime(row.generated_at) + " UTC";
     $("#briefingStats").hidden = false;
 
-    $("#executiveSummary").textContent = row.executive_summary || "";
-    $("#executiveSection").hidden = !row.executive_summary;
+    $("#executiveSummary").textContent = (EN && row.executive_summary_en) || row.executive_summary || "";
+    $("#executiveSection").hidden = !((EN && row.executive_summary_en) || row.executive_summary);
 
     const seen = new Set();
     const topItems = dedupeBriefingItems(row.top_developments, "headline", seen);
@@ -86,14 +87,14 @@
     const sections = (Array.isArray(row.sections) ? row.sections : []).filter(Boolean)
       .map((section) => ({...section, items: dedupeBriefingItems(section.items, "headline", seen)})).filter((section) => section.items.length);
     $("#briefingSections").innerHTML = sections.map((section) =>
-      '<article class="briefing-category"><h3>' + escapeHTML(section.title) + '</h3><p>' + escapeHTML(section.overview || "") + '</p>' +
+      '<article class="briefing-category"><h3>' + escapeHTML(loc(section,"title")) + '</h3><p>' + escapeHTML(loc(section,"overview")) + '</p>' +
       section.items.map(storyCard).join("") + '</article>'
     ).join("");
     $("#coverageSection").hidden = !sections.length;
 
     function renderList(items, host) {
       host.innerHTML = (items || []).map((item) =>
-        '<article class="briefing-list-item"><h3>' + escapeHTML(item.title || "متابعة") + '</h3><p>' + escapeHTML(item.analysis || "") + '</p>' + sourceLinks(item.sources) + '</article>'
+        '<article class="briefing-list-item"><h3>' + escapeHTML(loc(item,"title") || (EN ? "Watch" : "متابعة")) + '</h3><p>' + escapeHTML(loc(item,"analysis")) + '</p>' + sourceLinks(item.sources) + '</article>'
       ).join("");
     }
     const trendSeen = new Set();
