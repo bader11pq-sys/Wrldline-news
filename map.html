@@ -12,7 +12,7 @@
   <title>غرفة الحرب الحية | WRLDLINE NEWS</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;600;700;800&display=swap">
   <link rel="stylesheet" href="vendor/leaflet-1.9.4.css" integrity="sha256-M3v8pcq9A7OYFbJwD+vis7ft9VkhxZzUn4jssyghIwM=">
-  <link rel="stylesheet" href="war-room.css?v=20261217-unified-sheet">
+  <link rel="stylesheet" href="war-room.css?v=20261217-signal-room">
   <link rel="stylesheet" href="wl-modern.css?v=20261217-unified-sheet">
 </head>
 <body data-view="map">
@@ -52,6 +52,11 @@
       </div>
     </section>
     <aside class="wr-side" aria-label="آخر التغيرات">
+      <section class="wr-candidates" aria-labelledby="wrCandTitle">
+        <h2 id="wrCandTitle" data-en="Breaking candidates">مرشحو العاجل</h2>
+        <p class="sub" data-en="Candidates under watch — not confirmed news.">مرشحون قيد الرصد — ليست أخباراً مؤكدة.</p>
+        <div id="wrCandidates" aria-live="polite"><p class="sub wr-cand-state" data-en="Signal room awaiting activation">غرفة الرصد بانتظار التفعيل</p></div>
+      </section>
       <h2 id="wrSideTitle">وش تغيّر آخر ساعة</h2>
       <p class="sub" id="wrSideSub">جارٍ تحميل الأحداث الحية…</p>
       <div id="wrList"><p class="sub">جارٍ تحميل الأحداث الحية…</p></div>
@@ -80,7 +85,7 @@
   <noscript><p style="padding:20px">غرفة الحرب الحية تحتاج جافاسكريبت. <a href="index.html">تصفح الأخبار</a></p></noscript>
   <script src="vendor/leaflet-1.9.4.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="></script>
   <script src="verification-grade.js?v=20261217-honest-grades"></script>
-  <script src="war-room.js?v=20261217-honest-grades"></script>
+  <script src="war-room.js?v=20261217-signal-room"></script>
   <script src="wl-modern.js?v=20261217-unified-sheet" defer></script>
 </body>
 </html>

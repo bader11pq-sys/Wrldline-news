@@ -8,11 +8,25 @@
     tech:      { ar: "تقنية", en: "Tech", color: "#5b8def" },
     breaking:  { ar: "عاجل", en: "Breaking", color: "#ff7847" }
   };
+  // Breaking-signal room: a candidate is under watch, never confirmed news.
+  const SIGNAL_LAYERS = {
+    primary:     { ar: "الطبقة الأولية", en: "Primary layer" },
+    independent: { ar: "الطبقة المستقلة", en: "Independent layer" },
+    silent:      { ar: "الطبقة الصامتة", en: "Silent layer" }
+  };
+  const CANDIDATE_STATUS = {
+    watching:         { ar: "قيد الرصد", en: "Watching" },
+    crossing:         { ar: "يتقاطع", en: "Crossing" },
+    ready_for_editor: { ar: "جاهز للمحرر", en: "Ready for editor" },
+    published:        { ar: "نُشر", en: "Published" },
+    dismissed:        { ar: "مستبعد", en: "Dismissed" }
+  };
   // Grade names/colours come from verification-grade.js, loaded before this file.
   let lang = (localStorage.getItem("wrldline:language") || "ar") === "en" ? "en" : "ar";
   const t = (ar, en) => lang === "en" ? en : ar;
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const state = { items: [], layers: new Set(Object.keys(CATS)), window: "week", day: null, loaded: false, loadFailed: false };
+  const state = { items: [], layers: new Set(Object.keys(CATS)), window: "week", day: null, loaded: false, loadFailed: false,
+    candidates: [], candidatesState: "waiting", candidatesLoading: false };
   const $ = id => document.getElementById(id);
 
   // Default view: the Arab region and its surroundings (MENA + Europe).
@@ -43,7 +57,113 @@
     return [new Date(now - span), new Date(now + 864e5)];
   }
 
+  const fmtTime = (iso, options) => {
+    const at = Date.parse(iso || "");
+    return Number.isFinite(at)
+      ? new Date(at).toLocaleString(lang === "en" ? "en" : "ar-SA-u-ca-gregory", options) : "";
+  };
+  const safeUrl = url => /^https?:\/\//i.test(String(url || "")) ? String(url) : "";
+
+  function signalGroups(signals) {
+    const list = Array.isArray(signals) ? signals : [];
+    const order = [...Object.keys(SIGNAL_LAYERS),
+      ...new Set(list.map(s => s && s.layer).filter(l => l && !SIGNAL_LAYERS[l]))];
+    return order.map(layer => [layer, list.filter(s => s && s.layer === layer)])
+      .filter(([, group]) => group.length);
+  }
+
+  function candidateCard(c) {
+    const title = (lang === "en" ? c.title_en || c.title_ar : c.title_ar || c.title_en) || "";
+    const place = [c.place_name, c.country_code].filter(Boolean).join(" · ");
+    const score = Math.max(0, Math.min(100, Number(c.score) || 0));
+    const status = CANDIDATE_STATUS[c.status];
+    const lastSeen = fmtTime(c.last_seen_at, { dateStyle: "short", timeStyle: "short" });
+    const firstSeen = fmtTime(c.first_seen_at, { hour: "2-digit", minute: "2-digit" });
+    const lat = Number(c.latitude), lng = Number(c.longitude);
+    const onMap = Number.isFinite(lat) && Number.isFinite(lng)
+      ? `<button class="wr-cand-map" type="button" data-cand-lat="${lat}" data-cand-lng="${lng}">${t("على الخريطة", "On map")}</button>` : "";
+    const article = c.article_id
+      ? `<a class="wr-cand-article" href="https://al-ghaib.us.ci/news/${encodeURIComponent(c.article_id)}">${t("الخبر المنشور", "Published story")}</a>` : "";
+    const groups = signalGroups(c.signals).map(([layer, group]) => {
+      const name = SIGNAL_LAYERS[layer] ? t(SIGNAL_LAYERS[layer].ar, SIGNAL_LAYERS[layer].en) : layer;
+      const rows = group.map(s => {
+        const url = safeUrl(s.source_url);
+        const source = url
+          ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(s.source_name || url)}</a>`
+          : esc(s.source_name || "");
+        const when = fmtTime(s.signal_at, { hour: "2-digit", minute: "2-digit" });
+        return `<li>${source}${when ? ` <span class="wr-cand-when">${esc(when)}</span>` : ""}
+          ${s.title ? `<span class="wr-cand-title">${esc(s.title)}</span>` : ""}</li>`;
+      }).join("");
+      return `<div class="wr-cand-layer"><h4>${esc(name)} <b>${group.length}</b></h4><ul>${rows}</ul></div>`;
+    }).join("");
+    return `<article class="wr-cand" data-status="${esc(c.status || "watching")}">
+      <div class="wr-cand-tags">
+        <span class="wr-badge wr-cand-watch">${t("مرشح قيد الرصد — ليس خبراً مؤكداً", "Candidate under watch — not confirmed news")}</span>
+        ${status ? `<span class="wr-badge wr-cand-status">${esc(t(status.ar, status.en))}</span>` : ""}
+      </div>
+      <h3>${esc(title)}</h3>
+      <p class="wr-cand-meta">${esc(place)}${place && lastSeen ? " · " : ""}${lastSeen ? esc(t("آخر إشارة ", "Last signal ") + lastSeen) : ""}${firstSeen ? esc(t(" · أول رصد ", " · First seen ") + firstSeen) : ""}</p>
+      <div class="wr-cand-score" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(score)}"
+        aria-label="${t("درجة الرصد", "Watch score")}">
+        <span class="wr-cand-score-fill" style="--score:${score}%"></span>
+      </div>
+      <p class="wr-cand-meta">${t("الدرجة", "Score")} <b>${Math.round(score)}</b> ·
+        ${Number(c.layer_count) || 0} ${t("طبقات", "layers")} ·
+        ${Number(c.signal_count) || 0} ${t("إشارات", "signals")} ·
+        ${Number(c.domain_count) || 0} ${t("نطاقات", "domains")}${c.event_type ? ` · ${esc(c.event_type)}` : ""}</p>
+      ${groups}
+      ${onMap || article ? `<div class="wr-cand-links">${onMap}${article}</div>` : ""}
+    </article>`;
+  }
+
+  function renderCandidates() {
+    const box = $("wrCandidates");
+    if (!box) return;
+    if (state.candidatesState !== "ready") {
+      // Honest quiet state: migration/RPC absent or failed — the map keeps working.
+      box.innerHTML = `<p class="sub wr-cand-state">${t("غرفة الرصد بانتظار التفعيل", "Signal room awaiting activation")}</p>`;
+      return;
+    }
+    if (!state.candidates.length) {
+      box.innerHTML = `<p class="sub wr-cand-state">${t("لا مرشحين قيد الرصد الآن.", "No candidates under watch right now.")}</p>`;
+      return;
+    }
+    box.innerHTML = [...state.candidates]
+      .sort((a, b) => (Number(b.score) || 0) - (Number(a.score) || 0))
+      .map(candidateCard).join("");
+    box.querySelectorAll("[data-cand-lat]").forEach(btn => btn.onclick = () => {
+      document.body.dataset.view = "map";
+      map.setView([Number(btn.dataset.candLat), Number(btn.dataset.candLng)], Math.max(map.getZoom(), 5));
+    });
+  }
+
+  async function loadCandidates() {
+    if (state.candidatesLoading) return;
+    state.candidatesLoading = true;
+    try {
+      const res = await fetch(SUPABASE_URL + "/rest/v1/rpc/public_breaking_candidates", {
+        method: "POST",
+        headers: { apikey: ANON, "Content-Type": "application/json" },
+        body: JSON.stringify({ p_hours: 24 })
+      });
+      if (!res.ok) throw new Error(res.status);
+      const data = await res.json();
+      if (!Array.isArray(data)) throw new Error("unexpected candidates payload");
+      state.candidates = data;
+      state.candidatesState = "ready";
+    } catch {
+      state.candidates = [];
+      state.candidatesState = "unavailable";
+    } finally {
+      state.candidatesLoading = false;
+      renderCandidates();
+    }
+  }
+
   async function load() {
+    // Candidates refresh with the map (every minute) but never block or break it.
+    loadCandidates();
     const [from, to] = range();
     try {
       const res = await fetch(SUPABASE_URL + "/rest/v1/rpc/public_war_room_feed", {
