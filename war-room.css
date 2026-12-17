@@ -122,3 +122,12 @@ body.wr-know-open .wr-layout>.wk{display:block;position:fixed;inset:0;z-index:12
 .wr-legend{bottom:58px;inset-inline:8px;max-width:none;flex-wrap:nowrap;overflow-x:auto;gap:10px;padding:6px 10px;font-size:12px;scrollbar-width:none}
 .wr-legend::-webkit-scrollbar{display:none}
 }
+.wr-cluster-card h3{margin-top:0}
+.wr-cluster-list{list-style:none;margin:8px 0 0;padding:0;max-height:52vh;overflow-y:auto;display:grid;gap:10px}
+.wr-cluster-list li{border-top:1px solid #d9e2ef;padding-top:8px}
+.wr-cluster-list li:first-child{border-top:0;padding-top:0}
+.wr-cluster-list a{color:#0d2447;font-weight:700;text-decoration:none;font-size:14px;line-height:1.55;display:block}
+.wr-cluster-list a:hover{text-decoration:underline}
+.wr-cluster-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:12px;color:#42526b;margin-top:3px}
+.wr-cluster-meta .wr-dot{border-radius:50%;flex:none}
+.wr-legend-decay{color:var(--wr-muted)}

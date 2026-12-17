@@ -27,7 +27,17 @@
    * Bands: ≥70 critical (red), ≥45 high (orange), ≥25 elevated (yellow),
    * below that calm (blue). It is an editorial signal from the text,
    * not a field assessment.
+   * Time decay (declared): the displayed score is the original score
+   * faded by age — full strength for the first hour after publication,
+   * then halving every 6 hours (factor 0.5^((ageHours-1)/6)), so a
+   * critical 80 reads 80 at 1h, 40 at 7h, 20 at 13h, ~6 at 24h and
+   * the pin cools to calm within about a day. The original score stays
+   * in the event card. Viewing a past day decays as of that day's end,
+   * not as of today.
    */
+  const DECAY_FULL_HOURS = 1, DECAY_HALF_LIFE_HOURS = 6;
+  const decayFactor = ageHours => ageHours <= DECAY_FULL_HOURS ? 1
+    : Math.pow(0.5, (ageHours - DECAY_FULL_HOURS) / DECAY_HALF_LIFE_HOURS);
   const SEVERITY = [
     { key: "critical", min: 70, ar: "خطورة قصوى", en: "Critical", color: "#e5484d" },
     { key: "high",     min: 45, ar: "خطورة عالية", en: "High", color: "#ff7847" },
@@ -44,7 +54,7 @@
     /صاروخ|missile|rocket/i, /مسيّ?ر|drone/i, /اشتباك|clash|fighting/i,
     /هجوم|attack|اجتياح|invasion/i, /تصعيد|escalat/i, /نووي|nuclear/i,
     /حصار|blockade/i, /تهديد|يهدد|threat/i];
-  function severityOf(it) {
+  function severityOf(it, atMs = Date.now()) {
     const text = [it.title, it.title_en, it.summary, it.latest_update,
       ...(Array.isArray(it.topics) ? it.topics : [])].join(" ").toLowerCase();
     let score = EVENT_BASE[String(it.event_type || "").toLowerCase()] ?? 10;
@@ -67,9 +77,14 @@
     if (it.is_exclusive) score += 5;
     const risk = String(it.risk_level || "").toLowerCase();
     if (risk === "critical") score += 18; else if (risk === "high") score += 10;
-    score = Math.min(100, score);
+    const original = Math.min(100, score);
+    const published = Date.parse(it.published_at || "");
+    const ageHours = Number.isFinite(published)
+      ? Math.max(0, (atMs - published) / 36e5) : 0;
+    const factor = decayFactor(ageHours);
+    score = Math.round(original * factor);
     const band = SEVERITY.find(b => score >= b.min);
-    return { score, ...band };
+    return { score, original, ageHours, factor, ...band };
   }
   const sizeOf = it => (CATS[it.category] || { size: 16 }).size;
   // Breaking-signal room: a candidate is under watch, never confirmed news.
@@ -120,6 +135,11 @@
     const span = state.window === "hour" ? 36e5 : state.window === "day" ? 864e5 : 7 * 864e5;
     return [new Date(now - span), new Date(now + 864e5)];
   }
+
+  // Decay reference: now for live windows; a past day decays as of its end.
+  const decayRef = () => state.day
+    ? Math.min(Date.now(), Date.parse(state.day + "T00:00:00") + 864e5)
+    : Date.now();
 
   const fmtTime = (iso, options) => {
     const at = Date.parse(iso || "");
@@ -256,6 +276,10 @@
 
   function card(it) {
     const grade = window.WRLDLINE_VERIFICATION.grade(it, lang);
+    const sev = severityOf(it, decayRef());
+    const sevText = sev.score < sev.original
+      ? `${t(sev.ar, sev.en)} ${sev.score} (${t("الأصلية", "original")} ${sev.original})`
+      : `${t(sev.ar, sev.en)} ${sev.score}`;
     const upd = it.latest_update
       ? `<p><b>${t("آخر تطور: ", "Latest: ")}</b>${esc(it.latest_update)}</p>` : "";
     const dossier = it.dossier_slug
@@ -264,11 +288,31 @@
       ${it.image_url ? `<img src="${esc(it.image_url)}" alt="">` : ""}
       <h3>${esc(titleOf(it))}</h3>
       <p>${esc(it.location_name || it.country || "")} · ${esc(t(CATS[catOf(it)].ar, CATS[catOf(it)].en))} ·
-      <span class="wr-sev" style="color:${severityOf(it).color}">● ${esc(t(severityOf(it).ar, severityOf(it).en))} ${severityOf(it).score}</span> ·
+      <span class="wr-sev" style="color:${sev.color}">● ${esc(sevText)}</span> ·
       <span class="${grade.className}" data-verification-state="${grade.state}">${esc(grade.label)}</span> ·
       ${stampOf(it, { dateStyle: "short", timeStyle: "short" })}</p>
       ${upd}
       <div class="links"><a href="https://al-ghaib.us.ci/news/${it.id}">${t("اقرأ الخبر", "Read story")}</a>${dossier}</div></div>`;
+  }
+
+  // Cluster click lists every story in the cluster, severity then time.
+  function clusterCard(group, ref) {
+    const rows = group
+      .map(it => ({ it, sev: severityOf(it, ref) }))
+      .sort((a, b) => b.sev.score - a.sev.score ||
+        Date.parse(b.it.published_at || 0) - Date.parse(a.it.published_at || 0))
+      .map(({ it, sev }) => `<li>
+        <a href="https://al-ghaib.us.ci/news/${it.id}">${esc(titleOf(it))}</a>
+        <span class="wr-cluster-meta">
+          <span class="wr-dot" style="background:${sev.color};width:${Math.round(sizeOf(it) / 2)}px;height:${Math.round(sizeOf(it) / 2)}px"></span>
+          ${esc(t(CATS[catOf(it)].ar, CATS[catOf(it)].en))} ·
+          <span style="color:${sev.color}">${esc(t(sev.ar, sev.en))} ${sev.score}${sev.score < sev.original ? ` (${t("الأصلية", "original")} ${sev.original})` : ""}</span> ·
+          ${stampOf(it, { dateStyle: "short", timeStyle: "short" })}
+        </span></li>`).join("");
+    const place = group[0].location_name || group[0].country || "";
+    return `<div class="wr-card wr-cluster-card" dir="${lang === "en" ? "ltr" : "rtl"}">
+      <h3>${esc(place)}${place ? " · " : ""}${group.length} ${t("أخبار هنا", "stories here")}</h3>
+      <ul class="wr-cluster-list">${rows}</ul></div>`;
   }
 
   function render() {
@@ -284,6 +328,7 @@
     // Cluster only near-identical coordinates (same city), never whole
     // regions: at the default regional zoom most events stay single pins.
     markerLayer.clearLayers();
+    const ref = decayRef();
     const zoom = map.getZoom();
     const near = zoom >= 6 ? 0.05 : zoom >= 5 ? 0.12 : 0.3; // degrees
     const groups = [];
@@ -297,14 +342,14 @@
       if (group.length > 1) {
         const lat = group.reduce((s, i) => s + i.latitude, 0) / group.length;
         const lng = group.reduce((s, i) => s + i.longitude, 0) / group.length;
-        const sevs = group.map(severityOf).sort((a, b) => b.score - a.score);
+        const sevs = group.map(it => severityOf(it, ref)).sort((a, b) => b.score - a.score);
         const dots = sevs.slice(0, 4).map(v => `<i style="background:${v.color}"></i>`).join("");
         L.marker([lat, lng], { icon: L.divIcon({ className: "", iconSize: [30, 30],
           html: `<div class="wr-cluster" title="${esc(t(sevs[0].ar, sevs[0].en))} ${sevs[0].score}" style="width:30px;height:30px;border-color:${sevs[0].color};color:${sevs[0].color}">${group.length}<span class="cats">${dots}</span></div>` }) })
-          .on("click", () => map.setView([lat, lng], Math.min(map.getZoom() + 2, 7)))
+          .bindPopup(clusterCard(group, ref), { maxWidth: 360 })
           .addTo(markerLayer);
       } else {
-        const it = group[0], sev = severityOf(it), size = sizeOf(it);
+        const it = group[0], sev = severityOf(it, ref), size = sizeOf(it);
         L.marker([it.latitude, it.longitude], { icon: L.divIcon({ className: "", iconSize: [size, size],
           html: `<div class="wr-pin" title="${esc(t(sev.ar, sev.en))} ${sev.score} · ${esc(t(CATS[catOf(it)].ar, CATS[catOf(it)].en))}" style="width:${size}px;height:${size}px;color:${sev.color}"><span class="ring"></span><span class="core" style="background:${sev.color}"></span></div>` }) })
           .bindPopup(card(it), { maxWidth: 340 }).addTo(markerLayer);
@@ -327,15 +372,15 @@
         : t("جارٍ تحميل الأحداث الحية…", "Loading live events…")}</p>`;
       return;
     }
-    $("wrList").innerHTML = list.map(it => `
+    $("wrList").innerHTML = list.map(it => { const sev = severityOf(it, ref); return `
       <button class="wr-item" data-id="${it.id}">
-        <span class="wr-meta"><span class="wr-dot" style="background:${severityOf(it).color};width:${Math.round(sizeOf(it) / 2)}px;height:${Math.round(sizeOf(it) / 2)}px"></span>
-        ${esc(t(CATS[catOf(it)].ar, CATS[catOf(it)].en))} · <span style="color:${severityOf(it).color}">${esc(t(severityOf(it).ar, severityOf(it).en))} ${severityOf(it).score}</span>
+        <span class="wr-meta"><span class="wr-dot" style="background:${sev.color};width:${Math.round(sizeOf(it) / 2)}px;height:${Math.round(sizeOf(it) / 2)}px"></span>
+        ${esc(t(CATS[catOf(it)].ar, CATS[catOf(it)].en))} · <span style="color:${sev.color}">${esc(t(sev.ar, sev.en))} ${sev.score}</span>
         ${it.is_breaking ? `<span class="wr-badge breaking">${t("عاجل", "Breaking")}</span>` : ""}
         <span>${stampOf(it, { hour: "2-digit", minute: "2-digit" })}</span></span>
         <h3>${esc(titleOf(it))}</h3>
         <span class="wr-meta">${esc(it.location_name || it.country || "")}</span>
-      </button>`).join("") ||
+      </button>`; }).join("") ||
       `<p class="sub">${t("لا أحداث في هذه الفترة.", "No events in this period.")}</p>`;
     document.querySelectorAll(".wr-item").forEach(btn => btn.onclick = () => {
       const it = state.items.find(i => i.id === btn.dataset.id);

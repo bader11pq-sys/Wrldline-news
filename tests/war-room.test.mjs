@@ -123,7 +123,7 @@ test("signal room guide covers layers, fingerprint, score, two stages, no auto-p
 
 test("pin colour is severity index, pin size is section, legend explains both", () => {
   assert.match(js, /Severity index \(0-100\), declared rule/);
-  assert.match(js, /function severityOf\(it\)/);
+  assert.match(js, /function severityOf\(it, atMs = Date\.now\(\)\)/);
   for (const band of ["critical", "high", "elevated", "calm"]) assert.match(js, new RegExp(band));
   for (const color of ["#e5484d", "#ff7847", "#e8b64c", "#5b8def"]) assert.match(js, new RegExp(color));
   // size by section, descending politics > rights > economy > tech
@@ -152,4 +152,41 @@ test("pin colour is severity index, pin size is section, legend explains both", 
     "../supabase/migrations/20261217093000_war_room_feed_event_type.sql", import.meta.url), "utf8");
   assert.match(feed, /event_type text, risk_level text/);
   assert.match(feed, /a\.ai_event_type, a\.ai_risk_level/);
+});
+
+test("cluster click lists its stories sorted by severity then time", () => {
+  assert.match(js, /function clusterCard\(group, ref\)/);
+  assert.match(js, /bindPopup\(clusterCard\(group, ref\), \{ maxWidth: 360 \}\)/);
+  // no zoom-only cluster click that strands same-city stories
+  assert.doesNotMatch(js, /Math\.min\(map\.getZoom\(\) \+ 2, 7\)/);
+  assert.match(js, /b\.sev\.score - a\.sev\.score/);
+  assert.match(js, /Date\.parse\(b\.it\.published_at/);
+  assert.match(js, /أخبار هنا/);
+  assert.match(js, /stories here/);
+  assert.match(js, /wr-cluster-list/);
+  assert.match(css, /\.wr-cluster-list\{[^}]*max-height:52vh;overflow-y:auto/);
+});
+
+test("severity fades with time by the declared decay, original kept in card", () => {
+  assert.match(js, /DECAY_FULL_HOURS = 1, DECAY_HALF_LIFE_HOURS = 6/);
+  assert.match(js, /Math\.pow\(0\.5, \(ageHours - DECAY_FULL_HOURS\) \/ DECAY_HALF_LIFE_HOURS\)/);
+  assert.match(js, /return \{ score, original, ageHours, factor, \.\.\.band \}/);
+  assert.match(js, /الأصلية/);
+  assert.match(js, /original/);
+  // past day decays as of its end, live windows as of now
+  assert.match(js, /const decayRef = \(\) => state\.day/);
+  // legend + knowledge explain the fade in both languages
+  assert.match(html, /الخطورة تخفت مع الوقت: كاملة ساعة ثم تنتصف كل 6 ساعات/);
+  assert.match(html, /Severity fades with time: full for 1h, then halves every 6h/);
+  assert.match(html, /المؤشر يخفت مع الوقت لا يبقى محفوظاً/);
+  assert.match(html, /fades with time rather than staying frozen/);
+  const knowledge = readFileSync(new URL("../content/knowledge/page-map.json", import.meta.url), "utf8");
+  assert.match(knowledge, /يخفت مع الوقت/);
+  assert.match(knowledge, /fades with time/);
+  // worked example pinned: original 80 -> 80/40/20/~6 at 1/7/13/24h
+  const factor = h => h <= 1 ? 1 : Math.pow(0.5, (h - 1) / 6);
+  assert.equal(Math.round(80 * factor(1)), 80);
+  assert.equal(Math.round(80 * factor(7)), 40);
+  assert.equal(Math.round(80 * factor(13)), 20);
+  assert.equal(Math.round(80 * factor(24)), 6);
 });
