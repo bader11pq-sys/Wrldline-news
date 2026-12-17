@@ -146,3 +146,20 @@ body.wr-know-open .wr-layout>.wk{display:block;position:fixed;inset:0;z-index:12
    While a popup is open they step aside instead of covering its title. */
 body.wr-popup-open .wr-controls,body.wr-popup-open .wr-viewbtns{opacity:0;pointer-events:none}
 .wr-controls,.wr-viewbtns{transition:opacity .18s}
+
+/* Narrow screens (<=860px, incl. the 500px check): the severity legend
+   must read whole. It used to be one nowrap scroll row wider than the
+   map, so in RTL its tail was clipped at the left edge, underneath the
+   +/- zoom buttons parked at bottom-left. Now it wraps inside the width
+   left of a physical 56px gutter reserved for those buttons (physical,
+   so English LTR keeps the same clear column), and nothing scrolls. */
+@media(max-width:860px){
+.wr-legend{left:56px;right:8px;inset-inline:auto;bottom:62px;max-width:none;flex-wrap:wrap;overflow:visible;gap:4px 10px;padding:7px 10px}
+.wr-legend-decay{white-space:normal}
+.leaflet-top.leaflet-left{top:auto;bottom:64px;left:8px}
+/* Cluster card fits the narrow map without forcing a big auto-pan:
+   narrower card, shorter scrolling list, tighter popup margins. */
+.wr-popup .leaflet-popup-content{margin:12px 14px}
+.wr-card{width:min(320px,calc(100vw - 76px))}
+.wr-cluster-list{max-height:40dvh}
+}

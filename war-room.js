@@ -105,17 +105,39 @@
   const t = (ar, en) => lang === "en" ? en : ar;
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const state = { items: [], layers: new Set(Object.keys(CATS)), window: "week", day: null, loaded: false, loadFailed: false,
-    candidates: [], candidatesState: "waiting", candidatesLoading: false };
+    candidates: [], candidatesState: "waiting", candidatesLoading: false,
+    popupOpen: false, renderPending: false };
   const $ = id => document.getElementById(id);
 
   // Default view: the Arab region and its surroundings (MENA + Europe).
   // Latitude bounds keep Antarctica off the map entirely.
   const REGION_BOUNDS = L.latLngBounds([13, -13], [48, 63]);
   const WORLD_BOUNDS = L.latLngBounds([-56, -168], [80, 180]);
+  // Narrow screens: a tap on a cluster must open its story list, never
+  // read as a double-tap zoom that moves the map away from the reader.
+  // Pinch and the +/- buttons still zoom there.
+  const narrowMap = () => window.matchMedia("(max-width: 860px)").matches;
   const map = L.map("warMap", {
     worldCopyJump: true, zoomControl: true, minZoom: 2,
+    doubleClickZoom: !narrowMap(),
     maxBounds: L.latLngBounds([-60, -190], [85, 190]), maxBoundsViscosity: 1.0
   }).fitBounds(REGION_BOUNDS, { padding: [8, 8] });
+  let wasNarrow = narrowMap();
+  window.addEventListener("resize", () => {
+    const narrow = narrowMap();
+    if (narrow) map.doubleClickZoom.disable(); else map.doubleClickZoom.enable();
+    // Crossing the breakpoint rebinds popups with the other size/padding;
+    // render() itself waits while a popup is open.
+    if (narrow !== wasNarrow) { wasNarrow = narrow; render(); }
+  });
+  // Popup sizing/padding by map width: on a narrow map the wide 96px
+  // auto-pan padding forces a big pan to fit the card, and that pan's
+  // moveend used to re-render markers and close the popup it just opened.
+  const popupOpts = maxWidth => narrowMap()
+    ? { maxWidth: Math.min(maxWidth, map.getSize().x - 24), className: "wr-popup",
+        autoPanPaddingTopLeft: [8, 12], autoPanPaddingBottomRight: [8, 12] }
+    : { maxWidth, className: "wr-popup",
+        autoPanPaddingTopLeft: [12, 96], autoPanPaddingBottomRight: [12, 96] };
   $("wrRegion").onclick = () => map.fitBounds(REGION_BOUNDS, { padding: [8, 8] });
   $("wrWorld").onclick = () => map.fitBounds(WORLD_BOUNDS, { padding: [4, 4] });
   fetch("vendor/natural-earth-countries-110m-v5.1.2.geojson").then(r => r.json()).then(geo => {
@@ -123,8 +145,18 @@
     render();
   }).catch(() => render());
   const markerLayer = L.layerGroup().addTo(map);
-  map.on("popupopen", () => document.body.classList.add("wr-popup-open"));
-  map.on("popupclose", () => document.body.classList.remove("wr-popup-open"));
+  // render() clears and recreates every marker, and removing the marker
+  // that owns an open popup closes that popup. So while a popup is open
+  // (or auto-panning into view, which fires moveend) rendering waits
+  // until the reader closes it — otherwise one tap on a narrow map
+  // panned the map and the story list vanished before it could be read.
+  map.on("autopanstart", () => { state.popupOpen = true; });
+  map.on("popupopen", () => { state.popupOpen = true; document.body.classList.add("wr-popup-open"); });
+  map.on("popupclose", () => {
+    state.popupOpen = false;
+    document.body.classList.remove("wr-popup-open");
+    if (state.renderPending) { state.renderPending = false; render(); }
+  });
   map.on("zoomend moveend", render);
 
   function range() {
@@ -318,6 +350,7 @@
   }
 
   function render() {
+    if (state.popupOpen) { state.renderPending = true; return; }
     const items = visible();
     // counters: "…" until the first feed arrives, never a false 0
     document.querySelectorAll("[data-count]").forEach(el => {
@@ -348,13 +381,13 @@
         const dots = sevs.slice(0, 4).map(v => `<i style="background:${v.color}"></i>`).join("");
         L.marker([lat, lng], { icon: L.divIcon({ className: "", iconSize: [30, 30],
           html: `<div class="wr-cluster" title="${esc(t(sevs[0].ar, sevs[0].en))} ${sevs[0].score}" style="width:30px;height:30px;border-color:${sevs[0].color};color:${sevs[0].color}">${group.length}<span class="cats">${dots}</span></div>` }) })
-          .bindPopup(clusterCard(group, ref), { maxWidth: 360, className: "wr-popup", autoPanPaddingTopLeft: [12, 96], autoPanPaddingBottomRight: [12, 96] })
+          .bindPopup(clusterCard(group, ref), popupOpts(360))
           .addTo(markerLayer);
       } else {
         const it = group[0], sev = severityOf(it, ref), size = sizeOf(it);
         L.marker([it.latitude, it.longitude], { icon: L.divIcon({ className: "", iconSize: [size, size],
           html: `<div class="wr-pin" title="${esc(t(sev.ar, sev.en))} ${sev.score} · ${esc(t(CATS[catOf(it)].ar, CATS[catOf(it)].en))}" style="width:${size}px;height:${size}px;color:${sev.color}"><span class="ring"></span><span class="core" style="background:${sev.color}"></span></div>` }) })
-          .bindPopup(card(it), { maxWidth: 340, className: "wr-popup", autoPanPaddingTopLeft: [12, 96], autoPanPaddingBottomRight: [12, 96] }).addTo(markerLayer);
+          .bindPopup(card(it), popupOpts(340)).addTo(markerLayer);
       }
     }
     // sidebar: what changed in the last hour, else latest in window
@@ -389,7 +422,7 @@
       if (!it) return;
       document.body.dataset.view = "map";
       map.setView([it.latitude, it.longitude], Math.max(map.getZoom(), 5));
-      L.popup({ maxWidth: 340, className: "wr-popup", autoPanPaddingTopLeft: [12, 96], autoPanPaddingBottomRight: [12, 96] }).setLatLng([it.latitude, it.longitude]).setContent(card(it)).openOn(map);
+      L.popup(popupOpts(340)).setLatLng([it.latitude, it.longitude]).setContent(card(it)).openOn(map);
     });
   }
 
