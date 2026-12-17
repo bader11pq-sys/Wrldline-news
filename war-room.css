@@ -125,18 +125,24 @@ body.wr-know-open .wr-layout>.wk{display:block;position:fixed;inset:0;z-index:12
 /* Popups carry the navy/gold identity; popup pane sits above the chips
    (z 800) so a cluster title is never hidden behind them. */
 .leaflet-popup-pane{z-index:950}
-.wr-popup .leaflet-popup-content-wrapper{background:linear-gradient(160deg,#102543,#0d1d36);color:var(--wr-text);border:1px solid var(--wr-gold);border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.65)}
+.leaflet-popup.wr-popup .leaflet-popup-content-wrapper{background:#0d1d36!important;background:linear-gradient(160deg,#102543,#0d1d36);color:var(--wr-text);border:1px solid var(--wr-gold);border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.65)}
 .wr-popup .leaflet-popup-content{margin:16px 18px;line-height:1.5}
-.wr-popup .leaflet-popup-tip{background:#0d1d36;border:1px solid var(--wr-gold)}
-.wr-popup .leaflet-popup-close-button{width:30px!important;height:30px!important;top:8px!important;inset-inline-end:8px;right:auto;display:flex;align-items:center;justify-content:center;background:var(--wr-panel2);border:1px solid var(--wr-gold);border-radius:50%;color:var(--wr-gold)!important;font-size:19px!important;font-weight:700;line-height:1!important;z-index:2}
+.leaflet-popup.wr-popup .leaflet-popup-tip{background:#0d1d36;border:1px solid var(--wr-gold)}
+.leaflet-popup.wr-popup a.leaflet-popup-close-button{background:var(--wr-panel2)!important;width:30px!important;height:30px!important;top:8px!important;inset-inline-end:8px;right:auto;display:flex;align-items:center;justify-content:center;background:var(--wr-panel2);border:1px solid var(--wr-gold);border-radius:50%;color:var(--wr-gold)!important;font-size:19px!important;font-weight:700;line-height:1!important;z-index:2}
 .wr-popup .leaflet-popup-close-button:hover{background:var(--wr-gold);color:#0d1d36!important}
 .wr-cluster-card h3{margin:0;padding-inline-end:36px;padding-bottom:9px;border-bottom:1px solid var(--wr-gold);color:#fff;font-size:17px}
 .wr-cluster-list{list-style:none;margin:10px 0 0;padding:0;max-height:52vh;overflow-y:auto;display:grid;gap:8px}
 .wr-cluster-list li{background:rgba(16,37,67,.72);border:1px solid var(--wr-line);border-radius:12px;padding:10px 12px}
 /* background:transparent is load-bearing: .wr-card a paints navy button
    blocks, which with navy title text made headlines invisible. */
-.wr-cluster-list a{background:transparent;color:var(--wr-text);font-weight:700;text-decoration:none;font-size:14.5px;line-height:1.6;display:block}
-.wr-cluster-list a:hover{color:var(--wr-gold);text-decoration:underline}
+.wr-card.wr-cluster-card .wr-cluster-list li a{background:transparent!important;color:#eef3fb!important;padding:0!important;border-radius:0;font-weight:700;text-decoration:none;font-size:14.5px;line-height:1.6;display:block}
+.wr-card.wr-cluster-card .wr-cluster-list li a:hover{color:var(--wr-gold);text-decoration:underline}
 .wr-cluster-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:12px;color:var(--wr-muted);margin-top:5px}
 .wr-cluster-meta .wr-dot{border-radius:50%;flex:none}
 .wr-legend-decay{color:var(--wr-muted)}
+
+/* Controls are siblings of #warMap with z-index 800, so they paint above
+   every popup inside the map whatever the popup pane z-index says.
+   While a popup is open they step aside instead of covering its title. */
+body.wr-popup-open .wr-controls,body.wr-popup-open .wr-viewbtns{opacity:0;pointer-events:none}
+.wr-controls,.wr-viewbtns{transition:opacity .18s}

@@ -194,11 +194,18 @@ test("severity fades with time by the declared decay, original kept in card", ()
 test("cluster popup is navy/gold with readable titles above the chips", () => {
   // root cause pinned: .wr-card a paints navy blocks, so cluster titles
   // must clear that background and use light text, never navy on navy
-  assert.match(css, /\.wr-cluster-list a\{background:transparent;color:var\(--wr-text\)/);
+  assert.match(css, /\.wr-card\.wr-cluster-card \.wr-cluster-list li a\{background:transparent!important;color:#eef3fb!important/);
   assert.doesNotMatch(css, /\.wr-cluster-list a\{color:#0d2447/);
-  assert.match(css, /\.wr-popup \.leaflet-popup-content-wrapper\{[^}]*#0d1d36[^}]*var\(--wr-gold\)/);
+  assert.match(css, /\.leaflet-popup\.wr-popup \.leaflet-popup-content-wrapper\{background:#0d1d36!important/);
   assert.match(css, /\.leaflet-popup-pane\{z-index:950\}/);
-  assert.match(css, /\.wr-popup \.leaflet-popup-close-button\{[^}]*var\(--wr-gold\)/);
+  assert.match(css, /\.leaflet-popup\.wr-popup a\.leaflet-popup-close-button\{[^}]*var\(--wr-gold\)/);
   assert.match(css, /\.wr-cluster-card h3\{[^}]*color:#fff/);
   assert.match(js, /autoPanPaddingTopLeft: \[12, 96\]/);
+  // controls are siblings of #warMap (z 800) and paint above any popup
+  // inside it, so they must step aside while a popup is open
+  assert.match(js, /popupopen.*wr-popup-open/);
+  assert.match(css, /body\.wr-popup-open \.wr-controls/);
+  // war-room.css loads after wl-modern.css under a fresh version string,
+  // so no stale cached sheet can serve the pre-fix rules
+  assert.ok(html.indexOf("wl-modern.css") < html.indexOf("war-room.css?v=20261217-cluster-card2"));
 });

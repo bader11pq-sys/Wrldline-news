@@ -123,6 +123,8 @@
     render();
   }).catch(() => render());
   const markerLayer = L.layerGroup().addTo(map);
+  map.on("popupopen", () => document.body.classList.add("wr-popup-open"));
+  map.on("popupclose", () => document.body.classList.remove("wr-popup-open"));
   map.on("zoomend moveend", render);
 
   function range() {
