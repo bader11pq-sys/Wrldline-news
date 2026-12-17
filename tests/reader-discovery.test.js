@@ -88,18 +88,18 @@ test("event-country filtering recognizes localized names and never falls back to
   assert.deepEqual(filter(rows,{category:"economy",country:"SAU",format:"analysis",sort:"newest"}).map(row=>row.id),["analysis"]);
 });
 
-test("related coverage prioritizes a shared topic and event country without implying all articles cover the same event", () => {
-  const current = story("a",{eventCountryCode:"SAU",sourceURL:"https://publisher.test/story",cat:"economy"});
+test("related coverage requires a shared topic, not just section or country", () => {
+  const current = story("a",{eventCountryCode:"IRN",sourceURL:"https://publisher.test/story",cat:"politics",
+    title:"ناقلة تصاب بمقذوف قرب مضيق هرمز",summary:"إصابة ناقلة نفط في هرمز والطاقم سالم"});
   const rows = [
     current,
-    story("country",{eventCountryCode:"SAU",cat:"politics",published_at:"2026-11-22T06:00:00Z"}),
-    story("both",{eventCountryCode:"SAU"}),
-    story("section",{eventCountryCode:"QAT",published_at:"2026-11-22T05:00:00Z"}),
-    story("both-duplicate",{eventCountryCode:"SAU",title:current.title}),
-    story("same-source-url",{eventCountryCode:"SAU",sourceURL:current.sourceURL}),
-    story("sponsored",{eventCountryCode:"SAU",contentType:"sponsored"}),
-    story("irrelevant",{eventCountryCode:"CHN",cat:"sports"})
+    story("hormuz",{eventCountryCode:"IRN",cat:"politics",title:"توتر الملاحة في مضيق هرمز بعد إصابة ناقلة",summary:"ناقلة أخرى تعبر هرمز بحذر"}),
+    story("section-only",{eventCountryCode:"QAT",cat:"politics",title:"قمة خليجية تناقش التجارة",summary:"اتفاقات اقتصادية جديدة"}),
+    story("country-only",{eventCountryCode:"IRN",cat:"sports",title:"منتخب إيران يفوز ودياً",summary:"هدفان في الشوط الثاني"}),
+    story("duplicate",{eventCountryCode:"IRN",title:current.title,summary:current.summary}),
+    story("same-source-url",{eventCountryCode:"IRN",sourceURL:current.sourceURL,title:"هرمز ناقلة مقذوف",summary:"هرمز ناقلة"}),
+    story("sponsored",{eventCountryCode:"IRN",contentType:"sponsored",title:"هرمز ناقلة مقذوف",summary:"هرمز ناقلة"})
   ];
-  assert.deepEqual(related(rows,current).map(row=>row.id), ["both","country","section"]);
-  assert.deepEqual(related(rows,story("unclassified",{cat:"uncategorized",eventCountryCode:null})), []);
+  assert.deepEqual(related(rows,current).map(row=>row.id), ["hormuz"]);
+  assert.deepEqual(related(rows,story("unclassified",{cat:"uncategorized",eventCountryCode:null,title:"",summary:""})), []);
 });

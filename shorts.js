@@ -131,7 +131,13 @@
       const originalLanguage = /^(ar|en)/i.exec(story.lang || "")?.[1].toLowerCase() || (/[\u0600-\u06FF]/.test(story.title) ? "ar" : "en");
       const version = story.article_translations?.find((entry) => entry.lang === lang && entry.title && entry.summary);
       const title = version?.title || story.title;
-      const summary = version?.summary || story.summary;
+      const fullSummary = String(version?.summary || story.summary || "").replace(/\s+/g, " ").trim();
+      let summary = fullSummary;
+      if (summary.length > 300) {
+        const cut = summary.slice(0, 300);
+        const stop = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("؟ "), cut.lastIndexOf("! "));
+        summary = stop > 140 ? cut.slice(0, stop + 1) : cut.replace(/\s+\S*$/, "") + "…";
+      }
       const storyLanguage = version ? lang : originalLanguage;
       const image = safe(story.image_url), video = image && story.media_type === "video";
       const own = String(story.source_name || "").toUpperCase().includes("WRLDLINE");

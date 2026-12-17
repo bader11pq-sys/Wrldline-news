@@ -227,7 +227,7 @@
 
   function candidateCard(c) {
     const title = humanTitle(c);
-    const place = [c.place_name, c.country_code].filter(Boolean).join(" · ");
+    const place = [lang === "ar" && !/[\u0600-\u06FF]/.test(c.place_name || "") ? "" : c.place_name, c.country_code].filter(Boolean).join(" · ");
     const score = Math.max(0, Math.min(100, Number(c.score) || 0));
     const status = CANDIDATE_STATUS[c.status];
     const lastSeen = fmtTime(c.last_seen_at, { dateStyle: "short", timeStyle: "short" });
@@ -241,12 +241,15 @@
       const name = SIGNAL_LAYERS[layer] ? t(SIGNAL_LAYERS[layer].ar, SIGNAL_LAYERS[layer].en) : layer;
       const rows = group.map(s => {
         const url = safeUrl(s.source_url);
+        const rawArabic = /[\u0600-\u06FF]/.test(s.title || "");
+        const label = lang === "ar" && !rawArabic ? "إشارة رصد" : (s.source_name || t("إشارة رصد", "Watch signal"));
         const source = url
-          ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(s.source_name || url)}</a>`
-          : esc(s.source_name || "");
+          ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`
+          : esc(label);
         const when = fmtTime(s.signal_at, { hour: "2-digit", minute: "2-digit" });
+        const showTitle = s.title && (lang === "en" || rawArabic);
         return `<li>${source}${when ? ` <span class="wr-cand-when">${esc(when)}</span>` : ""}
-          ${s.title ? `<span class="wr-cand-title">${esc(s.title)}</span>` : ""}</li>`;
+          ${showTitle ? `<span class="wr-cand-title" dir="auto">${esc(s.title)}</span>` : ""}</li>`;
       }).join("");
       return `<div class="wr-cand-layer"><h4>${esc(name)} <b>${group.length}</b></h4><ul>${rows}</ul></div>`;
     }).join("");
@@ -504,6 +507,10 @@
   };
   if (chipsRow) {
     chipsRow.addEventListener("scroll", syncChipsMore, { passive: true });
+    if (chipsMore) chipsMore.onclick = () => {
+      const dir = document.documentElement.dir === "rtl" ? -1 : 1;
+      chipsRow.scrollBy({ left: dir * Math.max(140, chipsRow.clientWidth * .6), behavior: "smooth" });
+    };
     window.addEventListener("resize", syncChipsMore);
     if (window.ResizeObserver) new ResizeObserver(syncChipsMore).observe(chipsRow);
     // counts landing in the chips change the row's scroll width

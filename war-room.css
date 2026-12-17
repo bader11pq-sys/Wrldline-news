@@ -221,10 +221,11 @@ body.wr-popup-open .wr-controls,body.wr-popup-open .wr-viewbtns{opacity:0;pointe
    taps and swipes pass through to the chip underneath. */
 .wr-controls-more{display:none}
 @media(max-width:860px){
-.wr-controls-more{position:absolute;z-index:801;top:8px;inset-inline-end:8px;width:46px;height:29px;display:flex;align-items:center;justify-content:flex-end;padding-inline-end:5px;color:var(--gold-strong);background:linear-gradient(to right,rgba(8,20,38,.94) 55%,rgba(8,20,38,0));pointer-events:none;opacity:0;transition:opacity .18s}
+.wr-controls-more{position:absolute;z-index:801;top:8px;inset-inline-end:8px;width:46px;height:29px;display:flex;align-items:center;justify-content:flex-end;padding-inline-end:5px;color:var(--gold-strong);background:linear-gradient(to right,rgba(8,20,38,.94) 55%,rgba(8,20,38,0));border:0;cursor:pointer;opacity:0;transition:opacity .18s}
 [dir="ltr"] .wr-controls-more{background:linear-gradient(to left,rgba(8,20,38,.94) 55%,rgba(8,20,38,0))}
 [dir="ltr"] .wr-controls-more svg{transform:scaleX(-1)}
 .wr-controls-more.is-visible{opacity:1}
+.wr-controls{padding-inline-end:52px}
 body.wr-popup-open .wr-controls-more{opacity:0}
 }
 .wr-correction{color:#f0c75e!important}

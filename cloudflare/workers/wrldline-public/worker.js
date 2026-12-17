@@ -245,7 +245,7 @@ ${canonical ? `<meta property="og:url" content="${escapeHTML(canonical)}">` : ""
 ${image ? `<meta property="og:image" content="${escapeHTML(image)}"><meta name="twitter:image" content="${escapeHTML(image)}">` : ""}
 <meta name="twitter:card" content="${image ? "summary_large_image" : "summary"}"><meta name="twitter:title" content="${escapeHTML(title)}"><meta name="twitter:description" content="${escapeHTML(description)}">
 ${schema ? `<meta property="article:published_time" content="${escapeHTML(schema.datePublished)}"><script nonce="${nonce}" type="application/ld+json">${jsonLD(schema)}</script>` : ""}
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/wrld.css?v=20261123-gate1"><link rel="stylesheet" href="/public-news.css?v=20261123-reading-order"><link rel="stylesheet" href="/quality.css?v=quality-2">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/wrld.css?v=20261123-gate1"><link rel="stylesheet" href="/public-news.css?v=20261217-kicker-fix"><link rel="stylesheet" href="/quality.css?v=quality-2">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@500;700&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="alternate" type="application/rss+xml" title="WRLDLINE NEWS RSS" href="${PUBLIC_ORIGIN}/rss.xml"><link rel="alternate" type="application/atom+xml" title="WRLDLINE NEWS Atom" href="${PUBLIC_ORIGIN}/atom.xml">
@@ -291,6 +291,22 @@ function errorPage(status) {
 /** @param {string} body @param {string} [type] */
 function xmlResponse(body, type = "application/xml") {
   return new Response(XML_HEAD + body, { headers: { "Content-Type": `${type}; charset=utf-8`, "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" } });
+}
+
+const TOPIC_STOP = new Set("في من الى علي عن ان ما لا لم لن هو هي كان كانت بعد قبل عند لدى بين غير اكثر اول خلال ضد نحو حول منذ حتى اذا كما لكن بل او ثم قد لقد يتم تكون يكون هذا هذه ذلك التي الذي مع له لها به بها فيه فيها منه منها عليه عليها قال قالت اعلن اعلنت the and for with from that this after before over under into says said new".split(" "));
+/** @param {string} value */
+function topicTokens(value) {
+  return new Set(String(value ?? "").normalize("NFKD").toLowerCase()
+    .replace(/[\p{M}\p{Cf}\u0640]/gu, "").replace(/ى/g, "ي")
+    .replace(/[^\p{L}\p{N}]+/gu, " ").split(" ")
+    .filter(w => w.length >= 3 && !TOPIC_STOP.has(w) && !/^\d+$/.test(w)));
+}
+/** @param {PublicArticle} article @param {PublicArticle[]} related */
+export function topicRelated(article, related) {
+  const mine = topicTokens(`${text(article.title, 1000)} ${text(article.summary, 2000)}`);
+  if (!mine.size) return [];
+  return related.map(item => ({ item, shared: [...topicTokens(text(item.title, 1000))].filter(w => mine.has(w)).length }))
+    .filter(x => x.shared >= 2).sort((a, b) => b.shared - a.shared).map(x => x.item);
 }
 
 /** @param {PublicArticle[]} related @param {string} lang */
@@ -675,7 +691,7 @@ export function createWorker({ fetchImpl = globalThis.fetch.bind(globalThis), no
           .then(/** @param {Record<string, unknown>[]} rows */ rows => rows.map(row => projectArticle(row, clock)).filter(/** @returns {a is PublicArticle} */ a => Boolean(a && a.id !== id)))
           .catch(() => []);
         const [trust, intelligence, related] = await Promise.all([trustPromise, intelligencePromise, relatedPromise]);
-        return finish(renderArticle(intelligence ? { ...article, ...intelligence } : article, clock, trust, related));
+        return finish(renderArticle(intelligence ? { ...article, ...intelligence } : article, clock, trust, topicRelated(article, related)));
       }
       if (path === "/news-sitemap.xml") {
         // Dedicated projection: 1000 identifiers without article bodies. Asking

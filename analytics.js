@@ -245,7 +245,10 @@
     dialog.addEventListener("click", e => {
       const button = e.target.closest("[data-choice]");
       if (button) setConsent(button.dataset.choice, { returning: dialog.querySelector("[data-returning]").checked });
-      else if (e.target.closest("[data-close]")) closeSettings();
+      else if (e.target.closest("[data-close]")) {
+        if (!choice) { choice = { version: 2, state: "dismissed", returning: false, expires: Date.now() + 180 * DAY }; save(localStorage, CONSENT, choice); }
+        closeSettings();
+      }
     });
     dialog.addEventListener("keydown", e => { if (e.key === "Escape") closeSettings(); });
     (slot || document.body).appendChild(dialog);

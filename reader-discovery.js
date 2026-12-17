@@ -68,7 +68,7 @@
       .sort((a, b) => compareDates(a, b, sort));
   }
 
-  const TOPIC_STOP = new Set(("في من إلى على عن أن إن ما لا لم لن هو هي كان كانت يكون بعد قبل عند لدى بين غير كل أي هذا هذه ذلك التي الذي مع ضد نحو خلال عبر منذ حتى إذا أو ثم بل قد لقد يتم تم جرى قال قالت أعلن أعلنت أكد أكدت ذكر ذكرت أفاد أفادت نقل نقلت اليوم أمس غدا the and for with from that this are was were has have had will would said says after before over under into about their they them its his her").split(" "));
+  const TOPIC_STOP = new Set(("في من إلى على عن أن إن ما لا لم لن هو هي كان كانت يكون بعد قبل عند لدى بين غير كل أي هذا هذه ذلك التي الذي مع ضد نحو خلال عبر منذ حتى إذا أو ثم بل قد لقد يتم تم جرى قال قالت أعلن أعلنت أكد أكدت ذكر ذكرت أفاد أفادت نقل نقلت اليوم أمس غدا عنوان الخبر خبر the and for with from that this are was were has have had will would said says after before over under into about their they them its his her").split(" "));
   function topicTokens(article) {
     const text = normalize([article.title, article.originalTitle, article.summary].join(" "));
     return new Set(text.split(" ").filter(w => w.length >= 4 && !TOPIC_STOP.has(w) && !/^\d+$/.test(w)));

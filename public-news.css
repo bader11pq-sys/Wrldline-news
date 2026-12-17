@@ -5,7 +5,7 @@
 .public-news-main{width:min(920px,calc(100% - 32px));margin:36px auto 64px;overflow-wrap:anywhere}
 .public-news-breadcrumb{color:var(--muted);font-size:12px;margin-bottom:22px}
 .public-news-breadcrumb a{color:var(--gold)}
-.public-news-kicker{color:var(--gold);font-size:13px;margin-block:10px}
+.public-news-kicker{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;color:var(--gold);font-size:13px;margin-block:10px;line-height:1.7}
 .public-news-main h1{font-size:clamp(25px,4vw,43px);line-height:1.6;max-width:24em}
 .public-news-meta{display:flex;flex-wrap:wrap;gap:10px 24px;color:var(--muted);font-size:13px;margin-block:20px}
 .public-news-image{margin:24px 0 30px}
