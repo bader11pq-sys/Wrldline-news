@@ -117,3 +117,19 @@ test("related coverage ignores generic summary overlap and feed-wide scenery wor
       summary:"شركات الشحن تراجع مسارات هرمز"})];
   assert.deepEqual(related(rows,current).map(row=>row.id), ["hormuz-2"]);
 });
+
+test("related coverage shows nothing rather than an unrelated tourism story", () => {
+  const current = story("hormuz-main",{eventCountryCode:"OMN",cat:"politics",
+    title:"هيئة بريطانية: ناقلة أصيبت بمقذوف مجهول في هرمز أمس والطاقم سالم",
+    summary:"أعلنت هيئة عمليات التجارة البحرية البريطانية صباح الخميس أن ناقلة أصيبت أثناء عبورها الخارج من مضيق هرمز، بعد بلاغات قرب شرق السعودية",
+    translationTitle:"British authority: tanker hit by unknown projectile in Hormuz on Wednesday"});
+  const rows = [current,
+    story("tourism",{eventCountryCode:"SAU",cat:"economy",
+      title:"السعودية تستقبل ملايين السياح الخميس مع توسع موسم السياحة",
+      summary:"هيئة السياحة السعودية أعلنت أرقام الزوار",
+      translationTitle:"Saudi Arabia welcomes millions of tourists on Wednesday"}),
+    story("hormuz-2",{eventCountryCode:"OMN",cat:"politics",
+      title:"عبور الناقلات في مضيق هرمز يتباطأ بعد إصابة ناقلة",summary:"شركات الشحن تراجع مسارات هرمز"})];
+  assert.deepEqual(related(rows,current).map(row=>row.id), ["hormuz-2"]);
+  assert.deepEqual(related([current,rows[1]],current), []);
+});

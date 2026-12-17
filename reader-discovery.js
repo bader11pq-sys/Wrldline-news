@@ -68,13 +68,14 @@
       .sort((a, b) => compareDates(a, b, sort));
   }
 
-  const STOP = new Set("في من الى علي عن ان ما لا لم لن هو هي كان كانت بعد قبل عند لدى بين غير اكثر اول خلال ضد نحو حول منذ حتى اذا كما لكن بل او ثم قد لقد يتم تكون يكون هذا هذه ذلك التي الذي مع له لها به بها فيه فيها منه منها عليه عليها عنوان الخبر خبر قال قالت اعلن اعلنت اليوم امس جديد جديدة رسمي رسمية مسؤول مسؤولون حكومة دولة منطقة مدينة الف مليون مليار نسبة تقرير بيان مصادر مصدر وكالة صحيفة قناة موقع حساب منشور صورة فيديو the and for with from that this after before over under into says said new".split(" "));
-  // Current story: title + summary define its subject. Candidate: title
-  // only, like the standalone page — summary-to-summary matching shared
-  // generic newsroom words and called Beirut/Huckabee "related" to Hormuz.
-  const subjectTokens = a => new Set(normalize([a.title,a.summary,a.originalTitle,a.translationTitle].join(" "))
+  const STOP = new Set("في من الى علي عن ان ما لا لم لن هو هي كان كانت بعد قبل عند لدى بين غير اكثر اول خلال ضد نحو حول منذ حتى اذا كما لكن بل او ثم قد لقد يتم تكون يكون هذا هذه ذلك التي الذي مع له لها به بها فيه فيها منه منها عليه عليها عنوان الخبر خبر قال قالت اعلن اعلنت اليوم امس جديد جديدة رسمي رسمية مسؤول مسؤولون حكومة دولة منطقة مدينة الف مليون مليار نسبة تقرير بيان مصادر مصدر وكالة صحيفة قناة موقع حساب منشور صورة فيديو هيئة السبت الاحد الاثنين الثلاثاء الاربعاء الخميس الجمعة السعودية سعودية السعودي the and for with from that this after before over under into says said new".split(" "));
+  // Exactly the standalone page's logic (topicRelated in the public
+  // worker): current story title + summary, candidate title only, no
+  // translated/original titles on either side — those shared generic
+  // words and called a Saudi tourism story "related" to Hormuz.
+  const subjectTokens = a => new Set(normalize([a.title,a.summary].join(" "))
     .split(" ").filter(w => w.length >= 3 && !STOP.has(w) && !/^\d+$/.test(w)));
-  const titleTokens = a => new Set(normalize([a.title,a.originalTitle,a.translationTitle].join(" "))
+  const titleTokens = a => new Set(normalize(a.title)
     .split(" ").filter(w => w.length >= 3 && !STOP.has(w) && !/^\d+$/.test(w)));
   function related(articles, current, limit = 3) {
     const mine = subjectTokens(current);
