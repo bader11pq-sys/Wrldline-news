@@ -21,6 +21,26 @@ const AR_EN={
 "مرصد العالم":"World Monitor","العودة إلى غرفة الأخبار ←":"← Back to newsroom","خريطة تفاعلية تربط الأحداث بمواقعها وتعرض إشارات المخاطر المستخرجة من التغطية الإخبارية الحديثة.":"An interactive map linking events to locations and risk signals derived from recent news coverage.","الأحداث":"Events","مستوى المخاطر":"Risk level","آخر 24 ساعة":"Last 24 hours","آخر 72 ساعة":"Last 72 hours","آخر 7 أيام":"Last 7 days","كل الأنواع":"All event types","كل المستويات":"All levels","لا توجد بيانات كافية لعرض الخريطة حالياً.":"There is not enough data to display the map yet.",
 "موسوعة التاريخ":"History Encyclopedia","التاريخ ليس صفحة واحدة.":"History is not a single page.","إنه حكاية حضارات.":"It is the story of civilizations.","اختر دولة، ثم تنقّل بين العصور والفصول كأنك تقرأ كتاباً منظماً، لا كتلة نصية طويلة.":"Choose a country, then explore eras and chapters like a well-organized book—not a wall of text.","كل المناطق":"All regions","آسيا":"Asia","أفريقيا":"Africa","اكتشف التاريخ ←":"Explore history ←","رحلة عبر العصور":"Journey through the ages","الثقافة والحياة":"Culture & daily life","مصادر للقراءة والتوسع":"Further reading & sources","الخط الزمني الكبير":"The grand timeline","محطات سريعة قبل الدخول في التفاصيل":"Key milestones before the deep dive","افتح أي عصر لتقرأ فصوله وموضوعاته":"Open any era to explore its chapters and themes"
 };
+AR_EN["ساعة العالم"]="World clock";
+AR_EN["ملفات الأحداث الحية"]="Live event files";
+AR_EN["ما نراقبه هذا الأسبوع"]="What we"re watching this week";
+AR_EN["اقرأ ما تغيّر… وافهم ما وراء الخبر"]="Read what changed… and understand what"s behind the story";
+AR_EN["قبل أن تُكوّن رأياً… اقرأ السياق"]="Before you form an opinion… read the context";
+AR_EN["مضيق هرمز والملاحة"]="Strait of Hormuz and shipping";
+AR_EN["ما الذي نعرفه؟"]="What do we know?";
+AR_EN["ما الذي نراقبه؟"]="What are we watching?";
+AR_EN["مؤشر فجوة التغطية"]="Coverage gap index";
+AR_EN["ميزان الروايات: الخبر الواحد… كما تراه مصادر مختلفة"]="Balance of narratives: one story… as different sources see it";
+AR_EN["مرآة التاريخ: ما الذي يشبهه هذا اليوم؟"]="History mirror: what does today resemble?";
+AR_EN["ملف إخباري جارٍ"]="Ongoing news file";
+AR_EN["سابقة موثقة"]="Documented precedent";
+AR_EN["وردلاين شورتس: الأخبار بإيقاع سريع"]="WRLDLINE Shorts: news at a fast pace";
+AR_EN["أخبار فاتتك"]="News you missed";
+AR_EN["الأخبار الحصرية"]="Exclusive news";
+AR_EN["الأكثر قراءة"]="Most read";
+AR_EN["العالم في 24 ساعة"]="The world in 24 hours";
+AR_EN["تقارير ورصد للفرق التي تتخذ قرارات"]="Reports and monitoring for decision-making teams";
+AR_EN["لا تتابع العناوين فقط. افهم ما وراءها."]="Don"t just follow the headlines. Understand what"s behind them.";
 AR_EN["WRLDLINE / NEWS"]="WRLDLINE / NEWS";
 AR_EN["المعايير التحريرية"]="Editorial standards";
 AR_EN["التصحيحات"]="Corrections";

@@ -26,7 +26,7 @@ test("dossier outputs are reproducible and fictional example stays out of search
     assert.equal(file.match(/<script\b/gi)?.length, 3);
     assert.ok(file.includes('<script src="../wl-i18n.js" data-i18n-packs="core"></script>'));
     assert.ok(file.includes('<script src="../rights-cases.js?v=premium-1" defer></script>'));
-    assert.ok(file.includes('<script src="../home-nav.js?v=20261217-home-nav" defer></script>'));
+    assert.ok(file.includes('<script src="../home-nav.js?v=20261218-single-nav" defer></script>'));
     assert.doesNotMatch(file, /<(iframe|form)\b/i);
   }
 });

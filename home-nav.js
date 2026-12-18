@@ -37,6 +37,7 @@
     .wl-home-nav .wl-home-main:hover{color:#081426}
     .wl-home-nav .wl-home-back{padding:0 11px}
     .wl-home-nav .wl-home-menu-btn{padding:0 11px}
+    @media (max-width:900px){body.wlm-has-tabbar .wl-home-nav{display:none!important}}
     @media (max-width:480px){.wl-home-nav{inset-inline-start:10px}.wl-home-nav a,.wl-home-nav button{min-height:40px;font-size:13px;padding:0 12px}}
   `;
   document.head.appendChild(style);

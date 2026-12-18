@@ -67,10 +67,10 @@ $("portalButton").addEventListener("click",async()=>{const {data:{session:curren
 db.auth.onAuthStateChange((event,newSession)=>{session=newSession;if(event==="PASSWORD_RECOVERY"){recovering=true;$("authPanel").classList.remove("hidden");$("profilePanel").classList.add("hidden");$("passwordRecoveryForm").classList.remove("hidden");status("authStatus","أدخل كلمة مرور جديدة لحسابك.");}if(event==="SIGNED_OUT")recovering=false;setTimeout(()=>renderAccount(),0);});
 renderAccount().then(()=>{const result=new URLSearchParams(location.search).get("checkout");if(result==="success")status("profileStatus","تم الرجوع من صفحة الدفع. نتحقق من تأكيد الاشتراك؛ قد يستغرق تحديث العضوية لحظات.","ok");else if(result==="cancelled")status("profileStatus","تم إلغاء عملية الدفع، ولم يتم إنشاء اشتراك مدفوع.");});
 </script><script>window.WRLDLINE_ACCOUNT_DB=db;</script><script src="notification-config.js?v=20261115-1" defer></script><script src="notification-client.js?v=20261115-1" defer></script><script src="account-preferences.js?v=20261115-1" defer></script>
-<script src="language.js?v=20261114-contract1" defer></script>
+<script src="language.js?v=20261218-headings-en" defer></script>
 <script src="share.js?v=20261113-4" defer></script>
 <script src="analytics-config.js?v=20261114-1"></script>
-<script src="analytics.js?v=20261218-consent-dismiss" defer></script>
+<script src="analytics.js?v=20261218-privacy-fix" defer></script>
   <script src="site-enhancements.js?v=20261122-reader" defer></script>
-  <script src="home-nav.js?v=20261217-unified-sheet" defer></script>
+  <script src="home-nav.js?v=20261218-single-nav" defer></script>
 </body></html>

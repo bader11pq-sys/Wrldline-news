@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"></noscript>
   <link rel="stylesheet" href="style.css?v=20261114-editorial5">
-  <link rel="stylesheet" href="daily-briefing.css?v=20261218-briefing-controls">
+  <link rel="stylesheet" href="daily-briefing.css?v=20261218-date-ltr">
   <link rel="manifest" href="manifest.json">
   <script type="application/ld+json">
 {
@@ -100,7 +100,7 @@
     </section>
 
     <div class="briefing-controls">
-      <label for="briefingDate">تاريخ التغطية <input type="date" id="briefingDate" dir="ltr" required></label>
+      <label for="briefingDate">تاريخ التغطية <input type="date" id="briefingDate" dir="ltr" lang="en" required></label>
       <script>(function(){var i=document.getElementById("briefingDate");var d=new Date(Date.now()-86400000).toISOString().slice(0,10);i.max=d;if(!i.value)i.value=d;})();</script>
       <button type="button" id="latestBriefing">أحدث يوم مكتمل</button>
       <button type="button" id="retryBriefing">إعادة المحاولة</button>
@@ -179,7 +179,7 @@
   <script src="daily-briefing.js?v=20261218-credit2" defer></script>
 <script src="share.js?v=20261113-4" defer></script>
 <script src="analytics-config.js?v=20261114-1"></script>
-<script src="analytics.js?v=20261218-consent-dismiss" defer></script>
-  <script src="home-nav.js?v=20261217-unified-sheet" defer></script>
+<script src="analytics.js?v=20261218-privacy-fix" defer></script>
+  <script src="home-nav.js?v=20261218-single-nav" defer></script>
 </body>
 </html>

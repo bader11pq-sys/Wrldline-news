@@ -107,7 +107,7 @@ function frame(title, description, filename, content, opts = {}) {
 ${content}
   </main>
   <footer class="rd-footer"><div class="rd-wrap"><span lang="en" dir="ltr">WRLDLINE News</span><nav aria-label="سياسات الصحيفة"><a href="../about.html#mission">الرؤية والرسالة</a><a href="../corrections.html">التصحيحات وحق الرد</a><a href="../privacy.html">الخصوصية</a></nav></div></footer>
-  <script src="../home-nav.js?v=20261217-home-nav" defer></script>
+  <script src="../home-nav.js?v=20261218-single-nav" defer></script>
 </body>
 </html>
 `;

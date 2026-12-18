@@ -273,7 +273,7 @@
     localizeConsent();
     document.addEventListener("wrldline:language", localizeConsent);
     document.addEventListener("click", e => { const trigger = e.target.closest?.("[data-analytics-settings]"); if (trigger) { e.preventDefault(); openSettings({ trigger }); } });
-    if (!choice) { clearIdentifiers(); openSettings({ inline: !!slot }); } else if (choice.state === "granted") start(); else clearIdentifiers();
+    if (!choice) { clearIdentifiers(); /* optional measurement stays off until the reader opens privacy settings */ } else if (choice.state === "granted") start(); else clearIdentifiers();
     window.addEventListener("storage", e => {
       if (e.key !== CONSENT) return;
       choice = stored(localStorage, CONSENT); stop(); if (granted()) start();

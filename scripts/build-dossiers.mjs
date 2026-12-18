@@ -339,7 +339,7 @@ ${renderHeader(activeNav)}
 ${renderFooter()}
 ${detail ? `<script src="/event-desk.js?v=20261122-event" defer></script>
 <script src="/dossier.js?v=20261217-relative" defer></script>` : `<script src="/dossier.js?v=${livePublications ? (activeNav === "/dossier/" ? "20261217-relative-time" : "20261124-live-sync") : "20261119-1"}" defer></script>${livePublications ? '\n<script src="/editorial-publications.js?v=20261124-live-sync" defer></script>' : ''}`}
-  <script src="../home-nav.js?v=${livePublications && activeNav === "/dossier/" ? "20261217-unified-sheet" : "20261217-home-nav"}" defer></script>
+  <script src="../home-nav.js?v=${livePublications && activeNav === "/dossier/" ? "20261218-single-nav" : "20261218-single-nav"}" defer></script>
 </body>
 </html>`;
 }
