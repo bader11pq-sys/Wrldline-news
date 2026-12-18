@@ -139,7 +139,7 @@ test('live event page canonicalizes each event URL instead of collapsing all vie
   assert.match(liveJs, /\[\["ar", base\], \["en", english\], \["x-default", base\]\]/);
   assert.match(liveJs, /page\.url = canonical/);
   assert.match(liveJs, /trail\["@id"\] = canonical \+ "#breadcrumb"/);
-  assert.match(liveHtml, /<script src="live-event\.js\?v=20261217-event-canonical" defer><\/script>/);
+  assert.match(liveHtml, /<script src="live-event\.js\?v=20261218-live-fixes" defer><\/script>/);
 });
 
 test('both pages are Arabic RTL by default with ?lang=en, publishable key only', () => {

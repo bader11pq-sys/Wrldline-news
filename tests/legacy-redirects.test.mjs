@@ -7,7 +7,8 @@ const root = new URL("..", import.meta.url).pathname;
 const REDIRECTS = {
   "encyclopedia.html": "/history.html",
   "dossiers.html": "/dossier/",
-  "history-mirror.html": "/mirror.html"
+  "history-mirror.html": "/mirror.html",
+  "brief.html": "/daily-briefing.html"
 };
 
 test("legacy 404 paths are bare redirects (meta refresh + JS + canonical + visible link)", () => {
@@ -48,7 +49,7 @@ test("no source file links to the legacy wrong paths", () => {
     if (/^history-[^/]*\.js$/.test(rel) || rel.includes("i18n")) continue;
     // site-sections.js lists the redirect pages themselves in UNLISTED_PAGES.
     const text = readFileSync(file, "utf8").split("\n")
-      .filter(line => !/path: "(encyclopedia|dossiers|history-mirror)\.html"/.test(line)).join("\n");
+      .filter(line => !/path: "(encyclopedia|dossiers|history-mirror|brief)\.html"/.test(line)).join("\n");
     for (const wrong of Object.keys(REDIRECTS)) {
       if (text.includes(wrong)) offenders.push(`${rel} -> ${wrong}`);
     }

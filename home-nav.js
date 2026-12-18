@@ -59,12 +59,12 @@
         if (!document.querySelector('link[href*="wl-modern.css"]')) {
           const link = document.createElement("link");
           link.rel = "stylesheet";
-          link.href = base + "wl-modern.css?v=20261217-unified-sheet";
+          link.href = base + "wl-modern.css?v=20261218-tabbar-consent";
           document.head.appendChild(link);
         }
         window.__wlModernSheetOnly = true;
         const script = document.createElement("script");
-        script.src = base + "wl-modern.js?v=20261217-unified-sheet";
+        script.src = base + "wl-modern.js?v=20261218-tabbar-consent";
         script.onload = () => window.WLModern ? resolve() : reject(new Error("sheet missing"));
         script.onerror = reject;
         document.head.appendChild(script);

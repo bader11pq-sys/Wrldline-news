@@ -11,7 +11,7 @@
   const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
   const ARTICLE_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
   let choice = stored(localStorage, CONSENT);
-  if (!choice || choice.version !== 2 || choice.expires <= Date.now() || !["granted", "denied"].includes(choice.state)) choice = null;
+  if (!choice || choice.version !== 2 || choice.expires <= Date.now() || !["granted", "denied", "dismissed"].includes(choice.state)) choice = null;
   let queue = [], running = false, reading = null, interval = null, flushTimer = null;
   let cleanup = [], controllers = new Set(), generation = 0, dialog = null, session = null;
   let recent = Date.now(), budgetStart = Date.now(), sentInMinute = 0;
@@ -265,7 +265,7 @@
   }
   function boot() {
     const style = document.createElement("style");
-    style.textContent = '.wrldline-consent{position:fixed;inset-inline:12px;bottom:12px;z-index:5000;max-width:620px;max-height:85vh;overflow:auto;margin:auto;padding:18px;border:1px solid #3b506a;border-radius:14px;background:#101b2d;color:#f3f6fb;font:13px/1.85 "IBM Plex Sans Arabic",sans-serif;box-shadow:0 16px 50px #0006}.wrldline-consent p{margin:0 0 10px}.wrldline-consent label{display:block;margin:8px 0}.wrldline-consent a{color:#e0b96f}.wrldline-consent .actions{display:flex;gap:8px;flex-wrap:wrap}.wrldline-consent button,.wrldline-privacy-settings{cursor:pointer;font:inherit;padding:8px 12px;border:1px solid #58708b;border-radius:8px;background:#172941;color:#fff}.wrldline-consent button:first-child{background:#e0b96f;color:#172234}.wrldline-consent :focus-visible,.wrldline-privacy-settings:focus-visible{outline:3px solid #e0b96f;outline-offset:3px}.wrldline-privacy-settings{display:block;margin:16px auto;font-size:12px}';
+    style.textContent = '.wrldline-consent{position:fixed;inset-inline:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:2147483600;max-width:620px;max-height:calc(100vh - 110px);max-height:calc(100dvh - 110px);overflow:auto;margin:auto;padding:18px 18px 14px;border:1px solid #3b506a;border-radius:14px;background:#101b2d;color:#f3f6fb;font:13px/1.85 "IBM Plex Sans Arabic",sans-serif;box-shadow:0 16px 50px #0006}.wrldline-consent p{margin:0 0 10px}.wrldline-consent label{display:block;margin:8px 0}.wrldline-consent a{color:#e0b96f}.wrldline-consent .actions{display:flex;gap:8px;flex-wrap:wrap}.wrldline-consent button,.wrldline-privacy-settings{cursor:pointer;font:inherit;padding:8px 12px;border:1px solid #58708b;border-radius:8px;background:#172941;color:#fff}.wrldline-consent button:first-child{background:#e0b96f;color:#172234}.wrldline-consent :focus-visible,.wrldline-privacy-settings:focus-visible{outline:3px solid #e0b96f;outline-offset:3px}.wrldline-privacy-settings{display:block;margin:16px auto;font-size:12px}';
     style.textContent += '.wrldline-consent.wrldline-consent--inline{position:static;max-height:none;margin:12px auto;box-shadow:none}';
     document.head.appendChild(style);
     const slot = document.getElementById("homePrivacyControls");

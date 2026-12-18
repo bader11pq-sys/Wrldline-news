@@ -318,6 +318,7 @@
     { path: "encyclopedia.html", reason: "Permanent redirect to /history.html for legacy/external links; not a destination." },
     { path: "dossiers.html", reason: "Permanent redirect to /dossier/ for legacy/external links; not a destination." },
     { path: "history-mirror.html", reason: "Permanent redirect to /mirror.html for legacy/external links; not a destination." },
+    { path: "brief.html", reason: "Permanent redirect to /daily-briefing.html for /brief and /brief.html legacy links; not a destination." },
     { path: "country.html", reason: "Country profile template; readers reach it from countries.html?iso=…, a bare link would show an empty profile." },
     { path: "history-dossier.html", reason: "Historical dossier template rendered from history-dossier.html?id=…; reached from the encyclopedia." },
     { path: "history-atlas.html", reason: "Standalone interactive time-map atlas; linked from history-explore.html and intentionally kept outside the shared shell." },

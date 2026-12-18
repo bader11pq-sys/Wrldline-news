@@ -10,6 +10,17 @@
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   })[char]);
 
+  const SOURCE_LABELS = {"arabnews.com":"Arab News","aa.com.tr":"Anadolu Agency","skynewsarabia.com":"Sky News Arabia","aljazeera.net":"Al Jazeera","aljazeera.com":"Al Jazeera","alarabiya.net":"Al Arabiya","reuters.com":"Reuters","apnews.com":"Associated Press","bbc.com":"BBC News","bbc.co.uk":"BBC News","france24.com":"France 24","dw.com":"DW","almodon.com":"Al-Modon","jamaicaobserver.com":"Jamaica Observer","nature.com":"Nature","siasat.com":"The Siasat Daily","al-madina.com":"Al-Madina","akhbaar24.com":"Akhbaar24","aawsat.com":"Asharq Al-Awsat","alriyadh.com":"Al Riyadh","okaz.com.sa":"Okaz","spa.gov.sa":"Saudi Press Agency","kuna.net.kw":"KUNA","wam.ae":"WAM","cnn.com":"CNN","nytimes.com":"The New York Times","theguardian.com":"The Guardian","washingtonpost.com":"The Washington Post","cnbc.com":"CNBC","bloomberg.com":"Bloomberg","ft.com":"Financial Times"};
+  function sourceHost(url) { try { const href = M.link(url); return href ? new URL(href).hostname.replace(/^www\./i, "").toLowerCase() : ""; } catch { return ""; } }
+  function sourceLabelFromUrl(url) { const host = sourceHost(url); if (!host) return ""; for (const [domain, label] of Object.entries(SOURCE_LABELS)) if (host === domain || host.endsWith("." + domain)) return label; return host; }
+  function resolvedSourceName(name, url) {
+    const raw = String(name || "").trim().replace(/\s+/g, " ");
+    const fromUrl = sourceLabelFromUrl(url);
+    if (!fromUrl) return raw;
+    const editorial = !raw || /^(?:WRLDLINE(?:\s+NEWS)?|editorial(?:\s+desk)?|عاجل|news alert|breaking news|breaking desk|غرفة الأخبار العاجلة|مصادر العاجل)$/i.test(raw);
+    const known = Object.values(SOURCE_LABELS).find(value => value.toLowerCase() === raw.toLowerCase());
+    return editorial || (known && known.toLowerCase() !== fromUrl.toLowerCase()) ? fromUrl : raw;
+  }
   const EN = Boolean(window.WL_I18N && window.WL_I18N.lang === "en");
   const DATE_LOCALE = EN ? "en-GB" : "ar-SA-u-ca-gregory";
   const loc = (item, key) => (EN && item?.en?.[key]) || item?.[key] || "";
@@ -32,7 +43,7 @@
     const links = sources.slice(0, 8).flatMap(source => {
       const url = M.link(source?.url);
       return url ? ['<a href="' + escapeHTML(url) + '" target="_blank" rel="noopener noreferrer">' +
-        escapeHTML(source.name || "المصدر الأصلي") + ' ↗</a>'] : [];
+        escapeHTML(resolvedSourceName(source?.name, url) || "المصدر الأصلي") + ' ↗</a>'] : [];
     });
     return links.length ? '<div class="briefing-sources">' + links.join("") + "</div>" : "";
   }
@@ -122,7 +133,7 @@
       (item.summary ? '<p dir="auto">' + escapeHTML(item.summary) + '</p>' : "") +
       '<div class="briefing-sources">' + (item.id ? '<a href="index.html?article=' + item.id + '">اقرأ التغطية</a>' : "") +
       '<a href="' + escapeHTML(item.url) + '" target="_blank" rel="noopener noreferrer" dir="auto">' +
-      escapeHTML(item.source) + ' <span aria-hidden="true">↗</span></a></div></article>'
+      escapeHTML(resolvedSourceName(item.source, item.url)) + ' <span aria-hidden="true">↗</span></a></div></article>'
     ).join("");
     $("#publicBriefing").hidden = items.length === 0;
   }

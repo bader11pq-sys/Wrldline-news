@@ -68,11 +68,13 @@
       .sort((a, b) => compareDates(a, b, sort));
   }
 
-  const STOP = new Set("في من الى علي عن ان ما لا لم لن هو هي كان كانت بعد قبل عند لدى بين غير اكثر اول خلال ضد نحو حول منذ حتى اذا كما لكن بل او ثم قد لقد يتم تكون يكون هذا هذه ذلك التي الذي مع له لها به بها فيه فيها منه منها عليه عليها عنوان الخبر خبر قال قالت اعلن اعلنت اليوم امس جديد جديدة رسمي رسمية مسؤول مسؤولون حكومة دولة منطقة مدينة الف مليون مليار نسبة تقرير بيان مصادر مصدر وكالة صحيفة قناة موقع حساب منشور صورة فيديو هيئة السبت الاحد الاثنين الثلاثاء الاربعاء الخميس الجمعة السعودية سعودية السعودي the and for with from that this after before over under into says said new".split(" "));
+  const STOP = new Set("في من الى علي عن ان ما لا لم لن هو هي كان كانت بعد قبل عند لدى بين غير اكثر اول خلال ضد نحو حول منذ حتى اذا كما لكن بل او ثم قد لقد يتم تكون يكون هذا هذه ذلك التي الذي مع له لها به بها فيه فيها منه منها عليه عليها عنوان الخبر خبر قال قالت اعلن اعلنت اليوم امس جديد جديدة رسمي رسمية مسؤول مسؤولون حكومة دولة منطقة مدينة الف مليون مليار نسبة تقرير بيان مصادر مصدر وكالة صحيفة قناة موقع حساب منشور صورة فيديو هيئة السبت الاحد الاثنين الثلاثاء الاربعاء الخميس الجمعة السعودية سعودية السعودي the and for with from that this after before over under into says said new تقارير اولية اولي اميركي اميركية الاميركي الاميركية الامريكي الامريكية واشنطن ترامب اسرائيل اسرائيلية ايران ايراني ايرانية طهران حماس غزة الضفة لبنان لبنانية سوريا سورية العراق تركيا روسيا اوكرانيا الصين الصينية بكين موسكو وول ستريت الكونغرس النواب الشيوخ البرلمان الاوروبي المتحدة الامم مجلس الرئيس وزير وزيرة الخارجية المسؤولين مسؤولة دول دولية هجوم هجمات عملية عمليات محادثات اتفاق اتفاقات ازمة مفاوضات لاول مرة".split(" "));
   // Exactly the standalone page's logic (topicRelated in the public
-  // worker): current story title + summary, candidate title only, no
-  // translated/original titles on either side — those shared generic
-  // words and called a Saudi tourism story "related" to Hormuz.
+  // worker): current story title and candidate title only — summary text
+  // and translated/original titles shared report boilerplate and actor
+  // names and called Gulf, Cuba and Israel stories "related". The
+  // stoplist also drops newsroom boilerplate, countries and actors, so
+  // two unrelated stories that only share those words show nothing.
   // Fold the definite article, then map only long-enough ة/plural/possessive
   // stems to a marked form. The marker keeps a derived stem (منطقة → منطق~,
   // جامعة → جامع~) separate from the plain word (منطق، جامع), so distinct words
@@ -90,7 +92,7 @@
   const tokenize = value => normalize(value).split(" ")
     .filter(w => w.length >= 3 && !STOP.has(w) && !/^\d+$/.test(w))
     .map(topicStem).filter(w => w.length >= 3);
-  const subjectTokens = a => new Set(tokenize([a.title, a.summary].join(" ")));
+  const subjectTokens = a => new Set(tokenize(a.title));
   const titleTokens = a => new Set(tokenize(a.title));
   function related(articles, current, limit = 3) {
     const mine = subjectTokens(current);

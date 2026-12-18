@@ -67,13 +67,35 @@ function briefingTrustHint(article: any, now = Date.now()) {
 
 function publicBriefingSource(article: any, now = Date.now()) {
   const hint = briefingTrustHint(article, now);
+  // Label the link we actually publish, never an editorial desk name that
+  // disagrees with the external publisher domain.
+  const labels: Record<string, string> = {
+  "arabnews.com": "Arab News", "aa.com.tr": "Anadolu Agency", "skynewsarabia.com": "Sky News Arabia",
+  "aljazeera.net": "Al Jazeera", "aljazeera.com": "Al Jazeera", "alarabiya.net": "Al Arabiya",
+  "reuters.com": "Reuters", "apnews.com": "Associated Press", "bbc.com": "BBC News", "bbc.co.uk": "BBC News",
+  "france24.com": "France 24", "dw.com": "DW", "almodon.com": "Al-Modon", "jamaicaobserver.com": "Jamaica Observer",
+  "nature.com": "Nature", "siasat.com": "The Siasat Daily", "al-madina.com": "Al-Madina", "akhbaar24.com": "Akhbaar24",
+  "aawsat.com": "Asharq Al-Awsat", "alriyadh.com": "Al Riyadh", "okaz.com.sa": "Okaz", "spa.gov.sa": "Saudi Press Agency",
+  "kuna.net.kw": "KUNA", "wam.ae": "WAM", "cnn.com": "CNN", "nytimes.com": "The New York Times",
+  "theguardian.com": "The Guardian", "washingtonpost.com": "The Washington Post", "cnbc.com": "CNBC",
+  "bloomberg.com": "Bloomberg", "ft.com": "Financial Times"
+};
+  const externalUrl = String(article.source_url || article.url || "");
+  let host = ""; let sourceName = String(article.source_name || "").trim();
+  try { const parsed = new URL(externalUrl); if (["http:", "https:"].includes(parsed.protocol)) host = parsed.hostname.replace(/^www\./i, "").toLowerCase(); } catch {}
+  if (host) {
+    const fromUrl = Object.entries(labels).find(([domain]) => host === domain || host.endsWith("." + domain))?.[1] || host;
+    const editorial = !sourceName || /^(?:WRLDLINE(?:\s+NEWS)?|editorial(?:\s+desk)?|عاجل|news alert|breaking news|breaking desk|غرفة الأخبار العاجلة|مصادر العاجل)$/i.test(sourceName);
+    const known = Object.values(labels).find(value => value.toLowerCase() === sourceName.toLowerCase());
+    if (editorial || (known && known.toLowerCase() !== fromUrl.toLowerCase())) sourceName = fromUrl;
+  }
   // Whitelist only public attribution and derived review states. Never spread
   // a service row: reviewer identities and all internal notes remain private.
   return {
     id: article.id,
-    name: article.source_name || "مصدر غير محدد",
+    name: sourceName || "مصدر غير محدد",
     title: String(article.title || "").slice(0, 240),
-    url: article.url,
+    url: article.source_url || article.url,
     published_at: article.published_at,
     verification: hint.status,
     human_review_current: hint.human_review_current,

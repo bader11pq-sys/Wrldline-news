@@ -1,7 +1,7 @@
 /* WRLDLINE modern access layer: section chips, mobile tab bar, sections sheet */
 html,body{overflow-x:clip}
 .wlm-chips{position:sticky;top:0;z-index:70;background:color-mix(in srgb,var(--paper,#f5f2ea) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line,#e2dccf)}
-.wlm-chips-in{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px 16px;scroll-snap-type:x proximity}
+.wlm-chips-in{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px 16px;scroll-snap-type:x proximity;scroll-padding-inline:16px;overscroll-behavior-x:contain}
 .wlm-chips-in::-webkit-scrollbar{display:none}
 .wlm-chip{flex:none;scroll-snap-align:start;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line,#e2dccf);background:var(--card,#fff);color:var(--ink,#101b2b);font:600 13.5px/1 "IBM Plex Sans Arabic",system-ui,sans-serif;text-decoration:none;white-space:nowrap;transition:background .18s,color .18s,border-color .18s}
 .wlm-chip:hover{border-color:var(--gold,#a97f35)}
@@ -9,7 +9,7 @@ html,body{overflow-x:clip}
 .wlm-chip--live{color:#c4362d}
 .wlm-chip--live i{width:7px;height:7px;border-radius:50%;background:currentColor;animation:wlmPulse 1.4s infinite}
 @keyframes wlmPulse{50%{opacity:.3}}
-.wlm-tabbar{position:fixed;inset-inline:0;bottom:0;z-index:95;display:none;grid-template-columns:repeat(5,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--paper,#f5f2ea) 92%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line,#e2dccf);box-shadow:0 -8px 24px #06101a14}
+.wlm-tabbar{position:fixed;inset-inline:0;bottom:0;z-index:95;display:none;grid-template-columns:repeat(5,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:var(--paper,#f5f2ea);border-top:1px solid var(--line,#e2dccf);box-shadow:0 -8px 24px #06101a14}
 .wlm-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:50px;border:0;background:none;border-radius:12px;color:var(--muted,#5f6b7a);font:600 11px/1.1 "IBM Plex Sans Arabic",system-ui,sans-serif;text-decoration:none;cursor:pointer}
 .wlm-tab svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 /* Active tab must out-shout the raised centre button: gold frame + bold.
@@ -82,10 +82,11 @@ html.dark .wlm-chip,html.dark .wlm-item,html.dark .wlm-close,html.dark .wlm-sec,
 html.dark .wlm-sec-sub a,[data-theme=dark] .wlm-sec-sub a{color:var(--ink,#e8e2d2)}
 @media(max-width:900px){
   .wlm-tabbar{display:grid}
+  .wlm-has-tabbar .wl-home-nav{display:none!important}
   body.wlm-has-tabbar{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
   body.wlm-has-tabbar .wl-top-button{inset-block-end:calc(80px + env(safe-area-inset-bottom))}
   /* compact privacy notice so it no longer covers the news */
-  .wrldline-consent{inset-block-end:calc(74px + env(safe-area-inset-bottom))!important;max-height:34vh;overflow-y:auto;font-size:12px;padding:12px!important;line-height:1.6}
+  .wrldline-consent{font-size:12px;padding:12px!important;line-height:1.6}
   .wrldline-consent p{margin:0 0 6px}
   .wrldline-consent .actions{display:flex;flex-wrap:wrap;gap:6px}
   .wrldline-consent .actions button{min-height:38px;padding:0 12px;font-size:12.5px}

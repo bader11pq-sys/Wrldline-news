@@ -38,6 +38,22 @@
     const safe = link(value);
     return safe && !aggregators.test(new URL(safe).hostname) ? safe : "";
   }
+  const SOURCE_LABELS = {"arabnews.com":"Arab News","aa.com.tr":"Anadolu Agency","skynewsarabia.com":"Sky News Arabia","aljazeera.net":"Al Jazeera","aljazeera.com":"Al Jazeera","alarabiya.net":"Al Arabiya","reuters.com":"Reuters","apnews.com":"Associated Press","bbc.com":"BBC News","bbc.co.uk":"BBC News","france24.com":"France 24","dw.com":"DW","almodon.com":"Al-Modon","jamaicaobserver.com":"Jamaica Observer","nature.com":"Nature","siasat.com":"The Siasat Daily","al-madina.com":"Al-Madina","akhbaar24.com":"Akhbaar24","aawsat.com":"Asharq Al-Awsat","alriyadh.com":"Al Riyadh","okaz.com.sa":"Okaz","spa.gov.sa":"Saudi Press Agency","kuna.net.kw":"KUNA","wam.ae":"WAM","cnn.com":"CNN","nytimes.com":"The New York Times","theguardian.com":"The Guardian","washingtonpost.com":"The Washington Post","cnbc.com":"CNBC","bloomberg.com":"Bloomberg","ft.com":"Financial Times"};
+  function sourceLabel(value) {
+    const safe = link(value);
+    if (!safe) return "";
+    const host = new URL(safe).hostname.replace(/^www\./i, "").toLowerCase();
+    for (const [domain, label] of Object.entries(SOURCE_LABELS)) if (host === domain || host.endsWith("." + domain)) return label;
+    return host;
+  }
+  function resolvedSourceName(name, url) {
+    const raw = String(name || "").trim().replace(/\s+/g, " ");
+    const fromUrl = sourceLabel(url);
+    if (!fromUrl) return raw;
+    const editorial = !raw || /^(?:WRLDLINE(?:\s+NEWS)?|editorial(?:\s+desk)?|عاجل|news alert|breaking news|breaking desk|غرفة الأخبار العاجلة|مصادر العاجل)$/i.test(raw);
+    const known = Object.values(SOURCE_LABELS).find(value => value.toLowerCase() === raw.toLowerCase());
+    return editorial || (known && known.toLowerCase() !== fromUrl.toLowerCase()) ? fromUrl : raw;
+  }
   async function read(response) {
     if (!response.ok) throw Object.assign(new Error("Briefing data unavailable"), { status: response.status });
     const rows = await response.json();
@@ -69,8 +85,9 @@
       const translated = String(row.lang || "").startsWith("ar") ? null : Array.isArray(row.article_translations) &&
         row.article_translations.find(t => t?.lang === "ar" && t.translation_status === "published" && t.title);
       const title = String(translated?.title || row.title || "").trim();
-      const key = fingerprint(title), source = String(row.source_name || "").trim();
+      const key = fingerprint(title);
       const url = publisherLink(row.source_url) || publisherLink(row.url);
+      const source = resolvedSourceName(row.source_name, url);
       const id = /^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i.test(row.id || "") ? row.id : "";
       if (!title || key.length < 8 || seen.has(key) || (id && ids.has(id)) || !source || !url) return [];
       seen.add(key);

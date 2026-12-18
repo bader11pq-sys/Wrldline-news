@@ -8,7 +8,8 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const XML_HEAD = '<?xml version="1.0" encoding="UTF-8"?>';
 const SITEMAP_NS = 'xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"';
 const MAX_INDEX_PAGES = 50000;
-const PUBLIC_FIELDS = ["id", "title", "summary", "image_url", "author", "lang", "category", "country", "event_country", "source_language", "source_name", "source_url", "url", "published_at", "is_breaking", "verification", "correction_note", "corrected_at", "audience_lane", "content_type", "received_at", "gate_reason"];
+const PUBLIC_FIELDS = ["id", "title", "summary", "image_url", "author", "lang", "category", "country", "event_country", "source_language", "source_name", "source_url", "url", "sources", "published_at", "is_breaking", "verification", "correction_note", "corrected_at", "audience_lane", "content_type", "received_at", "gate_reason"];
+const SOURCE_LABELS = {"arabnews.com":"Arab News","aa.com.tr":"Anadolu Agency","skynewsarabia.com":"Sky News Arabia","aljazeera.net":"Al Jazeera","aljazeera.com":"Al Jazeera","alarabiya.net":"Al Arabiya","reuters.com":"Reuters","apnews.com":"Associated Press","bbc.com":"BBC News","bbc.co.uk":"BBC News","france24.com":"France 24","dw.com":"DW","almodon.com":"Al-Modon","jamaicaobserver.com":"Jamaica Observer","nature.com":"Nature","siasat.com":"The Siasat Daily","al-madina.com":"Al-Madina","akhbaar24.com":"Akhbaar24","aawsat.com":"Asharq Al-Awsat","alriyadh.com":"Al Riyadh","okaz.com.sa":"Okaz","spa.gov.sa":"Saudi Press Agency","kuna.net.kw":"KUNA","wam.ae":"WAM","cnn.com":"CNN","nytimes.com":"The New York Times","theguardian.com":"The Guardian","washingtonpost.com":"The Washington Post","cnbc.com":"CNBC","bloomberg.com":"Bloomberg","ft.com":"Financial Times"};
 
 /* Common guesses and older links: slug -> the section that covers it. */
 const SECTION_ALIASES = new Map([
@@ -144,10 +145,43 @@ function authors(value) {
   const list = Array.isArray(value) ? value : [value];
   return list.filter(v => typeof v === "string").map(v => text(v, 180)).filter(Boolean).slice(0, 10);
 }
+function sourceHost(url) {
+  const href = safeURL(url); if (!href) return "";
+  try { return new URL(href).hostname.replace(/^www\./i, "").toLowerCase(); } catch { return ""; }
+}
+function sourceLabelFromUrl(url) {
+  const host = sourceHost(url); if (!host) return "";
+  for (const [domain, label] of Object.entries(SOURCE_LABELS)) if (host === domain || host.endsWith("." + domain)) return label;
+  return host;
+}
+function resolvedSourceName(name, url) {
+  const raw = text(name, 300);
+  const fromUrl = sourceLabelFromUrl(url);
+  if (!fromUrl) return raw;
+  const editorial = !raw || /^(?:WRLDLINE(?:\s+NEWS)?|editorial(?:\s+desk)?|عاجل|news alert|breaking news|breaking desk|غرفة الأخبار العاجلة|مصادر العاجل)$/i.test(raw);
+  const known = Object.values(SOURCE_LABELS).find(value => value.toLowerCase() === raw.toLowerCase());
+  return editorial || (known && known.toLowerCase() !== fromUrl.toLowerCase()) ? fromUrl : raw;
+}
+function sourceList(value, fallbackUrl, fallbackName) {
+  const rows = Array.isArray(value) ? value : [], out = [], seen = new Set();
+  for (const row of rows) {
+    if (!row) continue;
+    const href = safeURL(Array.isArray(row) ? row[1] : (row.url || row.source_url || row.href || row.link));
+    if (!href) continue;
+    const rawName = Array.isArray(row) ? row[0] : (row.name || row.publisher || row.title || row.source_name || "");
+    const name = resolvedSourceName(rawName, href) || sourceHost(href);
+    const key = href.replace(/#.*$/, "") + "|" + name.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key); out.push({ name, url: href });
+    if (out.length >= 8) break;
+  }
+  if (!out.length) { const href = safeURL(fallbackUrl); if (href) out.push({ name: resolvedSourceName(fallbackName, href) || sourceHost(href), url: href }); }
+  return out;
+}
 /** @param {Record<string, unknown>} article */
 function source(article) {
   const url = safeURL(article.url) || safeURL(article.source_url);
-  const name = text(article.source_name, 300) || (url ? new URL(url).hostname.replace(/^www\./, "") : "");
+  const name = resolvedSourceName(article.source_name, url) || sourceHost(url);
   return { url, name };
 }
 /** @param {Record<string, unknown>} row @param {Date} now @returns {PublicArticle | null} */
@@ -245,13 +279,13 @@ ${canonical ? `<meta property="og:url" content="${escapeHTML(canonical)}">` : ""
 ${image ? `<meta property="og:image" content="${escapeHTML(image)}"><meta name="twitter:image" content="${escapeHTML(image)}">` : ""}
 <meta name="twitter:card" content="${image ? "summary_large_image" : "summary"}"><meta name="twitter:title" content="${escapeHTML(title)}"><meta name="twitter:description" content="${escapeHTML(description)}">
 ${schema ? `<meta property="article:published_time" content="${escapeHTML(schema.datePublished)}"><script nonce="${nonce}" type="application/ld+json">${jsonLD(schema)}</script>` : ""}
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/wrld.css?v=20261123-gate1"><link rel="stylesheet" href="/public-news.css?v=20261217-kicker-gap2"><link rel="stylesheet" href="/quality.css?v=quality-2">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/wrld.css?v=20261218-addendum"><link rel="stylesheet" href="/public-news.css?v=20261218-addendum"><link rel="stylesheet" href="/quality.css?v=quality-2">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@500;700&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="alternate" type="application/rss+xml" title="WRLDLINE NEWS RSS" href="${PUBLIC_ORIGIN}/rss.xml"><link rel="alternate" type="application/atom+xml" title="WRLDLINE NEWS Atom" href="${PUBLIC_ORIGIN}/atom.xml">
 ${!noindex ? '<script src="/analytics-config.js?v=20261115-1" defer></script><script src="/analytics.js?v=20261115-1" defer></script>' : ""}
 ${!noindex ? '<script src="/site-editor.js?v=20261129-simple-composer" defer></script>' : ""}
-${enhance ? '<link rel="stylesheet" href="/article-trust.css?v=20261217-grade"><script src="/share.js?v=20261115-canonical" defer></script><script src="/public-news.js?v=20261123-reading-order" defer></script><script src="/verification-grade.js?v=20261217-grade" defer></script><script src="/article-trust.js?v=20261217-grade" defer></script>' : ""}`;
+${enhance ? '<link rel="stylesheet" href="/article-trust.css?v=20261218-addendum"><script src="/share.js?v=20261115-canonical" defer></script><script src="/public-news.js?v=20261123-reading-order" defer></script><script src="/verification-grade.js?v=20261217-grade" defer></script><script src="/article-trust.js?v=20261218-addendum" defer></script>' : ""}`;
   const html = `<!doctype html><html lang="${escapeHTML(lang)}" dir="${direction}" data-theme="dark"><head>${head}</head><body class="wl-public-news">
 <a class="skip-link" href="#mainContent">${l.en ? "Skip to content" : "تجاوز إلى المحتوى"}</a>
 <header class="wl-header public-news-header"><div class="wl-container wl-masthead"><a class="wl-brand" href="/" aria-label="WRLDLINE NEWS"><span class="wl-brand-mark" aria-hidden="true">W</span><span class="wl-brand-copy"><strong>WRLDLINE</strong><small>GLOBAL NEWS NETWORK</small></span></a><a class="wl-account" href="/account.html">${l.en ? "My account" : "حسابي"}</a></div>
@@ -293,7 +327,7 @@ function xmlResponse(body, type = "application/xml") {
   return new Response(XML_HEAD + body, { headers: { "Content-Type": `${type}; charset=utf-8`, "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" } });
 }
 
-const TOPIC_STOP = new Set("في من الى علي عن ان ما لا لم لن هو هي كان كانت بعد قبل عند لدى بين غير اكثر اول خلال ضد نحو حول منذ حتى اذا كما لكن بل او ثم قد لقد يتم تكون يكون هذا هذه ذلك التي الذي مع له لها به بها فيه فيها منه منها عليه عليها عنوان الخبر خبر قال قالت اعلن اعلنت اليوم امس جديد جديدة رسمي رسمية مسؤول مسؤولون حكومة دولة منطقة مدينة الف مليون مليار نسبة تقرير بيان مصادر مصدر وكالة صحيفة قناة موقع حساب منشور صورة فيديو هيئة السبت الاحد الاثنين الثلاثاء الاربعاء الخميس الجمعة السعودية سعودية السعودي the and for with from that this after before over under into says said new".split(" "));
+const TOPIC_STOP = new Set("في من الى علي عن ان ما لا لم لن هو هي كان كانت بعد قبل عند لدى بين غير اكثر اول خلال ضد نحو حول منذ حتى اذا كما لكن بل او ثم قد لقد يتم تكون يكون هذا هذه ذلك التي الذي مع له لها به بها فيه فيها منه منها عليه عليها عنوان الخبر خبر قال قالت اعلن اعلنت اليوم امس جديد جديدة رسمي رسمية مسؤول مسؤولون حكومة دولة منطقة مدينة الف مليون مليار نسبة تقرير بيان مصادر مصدر وكالة صحيفة قناة موقع حساب منشور صورة فيديو هيئة السبت الاحد الاثنين الثلاثاء الاربعاء الخميس الجمعة السعودية سعودية السعودي the and for with from that this after before over under into says said new تقارير اولية اولي اميركي اميركية الاميركي الاميركية الامريكي الامريكية واشنطن ترامب اسرائيل اسرائيلية ايران ايراني ايرانية طهران حماس غزة الضفة لبنان لبنانية سوريا سورية العراق تركيا روسيا اوكرانيا الصين الصينية بكين موسكو وول ستريت الكونغرس النواب الشيوخ البرلمان الاوروبي المتحدة الامم مجلس الرئيس وزير وزيرة الخارجية المسؤولين مسؤولة دول دولية هجوم هجمات عملية عمليات محادثات اتفاق اتفاقات ازمة مفاوضات لاول مرة".split(" "));
 /** Keep in step with normalize/topicStem in reader-discovery.js. @param {string} value */
 function topicNormalize(value) {
   return String(value ?? "").normalize("NFKD").toLowerCase()
@@ -323,7 +357,9 @@ function topicTokens(value) {
 /** Topic, not section: drop same-category stories sharing no subject words.
  * @param {PublicArticle} article @param {PublicArticle[]} related */
 export function topicRelated(article, related) {
-  const mine = topicTokens(`${text(article.title, 1000)} ${text(article.summary, 2000)}`);
+  // Title only on both sides: summary boilerplate and actor names produced
+  // false matches in the live feed. Keep in step with reader-discovery.related.
+  const mine = topicTokens(text(article.title, 1000));
   if (!mine.size) return [];
   const currentTitle = topicNormalize(text(article.title, 1000));
   const pool = related.filter(item => item && item.id !== article.id && topicNormalize(text(item.title, 1000)) !== currentTitle);
@@ -350,7 +386,7 @@ export function topicRelated(article, related) {
 function relatedBlock(related, lang) {
   const l = labels(lang);
   if (!related.length) return "";
-  const items = related.map(item => `<li><a href="${articleURL(item.id)}">${escapeHTML(text(item.title, 200))}</a><small>${escapeHTML(relativeLabel(item.published_at, lang, new Date()))}${text(item.source_name, 80) ? ` · ${escapeHTML(text(item.source_name, 80))}` : ""}</small></li>`).join("");
+  const items = related.map(item => { const label = source(item).name; return `<li><a href="${articleURL(item.id)}">${escapeHTML(text(item.title, 200))}</a><small>${escapeHTML(relativeLabel(item.published_at, lang, new Date()))}${label ? ` · ${escapeHTML(label)}` : ""}</small></li>`; }).join("");
   return `<section class="pn-related"><h2>${l.related}</h2><ul>${items}</ul></section>`;
 }
 
@@ -380,6 +416,7 @@ export function renderArticle(article, now, trust = null, related = []) {
   const title = text(article.title, 1000) || (l.en ? "Published news" : "خبر منشور");
   const summary = text(article.summary), description = (summary || title).replace(/\s+/g, " ").slice(0, 160);
   const canonical = articleURL(article.id), image = safeURL(article.image_url), original = source(article), by = authors(article.author);
+  const originalSources = sourceList(article.sources, original.url, article.source_name);
   const section = sectionOf(article);
   const rawCategory = text(article.category, 120);
   // "uncategorized" is a database placeholder, not a section a reader can visit.
@@ -455,7 +492,7 @@ export function renderArticle(article, now, trust = null, related = []) {
 <section class="pn-reading-step" data-reader-step="event"><h2>${l.event}</h2><div class="public-news-summary" data-reading-lead>${paragraphs(lead)}</div><p data-reading-missing${lead ? " hidden" : ""}>${l.noSummary}</p></section>
 <section class="pn-reading-step" data-reader-step="known"><h2>${l.known}</h2>${trustSummary(article, trust, lang, now)}
 ${correction ? `<aside class="public-news-correction" role="note"><h3>${l.correction}</h3><p>${escapeHTML(correction)}</p>${iso(article.corrected_at) ? `<time datetime="${escapeHTML(iso(article.corrected_at))}">${escapeHTML(dateLabel(article.corrected_at, lang))}</time>` : ""}</aside>` : ""}</section>
-<section class="pn-reading-step public-news-source" data-reader-step="source" data-primary-source="${isOriginal}"><h2>${l.sourceQuestion}</h2>${original.name ? `<p dir="auto">${escapeHTML(original.name)}</p>` : ""}${original.url ? `<a href="${escapeHTML(original.url)}" target="_blank" rel="noopener noreferrer">${isOriginal ? (l.en ? "Open the primary source" : "فتح المصدر الأولي") : l.original} ↗</a>` : `<p data-source-missing>${l.missing}</p>`}</section>
+<section class="pn-reading-step public-news-source" data-reader-step="source" data-primary-source="${isOriginal}"><h2>${l.sourceQuestion}</h2>${originalSources.length ? `<ul class="pn-source-list">${originalSources.map(item => `<li><a href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(item.name)} ↗</a></li>`).join("")}</ul>` : `<p data-source-missing>${l.missing}</p>`}</section>
 ${impact ? `<section class="pn-reading-step pn-reading-context" data-reader-step="impact"><h2>${l.impact}</h2><p dir="auto">${escapeHTML(impact)}</p><small data-ai-notice>${l.aiNotice}</small></section>` : ""}
 ${watch ? `<section class="pn-reading-step pn-reading-context" data-reader-step="watch"><h2>${l.watch}</h2><p dir="auto">${escapeHTML(watch)}</p><small data-ai-notice>${l.aiNotice}</small></section>` : ""}
 <section class="pn-reading-step" data-reader-step="details"><h2>${l.details}</h2>

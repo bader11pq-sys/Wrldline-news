@@ -406,6 +406,8 @@ html[data-theme="dark"] .wl-product-link:hover{background:var(--surface-2)}
  color:var(--gold-strong);text-decoration:underline;text-underline-offset:.23em;
 }
 .reader-article .source-box a{display:inline-flex;align-items:center;min-block-size:44px;font-size:.92rem}
+.reader-article .source-box .reader-source-list{grid-column:1/-1;grid-row:auto;list-style:none;padding:0;margin:6px 0;display:flex;flex-direction:column;gap:2px}
+.reader-article .source-box .reader-source-list a{min-block-size:38px}
 .reader-article .disclaimer{font-size:.83rem;line-height:1.8;color:var(--muted);margin-block:12px}
 .reader-article :is(.correction-note,.ai-insight,.ai-impact){font-size:.96rem;line-height:1.8;margin-block:24px}
 .reader-article .ai-insight strong{font-size:.9rem}

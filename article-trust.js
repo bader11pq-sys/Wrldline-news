@@ -33,6 +33,32 @@
     try { const url = new URL(value); return ["http:", "https:"].includes(url.protocol) && !url.username && !url.password ? url.href : null; }
     catch (_) { return null; }
   }
+  const SOURCE_LABELS = {"arabnews.com":"Arab News","aa.com.tr":"Anadolu Agency","skynewsarabia.com":"Sky News Arabia","aljazeera.net":"Al Jazeera","aljazeera.com":"Al Jazeera","alarabiya.net":"Al Arabiya","reuters.com":"Reuters","apnews.com":"Associated Press","bbc.com":"BBC News","bbc.co.uk":"BBC News","france24.com":"France 24","dw.com":"DW","almodon.com":"Al-Modon","jamaicaobserver.com":"Jamaica Observer","nature.com":"Nature","siasat.com":"The Siasat Daily","al-madina.com":"Al-Madina","akhbaar24.com":"Akhbaar24","aawsat.com":"Asharq Al-Awsat","alriyadh.com":"Al Riyadh","okaz.com.sa":"Okaz","spa.gov.sa":"Saudi Press Agency","kuna.net.kw":"KUNA","wam.ae":"WAM","cnn.com":"CNN","nytimes.com":"The New York Times","theguardian.com":"The Guardian","washingtonpost.com":"The Washington Post","cnbc.com":"CNBC","bloomberg.com":"Bloomberg","ft.com":"Financial Times"};
+  function sourceHost(value) { const href = safeUrl(value); if (!href) return ""; try { return new URL(href).hostname.replace(/^www\./i, "").toLowerCase(); } catch (_) { return ""; } }
+  function sourceLabelFromUrl(value) { const host = sourceHost(value); if (!host) return ""; for (const [domain, label] of Object.entries(SOURCE_LABELS)) if (host === domain || host.endsWith("." + domain)) return label; return host; }
+  function resolvedSourceName(name, url) {
+    const raw = String(name || "").trim().replace(/\s+/g, " ");
+    const fromUrl = sourceLabelFromUrl(url);
+    if (!fromUrl) return raw;
+    const editorial = !raw || /^(?:WRLDLINE(?:\s+NEWS)?|editorial(?:\s+desk)?|عاجل|news alert|breaking news|breaking desk|غرفة الأخبار العاجلة|مصادر العاجل)$/i.test(raw);
+    const known = Object.values(SOURCE_LABELS).find(value => value.toLowerCase() === raw.toLowerCase());
+    return editorial || (known && known.toLowerCase() !== fromUrl.toLowerCase()) ? fromUrl : raw;
+  }
+  function documentedSourceList(value, fallbackUrl, fallbackName) {
+    const rows = Array.isArray(value) ? value : [], out = [], seen = new Set();
+    for (const row of rows) {
+      if (!row) continue;
+      const href = safeUrl(Array.isArray(row) ? row[1] : (row.url || row.source_url || row.href || row.link));
+      if (!href) continue;
+      const name = resolvedSourceName(Array.isArray(row) ? row[0] : (row.name || row.publisher || row.title || row.source_name || ""), href) || sourceHost(href);
+      const key = href.replace(/#.*$/, "") + "|" + name.toLowerCase();
+      if (seen.has(key)) continue;
+      seen.add(key); out.push({ name, url: href });
+      if (out.length >= 8) break;
+    }
+    if (!out.length) { const href = safeUrl(fallbackUrl); if (href) out.push({ name: resolvedSourceName(fallbackName, href) || sourceHost(href), url: href }); }
+    return out;
+  }
   function articleId(value) { return UUID.test(String(value || "")) ? String(value).toLowerCase() : null; }
   function status(value) { return Object.hasOwn(states, value) ? value : "unconfirmed"; }
   function list(value) { return Array.isArray(value) ? value.slice(0, 100) : []; }
@@ -88,7 +114,18 @@
     root.append(node("p", text("آخر مراجعة بشرية: ", "Last human review: ", lang) + stamp(record.trust_reviewed_at, lang), "wl-trust-meta"));
     if (record.trust_needs_review) root.append(node("p", text("يلزم تقييم جديد؛ قد تكون الأدلة أو النص قد تغيرت منذ آخر مراجعة.", "A new assessment is needed; evidence or text may have changed since the last review.", lang), "wl-trust-warning"));
     const source = section(text("المصدر الأصلي", "Original source", lang));
-    source.append(link(record.source_url, record.source_name || text("رابط المصدر", "Source link", lang)));
+    const primaryHref = safeUrl(record.source_url);
+    const primaryLabel = resolvedSourceName(record.source_name, primaryHref) || text("رابط المصدر", "Source link", lang);
+    source.append(link(primaryHref, primaryLabel));
+    const documented = documentedSourceList(record.sources, primaryHref, record.source_name);
+    if (documented.length > 1) {
+      const sourceList = node("ul", null, "wl-trust-sources");
+      for (const item of documented) {
+        if (item.url === primaryHref) continue;
+        const entry = node("li"); entry.append(link(item.url, item.name)); sourceList.append(entry);
+      }
+      if (sourceList.children.length) source.append(sourceList);
+    }
     source.append(node("p", text("لغة المصدر: ", "Source language: ", lang) + (record.source_language || text("غير معلومة", "Unknown", lang)))); root.append(source);
     if (record.agency_narrative || record.agency_name || safeUrl(record.agency_account_url)) {
       const agency = section(text("رواية الجهة / الوكالة", "Agency / institution account", lang));
@@ -99,11 +136,23 @@
     }
     const claims = section(text("ما المؤكد وما المختلف عليه؟", "What is confirmed or disputed?", lang));
     if (!list(record.claims).length) claims.append(node("p", text("لم تُسجّل ادعاءات مفصلة؛ لا نستنتج التأكيد من عدد المصادر.", "No detailed claims recorded; source counts alone do not establish confirmation.", lang)));
+    const seenEvidence = new Set();
+    const evidenceLabel = (evidence, fallback) => {
+      const href = safeUrl(evidence.evidence_url);
+      const key = (href || "") + "|" + String(evidence.publisher || "");
+      return { href, key, name: resolvedSourceName(evidence.publisher, href) || fallback };
+    };
     for (const claim of list(record.claims)) {
       if (!claim || typeof claim !== "object") continue;
       const assessed = record.trust_needs_review && claim.status === "confirmed" ? "unconfirmed" : status(claim.status);
       const item = node("article", null, "wl-trust-claim"); item.append(node("span", pair(states[assessed], lang), "wl-trust-badge wl-trust-badge--" + assessed), node("p", claim.claim_text || ""));
-      for (const evidence of list(claim.supporting_evidence)) if (evidence) item.append(link(evidence.evidence_url, evidence.publisher || text("الدليل المسند", "Supporting evidence", lang)));
+      for (const evidence of list(claim.supporting_evidence)) {
+        if (!evidence) continue;
+        const label = evidenceLabel(evidence, text("الدليل المسند", "Supporting evidence", lang));
+        const seenKey = (label.href || "") + "|" + label.name.toLowerCase();
+        if (seenEvidence.has(seenKey)) continue;
+        seenEvidence.add(seenKey); item.append(link(evidence.evidence_url, label.name));
+      }
       claims.append(item);
     }
     root.append(claims);
@@ -111,7 +160,11 @@
     if (!list(record.evidence).length) evidenceSection.append(node("p", text("لم تُضف أدلة تفصيلية بعد.", "Detailed evidence has not been added yet.", lang)));
     for (const evidence of list(record.evidence)) {
       if (!evidence || typeof evidence !== "object") continue;
-      const item = node("div", null, "wl-trust-evidence"); item.append(link(evidence.evidence_url, evidence.publisher || text("مصدر", "Source", lang)));
+      const label = evidenceLabel(evidence, text("مصدر", "Source", lang));
+      const seenKey = (label.href || "") + "|" + label.name.toLowerCase();
+      if (seenEvidence.has(seenKey)) continue;
+      seenEvidence.add(seenKey);
+      const item = node("div", null, "wl-trust-evidence"); item.append(link(evidence.evidence_url, label.name));
       item.append(node("p", pair(evidenceTypes[evidence.evidence_type] || ["نوع غير محدد", "Unspecified type"], lang)));
       item.append(node("small", evidence.independence_recorded ? text("استقلالية سجّلها محرر بشري؛ ليست شهادة آلية.", "Independence recorded by a human editor, not automatically certified.", lang) : text("لم تُسجّل مراجعة استقلالية؛ إعادة النشر لا تُعد مصدرًا مستقلًا.", "Independence review not recorded; republication is not an independent source.", lang))); evidenceSection.append(item);
     }

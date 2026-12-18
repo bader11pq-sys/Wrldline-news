@@ -23,7 +23,7 @@ test("every page can reach Home and the sections panel in one clear press", () =
     // and the legacy encyclopedia/dossiers/history-mirror pages are redirects.
     if (rel === "index.html" || rel === "map.html" || rel === "404.html" || rel === "article.html" ||
         rel === "originals/index.html" ||
-        ["encyclopedia.html", "dossiers.html", "history-mirror.html"].includes(rel) ||
+        ["encyclopedia.html", "dossiers.html", "history-mirror.html", "brief.html"].includes(rel) ||
         html.includes("site-shell.js")) continue;
     if (!html.includes("home-nav.js")) missing.push(rel);
   }

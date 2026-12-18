@@ -20,7 +20,7 @@
       active: "مباشر الآن", closed: "انتهت المتابعة الحية",
       latest: "آخر تطور", whatChanged: "وش تغيّر من آخر تحديث؟",
       timeline: "الخط الزمني — الأحدث أولاً", sources: "المصادر",
-      source: "المصدر", updated: "آخر تحديث", category: "التصنيف", country: "الدولة",
+      source: "المصدر", published: "نُشر في", updated: "آخر تحديث", category: "التصنيف", country: "الدولة",
       emptyList: "لا يوجد حدث حي نشط الآن",
       emptyListBody: "حين يبدأ حدث يستحق متابعة لحظية سنفتح له صفحة هنا. لا نملأ الصفحة بأخبار أرشيفية.",
       emptyUpdates: "لا توجد تحديثات منشورة بعد",
@@ -41,7 +41,7 @@
       active: "Live now", closed: "Live coverage ended",
       latest: "Latest development", whatChanged: "What changed since the last update?",
       timeline: "Timeline — newest first", sources: "Sources",
-      source: "Source", updated: "Last updated", category: "Category", country: "Country",
+      source: "Source", published: "Published", updated: "Last updated", category: "Category", country: "Country",
       emptyList: "No active live event right now",
       emptyListBody: "When an event deserves moment-by-moment coverage we will open a page here. We do not pad this page with archive news.",
       emptyUpdates: "No published updates yet",
@@ -70,11 +70,27 @@
       return ["http:", "https:"].includes(u.protocol) ? u.href : "";
     } catch { return ""; }
   };
+  // Explicit day, month name, year and 24-hour time remove the day/month
+  // and AM/PM ambiguity of the old medium/short locale output.
   const fmtTime = (value) => {
     const d = new Date(value);
     if (Number.isNaN(d.getTime())) return "";
-    return d.toLocaleString(lang === "en" ? "en-GB" : "ar-SA-u-ca-gregory",
-      { dateStyle: "medium", timeStyle: "short" });
+    return new Intl.DateTimeFormat(lang === "en" ? "en-GB" : "ar-SA-u-ca-gregory",
+      { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: false }).format(d);
+  };
+  const whenNode = (label, value, cls) => {
+    const stamp = fmtTime(value);
+    if (!stamp) return null;
+    const node = el("time", label ? label + ": " + stamp : stamp, cls);
+    node.dateTime = String(value);
+    return node;
+  };
+  const categoryLabel = (value) => {
+    const raw = String(value || "").trim();
+    if (!raw || /^uncategorized$/i.test(raw)) return "";
+    const taxonomy = window.WRLDLINE_TAXONOMY;
+    const name = taxonomy && typeof taxonomy.categoryName === "function" ? taxonomy.categoryName(raw, lang) : "";
+    return name || raw;
   };
   const langSuffix = lang === "en" ? "&lang=en" : "";
 
@@ -161,10 +177,11 @@
     meta.replaceChildren();
     meta.appendChild(el("span", event.status === "active" ? t.active : t.closed,
       "le-chip" + (event.status === "active" ? " le-chip-live" : "")));
-    if (event.category) meta.appendChild(el("span", t.category + ": " + event.category, "le-chip"));
+    const category = categoryLabel(event.category);
+    if (category) meta.appendChild(el("span", t.category + ": " + category, "le-chip"));
     if (event.country) meta.appendChild(el("span", t.country + ": " + event.country, "le-chip"));
-    const when = latestAt || event.updated_at;
-    if (when) meta.appendChild(el("span", t.updated + ": " + fmtTime(when), "le-chip"));
+    const when = whenNode(t.updated, latestAt || event.updated_at, "le-chip");
+    if (when) meta.appendChild(when);
   }
 
   function sourceLine(update) {
@@ -184,7 +201,8 @@
 
   function updateBody(update, headingTag) {
     const frag = document.createDocumentFragment();
-    frag.appendChild(el("div", fmtTime(update.published_at), "le-time"));
+    const published = whenNode(t.published, update.published_at, "le-time");
+    if (published) frag.appendChild(published);
     frag.appendChild(el(headingTag, pick(update, "headline")));
     const changed = pick(update, "what_changed");
     if (changed) {
@@ -218,7 +236,7 @@
     $("#leTitle").textContent = t.listTitle;
     $("#leSummary").textContent = t.listSummary;
     const events = await fetchRows("/ten_live_events", {
-      select: "id,slug,title_ar,title_en,summary_ar,summary_en,status,category,country,updated_at",
+      select: "id,slug,title_ar,title_en,summary_ar,summary_en,status,category,country,image_url,updated_at",
       status: "eq.active", order: "updated_at.desc", limit: "30"
     });
     root.replaceChildren();
@@ -230,11 +248,19 @@
     events.forEach((event) => {
       const card = el("a", null, "le-event-card");
       card.href = "live-event.html?slug=" + encodeURIComponent(event.slug) + langSuffix;
+      const thumb = safeUrl(event.image_url);
+      if (thumb) {
+        const image = el("img", null, "le-thumb");
+        image.src = thumb; image.alt = pick(event, "title"); image.loading = "lazy"; image.decoding = "async";
+        image.addEventListener("error", () => image.remove());
+        card.appendChild(image);
+      }
       card.appendChild(el("span", t.active, "le-chip le-chip-live"));
       card.appendChild(el("h2", pick(event, "title")));
       const summary = pick(event, "summary");
       if (summary) card.appendChild(el("p", summary));
-      card.appendChild(el("p", t.updated + ": " + fmtTime(event.updated_at), "le-time"));
+      const updated = whenNode(t.updated, event.updated_at, "le-time");
+      if (updated) card.appendChild(updated);
       card.appendChild(el("p", t.openEvent));
       grid.appendChild(card);
     });
@@ -280,7 +306,8 @@
     const img = safeUrl(event.image_url);
     if (img) {
       const image = el("img", null, "le-img");
-      image.src = img; image.alt = pick(event, "title"); image.loading = "lazy";
+      image.src = img; image.alt = pick(event, "title"); image.loading = "eager"; image.decoding = "async";
+      image.addEventListener("error", () => image.remove());
       root.appendChild(image);
     }
 
