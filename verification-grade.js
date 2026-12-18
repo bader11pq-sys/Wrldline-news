@@ -120,7 +120,7 @@
     else if (documentedCount >= 2) state = "multi";
     else if (!hasDocumentedList && (verification === "multi" || verification === "confirmed" ||
              verification === "field_confirmed" || sourceCount >= 2)) state = "multi";
-    else if (documentedCount === 1 || sourceCount === 1) state = "single";
+    else if (documentedCount === 1 || sourceCount === 1 || (hasDocumentedList && verification === "multi")) state = "single";
     else state = "unconfirmed";
 
     var g = GRADES[state];
