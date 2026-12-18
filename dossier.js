@@ -221,7 +221,7 @@
         setStatus("أحدث الأخبار المرتبطة بهذا الحدث");
         relatedHost.innerHTML = list.map((a) => {
           const href = `/news/${encodeURIComponent(a.id)}`;
-          const source = esc(a.source_name || a.source || "المصدر غير متاح");
+          const source = esc((/^WRLDLINE NEWS$/i.test(a.source_name||"") && (a.source_url||a.url)) ? (()=>{try{return new URL(a.source_url||a.url).hostname.replace(/^www\./,"")}catch{return a.source_name}})() : (a.source_name || a.source || "المصدر غير متاح"));
           const title = esc(a.title);
           return `<article class="related-card"><small>${esc(desk.label(desk.kind(a),"ar"))} · ${source}</small><a href="${esc(href)}" dir="auto">${title}</a><time>${esc(when(a.published_at))}</time></article>`;
         }).join("") || '<p class="related-empty">لم نجد روابط صالحة.</p>';

@@ -181,6 +181,16 @@ def publish(s):
         if not found:
             raise SystemExit(f"live_event_slug {s['live_event_slug']!r} has no "
                              "ten_live_events row; create the event first")
+    # Image must belong to the subject: an archival library photo is
+    # allowed only when its credit says أرشيفية plainly; a photo filed
+    # under another story's slug with no archival label is refused
+    # (Brighton story carried an Everton stadium photo, 2026-12-18).
+    img_name = str(s.get("image_url") or "").rsplit("/", 1)[-1].lower()
+    slug_words = {w for w in str(s.get("slug") or "").split("-") if len(w) >= 4}
+    if img_name and slug_words and not any(w in img_name for w in slug_words) \
+            and "أرشيفية" not in str(s.get("image_credit") or ""):
+        raise SystemExit("image_url filed under another subject and credit "
+                         "does not label it أرشيفية: fix the photo or the credit")
     if not s.get("image_url"):
         s["image_url"] = upload_cover(s)
         s.setdefault("image_credit", "غلاف تحريري من غرفة تحرير وردلاين نيوز")
@@ -191,7 +201,7 @@ def publish(s):
         entities = entities + [{"type": "image_credit", "name": s["image_credit"]}]
     cols = {
         "id": aid, "url": url, "guid": url, "title": s["title"], "summary": s["body"],
-        "image_url": s.get("image_url"), "author": "غرفة تحرير وردلاين نيوز",
+        "image_url": s.get("image_url"), "image_credit": s.get("image_credit"), "author": "غرفة تحرير وردلاين نيوز",
         "lang": "ar", "source_language": "ar", "category": s["category"],
         "country": s.get("country"), "event_country": s.get("country"),
         "source_country": s.get("country"), "ai_country_code": s.get("country_code"),
@@ -203,7 +213,7 @@ def publish(s):
         "editorial_trust_status": "unconfirmed",
         "trust_needs_review": False,
         "trust_review_note": "حررته واعتمدته أمل، رئيسة تحرير وردلاين نيوز، بصلاحيات كاملة من بدر بتاريخ 2026-12-16، بعد التحقق من المصادر المرجعية المذكورة.",
-        "source_name": "WRLDLINE NEWS", "source_url": s["source_url"],
+        "source_name": "WRLDLINE NEWS", "source_url": s["source_url"], "sources": s["sources"],
         "published_at": s["published_at"], "is_breaking": bool(s.get("is_breaking")),
         "media_type": "image", "editorial_status": "published", "content_type": s.get("content_type", "news"),
         "ai_summary": s.get("summary_short"), "ai_reader_impact": s.get("reader_impact"),

@@ -8,7 +8,7 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const XML_HEAD = '<?xml version="1.0" encoding="UTF-8"?>';
 const SITEMAP_NS = 'xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"';
 const MAX_INDEX_PAGES = 50000;
-const PUBLIC_FIELDS = ["id", "title", "summary", "image_url", "author", "lang", "category", "country", "event_country", "source_language", "source_name", "source_url", "url", "sources", "published_at", "is_breaking", "verification", "correction_note", "corrected_at", "audience_lane", "content_type", "received_at", "gate_reason"];
+const PUBLIC_FIELDS = ["id", "title", "summary", "image_url", "author", "lang", "category", "country", "event_country", "source_language", "source_name", "source_url", "url", "sources", "image_credit", "published_at", "is_breaking", "verification", "correction_note", "corrected_at", "audience_lane", "content_type", "received_at", "gate_reason"];
 const SOURCE_LABELS = {"arabnews.com":"Arab News","aa.com.tr":"Anadolu Agency","skynewsarabia.com":"Sky News Arabia","aljazeera.net":"Al Jazeera","aljazeera.com":"Al Jazeera","alarabiya.net":"Al Arabiya","reuters.com":"Reuters","apnews.com":"Associated Press","bbc.com":"BBC News","bbc.co.uk":"BBC News","france24.com":"France 24","dw.com":"DW","almodon.com":"Al-Modon","jamaicaobserver.com":"Jamaica Observer","nature.com":"Nature","siasat.com":"The Siasat Daily","al-madina.com":"Al-Madina","akhbaar24.com":"Akhbaar24","aawsat.com":"Asharq Al-Awsat","alriyadh.com":"Al Riyadh","okaz.com.sa":"Okaz","spa.gov.sa":"Saudi Press Agency","kuna.net.kw":"KUNA","wam.ae":"WAM","cnn.com":"CNN","nytimes.com":"The New York Times","theguardian.com":"The Guardian","washingtonpost.com":"The Washington Post","cnbc.com":"CNBC","bloomberg.com":"Bloomberg","ft.com":"Financial Times"};
 
 /* Common guesses and older links: slug -> the section that covers it. */
@@ -234,11 +234,18 @@ function trustSummary(article, record, lang, now) {
   // official statement = confirmed; explicit single/preliminary are
   // authoritative and never collapsed into unconfirmed or multi.
   const v = article.verification;
+  // «مصادر متعددة» only with >=2 documented distinct-domain source URLs;
+  // a bare verification flag/count with empty documented lists is single.
+  const documented = new Set((Array.isArray(article.sources) ? article.sources : [])
+    .map(r => { try { return new URL(Array.isArray(r) ? r[1] : (r && (r.url || r.source_url || r.href || r.link)) || "").hostname.replace(/^www\./, ""); } catch { return ""; } })
+    .filter(Boolean));
   const key = confirmed || v === "official_confirmed" ? "confirmed"
     : disputed ? "disputed"
     : v === "preliminary" ? "preliminary"
     : v === "single" ? "single"
-    : ["multi", "confirmed", "field_confirmed"].includes(v) ? "multi"
+    : documented.size >= 2 ? "multi"
+    : documented.size === 1 ? "single"
+    : ["multi", "confirmed", "field_confirmed"].includes(v) && !Array.isArray(article.sources) ? "multi"
     : "unconfirmed";
   const status = { confirmed: l.en ? "Confirmed" : "مؤكد", disputed: l.en ? "Disputed" : "متنازع عليه",
     preliminary: l.en ? "Preliminary" : "أولي", single: l.en ? "Single source" : "مصدر واحد",
@@ -285,7 +292,7 @@ ${schema ? `<meta property="article:published_time" content="${escapeHTML(schema
 <link rel="alternate" type="application/rss+xml" title="WRLDLINE NEWS RSS" href="${PUBLIC_ORIGIN}/rss.xml"><link rel="alternate" type="application/atom+xml" title="WRLDLINE NEWS Atom" href="${PUBLIC_ORIGIN}/atom.xml">
 ${!noindex ? '<script src="/analytics-config.js?v=20261115-1" defer></script><script src="/analytics.js?v=20261115-1" defer></script>' : ""}
 ${!noindex ? '<script src="/site-editor.js?v=20261129-simple-composer" defer></script>' : ""}
-${enhance ? '<link rel="stylesheet" href="/article-trust.css?v=20261218-addendum"><script src="/share.js?v=20261115-canonical" defer></script><script src="/public-news.js?v=20261123-reading-order" defer></script><script src="/verification-grade.js?v=20261217-grade" defer></script><script src="/article-trust.js?v=20261218-addendum" defer></script>' : ""}`;
+${enhance ? '<link rel="stylesheet" href="/article-trust.css?v=20261218-addendum"><script src="/share.js?v=20261115-canonical" defer></script><script src="/public-news.js?v=20261123-reading-order" defer></script><script src="/verification-grade.js?v=20261218-documented" defer></script><script src="/article-trust.js?v=20261218-addendum" defer></script>' : ""}`;
   const html = `<!doctype html><html lang="${escapeHTML(lang)}" dir="${direction}" data-theme="dark"><head>${head}</head><body class="wl-public-news">
 <a class="skip-link" href="#mainContent">${l.en ? "Skip to content" : "تجاوز إلى المحتوى"}</a>
 <header class="wl-header public-news-header"><div class="wl-container wl-masthead"><a class="wl-brand" href="/" aria-label="WRLDLINE NEWS"><span class="wl-brand-mark" aria-hidden="true">W</span><span class="wl-brand-copy"><strong>WRLDLINE</strong><small>GLOBAL NEWS NETWORK</small></span></a><a class="wl-account" href="/account.html">${l.en ? "My account" : "حسابي"}</a></div>
@@ -327,7 +334,7 @@ function xmlResponse(body, type = "application/xml") {
   return new Response(XML_HEAD + body, { headers: { "Content-Type": `${type}; charset=utf-8`, "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" } });
 }
 
-const TOPIC_STOP = new Set("في من الى علي عن ان ما لا لم لن هو هي كان كانت بعد قبل عند لدى بين غير اكثر اول خلال ضد نحو حول منذ حتى اذا كما لكن بل او ثم قد لقد يتم تكون يكون هذا هذه ذلك التي الذي مع له لها به بها فيه فيها منه منها عليه عليها عنوان الخبر خبر قال قالت اعلن اعلنت اليوم امس جديد جديدة رسمي رسمية مسؤول مسؤولون حكومة دولة منطقة مدينة الف مليون مليار نسبة تقرير بيان مصادر مصدر وكالة صحيفة قناة موقع حساب منشور صورة فيديو هيئة السبت الاحد الاثنين الثلاثاء الاربعاء الخميس الجمعة السعودية سعودية السعودي the and for with from that this after before over under into says said new تقارير اولية اولي اميركي اميركية الاميركي الاميركية الامريكي الامريكية واشنطن ترامب اسرائيل اسرائيلية ايران ايراني ايرانية طهران حماس غزة الضفة لبنان لبنانية سوريا سورية العراق تركيا روسيا اوكرانيا الصين الصينية بكين موسكو وول ستريت الكونغرس النواب الشيوخ البرلمان الاوروبي المتحدة الامم مجلس الرئيس وزير وزيرة الخارجية المسؤولين مسؤولة دول دولية هجوم هجمات عملية عمليات محادثات اتفاق اتفاقات ازمة مفاوضات لاول مرة".split(" "));
+const TOPIC_STOP = new Set("في من الى علي عن ان ما لا لم لن هو هي كان كانت بعد قبل عند لدى بين غير اكثر اول خلال ضد نحو حول منذ حتى اذا كما لكن بل او ثم قد لقد يتم تكون يكون هذا هذه ذلك التي الذي مع له لها به بها فيه فيها منه منها عليه عليها عنوان الخبر خبر قال قالت اعلن اعلنت اليوم امس جديد جديدة رسمي رسمية مسؤول مسؤولون حكومة دولة منطقة مدينة الف مليون مليار نسبة تقرير بيان مصادر مصدر وكالة صحيفة قناة موقع حساب منشور صورة فيديو هيئة السبت الاحد الاثنين الثلاثاء الاربعاء الخميس الجمعة السعودية سعودية السعودي the and for with from that this after before over under into says said new تقارير اولية اولي اميركي اميركية الاميركي الاميركية الامريكي الامريكية واشنطن ترامب اسرائيل اسرائيلية ايران ايراني ايرانية طهران حماس غزة الضفة لبنان لبنانية سوريا سورية العراق تركيا روسيا اوكرانيا الصين الصينية بكين موسكو وول ستريت الكونغرس النواب الشيوخ البرلمان الاوروبي المتحدة الامم مجلس الرئيس وزير وزيرة الخارجية المسؤولين مسؤولة دول دولية هجوم هجمات عملية عمليات محادثات اتفاق اتفاقات ازمة مفاوضات لاول مرة دون يبلغ بلغت هزيمة فوز تعادل يستعد تستعد يعلن تعلن يقول تقول يؤكد تؤكد يرفع ترفع يخفض تخفض يقلص يتراجع مستوى مستويات شخص اشخاص دولة دول عاصمة مدينة منطقة اشهر أدنى أعلى فعليا مشروع مشاريع قرب نحو خلال بعد قبل منذ حتى لدى بين ضد حول يناير فبراير مارس ابريل مايو يونيو يوليو اغسطس سبتمبر اكتوبر نوفمبر ديسمبر ايرادات قياسية انشطة اجزاء".split(" "));
 /** Keep in step with normalize/topicStem in reader-discovery.js. @param {string} value */
 function topicNormalize(value) {
   return String(value ?? "").normalize("NFKD").toLowerCase()
@@ -497,7 +504,7 @@ ${impact ? `<section class="pn-reading-step pn-reading-context" data-reader-step
 ${watch ? `<section class="pn-reading-step pn-reading-context" data-reader-step="watch"><h2>${l.watch}</h2><p dir="auto">${escapeHTML(watch)}</p><small data-ai-notice>${l.aiNotice}</small></section>` : ""}
 <section class="pn-reading-step" data-reader-step="details"><h2>${l.details}</h2>
 <div class="public-news-summary" data-reading-body>${paragraphs(details)}</div>
-${image ? `<figure class="public-news-image"><img src="${escapeHTML(image)}" alt="${escapeHTML(title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>` : ""}
+${image ? `<figure class="public-news-image"><img src="${escapeHTML(image)}" alt="${escapeHTML(title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">${text(article.image_credit, 600) ? `<figcaption>${escapeHTML(text(article.image_credit, 600))}</figcaption>` : ""}</figure>` : ""}
 ${readingSummary ? `<aside class="pn-reading-context"><h3 data-ai-reading>${l.reading}</h3><p dir="auto">${escapeHTML(readingSummary)}</p><small data-ai-notice>${l.aiNotice}</small></aside>` : ""}
 <p class="public-news-disclosure">${isOriginal ? (l.en ? "Published by the WRLDLINE newsroom." : "نشرته هيئة تحرير WRLDLINE.") : l.disclosure}</p>
 <details class="pn-reading-evidence"><summary>${l.en ? "Verification record and references" : "سجل التحقق وروابط الأدلة"}</summary><div id="articleTrust" data-article-id="${article.id}"></div><noscript><p>${l.en ? "See the original source above for the documents and links available without JavaScript." : "راجع المصدر أعلاه للاطلاع على الروابط والوثائق المتاحة دون جافاسكريبت."}</p></noscript></details></section>

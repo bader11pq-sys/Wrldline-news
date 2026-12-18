@@ -83,10 +83,21 @@
       countOf(a.verification_source_count), countOf(raw.verification_source_count),
       countOf(a.source_count), countOf(raw.source_count)
     );
-    // Trust-panel records may carry evidence instead of counts.
-    if (!sourceCount && Array.isArray(a.evidence)) {
-      sourceCount = a.evidence.filter(function (e) { return e && e.independence_recorded; }).length;
+    // Documented sources are the only proof of «مصادر متعددة»: distinct
+    // domains among recorded source/evidence URLs. A stored count or a
+    // bare verification="multi" with empty documented lists must not
+    // resurrect the badge (Perplexity audit, 2026-12-18).
+    var documentedDomains = {};
+    function noteUrl(u) {
+      try { var h = new URL(String(u || "")).hostname.replace(/^www\./, ""); if (h) documentedDomains[h] = 1; } catch (e) {}
     }
+    [a.sources, raw.sources].forEach(function (rows) {
+      if (Array.isArray(rows)) rows.forEach(function (r) { noteUrl(Array.isArray(r) ? r[1] : r && (r.url || r.source_url || r.href || r.link)); });
+    });
+    if (Array.isArray(a.evidence)) a.evidence.forEach(function (e) { if (e) noteUrl(e.evidence_url || e.url); });
+    var documentedCount = Object.keys(documentedDomains).length;
+    var hasDocumentedList = Array.isArray(a.sources) || Array.isArray(raw.sources) || Array.isArray(a.evidence);
+    if (documentedCount) sourceCount = documentedCount;
 
     var state;
     if (trust === "retracted" || verification === "retracted") state = "retracted";
@@ -106,9 +117,10 @@
     // Two crossed documented sources are their own grade: «مصادر متعددة»,
     // never upgraded to مؤكد and never dropped to غير مؤكد. The count
     // alone only speaks when no explicit grade was recorded.
-    else if (verification === "multi" || verification === "confirmed" ||
-             verification === "field_confirmed" || sourceCount >= 2) state = "multi";
-    else if (sourceCount === 1) state = "single";
+    else if (documentedCount >= 2) state = "multi";
+    else if (!hasDocumentedList && (verification === "multi" || verification === "confirmed" ||
+             verification === "field_confirmed" || sourceCount >= 2)) state = "multi";
+    else if (documentedCount === 1 || sourceCount === 1) state = "single";
     else state = "unconfirmed";
 
     var g = GRADES[state];

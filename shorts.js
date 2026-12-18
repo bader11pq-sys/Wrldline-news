@@ -31,6 +31,16 @@
       return ["https:", "http:"].includes(url.protocol) && !url.username && !url.password ? url.href : "";
     } catch { return ""; }
   }
+  // Displayed source name must match its link: documented source first,
+  // else the link host; never the desk name over an external link.
+  function sourceLabel(story) {
+    const docs = Array.isArray(story.sources) ? story.sources : [];
+    const first = docs.find((r) => r && (r.url || r.source_url));
+    if (first && first.name) return first.name;
+    const url = safe(story.source_url || story.url);
+    if (url && !/WRLDLINE/i.test(url)) { try { return new URL(url).hostname.replace(/^www\./, ""); } catch {} }
+    return story.source_name || t("مصدر إخباري", "News source");
+  }
   function date(value) {
     const parsed = new Date(value);
     return !value || Number.isNaN(parsed.getTime()) ? "" : t(arabicDate, englishDate).format(parsed);
@@ -163,7 +173,7 @@
           ${summary ? `<p class="shorts-summary" dir="auto" lang="${storyLanguage}">${esc(summary)}</p>` : ""}
           ${story.correction_note ? `<p class="shorts-correction" dir="auto"><strong>${t("تصحيح منشور: ", "Published correction: ")}</strong>${esc(story.correction_note)}</p>` : ""}
           <div class="shorts-footer">
-            <span class="shorts-credit" dir="auto">${esc(story.source_name || t("مصدر إخباري", "News source"))}</span>
+            <span class="shorts-credit" dir="auto">${esc(sourceLabel(story))}</span>
             <div class="shorts-actions">
               ${reader ? `<a class="shorts-read" href="${reader}${lang === "en" ? "#lang=en" : ""}">${t("الخبر الكامل", "Full story")}</a>` : ""}
               ${source ? `<a class="shorts-source" href="${esc(source)}" target="_blank" rel="noopener noreferrer">${t("المصدر الأصلي ↗", "Original source ↗")}</a>` : ""}
