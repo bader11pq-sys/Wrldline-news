@@ -321,7 +321,7 @@ test('analytics hooks and server-visible uncertainty exist without trusting lega
   const a = article(1, { verification: 'confirmed', ai_confidence: 1 }), html = await (await get(await workerFor(fixture([a])), '/news/' + a.id)).text();
   assert.match(html, /src="\/analytics-config\.js/); assert.match(html, /src="\/analytics\.js/);
   assert.match(html, /data-audience-article data-article-id=/); assert.match(html, /data-category="world"/); assert.match(html, /data-server-trust="multi"/);
-  assert.match(html, /<strong>مصادر متعددة<\/strong>/); assert.doesNotMatch(html, /<strong>مؤكد<\/strong>/);
+  assert.match(html, /<strong class="pn-badge pn-trust-badge pn-trust-badge--multi">مصادر متعددة<\/strong>/); assert.doesNotMatch(html, /pn-trust-badge--confirmed">مؤكد<\/strong>/);
 });
 
 test('optional trust RPC supports human-stamped confirmation only; stale review, untranslated review and optional backend failure remain conservative', async () => {
@@ -330,12 +330,12 @@ test('optional trust RPC supports human-stamped confirmation only; stale review,
   for (const [record, expected] of [[valid, true], [{ ...valid, trust_needs_review: true }, false], [{ ...valid, trust_reviewed_at: null }, false], [{ ...valid, human_translation_status: 'pending' }, false], [{ ...valid, id: id(88) }, false]]) {
     const f = fixture([a], { get_public_article_trust: () => json(record) });
     const r = await get(await workerFor(f), '/news/' + a.id, {}, { ...ENV, PUBLIC_TRUST_ENABLED: 'true' }), html = await r.text();
-    assert.equal(r.status, 200); assert.equal(html.includes('<strong>Confirmed</strong>'), expected);
+    assert.equal(r.status, 200); assert.equal(html.includes('pn-trust-badge--confirmed">Confirmed</strong>'), expected);
     assert.equal(f.calls[1].name, 'get_public_article_trust');
   }
   const f = fixture([a], { get_public_article_trust: () => json({ error: 'not applied yet' }, 404) });
   const r = await get(await workerFor(f), '/news/' + a.id, {}, { ...ENV, PUBLIC_TRUST_ENABLED: 'true' }), html = await r.text();
-  assert.equal(r.status, 200); assert.ok(html.includes(a.summary)); assert.match(html, /<strong>Multiple sources<\/strong>/); assert.ok(!html.includes('not applied yet'));
+  assert.equal(r.status, 200); assert.ok(html.includes(a.summary)); assert.match(html, /pn-trust-badge--multi">Multiple sources<\/strong>/); assert.ok(!html.includes('not applied yet'));
 });
 
 

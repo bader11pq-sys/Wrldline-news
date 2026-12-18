@@ -476,3 +476,5 @@ html[data-theme="dark"] .wl-product-link:hover{background:var(--surface-2)}
 .reader-start a{display:inline-block;padding-block:4px;color:inherit;text-decoration:underline;text-underline-offset:3px;line-height:1.65}
 .reader-start a:focus-visible{outline:2px solid var(--gold-strong);outline-offset:3px}
 html:not([lang="en"]) .reader-start [lang="en"],html[lang="en"] .reader-start [lang="ar"]{display:none}
+
+.image-credit{margin-top:8px;color:var(--muted,#5c6878);font-size:12px;line-height:1.7}

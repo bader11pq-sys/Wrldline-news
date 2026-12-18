@@ -153,3 +153,12 @@
 /* Section hierarchy: a subsection says which main desk it belongs to. */
 .pn-section-parent{margin:.2rem 0 .6rem;font-size:.82rem;letter-spacing:.02em;color:var(--pn-muted,#5b6470)}
 .pn-section-parent a{color:inherit;text-underline-offset:3px}
+
+.pn-trust-badge{font-size:12px;padding:3px 11px}
+.pn-trust-badge--multi{border-color:#2563eb;color:#2563eb;background:color-mix(in srgb,#2563eb 12%,transparent)}
+.pn-trust-badge--confirmed{border-color:#2e7d4f;color:#2e7d4f;background:color-mix(in srgb,#2e7d4f 12%,transparent)}
+.pn-trust-badge--preliminary{border-color:#7c6aae;color:#7c6aae;background:color-mix(in srgb,#7c6aae 12%,transparent)}
+.pn-trust-badge--single{border-color:#64748b;color:#64748b;background:color-mix(in srgb,#64748b 12%,transparent)}
+.pn-trust-badge--unconfirmed{border-color:#b8860b;color:#b8860b;background:color-mix(in srgb,#b8860b 12%,transparent)}
+.pn-trust-badge--disputed{border-color:#b03a3a;color:#b03a3a;background:color-mix(in srgb,#b03a3a 12%,transparent)}
+.public-news-image figcaption,.pn-image-credit{margin-top:8px;color:var(--muted);font-size:12px;line-height:1.7}

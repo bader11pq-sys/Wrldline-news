@@ -36,7 +36,7 @@
       var style = scope.document.createElement("style");
       style.id = "verification-grade-css";
       style.textContent =
-        ".verification-grade{--vg:#8a94a6;color:var(--vg);border-color:var(--vg)}" +
+        ".verification-grade{--vg:#8a94a6;display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border:1px solid var(--vg);border-radius:999px;background:color-mix(in srgb,var(--vg) 12%,transparent);color:var(--vg);font-size:11px;font-weight:700;line-height:1.7;white-space:nowrap}" +
         ".verification-grade--confirmed{--vg:#2e7d4f}" +
         ".verification-grade--multi{--vg:#2563eb}" +
         ".verification-grade--preliminary{--vg:#7c6aae}" +

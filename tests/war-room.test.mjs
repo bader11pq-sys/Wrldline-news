@@ -282,7 +282,7 @@ test("selected view/scope reads gold, sections icon stays light", () => {
   assert.doesNotMatch(modern, /\.wlm-tab--sections svg\{[^}]*var\(--gold-soft/);
   assert.match(modern, /\.wlm-tab--sections\.is-active svg\{background:var\(--gold,#a97f35\);color:var\(--navy,#0d1a2b\)\}/);
   // fresh version strings so no cached pre-fix sheet/script is served
-  assert.match(html, /wl-modern\.css\?v=20261218-addendum/);
+  assert.match(html, /wl-modern\.css\?v=20261218-credit2/);
   assert.match(html, /war-room\.css\?v=20261217-visual-fix2/);
   assert.match(html, /war-room\.js\?v=20261217-quake-ar/);
 });
