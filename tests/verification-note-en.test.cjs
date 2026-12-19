@@ -30,3 +30,12 @@ const admin = read("admin.html") + read("admin.js");
 assert.match(admin, /verificationNoteEn/, "editor panel can fill the English note");
 
 console.log("verification-note-en: ok");
+
+// Panel wiring: load, save payload, and a cache-busting script tag so a
+// stale cached admin.js can never leave the field unwired again.
+const adminJs = read("admin.js");
+assert.match(adminJs, /\$\("verificationNoteEn"\)\.value=a\.verification_note_en\|\|""/, "panel loads the English note");
+assert.match(adminJs, /verification_note_en:\$\("verificationNoteEn"\)\.value\.trim\(\)\|\|null/, "panel saves the English note");
+assert.match(adminJs, /verification_note,verification_note_en/, "panel selects the English note column");
+assert.match(read("admin.html"), /admin\.js\?v=20261219-noteen1/, "admin.js cache-busted past the unwired build");
+console.log("verification-note-en wiring: ok");
