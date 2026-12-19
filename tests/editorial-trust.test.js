@@ -138,6 +138,8 @@ test("all current browser article and embedded translation projections fit safe 
  const gateGrant=read("supabase/migrations/20261125160000_editor_identity_gate.sql").match(/grant select \(([^)]+)\) on table public\.articles to authenticated/);
  assert.ok(gateGrant,"gate columns are granted to editors");for(const column of gateGrant[1].split(","))articles.add(column.trim());
  for(const column of ["image_credit","sources"])articles.add(column); // granted 20261218100000
+ const cardGrant=read("supabase/migrations/20261219180000_credibility_and_story_card_fields.sql").match(/grant select \(([^)]+)\) on public\.articles to authenticated/);
+ assert.ok(cardGrant,"story-card columns are granted to editors");for(const column of cardGrant[1].split(","))articles.add(column.trim());
  const check=(projection,label)=>{
   assert.doesNotMatch(projection,/\*/);
   projection=projection.replace(/article_translations\(([^)]+)\)/g,(_,cols)=>{for(const column of cols.split(","))assert.ok(translations.has(column.trim()),label+" translation "+column);return "";});

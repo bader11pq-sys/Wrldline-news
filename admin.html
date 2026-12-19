@@ -175,6 +175,25 @@
  </label>
 </div>
 <label for="imageUrl">رابط الصورة أو الفيديو (اختياري)</label><input id="imageUrl" type="url" placeholder="https://..."><div class="media-library-tools"><button class="btn secondary" type="button" id="openMediaLibrary">اختيار من مكتبة الصور</button><button class="btn secondary hidden" type="button" id="closeMediaLibrary">إغلاق المكتبة</button></div><div id="mediaLibrary" class="media-library hidden" aria-live="polite"></div><input id="mediaType" type="hidden" value="image"><label for="mediaFile">إرفاق صورة أو مقطع فيديو من الاستديو</label><input id="mediaFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif,video/mp4,video/webm,video/quicktime"><small class="muted">الصور حتى 20 ميغابايت، ومقاطع الفيديو حتى 100 ميغابايت.</small><div id="mediaPreview" class="notice" hidden></div>
+<fieldset id="storyCardFields"><legend>بطاقة الخبر الكاملة</legend>
+<p class="muted">عبّ كل حقل ينطبق. المصادر: سطر لكل مصدر بصيغة الاسم | الرابط | رسمي (كلمة رسمي اختيارية). الكيانات: سطر لكل كيان بصيغة النوع | الاسم.</p>
+<label for="shortSummary">الملخص القصير</label><textarea id="shortSummary" maxlength="1200"></textarea>
+<div class="grid"><div><label for="whyAr">لماذا يهم؟ (عربي)</label><textarea id="whyAr" maxlength="1200"></textarea></div><div><label for="whyEn">Why it matters (English)</label><textarea id="whyEn" maxlength="1200" dir="ltr"></textarea></div></div>
+<div class="grid"><div><label for="nextAr">ما التالي؟ (عربي)</label><textarea id="nextAr" maxlength="1200"></textarea></div><div><label for="nextEn">What next (English)</label><textarea id="nextEn" maxlength="1200" dir="ltr"></textarea></div></div>
+<div class="grid"><div><label for="readerImpact">أثر الخبر على القارئ</label><textarea id="readerImpact" maxlength="900"></textarea></div><div><label for="watchNext">ما الذي نتابعه؟</label><textarea id="watchNext" maxlength="900"></textarea></div></div>
+<label for="documentedSources">المصادر الموثقة وروابط الأدلة</label><textarea id="documentedSources" dir="auto" placeholder="Reuters | https://..."></textarea>
+<label for="verificationNote">ملاحظة التحقق الظاهرة</label><textarea id="verificationNote" maxlength="1200"></textarea>
+<div class="grid"><div><label for="imageCredit">ائتمان الصورة وترخيصها</label><input id="imageCredit" maxlength="600"></div><div><label for="storySlug">الرابط المختصر</label><input id="storySlug" dir="ltr" maxlength="180" placeholder="editorial-story-slug"></div></div>
+<div class="grid"><div><label for="publishedAt">وقت النشر</label><input id="publishedAt" type="datetime-local"></div><div><label for="countryCode">رمز الدولة</label><input id="countryCode" dir="ltr" maxlength="2" placeholder="SA"></div></div>
+<div class="grid"><div><label for="city">المدينة / مكان الحدث</label><input id="city" maxlength="120"></div><div><label for="region">المنطقة</label><input id="region" maxlength="120"></div></div>
+<div class="grid"><div><label for="latitude">خط العرض</label><input id="latitude" type="number" step="any" min="-90" max="90" dir="ltr"></div><div><label for="longitude">خط الطول</label><input id="longitude" type="number" step="any" min="-180" max="180" dir="ltr"></div></div>
+<div class="grid"><div><label for="eventType">نوع الحدث</label><input id="eventType" maxlength="120" placeholder="diplomacy / conflict / economy"></div><div><label for="geoScope">النطاق الجغرافي</label><select id="geoScope"><option value="">غير محدد</option><option value="local">محلي</option><option value="national">وطني</option><option value="regional">إقليمي</option><option value="global">عالمي</option></select></div></div>
+<div class="grid"><div><label for="branchSlug">الفرع / ملف القسم</label><input id="branchSlug" dir="ltr" maxlength="120" placeholder="diplomacy"></div><div><label for="tags">الوسوم (بفواصل)</label><input id="tags" maxlength="500"></div></div>
+<label for="entities">الكيانات</label><textarea id="entities" placeholder="person | الاسم"></textarea>
+<div class="grid"><div><label for="liveEventSlug">ربط ملف الحدث الحي</label><input id="liveEventSlug" dir="ltr" maxlength="120"></div><div><label for="dossierSlug">ربط ملف التحقيق/الدوسيه</label><input id="dossierSlug" dir="ltr" maxlength="120"></div></div>
+<div class="grid"><div><label for="liveChangedAr">ما تغيّر في الحدث الحي (عربي)</label><textarea id="liveChangedAr" maxlength="1200"></textarea></div><div><label for="liveChangedEn">What changed (English)</label><textarea id="liveChangedEn" maxlength="1200" dir="ltr"></textarea></div></div>
+<p class="muted">أسئلة القراء وتتبع الوعود سجلان مستقلان مرتبطان بالخبر؛ لا تُخترع أسئلة، وتُضاف الوعود فقط عند وجود وعد موثق بموعد.</p>
+</fieldset>
 <div class="actions editor-publish-actions" id="publishActions"><button class="btn" type="submit" id="saveButton">نشر الآن</button><button class="btn secondary" type="submit" id="saveDraftButton">حفظ كمسودة خاصة</button><button class="btn secondary" type="button" id="resetButton">مساحة كتابة جديدة</button></div></form>
 <div id="publishFeedback" class="publish-feedback" aria-live="polite"><span id="publishResult"></span><a id="openPublishedStory" href="/news/" target="_blank" rel="noopener" hidden>افتح المقال المنشور</a><p id="publishGateNote" class="publish-gate-note" hidden></p></div>
 <details class="notice" id="editorEdition">
@@ -194,7 +213,7 @@
 <div id="status" class="status" role="status" aria-live="polite">يلزم تسجيل الدخول للمتابعة.</div>
 </main>
 <script src="editorial-display.js?v=20261122-metadata" defer></script><script src="reader-prose.js?v=20261122-longread1" defer></script><script src="editor-workspace.js?v=20261125-perf" defer></script>
-<script src="editorial-assist.js?v=20261125-1" defer></script><script src="article-editions.js?v=20261122-bilingual" defer></script><script src="editor-editions.js?v=20261122-bilingual" defer></script><script src="editorial-draft-review.js?v=20261124-human-gate" defer></script><script src="admin.js?v=20261125-editorial" defer onerror="document.getElementById('status').textContent='تعذر تحميل كود لوحة التحرير. أعد تحميل الصفحة أو افتحها في Safari دون مانع محتوى.';"></script><script src="language.js?v=20261218-headings-en2" defer></script>
+<script src="editorial-assist.js?v=20261125-1" defer></script><script src="article-editions.js?v=20261122-bilingual" defer></script><script src="editor-editions.js?v=20261122-bilingual" defer></script><script src="editorial-draft-review.js?v=20261124-human-gate" defer></script><script src="admin.js?v=20261219-story-card" defer onerror="document.getElementById('status').textContent='تعذر تحميل كود لوحة التحرير. أعد تحميل الصفحة أو افتحها في Safari دون مانع محتوى.';"></script><script src="language.js?v=20261218-headings-en2" defer></script>
 <script src="share.js?v=20261113-4" defer></script><script src="admin-updates.js?v=20261125-1" defer></script>
 <script src="newsroom-desk-model.js?v=20261126-1" defer></script>
 <script src="newsroom-desk.js?v=20261126-1" defer></script>
