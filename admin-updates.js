@@ -45,5 +45,5 @@
     if (error) return say("تعذر الحفظ: " + error.message);
     $("upBody").value = ""; $("upUrl").value = ""; $("upCount").textContent = "0 / 1200"; say("أُضيف التحديث وسيظهر تحت الخبر."); load();
   });
-  let last = ""; setInterval(() => { if (idField.value !== last) { last = idField.value; load(); } }, 700);
+  let last = ""; setInterval(() => { if (idField.value !== last) { last = idField.value; load(); } }, 2000);
 })();

@@ -165,7 +165,7 @@ async function setTranslationStatus(id,status){
 async function showSession(){await ensureDb();const {data:{session}}=await db.auth.getSession();const role=session?.user?.app_metadata?.role;const allowed=["editor","admin"].includes(role);canSetBreaking=role==="admin";$("breakingAdminOption").classList.toggle("hidden",!canSetBreaking);$("siteEditorGuide").hidden=!canSetBreaking;$("loginPanel").classList.toggle("hidden",!!session);$("accessPanel").classList.toggle("hidden",!session||allowed);$("editorPanel").classList.toggle("hidden",!allowed);workspace?.account(allowed?session.user.id:null,async draft=>{
  if(draft.id)return editArticle({id:draft.id},true);
  resetForm();return true;
-});if(session&&allowed){$("userLabel").textContent=(session.user.email||"محرر مسجل")+" · "+role;void loadArticles();void loadTranslationReview();void loadOpsDashboard();if(opsRefreshTimer)clearInterval(opsRefreshTimer);opsRefreshTimer=setInterval(()=>{if(!document.hidden)loadOpsDashboard();},60000);}else{resetForm();if(opsRefreshTimer)clearInterval(opsRefreshTimer);opsRefreshTimer=null;if(session){message("تم تسجيل الدخول، لكن الحساب لا يحمل دوراً تحريرياً موثوقاً.");}}}
+});if(session&&allowed){$("userLabel").textContent=(session.user.email||"محرر مسجل")+" · "+role;void loadArticles();setTimeout(()=>{void loadTranslationReview();void loadOpsDashboard();},1200);if(opsRefreshTimer)clearInterval(opsRefreshTimer);opsRefreshTimer=setInterval(()=>{if(!document.hidden)loadOpsDashboard();},60000);}else{resetForm();if(opsRefreshTimer)clearInterval(opsRefreshTimer);opsRefreshTimer=null;if(session){message("تم تسجيل الدخول، لكن الحساب لا يحمل دوراً تحريرياً موثوقاً.");}}}
 $("loginForm").addEventListener("submit",async e=>{e.preventDefault();message("جارٍ التحقق...");try{await ensureDb();const {error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error){message("تعذر تسجيل الدخول: "+error.message);return;}message("تم تسجيل الدخول.");await showSession();}catch(error){message("حدث خطأ أثناء الاتصال بخدمة الدخول: "+(error?.message||String(error)));}});
 $("logoutButton").addEventListener("click",async()=>{try{workspace?.persist();await ensureDb();await window.WRLDLINE_NOTIFICATIONS?.beforeLogout(db);const {error}=await db.auth.signOut();if(error)throw error;message("تم تسجيل الخروج.");await showSession();}catch(error){message("تعذر تسجيل الخروج: "+error.message);}});
 async function runProviderHealthcheck(){
@@ -201,8 +201,11 @@ async function runProviderHealthcheck(){
  finally{button.disabled=false;button.textContent="إعادة فحص جميع المزودات";}
 }
 $("runProviderHealthButton").addEventListener("click",runProviderHealthcheck);
-$("resetButton").addEventListener("click",()=>{if(editionEditor?.saving()||((workspace?.isDirty()||editionEditor?.isDirty())&&!confirm("هل تريد إغلاق النص الحالي وبدء نص جديد؟")))return;workspace?.persist();resetForm();workspace?.saved("");$("title").focus();});$("refreshButton").addEventListener("click",loadArticles);$("classifyButton").addEventListener("click",classifyPending);$("refreshTranslationsButton")?.addEventListener("click",loadTranslationReview);$("articleSearch").addEventListener("input",renderArticleList);$("statusFilter").addEventListener("change",renderArticleList);
+$("resetButton").addEventListener("click",()=>{if(editionEditor?.saving()||((workspace?.isDirty()||editionEditor?.isDirty())&&!confirm("هل تريد إغلاق النص الحالي وبدء نص جديد؟")))return;workspace?.persist();resetForm();workspace?.saved("");$("title").focus();});$("refreshButton").addEventListener("click",loadArticles);$("classifyButton").addEventListener("click",classifyPending);$("refreshTranslationsButton")?.addEventListener("click",loadTranslationReview);let articleSearchTimer=null;$("articleSearch").addEventListener("input",()=>{clearTimeout(articleSearchTimer);articleSearchTimer=setTimeout(()=>{articleListLimit=50;renderArticleList();},180);});$("statusFilter").addEventListener("change",()=>{articleListLimit=50;renderArticleList();});
+let loadArticlesBusy=false;
 async function loadArticles(){
+ if(loadArticlesBusy)return;loadArticlesBusy=true;
+ try{
  const query=fields=>db.from("articles").select(fields).order("published_at",{ascending:false}).limit(200);
  let result=await query(listCore+","+editorExtra);
  editorialExtrasAvailable=!result.error;
@@ -212,7 +215,8 @@ async function loadArticles(){
  cachedArticles=cachedArticles.map(article=>({...article,country:window.WLEditorial.eventCountry(article)}));
  for(const field of ["articleKind","sponsorName","sponsorUrl"])if($(field))$(field).disabled=!editorialExtrasAvailable;
  $("classifyButton").disabled=!editorialExtrasAvailable;
- renderArticleList();
+ articleListLimit=50;renderArticleList();
+ }finally{loadArticlesBusy=false;}
 }
 async function classifyPending(){
  const pending=cachedArticles.filter(a=>a.editorial_status==="published"&&a.ai_classification_status!=="classified"&&!/t\.me|telegram\.me|telegram/i.test([a.url,a.source_url,a.source_name].join(" "))).slice(0,10);
@@ -227,13 +231,14 @@ async function classifyPending(){
  message(t("اكتمل التحليل: ","Classification complete: ")+ok+t(" مصنّف · "," classified · ")+review+t(" يحتاج مراجعة · "," need review · ")+failed+t(" تعذّر تحليله."," failed."));
  await loadArticles();
 }
+let articleListLimit=50;
 function renderArticleList(){
  const q=$("articleSearch").value.trim().toLocaleLowerCase(),status=$("statusFilter").value;
  const rows=cachedArticles.filter(a=>(status==="all"||a.editorial_status===status)&&(!q||[a.title,a.country,a.source_name].join(" ").toLocaleLowerCase().includes(q)));
  const result=document.createDocumentFragment();
  result.append(trustNode("p",currentLang()==="ar"?rows.length+" نتيجة · من أحدث "+cachedArticles.length:rows.length+" results · latest "+cachedArticles.length,"muted"));
  if(!rows.length)result.append(trustNode("p",t("لا توجد أخبار مطابقة.","No matching stories.")));
- for(const a of rows){
+ for(const a of rows.slice(0,articleListLimit)){
   const row=trustNode("article",null,"item editorial-list-item");
   const title=trustNode("strong",(a.is_breaking?t("عاجل · ","Breaking · "):"")+(a.title||t("بلا عنوان","Untitled")));title.dir="auto";
   const state=trustNode("span",editorialLabel(a.editorial_status),"editorial-status");state.dataset.state=a.editorial_status;
@@ -246,6 +251,7 @@ function renderArticleList(){
   const remove=trustButton(t("حذف","Delete"),()=>deleteArticle(a.id));remove.className="btn danger";actions.append(remove);
   row.append(state,title,meta,actions);result.append(row);
  }
+ if(rows.length>articleListLimit){const more=trustButton(t("عرض المزيد ("+(rows.length-articleListLimit)+")","Show more ("+(rows.length-articleListLimit)+")"),()=>{articleListLimit+=100;renderArticleList();});result.append(more);}
  $("articleList").replaceChildren(result);
 }
 const GATE_REASONS={
@@ -403,9 +409,10 @@ function opsLine(label,value,state=""){
  const b=document.createElement("strong");b.textContent=value;b.className=state;
  row.append(a,b);return row;
 }
+let loadOpsBusy=false;
 async function loadOpsDashboard(){
  const status=$("opsStatus"),button=$("opsRefreshButton");
- if(!db||$("editorPanel").classList.contains("hidden"))return;
+ if(loadOpsBusy||!db||$("editorPanel").classList.contains("hidden"))return;loadOpsBusy=true;
  button.disabled=true;status.textContent="جارٍ جلب المؤشرات من الخادم...";
  try{
   const {data,error}=await db.functions.invoke("ops-dashboard",{body:{}});
@@ -457,7 +464,7 @@ async function loadOpsDashboard(){
  }catch(error){
   status.textContent="تعذر تحديث لوحة المراقبة: "+(error?.message||String(error));
   status.style.color="#ed747c";
- }finally{button.disabled=false;}
+ }finally{button.disabled=false;loadOpsBusy=false;}
 }
 $("opsRefreshButton")?.addEventListener("click",loadOpsDashboard);
 
