@@ -97,8 +97,14 @@
 .pn-reading-context small{display:block;margin-block-start:.3rem;color:var(--muted);font-size:.8rem;line-height:1.7}
 .pn-reading-step .public-reading-tools{margin-block:.55rem .75rem}
 .pn-reading-step .public-news-disclosure{margin-block:1rem}
-.pn-reading-evidence > summary{cursor:pointer;min-block-size:44px;align-content:center;color:var(--gold-strong);font-weight:650}
+.pn-reading-evidence{scroll-margin-block-start:calc(var(--header-h,76px) + var(--nav-h,54px) + 16px);overflow:visible}
+.pn-reading-evidence > summary{cursor:pointer;min-block-size:44px;align-content:center;color:var(--gold-strong);font-weight:650;line-height:1.7;padding-block:.35rem}
 .pn-reading-evidence > summary:focus-visible{outline:2px solid var(--gold-strong);outline-offset:4px}
+.pn-verification-note{margin-block-start:.75rem;padding-block-start:.5rem;overflow:visible}
+.pn-verification-note h3{line-height:1.6;padding-block:.15em;margin-block-end:.35rem}
+.pn-verification-note p{line-height:1.85;margin-block:.2rem}
+.pn-reading-evidence .pn-source-list{margin-block:.75rem;overflow:visible}
+.pn-reading-evidence .pn-source-list a{display:inline-block;line-height:1.7;padding-block:.15em}
 
 /* ---------------------------------------------------------------------------
    Publication-gate archive: cards, lanes, sections, related reading.
