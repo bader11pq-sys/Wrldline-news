@@ -292,7 +292,7 @@ ${schema ? `<meta property="article:published_time" content="${escapeHTML(schema
 <link rel="alternate" type="application/rss+xml" title="WRLDLINE NEWS RSS" href="${PUBLIC_ORIGIN}/rss.xml"><link rel="alternate" type="application/atom+xml" title="WRLDLINE NEWS Atom" href="${PUBLIC_ORIGIN}/atom.xml">
 ${!noindex ? '<script src="/analytics-config.js?v=20261115-1" defer></script><script src="/analytics.js?v=20261115-1" defer></script>' : ""}
 ${!noindex ? '<script src="/site-editor.js?v=20261129-simple-composer" defer></script>' : ""}
-${enhance ? '<link rel="stylesheet" href="/article-trust.css?v=20261218-credit2"><script src="/share.js?v=20261115-canonical" defer></script><script src="/public-news.js?v=20261123-reading-order" defer></script><script src="/verification-grade.js?v=20261218-credit2" defer></script><script src="/article-trust.js?v=20261218-credit2" defer></script>' : ""}`;
+${enhance ? '<link rel="stylesheet" href="/article-trust.css?v=20261219-readerfix"><script src="/share.js?v=20261115-canonical" defer></script><script src="/public-news.js?v=20261219-readerfix" defer></script><script src="/verification-grade.js?v=20261218-credit2" defer></script><script src="/article-trust.js?v=20261219-readerfix" defer></script>' : ""}`;
   const html = `<!doctype html><html lang="${escapeHTML(lang)}" dir="${direction}" data-theme="dark"><head>${head}</head><body class="wl-public-news">
 <a class="skip-link" href="#mainContent">${l.en ? "Skip to content" : "تجاوز إلى المحتوى"}</a>
 <header class="wl-header public-news-header"><div class="wl-container wl-masthead"><a class="wl-brand" href="/" aria-label="WRLDLINE NEWS"><span class="wl-brand-mark" aria-hidden="true">W</span><span class="wl-brand-copy"><strong>WRLDLINE</strong><small>GLOBAL NEWS NETWORK</small></span></a><a class="wl-account" href="/account.html">${l.en ? "My account" : "حسابي"}</a></div>
@@ -465,7 +465,10 @@ export function renderArticle(article, now, trust = null, related = []) {
   const correction = text(article.correction_note, 4000);
   const { lead, details } = splitLead(summary);
   const readingSummary = text(article.ai_summary, 1200), impact = text(article.ai_reader_impact, 900), watch = text(article.ai_watch_next, 900);
-  const why = text(l.en ? article.ten_why_it_matters_en : article.ten_why_it_matters_ar, 1200), next = text(l.en ? article.ten_what_next_en : article.ten_what_next_ar, 1200);
+  const whyAr = text(article.ten_why_it_matters_ar, 1200), whyEn = text(article.ten_why_it_matters_en, 1200);
+  const nextAr = text(article.ten_what_next_ar, 1200), nextEn = text(article.ten_what_next_en, 1200);
+  const why = l.en ? whyEn : whyAr, next = l.en ? nextEn : nextAr;
+  const bilingual = (ar, en) => `${ar ? `<p dir="auto" lang="ar" data-lang-text="ar"${l.en && en ? " hidden" : ""}>${escapeHTML(ar)}</p>` : ""}${en ? `<p dir="auto" lang="en" data-lang-text="en"${l.en || !ar ? "" : " hidden"}>${escapeHTML(en)}</p>` : ""}`;
   const verificationNote = text(article.verification_note, 4000);
   const paragraphs = (/** @type {string} */ value) => {
     const blocks = [];
@@ -499,13 +502,13 @@ export function renderArticle(article, now, trust = null, related = []) {
 <p class="public-news-kicker">${typeBadge(article, lang)}<span data-kicker-label data-kicker-country="${escapeHTML(eventCountry)}">${escapeHTML([sectionLabel, eventCountry].filter(Boolean).join(" · "))}</span></p>
 <h1>${escapeHTML(title)}</h1><div class="public-news-meta"><span>${l.published}: <time datetime="${article.published_at}" title="${escapeHTML(dateLabel(article.published_at, lang))}">${escapeHTML(relativeLabel(article.published_at, lang, now))}</time></span>${by.length ? `<span>${l.author}: ${escapeHTML(by.join(" · "))}</span>` : ""}${original.name && !isOriginal ? `<span>${l.source}: ${escapeHTML(original.name)}</span>` : ""}${updated !== article.published_at ? `<span>${l.en ? "Updated" : "آخر تحديث"}: ${escapeHTML(dateLabel(updated, lang))}</span>` : ""}</div>
 <section class="pn-reading-step" data-reader-step="event"><h2>${l.event}</h2><div class="public-news-summary" data-reading-lead>${paragraphs(lead)}</div><p data-reading-missing${lead ? " hidden" : ""}>${l.noSummary}</p></section>
-<section class="pn-reading-step" data-reader-step="known"><h2>${l.known}</h2>${trustSummary(article, trust, lang, now)}
+<section class="pn-reading-step" data-reader-step="known"><h2>${l.known}</h2>${trustSummary(article, trust, lang, now)}${verificationNote ? `<div class="pn-verification-note" data-verification-note><h3>${l.en ? "Verification note" : "ملاحظة التحقق"}</h3><p dir="auto">${escapeHTML(verificationNote)}</p></div>` : ""}
 ${correction ? `<aside class="public-news-correction" role="note"><h3>${l.correction}</h3><p>${escapeHTML(correction)}</p>${iso(article.corrected_at) ? `<time datetime="${escapeHTML(iso(article.corrected_at))}">${escapeHTML(dateLabel(article.corrected_at, lang))}</time>` : ""}</aside>` : ""}</section>
 <section class="pn-reading-step public-news-source" data-reader-step="source" data-primary-source="${isOriginal}"><h2>${l.sourceQuestion}</h2>${originalSources.length ? `<ul class="pn-source-list">${originalSources.map(item => `<li><a href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(item.name)} ↗</a></li>`).join("")}</ul>` : `<p data-source-missing>${l.missing}</p>`}</section>
-${why ? `<section class="pn-reading-step pn-reading-context" data-reader-step="why"><h2>${l.why}</h2><p dir="auto">${escapeHTML(why)}</p></section>` : ""}
-${next ? `<section class="pn-reading-step pn-reading-context" data-reader-step="next"><h2>${l.next}</h2><p dir="auto">${escapeHTML(next)}</p></section>` : ""}
-${impact ? `<section class="pn-reading-step pn-reading-context" data-reader-step="impact"><h2>${l.impact}</h2><p dir="auto">${escapeHTML(impact)}</p><small data-ai-notice>${l.aiNotice}</small></section>` : ""}
-${watch ? `<section class="pn-reading-step pn-reading-context" data-reader-step="watch"><h2>${l.watch}</h2><p dir="auto">${escapeHTML(watch)}</p><small data-ai-notice>${l.aiNotice}</small></section>` : ""}
+${whyAr || whyEn ? `<section class="pn-reading-step pn-reading-context" data-reader-step="why"><h2>${l.why}</h2>${bilingual(whyAr, whyEn)}</section>` : ""}
+${nextAr || nextEn ? `<section class="pn-reading-step pn-reading-context" data-reader-step="next"><h2>${l.next}</h2>${bilingual(nextAr, nextEn)}</section>` : ""}
+${impact && !whyAr && !whyEn ? `<section class="pn-reading-step pn-reading-context" data-reader-step="impact"><h2>${l.impact}</h2><p dir="auto">${escapeHTML(impact)}</p><small data-ai-notice>${l.aiNotice}</small></section>` : ""}
+${watch && !nextAr && !nextEn ? `<section class="pn-reading-step pn-reading-context" data-reader-step="watch"><h2>${l.watch}</h2><p dir="auto">${escapeHTML(watch)}</p><small data-ai-notice>${l.aiNotice}</small></section>` : ""}
 <section class="pn-reading-step" data-reader-step="details"><h2>${l.details}</h2>
 <div class="public-news-summary" data-reading-body>${paragraphs(details)}</div>
 ${image ? `<figure class="public-news-image"><img src="${escapeHTML(image)}" alt="${escapeHTML(title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">${text(article.image_credit, 600) ? `<figcaption class="pn-image-credit">${l.en ? "Image: " : "الصورة: "}${escapeHTML(text(article.image_credit, 600))}</figcaption>` : ""}</figure>` : ""}

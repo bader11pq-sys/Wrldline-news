@@ -84,6 +84,7 @@
     ["[data-ai-reading]", "قراءة مساعدة بالذكاء الاصطناعي", "AI-assisted reading"],
     ["[data-ai-notice]", "سياق مساعد بالذكاء الاصطناعي مستند إلى نص الخبر المتاح؛ لا يُعد تحققاً بشرياً أو تنبؤاً أو نصيحة مالية شخصية.", "AI-assisted context based on the available article text. It is not human verification, a prediction, or personal financial advice."],
     [".pn-reading-evidence > summary", "سجل التحقق وروابط الأدلة", "Verification record and references"],
+    ["[data-verification-note] > h3, .pn-verification-note > h3", "ملاحظة التحقق", "Verification note"],
     ["#publicNewsShare", "مشاركة الخبر", "Share story"],
     ["#publicNewsCopy", "نسخ رابط الخبر", "Copy article link"],
   ];
@@ -138,6 +139,12 @@
       [".public-news-breadcrumb", "مسار الصفحة", "Breadcrumb"],
       [".public-news-social", "مشاركة عبر الشبكات", "Share on social networks"]
     ]) document.querySelector(selector)?.setAttribute("aria-label", text(ar, en));
+    for (const step of ["why", "next"]) {
+      const box = article.querySelector(`[data-reader-step=${step}]`);
+      if (!box) continue;
+      const preferred = box.querySelector(`[data-lang-text="${lang}"]`);
+      box.querySelectorAll("[data-lang-text]").forEach(el => { el.hidden = preferred ? el !== preferred : el.dataset.langText !== "ar"; });
+    }
     if (newsStatus) newsStatus.textContent = "";
     control?.setUI(lang);
     if (displayed) view(displayed);
