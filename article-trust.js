@@ -113,18 +113,23 @@
     root.append(header, node("p", text("هذا تقييم تحريري للأدلة، وليس ضمانًا للحقيقة. ثقة الذكاء الاصطناعي لا تعني التحقق من الخبر.", "This is an editorial assessment of evidence, not a guarantee of truth. AI confidence does not verify a story.", lang), "wl-trust-disclaimer"));
     root.append(node("p", text("آخر مراجعة بشرية: ", "Last human review: ", lang) + stamp(record.trust_reviewed_at, lang), "wl-trust-meta"));
     if (record.trust_needs_review) root.append(node("p", text("يلزم تقييم جديد؛ قد تكون الأدلة أو النص قد تغيرت منذ آخر مراجعة.", "A new assessment is needed; evidence or text may have changed since the last review.", lang), "wl-trust-warning"));
-    const source = section(text("المصدر الأصلي", "Original source", lang));
+    const source = section(text("المصادر الموثقة وروابط الأدلة", "Documented sources and evidence links", lang));
     const primaryHref = safeUrl(record.source_url);
     const primaryLabel = resolvedSourceName(record.source_name, primaryHref) || text("رابط المصدر", "Source link", lang);
     source.append(link(primaryHref, primaryLabel));
     const documented = documentedSourceList(record.sources, primaryHref, record.source_name);
-    if (documented.length > 1) {
+    if (documented.length) {
       const sourceList = node("ul", null, "wl-trust-sources");
       for (const item of documented) {
-        if (item.url === primaryHref) continue;
         const entry = node("li"); entry.append(link(item.url, item.name)); sourceList.append(entry);
       }
-      if (sourceList.children.length) source.append(sourceList);
+      source.append(sourceList);
+    }
+    const verificationNote = String(record.verification_note || "").trim();
+    if (verificationNote) {
+      const noteSection = section(text("ملاحظة التحقق", "Verification note", lang));
+      const noteText = node("p", verificationNote); noteText.dir = "auto";
+      noteSection.append(noteText); source.append(noteSection);
     }
     source.append(node("p", text("لغة المصدر: ", "Source language: ", lang) + (record.source_language || text("غير معلومة", "Unknown", lang)))); root.append(source);
     if (record.agency_narrative || record.agency_name || safeUrl(record.agency_account_url)) {
@@ -157,13 +162,14 @@
     }
     root.append(claims);
     const evidenceSection = section(text("الأدلة وروابطها", "Evidence & source links", lang));
+    const seenEvidenceSection = new Set();
     if (!list(record.evidence).length) evidenceSection.append(node("p", text("لم تُضف أدلة تفصيلية بعد.", "Detailed evidence has not been added yet.", lang)));
     for (const evidence of list(record.evidence)) {
       if (!evidence || typeof evidence !== "object") continue;
       const label = evidenceLabel(evidence, text("مصدر", "Source", lang));
       const seenKey = (label.href || "") + "|" + label.name.toLowerCase();
-      if (seenEvidence.has(seenKey)) continue;
-      seenEvidence.add(seenKey);
+      if (seenEvidenceSection.has(seenKey)) continue;
+      seenEvidenceSection.add(seenKey);
       const item = node("div", null, "wl-trust-evidence"); item.append(link(evidence.evidence_url, label.name));
       item.append(node("p", pair(evidenceTypes[evidence.evidence_type] || ["نوع غير محدد", "Unspecified type"], lang)));
       item.append(node("small", evidence.independence_recorded ? text("استقلالية سجّلها محرر بشري؛ ليست شهادة آلية.", "Independence recorded by a human editor, not automatically certified.", lang) : text("لم تُسجّل مراجعة استقلالية؛ إعادة النشر لا تُعد مصدرًا مستقلًا.", "Independence review not recorded; republication is not an independent source.", lang))); evidenceSection.append(item);

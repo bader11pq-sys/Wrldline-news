@@ -117,9 +117,10 @@ function sourceBoxMarkup(a){
  const source=escapeHTML(sourceText);
  const docs=documentedSources(a);
  const link=a.sourceURL?'<a class="source-link" href="'+escapeHTML(a.sourceURL)+'" target="_blank" rel="noopener noreferrer" data-source-link data-article-id="'+escapeHTML(a.id)+'">'+ui("قراءة الخبر لدى المصدر الأصلي ↗","Read at original source ↗")+'</a>':'<span class="source-missing">'+ui("رابط المصدر الأصلي غير متوفر. لا نستبدله برابط وهمي.","The original source link is unavailable. We do not substitute a fake link.")+'</span>';
- const sources=docs.length>1?'<ul class="reader-source-list">'+docs.map(item=>'<li><a class="source-link" href="'+escapeHTML(item.url)+'" target="_blank" rel="noopener noreferrer" data-source-link data-article-id="'+escapeHTML(a.id)+'">'+escapeHTML(item.name)+' ↗</a></li>').join("")+'</ul>':"";
+ const sources=docs.length?'<ul class="reader-source-list">'+docs.map(item=>'<li><a class="source-link" href="'+escapeHTML(item.url)+'" target="_blank" rel="noopener noreferrer" data-source-link data-article-id="'+escapeHTML(a.id)+'">'+escapeHTML(item.name)+' ↗</a></li>').join("")+'</ul>':"";
  const sponsor=kind==="sponsored"?'<small class="sponsor-disclosure">'+ui("بالتعاون مع: ","In partnership with: ")+escapeHTML(a.sponsorName||ui("راعٍ لم يحدد","Unnamed sponsor"))+(a.sponsorURL?' · <a href="'+escapeHTML(a.sponsorURL)+'" target="_blank" rel="noopener noreferrer sponsored">'+ui("موقع الراعي ↗","Sponsor site ↗")+'</a>':"")+'</small>':"";
- return '<section class="reader-step source-box source-box-'+kind+'" data-reader-step="source"><h2>'+ui("ما المصدر؟","What is the source?")+'</h2><strong dir="auto">'+source+'</strong>'+link+sources+sponsor+'</section>';
+ const note=String(a.verification_note||a.raw?.verification_note||"").trim();const noteMarkup=note?'<div class="verification-note"><h3>'+ui("ملاحظة التحقق","Verification note")+'</h3><p dir="auto">'+escapeHTML(note)+'</p></div>':"";
+ return '<section class="reader-step source-box source-box-'+kind+'" data-reader-step="source"><h2>'+ui("المصادر الموثقة وروابط الأدلة","Documented sources and evidence links")+'</h2><strong dir="auto">'+source+'</strong>'+link+sources+noteMarkup+sponsor+'</section>';
 }
 function correctionMarkup(a){if(!a.correctionNote)return "";return '<div class="correction-note" role="note"><strong>'+ui("تصحيح منشور","Published correction")+'</strong><p>'+escapeHTML(a.correctionNote)+'</p><small>'+escapeHTML(formatDate(a.correctedAt||a.published_at))+'</small></div>';}
 const GENERIC_FEED_HEADLINES=/^(?:آخر الأخبار العاجلة في العراق وكوردستان والعالم|نوفمبر\\s+20\\d{2}(?:\\s*[-–—|]\\s*شفق نيوز)?|أرقام\\s*:\\s*.*(?:الاخبار|الأخبار).*(?:تاسي|سوق الأسهم)|مباشر\\s*[—–-]\\s*الأخبار المالية والأسواق والرؤى الاستثمارية)$/i;
@@ -1137,8 +1138,8 @@ function openArticle(id,updateUrl=true,returnFocus,article=null){
    a.verification==="disputed"?ui("الخبر محل خلاف. راجع المصدر والأدلة المتاحة.","The story is disputed. Consult the source and available evidence."):
    ui("النص منسوب إلى ناشره. النشر هنا لا يعني تحققًا بشريًا مستقلًا.","The text is attributed to its publisher. Publication here does not establish independent human verification."))+'</p>'+correctionMarkup(a)+'</section>'+
   sourceBoxMarkup(a)+
-  (state.lang==="ar"&&a.aiReaderImpact?'<section class="reader-step reader-context" data-reader-step="impact"><h2>لماذا يهم؟</h2><p dir="auto">'+escapeHTML(a.aiReaderImpact)+'</p><small>قراءة مساعدة بالذكاء الاصطناعي، وليست تحققًا بشريًا.</small></section>':'')+
-  (state.lang==="ar"&&a.aiWatchNext?'<section class="reader-step reader-context" data-reader-step="watch"><h2>ما الذي نراقبه تالياً؟</h2><p dir="auto">'+escapeHTML(a.aiWatchNext)+'</p><small>متابعة مقترحة بالذكاء الاصطناعي، وليست تنبؤًا.</small></section>':'')+
+  (state.lang==="ar"&&a.aiReaderImpact?'<section class="reader-step reader-context" data-reader-step="impact"><h2>أثر الخبر على القارئ</h2><p dir="auto">'+escapeHTML(a.aiReaderImpact)+'</p><small>قراءة مساعدة بالذكاء الاصطناعي، وليست تحققًا بشريًا.</small></section>':'')+
+  (state.lang==="ar"&&a.aiWatchNext?'<section class="reader-step reader-context" data-reader-step="watch"><h2>ما الذي نتابعه؟</h2><p dir="auto">'+escapeHTML(a.aiWatchNext)+'</p><small>متابعة مقترحة بالذكاء الاصطناعي، وليست تنبؤًا.</small></section>':'')+
   '<section class="reader-step reader-details" data-reader-step="details"><h2>'+ui("تفاصيل إضافية ومراجع","Further details and references")+'</h2>'+
   '<div class="reader-article-editions"></div><div class="modal-summary reader-prose reader-full"></div>'+
   (media?'<figure class="reader-article-media">'+media+'</figure>':'')+newsDataMetaMarkup(a)+

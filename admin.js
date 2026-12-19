@@ -165,7 +165,7 @@ async function setTranslationStatus(id,status){
 async function showSession(){await ensureDb();const {data:{session}}=await db.auth.getSession();const role=session?.user?.app_metadata?.role;const allowed=["editor","admin"].includes(role);canSetBreaking=role==="admin";$("breakingAdminOption").classList.toggle("hidden",!canSetBreaking);$("siteEditorGuide").hidden=!canSetBreaking;$("loginPanel").classList.toggle("hidden",!!session);$("accessPanel").classList.toggle("hidden",!session||allowed);$("editorPanel").classList.toggle("hidden",!allowed);workspace?.account(allowed?session.user.id:null,async draft=>{
  if(draft.id)return editArticle({id:draft.id},true);
  resetForm();return true;
-});if(session&&allowed){$("userLabel").textContent=(session.user.email||"محرر مسجل")+" · "+role;void loadArticles();setTimeout(()=>{void loadTranslationReview();void loadOpsDashboard();},1200);if(opsRefreshTimer)clearInterval(opsRefreshTimer);opsRefreshTimer=setInterval(()=>{if(!document.hidden)loadOpsDashboard();},60000);}else{resetForm();if(opsRefreshTimer)clearInterval(opsRefreshTimer);opsRefreshTimer=null;if(session){message("تم تسجيل الدخول، لكن الحساب لا يحمل دوراً تحريرياً موثوقاً.");}}}
+});if(session&&allowed){$("userLabel").textContent=(session.user.email||"محرر مسجل")+" · "+role;void loadArticles();void loadSlugLists();setTimeout(()=>{void loadTranslationReview();void loadOpsDashboard();},1200);if(opsRefreshTimer)clearInterval(opsRefreshTimer);opsRefreshTimer=setInterval(()=>{if(!document.hidden)loadOpsDashboard();},60000);}else{resetForm();if(opsRefreshTimer)clearInterval(opsRefreshTimer);opsRefreshTimer=null;if(session){message("تم تسجيل الدخول، لكن الحساب لا يحمل دوراً تحريرياً موثوقاً.");}}}
 $("loginForm").addEventListener("submit",async e=>{e.preventDefault();message("جارٍ التحقق...");try{await ensureDb();const {error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error){message("تعذر تسجيل الدخول: "+error.message);return;}message("تم تسجيل الدخول.");await showSession();}catch(error){message("حدث خطأ أثناء الاتصال بخدمة الدخول: "+(error?.message||String(error)));}});
 $("logoutButton").addEventListener("click",async()=>{try{workspace?.persist();await ensureDb();await window.WRLDLINE_NOTIFICATIONS?.beforeLogout(db);const {error}=await db.auth.signOut();if(error)throw error;message("تم تسجيل الخروج.");await showSession();}catch(error){message("تعذر تسجيل الخروج: "+error.message);}});
 async function runProviderHealthcheck(){
@@ -202,6 +202,19 @@ async function runProviderHealthcheck(){
 }
 $("runProviderHealthButton").addEventListener("click",runProviderHealthcheck);
 $("resetButton").addEventListener("click",()=>{if(editionEditor?.saving()||((workspace?.isDirty()||editionEditor?.isDirty())&&!confirm("هل تريد إغلاق النص الحالي وبدء نص جديد؟")))return;workspace?.persist();resetForm();workspace?.saved("");$("title").focus();});$("refreshButton").addEventListener("click",loadArticles);$("classifyButton").addEventListener("click",classifyPending);$("refreshTranslationsButton")?.addEventListener("click",loadTranslationReview);let articleSearchTimer=null;$("articleSearch").addEventListener("input",()=>{clearTimeout(articleSearchTimer);articleSearchTimer=setTimeout(()=>{articleListLimit=50;renderArticleList();},180);});$("statusFilter").addEventListener("change",()=>{articleListLimit=50;renderArticleList();});
+let slugListsLoaded=false;
+async function loadSlugLists(){
+ if(slugListsLoaded||!db)return;slugListsLoaded=true;
+ const fill=(id,rows)=>{const list=$(id);if(!list)return;list.replaceChildren(...(rows||[]).map(row=>{const option=document.createElement("option");option.value=row.slug;option.label=row.title_ar||row.title||"";return option;}));};
+ try{
+  const [events,dossiers]=await Promise.all([
+   db.from("ten_live_events").select("slug,title_ar").order("updated_at",{ascending:false}).limit(200),
+   db.from("editorial_publications").select("slug,title").order("updated_at",{ascending:false}).limit(200)
+  ]);
+  if(!events.error)fill("liveEventSlugs",events.data);
+  if(!dossiers.error)fill("dossierSlugs",dossiers.data);
+ }catch(_){/* datalist is a hint; pre-save validation still runs */}
+}
 let loadArticlesBusy=false;
 async function loadArticles(){
  if(loadArticlesBusy)return;loadArticlesBusy=true;
@@ -354,6 +367,11 @@ $("articleForm").addEventListener("submit",async e=>{
   if(!title||!summary.trim()||summary.length>1000000||!["published","draft","review","rejected"].includes(status)){
    workspace?.saved("تحقّق من العنوان والنص وحالة النشر. الحد الأقصى مليون حرف.");return;
   }
+  const slugPattern=/^[a-z0-9]+(-[a-z0-9]+)*$/;
+  for(const [field,label] of [["liveEventSlug","ملف الحدث الحي"],["dossierSlug","ملف التحقيق/الدوسيه"],["branchSlug","الفرع"]]){
+   const value=$(field).value.trim();
+   if(value&&!slugPattern.test(value)){workspace?.saved(label+": استخدم حروفاً إنجليزية صغيرة وأرقاماً وشرطات فقط، مثل live-event-1.");$(field).focus();return;}
+  }
   if($("isExclusive").checked&&!$("exclusiveReason").value.trim()){
    workspace?.saved("اكتب أساس الحصرية: من أين حصلت التحرير على المادة؟");$("exclusiveReason").focus();return;
   }
@@ -364,6 +382,12 @@ $("articleForm").addEventListener("submit",async e=>{
   let uploaded=null,saveCompleted=false;
   try{
    await ensureDb();
+   const liveSlug=$("liveEventSlug").value.trim();
+   if(liveSlug){
+    const found=await db.from("ten_live_events").select("slug").eq("slug",liveSlug).maybeSingle();
+    if(found.error)throw found.error;
+    if(!found.data){workspace?.saved("ملف الحدث الحي «"+liveSlug+"» غير موجود. اختر حدثاً من القائمة أو اترك الحقل فارغاً.");$("liveEventSlug").focus();return;}
+   }
    uploaded=await uploadSelectedMedia();
    const imageUrl=uploaded?uploaded.url:($("imageUrl").value.trim()||null);
    const payload={title,summary,category:$("category").value,country:$("country").value.trim()||null,source_name:$("contentType").value==="editorial"?"WRLDLINE NEWS":$("source").value.trim(),url:$("sourceUrl").value.trim()||(!/^https?:\/\//i.test(previous?.url||"")&&previous?.url)||("editorial-"+Date.now()),image_url:imageUrl,media_type:uploaded?uploaded.type:(imageUrl?($("mediaType").value||"image"):null),editorial_status:status,is_breaking:$("isBreaking").checked,is_exclusive:$("isExclusive").checked,exclusive_reason:$("isExclusive").checked?($("exclusiveReason").value.trim()||null):null,content_type:$("articleKind").value,sponsor_name:$("articleKind").value==="sponsored"?($("sponsorName").value.trim()||null):null,sponsor_url:$("articleKind").value==="sponsored"?($("sponsorUrl").value.trim()||null):null,correction_note:$("correctionNote").value.trim()||null,corrected_at:$("correctionNote").value.trim()?new Date().toISOString():null};
