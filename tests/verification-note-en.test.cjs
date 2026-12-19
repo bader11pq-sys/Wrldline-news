@@ -1,0 +1,32 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const read = p => fs.readFileSync(path.join(__dirname, "..", p), "utf8");
+
+// English edition must never show the Arabic verification-note text.
+const worker = read("cloudflare/workers/wrldline-public/worker.js");
+assert.match(worker, /"verification_note_en"/, "worker fetches the English note");
+assert.match(worker, /bilingual\(verificationNote, verificationNoteEn\)/, "worker renders the note as a bilingual pair");
+assert.doesNotMatch(worker, /escapeHTML\(verificationNote\)/, "worker never renders the Arabic note unconditionally");
+
+const publicNews = read("public-news.js");
+assert.match(publicNews, /pn-verification-note/, "edition toggle covers the note block");
+assert.match(publicNews, /box\.hidden = !preferred/, "note block hides when the edition has no note");
+
+const trust = read("article-trust.js");
+assert.match(trust, /lang === "en" \? record\.verification_note_en : record\.verification_note/,
+  "trust panel picks the note by edition");
+
+const script = read("script.js");
+assert.match(script, /state\.lang==="en"\?\(a\.verification_note_en/,
+  "story dialog picks the note by edition");
+
+const migration = read("supabase/migrations/20261219200000_verification_note_en.sql");
+assert.match(migration, /add column if not exists verification_note_en/);
+assert.match(migration, /'verification_note_en',left\(a\.verification_note_en,4000\)/);
+assert.match(migration, /verification_note_en text, ten_why_it_matters_ar/);
+
+const admin = read("admin.html") + read("admin.js");
+assert.match(admin, /verificationNoteEn/, "editor panel can fill the English note");
+
+console.log("verification-note-en: ok");

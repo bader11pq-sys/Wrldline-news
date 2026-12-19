@@ -125,7 +125,7 @@
       }
       source.append(sourceList);
     }
-    const verificationNote = String(record.verification_note || "").trim();
+    const verificationNote = String((lang === "en" ? record.verification_note_en : record.verification_note) || "").trim();
     if (verificationNote) {
       const noteSection = section(text("ملاحظة التحقق", "Verification note", lang));
       const noteText = node("p", verificationNote); noteText.dir = "auto";

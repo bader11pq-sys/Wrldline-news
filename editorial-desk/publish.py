@@ -227,6 +227,7 @@ def publish(s):
         "human_translation_status": "reviewed",
         "human_translation_note": "النسخة الإنجليزية كتبتها رئيسة التحرير أمل ضمن صلاحياتها الكاملة من بدر بتاريخ 2026-12-16.",
         "verification_note": s.get("verification_note"),
+        "verification_note_en": (s.get("en") or {}).get("verification_note"),
         "verification_source_count": source_count,
         "verification_independent_count": source_count,
         "verification_official_count": official_count,

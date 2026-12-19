@@ -145,6 +145,13 @@
       const preferred = box.querySelector(`[data-lang-text="${lang}"]`);
       box.querySelectorAll("[data-lang-text]").forEach(el => { el.hidden = preferred ? el !== preferred : el.dataset.langText !== "ar"; });
     }
+    // Verification note is strict: Arabic note text never stays on the
+    // English edition; without an English note the block hides in English.
+    for (const box of article.querySelectorAll(".pn-verification-note")) {
+      const preferred = box.querySelector(`[data-lang-text="${lang}"]`);
+      box.querySelectorAll("[data-lang-text]").forEach(el => { el.hidden = el !== preferred; });
+      box.hidden = !preferred;
+    }
     if (newsStatus) newsStatus.textContent = "";
     control?.setUI(lang);
     if (displayed) view(displayed);
