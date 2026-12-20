@@ -18,11 +18,13 @@ test("every page can reach Home and the sections panel in one clear press", () =
     const rel = relative(root, file);
     const html = readFileSync(file, "utf8");
     // site-shell pages render the five-door header; index is Home itself and
+    // admin.html is the authenticated editor page, documented in site-sections.js
+    // as deliberately outside reader navigation.
     // map.html carries the same wl-modern tab bar; 404.html is a standalone
     // error page and article.html is a legacy redirect. originals/index.html
     // and the legacy encyclopedia/dossiers/history-mirror pages are redirects.
     if (rel === "index.html" || rel === "map.html" || rel === "404.html" || rel === "article.html" ||
-        rel === "originals/index.html" ||
+        rel === "originals/index.html" || rel === "admin.html" ||
         ["encyclopedia.html", "dossiers.html", "history-mirror.html", "brief.html"].includes(rel) ||
         html.includes("site-shell.js")) continue;
     if (!html.includes("home-nav.js")) missing.push(rel);
