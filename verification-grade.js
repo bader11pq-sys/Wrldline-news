@@ -84,6 +84,21 @@
     "bbc.com":     { ar: "بي بي سي",       en: "BBC News" },
     "bbc.co.uk":   { ar: "بي بي سي",       en: "BBC News" }
   };
+  /* Rollout gate — ONE switch, read by the editor and the reader alike.
+   *
+   * The desk may not assign «مؤكد من مصدر موثوق» until the public Worker that
+   * renders it is deployed: GitHub Pages publishes this file the moment main
+   * moves, while the Worker only changes on its own approved deploy. While this
+   * is false the admin ladder hides and disables the option and refuses the
+   * change, so no story can be graded into a state the server would render as
+   * «غير مؤكد». grade() still honours a stored value, so once the Worker is
+   * live nothing has to be re-graded.
+   *
+   * Flip to true (and bump the ?v= cache-buster on every page that loads this
+   * file) only after /__version on production reports the Worker commit that
+   * carries the trusted_source rule. Flipping back is the whole rollback.
+   */
+  var TRUSTED_SOURCE_DEGREE_LIVE = false;
   function hostOf(u) {
     try { return new URL(String(u || "")).hostname.replace(/^www\./, "").toLowerCase(); } catch (e) { return ""; }
   }
@@ -206,5 +221,5 @@
     };
   }
 
-  return { grade: grade, GRADES: GRADES, TRUSTED_WIRES: TRUSTED_WIRES };
+  return { grade: grade, GRADES: GRADES, TRUSTED_WIRES: TRUSTED_WIRES, TRUSTED_SOURCE_DEGREE_LIVE: TRUSTED_SOURCE_DEGREE_LIVE };
 });

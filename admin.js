@@ -519,6 +519,16 @@ const CREDIBILITY_LABELS={
 };
 const CREDIBILITY_VALUES=Object.keys(CREDIBILITY_LABELS);
 const credibilityLabel=value=>CREDIBILITY_LABELS[value]?CREDIBILITY_LABELS[value][0]:t("غير مؤكد","Unconfirmed");
+// The new degree stays hidden and unwritable until the public Worker renders it
+// (verification-grade.js TRUSTED_SOURCE_DEGREE_LIVE). One switch, reversible.
+const trustedSourceLive=()=>window.WRLDLINE_VERIFICATION?.TRUSTED_SOURCE_DEGREE_LIVE===true;
+const gateTrustedSourceOption=()=>{
+ const select=$("credibilityStatus"),option=select&&select.querySelector('option[value="trusted_source"]');
+ if(!option)return;
+ const locked=!trustedSourceLive();
+ option.disabled=locked;option.hidden=locked;
+ if(locked&&select.value==="trusted_source"){select.value=select.dataset.saved||"unconfirmed";}
+};
 const trustStatusLabel=value=>credibilityLabel(value);
 let credibilitySaved=null;
 function trustNotice(value){$("trustEditorStatus").textContent=value;}
@@ -556,7 +566,7 @@ async function loadTrustEditor(id){
   const story=activeArticle?.id===id?activeArticle:null;if(!story)throw new Error("الخبر غير موجود في محرّر المقال.");
   for(const [input,column] of Object.entries({trustAgencyName:"agency_name",trustAgencyAccount:"agency_account_url",trustAgencyStatement:"agency_statement_url",trustAgencyNarrative:"agency_narrative",trustSourceExcerpt:"trust_source_excerpt",trustReviewNote:"trust_review_note",trustTranslationNote:"human_translation_note"}))$(input).value=story[column]||"";
   const creditValue=CREDIBILITY_VALUES.includes(story.verification)?story.verification:(CREDIBILITY_VALUES.includes(story.editorial_trust_status)?story.editorial_trust_status:"unconfirmed");
-  $("credibilityStatus").value=creditValue;$("credibilityStatus").dataset.saved=creditValue;$("credibilityStatus").disabled=false;
+  $("credibilityStatus").value=creditValue;$("credibilityStatus").dataset.saved=creditValue;$("credibilityStatus").disabled=false;gateTrustedSourceOption();
   if(document.activeElement!==$("credibilityNote"))$("credibilityNote").value=story.trust_review_note||"";
   if(credibilitySaved&&credibilitySaved.id===id){
     $("credibilitySaveState").textContent=t("تم حفظ الحالة: ","Status saved: ")+credibilityLabel(credibilitySaved.status)+" · "+credibilitySaved.at;
@@ -625,6 +635,7 @@ let credibilityWriting=false;
 $("credibilityStatus").addEventListener("change",async event=>{
  const select=event.currentTarget,id=activeTrustId,status=select.value,note=$("credibilityNote").value.trim();
  if(!id||!CREDIBILITY_VALUES.includes(status)||credibilityWriting)return;
+ if(status==="trusted_source"&&!trustedSourceLive()){select.value=select.dataset.saved||"unconfirmed";return;}
  const previous=select.dataset.saved||"unconfirmed";
  if(status===previous){return;}
  credibilityWriting=true;select.disabled=true;
@@ -661,5 +672,6 @@ $("credibilityStatus").addEventListener("change",async event=>{
   credibilityWriting=false;select.disabled=false;
  }
 });
+gateTrustedSourceOption();
 $("trustResetEvidence").addEventListener("click",resetEvidenceForm);
 $("trustResetClaim").addEventListener("click",resetClaimForm);
