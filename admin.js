@@ -5,6 +5,16 @@ let db=null;
 const $=id=>document.getElementById(id);
 const currentLang=()=>window.wrldlineLang||localStorage.getItem("wrldline:language")||"ar";
 const t=(ar,en)=>currentLang()==="ar"?ar:en;
+// The publish-time field is UTC wall clock. It is loaded from published_at as
+// UTC (toISOString().slice(0,16)) and must be written back as UTC, otherwise
+// every save shifts published_at by the editor's timezone offset.
+const utcInputToISO=value=>{
+ const v=String(value||"").trim();
+ if(!v)return null;
+ const iso=/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(v)?v+":00Z":/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$/.test(v)?v+"Z":v;
+ const d=new Date(iso);
+ return Number.isNaN(d.getTime())?null:d.toISOString();
+};
 let cachedArticles=[];
 let trustSchemaAvailable=false;
 let editorialExtrasAvailable=false;
@@ -391,7 +401,7 @@ $("articleForm").addEventListener("submit",async e=>{
    uploaded=await uploadSelectedMedia();
    const imageUrl=uploaded?uploaded.url:($("imageUrl").value.trim()||null);
    const payload={title,summary,category:$("category").value,country:$("country").value.trim()||null,source_name:$("contentType").value==="editorial"?"WRLDLINE NEWS":$("source").value.trim(),url:$("sourceUrl").value.trim()||(!/^https?:\/\//i.test(previous?.url||"")&&previous?.url)||("editorial-"+Date.now()),image_url:imageUrl,media_type:uploaded?uploaded.type:(imageUrl?($("mediaType").value||"image"):null),editorial_status:status,is_breaking:$("isBreaking").checked,is_exclusive:$("isExclusive").checked,exclusive_reason:$("isExclusive").checked?($("exclusiveReason").value.trim()||null):null,content_type:$("articleKind").value,sponsor_name:$("articleKind").value==="sponsored"?($("sponsorName").value.trim()||null):null,sponsor_url:$("articleKind").value==="sponsored"?($("sponsorUrl").value.trim()||null):null,correction_note:$("correctionNote").value.trim()||null,corrected_at:$("correctionNote").value.trim()?new Date().toISOString():null};
-   Object.assign(payload,{ai_summary:$("shortSummary").value.trim()||null,ten_why_it_matters_ar:$("whyAr").value.trim()||null,ten_why_it_matters_en:$("whyEn").value.trim()||null,ten_what_next_ar:$("nextAr").value.trim()||null,ten_what_next_en:$("nextEn").value.trim()||null,ai_reader_impact:$("readerImpact").value.trim()||null,ai_watch_next:$("watchNext").value.trim()||null,sources:$("documentedSources").value.split(/\n+/).map(line=>line.split("|").map(x=>x.trim())).filter(p=>p[0]&&p[1]).map(p=>({name:p[0],url:p[1],official:/^(رسمي|official)$/i.test(p[2]||"")})),verification_note:$("verificationNote").value.trim()||null,verification_note_en:$("verificationNoteEn").value.trim()||null,image_credit:$("imageCredit").value.trim()||null,ai_country_code:$("countryCode").value.trim().toUpperCase()||null,ai_location_name:$("city").value.trim()||null,ai_region:$("region").value.trim()||null,ai_latitude:$("latitude").value===""?null:Number($("latitude").value),ai_longitude:$("longitude").value===""?null:Number($("longitude").value),ai_event_type:$("eventType").value.trim()||null,geographic_scope:$("geoScope").value||null,topics:$("tags").value.split(/[,،]/).map(x=>x.trim()).filter(Boolean),entities:$("entities").value.split(/\n+/).map(line=>line.split("|").map(x=>x.trim())).filter(p=>p[0]&&p[1]).map(p=>({type:p[0],name:p[1]})),live_event_slug:$("liveEventSlug").value.trim()||null,dossier_slug:($("dossierSlug").value.trim()||$("branchSlug").value.trim())||null,live_event_what_changed_ar:$("liveChangedAr").value.trim()||null,live_event_what_changed_en:$("liveChangedEn").value.trim()||null});if($("storySlug").value.trim())payload.url=$("storySlug").value.trim();if($("publishedAt").value)payload.published_at=new Date($("publishedAt").value).toISOString();payload.source_url=$("sourceUrl").value.trim()||null;payload.event_country=payload.country;
+   Object.assign(payload,{ai_summary:$("shortSummary").value.trim()||null,ten_why_it_matters_ar:$("whyAr").value.trim()||null,ten_why_it_matters_en:$("whyEn").value.trim()||null,ten_what_next_ar:$("nextAr").value.trim()||null,ten_what_next_en:$("nextEn").value.trim()||null,ai_reader_impact:$("readerImpact").value.trim()||null,ai_watch_next:$("watchNext").value.trim()||null,sources:$("documentedSources").value.split(/\n+/).map(line=>line.split("|").map(x=>x.trim())).filter(p=>p[0]&&p[1]).map(p=>({name:p[0],url:p[1],official:/^(رسمي|official)$/i.test(p[2]||"")})),verification_note:$("verificationNote").value.trim()||null,verification_note_en:$("verificationNoteEn").value.trim()||null,image_credit:$("imageCredit").value.trim()||null,ai_country_code:$("countryCode").value.trim().toUpperCase()||null,ai_location_name:$("city").value.trim()||null,ai_region:$("region").value.trim()||null,ai_latitude:$("latitude").value===""?null:Number($("latitude").value),ai_longitude:$("longitude").value===""?null:Number($("longitude").value),ai_event_type:$("eventType").value.trim()||null,geographic_scope:$("geoScope").value||null,topics:$("tags").value.split(/[,،]/).map(x=>x.trim()).filter(Boolean),entities:$("entities").value.split(/\n+/).map(line=>line.split("|").map(x=>x.trim())).filter(p=>p[0]&&p[1]).map(p=>({type:p[0],name:p[1]})),live_event_slug:$("liveEventSlug").value.trim()||null,dossier_slug:($("dossierSlug").value.trim()||$("branchSlug").value.trim())||null,live_event_what_changed_ar:$("liveChangedAr").value.trim()||null,live_event_what_changed_en:$("liveChangedEn").value.trim()||null});if($("storySlug").value.trim())payload.url=$("storySlug").value.trim();if($("publishedAt").value)payload.published_at=utcInputToISO($("publishedAt").value);payload.source_url=$("sourceUrl").value.trim()||null;payload.event_country=payload.country;
    if(!canSetBreaking)delete payload.is_breaking;
    if(previous&&previous.country===payload.event_country){delete payload.country;delete payload.event_country;}
    if(previous&&(previous.correction_note||null)===payload.correction_note)payload.corrected_at=previous.corrected_at||null;
@@ -501,7 +511,8 @@ let trustClaims=[];
 let trustLoadVersion=0;
 const CREDIBILITY_LABELS={
  unconfirmed:[t("غير مؤكد","Unconfirmed")],single:[t("مصدر واحد","Single source")],
- multi:[t("مؤكد من مصادر متعددة","Confirmed by multiple sources")],
+ multi:[t("مصادر متعددة","Multiple sources")],
+ trusted_source:[t("مؤكد من مصدر موثوق","Confirmed from a trusted source")],
  confirmed:[t("مؤكد","Human-reviewed confirmation")],
  field_confirmed:[t("تأكيد ميداني","Field-confirmed")],official_confirmed:[t("تأكيد رسمي","Officially confirmed")],
  disputed:[t("متنازع عليه","Disputed")],corrected:[t("مصحّح","Corrected")],retracted:[t("مسحوب","Retracted")]
@@ -618,6 +629,17 @@ $("credibilityStatus").addEventListener("change",async event=>{
  if(status===previous){return;}
  credibilityWriting=true;select.disabled=true;
  const state=$("credibilitySaveState");state.classList.remove("is-saved","is-error");
+ if(status==="trusted_source"){
+  const api=window.WRLDLINE_VERIFICATION;
+  let row=null;
+  try{const read=await db.from("articles").select("id,verification,editorial_trust_status,source_url,sources").eq("id",id).single();row=read.data;}catch(_){row=null;}
+  const check=api&&row?api.grade(row,"ar"):null;
+  if(!check||check.state!=="trusted_source"){
+   select.value=previous;credibilityWriting=false;select.disabled=false;
+   state.textContent=t("لا يمكن تعيين «مؤكد من مصدر موثوق» قبل تسجيل رابط الوكالة الموثوقة (رويترز، أسوشيتد برس، فرانس برس، بي بي سي) في مصادر الخبر.","A trusted-source grade needs the wire's own link recorded in the story's sources first (Reuters, AP, AFP, BBC).");
+   state.classList.add("is-error");return;
+  }
+ }
  state.textContent=t("جارٍ حفظ الحالة…","Saving status…");
  try{
   const result=await db.rpc("set_article_credibility",{p_article_id:id,p_status:status,p_note:note||null});
