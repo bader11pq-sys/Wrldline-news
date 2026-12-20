@@ -97,7 +97,9 @@ function adminListHarness(metadataError=false){
  doc.getElementById=id=>{if(!elements.has(id))elements.set(id,new Element("div",doc));return elements.get(id);};
  const story={id:ID,title:"Fixture story",editorial_status:"published",country:"yemen",event_country:"بولندا"};
  const db={from(table){assert.equal(table,"articles");return {select(columns){selects.push(columns);return {order(){return this;},eq(column,id){assert.equal(column,"id");assert.equal(id,ID);return this;},single(){return Promise.resolve({data:{agency_name:"Agency"},error:null});},limit(n){assert.equal(n,200);return Promise.resolve({data:[story],error:null});}};}};},async rpc(name,args){rpcCalls.push({name,args});return metadataError?{error:{message:"Editor/admin required"}}:{data:[{id:ID,trust_review_note:"PRIVATE_NOTE",human_translation_note:"PRIVATE_TRANSLATION_NOTE"}],error:null};}};
- const context={db,$:doc.getElementById,t:(ar,en)=>en,cachedArticles:[],trustSchemaAvailable:false,editorialExtrasAvailable:false,renderArticleList:()=>{},activeArticle:{...story},editorLoadVersion:1,loadTrustEditor:()=>{},Map,window:{WLEditorial:require("../editorial-display.js")}};
+ // loadArticles() guards re-entry with this module-level flag, declared above the
+ // slice this harness evaluates, so it has to exist in the context.
+ const context={loadArticlesBusy:false,db,$:doc.getElementById,t:(ar,en)=>en,cachedArticles:[],trustSchemaAvailable:false,editorialExtrasAvailable:false,renderArticleList:()=>{},activeArticle:{...story},editorLoadVersion:1,loadTrustEditor:()=>{},Map,window:{WLEditorial:require("../editorial-display.js")}};
  vm.createContext(context);
  const admin=fs.readFileSync(require.resolve("../admin.js"),"utf8");
  vm.runInContext(admin.match(/^const (?:listCore|editorExtra)="[^"]+";/gm).join("\n"),context);
@@ -139,6 +141,8 @@ test("all current browser article and embedded translation projections fit safe 
  assert.ok(gateGrant,"gate columns are granted to editors");for(const column of gateGrant[1].split(","))articles.add(column.trim());
  for(const column of ["image_credit","sources"])articles.add(column); // granted 20261218100000
  const cardGrant=read("supabase/migrations/20261219180000_credibility_and_story_card_fields.sql").match(/grant select \(([^)]+)\) on public\.articles to authenticated/);
+ const noteEnGrant=read("supabase/migrations/20261219200000_verification_note_en.sql").match(/grant select \(([^)]+)\) on public\.articles to authenticated/);
+ assert.ok(noteEnGrant,"English verification note column is granted to editors");for(const column of noteEnGrant[1].split(","))articles.add(column.trim());
  assert.ok(cardGrant,"story-card columns are granted to editors");for(const column of cardGrant[1].split(","))articles.add(column.trim());
  const check=(projection,label)=>{
   assert.doesNotMatch(projection,/\*/);
