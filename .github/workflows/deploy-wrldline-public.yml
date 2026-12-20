@@ -132,11 +132,24 @@ jobs:
           PREVIEW_URL: ${{ steps.deploy.outputs.preview_url }}
         run: |
           set -euo pipefail
-          for route in /news/ /section/politics /rss.xml /atom.xml /news-sitemap.xml /article-sitemap.xml; do
+          for route in /news/ /section/politics /rss.xml /atom.xml /news-sitemap.xml; do
             code="$(curl --silent --output /dev/null --write-out '%{http_code}' --max-time 45 "$PREVIEW_URL$route")"
             echo "$route -> $code"
             test "$code" = "200" || { echo "::error::$route returned $code on preview"; exit 1; }
           done
+          # /article-sitemap.xml builds its index by fanning out over every published
+          # article, and each backend call aborts at 8s. A Worker that was just
+          # deployed can answer 503 with Retry-After: 60 before that fan-out is warm,
+          # so this one route gets a bounded retry instead of failing the deploy on a
+          # single cold attempt. Three attempts still fail a real outage.
+          route=/article-sitemap.xml
+          for attempt in 1 2 3; do
+            code="$(curl --silent --output /dev/null --write-out '%{http_code}' --max-time 45 "$PREVIEW_URL$route")"
+            echo "$route -> $code (attempt $attempt/3)"
+            if [ "$code" = "200" ]; then break; fi
+            if [ "$attempt" -lt 3 ]; then sleep 10; fi
+          done
+          test "$code" = "200" || { echo "::error::$route returned $code on preview after 3 attempts"; exit 1; }
       - name: Parity report against production (informational)
         continue-on-error: true
         env:
