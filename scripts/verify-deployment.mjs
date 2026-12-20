@@ -90,11 +90,13 @@ async function main() {
   }
 
   // 3. Static files: live bytes versus the bytes committed at the release.
+  const staticHashes = new Map();
   if (pagesSha) {
     for (const file of STATIC_FILES) {
       let expected = null;
       try { expected = sha256(execFileSync('git', ['show', `${pagesSha}:${file}`], { maxBuffer: 32 * 1024 * 1024 })); }
       catch { record(`static ${file}`, false, 'not present in the deployed commit'); continue; }
+      staticHashes.set(file, expected);
       try {
         const response = await fetch(`${BASE}/${file}`, { headers: { 'User-Agent': 'Mozilla/5.0 (deployment-verifier)' } });
         const body = Buffer.from(await response.arrayBuffer());
@@ -107,10 +109,23 @@ async function main() {
   }
 
   // 4. Origin split: the root must stay on Pages, the Worker must own only its routes.
+  // The Cloudflare proxy in front of this zone strips Pages' x-github-request-id
+  // header, so its absence proves nothing on its own. When it is missing, compare
+  // the served root with the committed index.html: the Worker never serves /.
   try {
     const home = await fetch(`${BASE}/`, { headers: { 'User-Agent': 'Mozilla/5.0 (deployment-verifier)' } });
     const origin = home.headers.get('x-github-request-id');
-    record('home page is served by GitHub Pages', Boolean(origin), origin ? `x-github-request-id ${origin.slice(0, 8)}` : 'no Pages origin header — the Worker may be shadowing /');
+    const homeHash = sha256(Buffer.from(await home.arrayBuffer()));
+    let indexHash = staticHashes.get('index.html') || null;
+    if (!indexHash) {
+      try { indexHash = sha256(execFileSync('git', ['show', `${mainSha}:index.html`], { maxBuffer: 32 * 1024 * 1024 })); }
+      catch { indexHash = null; }
+    }
+    const bytesMatch = Boolean(indexHash) && homeHash === indexHash;
+    record('home page is served by GitHub Pages', Boolean(origin) || bytesMatch,
+      origin ? `x-github-request-id ${origin.slice(0, 8)}`
+        : bytesMatch ? `serves the committed index.html (${homeHash.slice(0, 12)})`
+          : `root ${homeHash.slice(0, 12)} does not match index.html ${String(indexHash).slice(0, 12)} — the Worker may be shadowing /`);
   } catch (error) {
     record('home page is served by GitHub Pages', false, error.message);
   }
@@ -145,7 +160,7 @@ async function main() {
     sampleArticle = xml.match(/\/news\/([0-9a-f-]{36})/i)?.[1] || null;
   } catch { /* reported below through the sitemap check */ }
 
-  const workerRoutes = ['/news/', '/section/politics', '/rss.xml', '/atom.xml', '/news-sitemap.xml', '/__version'];
+  const workerRoutes = ['/news/', '/section/politics', '/rss.xml', '/atom.xml', '/news-sitemap.xml'];
   if (sampleArticle) workerRoutes.unshift(`/news/${sampleArticle}`);
   for (const route of workerRoutes) {
     try {
@@ -162,6 +177,16 @@ async function main() {
     } catch (error) {
       record(`worker route ${route}`, false, error.message);
     }
+  }
+
+  // /__version is answered before the Worker's timing wrapper, so it carries no
+  // server-timing. The Worker's own commit stamp proves ownership of that route.
+  try {
+    const response = await fetch(`${BASE}/__version`, { headers: { 'User-Agent': 'wrldline-deploy-verifier' } });
+    const stamped = response.headers.get('x-wrldline-commit') || '';
+    record('worker route /__version', response.ok && /^[0-9a-f]{7,40}$/.test(stamped), `${response.status} ${stamped ? 'worker' : 'not-worker'}`);
+  } catch (error) {
+    record('worker route /__version', false, error.message);
   }
 
   // 7. Verdict.
