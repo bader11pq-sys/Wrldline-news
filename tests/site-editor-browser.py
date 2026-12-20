@@ -21,7 +21,9 @@ async def main():
         failures = []
         page.on("pageerror", lambda error: failures.append(str(error)))
         await page.goto("http://127.0.0.1:4173/?lang=ar", wait_until="domcontentloaded")
-        await page.locator('[data-choice="denied"]').click()
+        if not await page.locator(".wrldline-consent").count():
+            await page.locator(".wrldline-privacy-settings").first.click()
+        await page.locator('.wrldline-consent [data-choice="denied"]').click()
         await page.get_by_role("button", name="اكتب", exact=True).click()
         panel = page.locator(".wl-site-editor")
         headline = panel.get_by_role("textbox", name="العنوان", exact=True)
@@ -78,7 +80,9 @@ async def check_breaking_lifecycle(browser, allow_local):
     now = datetime(2026, 11, 23, 11, tzinfo=timezone.utc)
     await page.clock.install(time=now)
     await page.goto("http://127.0.0.1:4173/?lang=ar&previewRole=visitor")
-    await page.locator('[data-choice="denied"]').click()
+    if not await page.locator(".wrldline-consent").count():
+        await page.locator(".wrldline-privacy-settings").first.click()
+    await page.locator('.wrldline-consent [data-choice="denied"]').click()
     await expect(page.locator("#breakingStrip")).to_be_hidden()
     await expect(page.locator("[data-site-editor]")).to_have_count(0)
     await page.evaluate("""() => {
