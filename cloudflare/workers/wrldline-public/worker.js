@@ -11,38 +11,6 @@ const MAX_INDEX_PAGES = 50000;
 const PUBLIC_FIELDS = ["id", "title", "summary", "image_url", "author", "lang", "category", "country", "event_country", "source_language", "source_name", "source_url", "url", "sources", "image_credit", "published_at", "is_breaking", "verification", "correction_note", "corrected_at", "audience_lane", "content_type", "received_at", "gate_reason", "verification_note", "verification_note_en", "ten_why_it_matters_ar", "ten_why_it_matters_en", "ten_what_next_ar", "ten_what_next_en"];
 const SOURCE_LABELS = {"arabnews.com":"Arab News","aa.com.tr":"Anadolu Agency","skynewsarabia.com":"Sky News Arabia","aljazeera.net":"Al Jazeera","aljazeera.com":"Al Jazeera","alarabiya.net":"Al Arabiya","reuters.com":"Reuters","apnews.com":"Associated Press","bbc.com":"BBC News","bbc.co.uk":"BBC News","france24.com":"France 24","dw.com":"DW","almodon.com":"Al-Modon","jamaicaobserver.com":"Jamaica Observer","nature.com":"Nature","siasat.com":"The Siasat Daily","al-madina.com":"Al-Madina","akhbaar24.com":"Akhbaar24","aawsat.com":"Asharq Al-Awsat","alriyadh.com":"Al Riyadh","okaz.com.sa":"Okaz","spa.gov.sa":"Saudi Press Agency","kuna.net.kw":"KUNA","wam.ae":"WAM","cnn.com":"CNN","nytimes.com":"The New York Times","theguardian.com":"The Guardian","washingtonpost.com":"The Washington Post","cnbc.com":"CNBC","bloomberg.com":"Bloomberg","ft.com":"Financial Times","gulfnews.com":"Gulf News","jpost.com":"The Jerusalem Post","moneycontrol.com":"Moneycontrol","themalaysianreserve.com":"The Malaysian Reserve","amnesty.org":"Amnesty International","dawn.com":"Dawn","wsj.com":"The Wall Street Journal","sabq.org":"Sabq","asharq.com":"Asharq News","ynet.co.il":"Ynet","tntsports.co.uk":"TNT Sports","skysports.com":"Sky Sports","ohchr.org":"OHCHR","who.int":"World Health Organization","un.org":"United Nations","almonitor.com":"Al-Monitor","middleeasteye.net":"Middle East Eye","haaretz.com":"Haaretz","timesofisrael.com":"The Times of Israel","thenationalnews.com":"The National","khaleejtimes.com":"Khaleej Times","scmp.com":"South China Morning Post","straitstimes.com":"The Straits Times","channelnewsasia.com":"CNA","lemonde.fr":"Le Monde","elpais.com":"El País","spiegel.de":"Der Spiegel","tass.com":"TASS","kyivindependent.com":"The Kyiv Independent","xinhuanet.com":"Xinhua","japantimes.co.jp":"The Japan Times","koreaherald.com":"The Korea Herald","yonhapnews.co.kr":"Yonhap News Agency","dailysabah.com":"Daily Sabah","tehrantimes.com":"Tehran Times","presstv.ir":"Press TV","irna.ir":"IRNA","sana.sy":"SANA","petra.gov.jo":"Petra","wafa.ps":"WAFA","ahram.org.eg":"Ahram Online","moroccoworldnews.com":"Morocco World News","allafrica.com":"AllAfrica","news24.com":"News24","premiumtimesng.com":"Premium Times","independent.co.uk":"The Independent","telegraph.co.uk":"The Telegraph","politico.com":"Politico","axios.com":"Axios","thehill.com":"The Hill","npr.org":"NPR","usatoday.com":"USA Today","latimes.com":"Los Angeles Times"};
 
-/* Wires a «مؤكد من مصدر موثوق» grade may name: top-tier independent agencies
-   only, mirroring TRUSTED_WIRES in verification-grade.js. The grade is only
-   rendered when the story's own recorded links name one of these. */
-const TRUSTED_WIRES = {
-  "reuters.com": { ar: "رويترز", en: "Reuters" },
-  "apnews.com": { ar: "أسوشيتد برس", en: "Associated Press" },
-  "afp.com": { ar: "فرانس برس", en: "AFP" },
-  "bbc.com": { ar: "بي بي سي", en: "BBC News" },
-  "bbc.co.uk": { ar: "بي بي سي", en: "BBC News" }
-};
-function wireForHost(value) {
-  let host = "";
-  try { host = new URL(String(value || "")).hostname.replace(/^www\./, "").toLowerCase(); } catch { return null; }
-  const parts = host.split(".");
-  for (let i = 0; i < parts.length - 1; i++) {
-    const tail = parts.slice(i).join(".");
-    if (TRUSTED_WIRES[tail]) return { domain: tail, ...TRUSTED_WIRES[tail] };
-  }
-  return null;
-}
-function trustedWireOf(article) {
-  const links = [article.source_url];
-  for (const row of Array.isArray(article.sources) ? article.sources : []) {
-    links.push(Array.isArray(row) ? row[1] : (row && (row.url || row.source_url || row.href || row.link)));
-  }
-  for (const link of links) {
-    const hit = wireForHost(link);
-    if (hit) return hit;
-  }
-  return null;
-}
-
 /* Common guesses and older links: slug -> the section that covers it. */
 const SECTION_ALIASES = new Map([
   ["energy", "economy"], ["business", "economy"], ["markets", "economy"], ["trade", "economy"], ["oil", "economy"],
@@ -271,15 +239,8 @@ function trustSummary(article, record, lang, now) {
   const documented = new Set((Array.isArray(article.sources) ? article.sources : [])
     .map(r => { try { return new URL(Array.isArray(r) ? r[1] : (r && (r.url || r.source_url || r.href || r.link)) || "").hostname.replace(/^www\./, ""); } catch { return ""; } })
     .filter(Boolean));
-  // The desk's «مؤكد من مصدر موثوق» needs the named wire in the story's own
-  // links; without it the counted grades decide, so the server badge never
-  // claims a trusted source it cannot name.
-  const wire = v === "trusted_source" ? trustedWireOf(article) : null;
   const key = confirmed || v === "official_confirmed" ? "confirmed"
-    : v === "retracted" ? "retracted"
-    : v === "corrected" ? "corrected"
     : disputed ? "disputed"
-    : wire ? "trusted_source"
     : v === "preliminary" ? "preliminary"
     : v === "single" ? "single"
     : documented.size >= 2 ? "multi"
@@ -288,12 +249,8 @@ function trustSummary(article, record, lang, now) {
     : "unconfirmed";
   const status = { confirmed: l.en ? "Confirmed" : "مؤكد", disputed: l.en ? "Disputed" : "متنازع عليه",
     preliminary: l.en ? "Preliminary" : "أولي", single: l.en ? "Single source" : "مصدر واحد",
-    multi: l.en ? "Multiple sources" : "مصادر متعددة", unconfirmed: l.en ? "Unconfirmed" : "غير مؤكد",
-    corrected: l.en ? "Corrected" : "مصحّح", retracted: l.en ? "Retracted" : "مسحوب",
-    trusted_source: wire ? (l.en ? "Confirmed from a trusted source · " + wire.en : "مؤكد من مصدر موثوق · " + wire.ar) : "" }[key];
-  const note = key === "trusted_source" && wire
-    ? (l.en ? "One report from " + wire.en + ", named above. Independent corroboration is still being sought." : "تقرير واحد من " + wire.ar + " مذكور بالاسم أعلاه. ما زال التأكيد المستقل من مصدر ثانٍ قيد المتابعة.")
-    : (l.en ? "Breaking labels, AI analysis and source counts alone are not human verification." : "وسم العاجل وتحليل الذكاء الاصطناعي وأعداد المصادر وحدها ليست تحققاً بشرياً.");
+    multi: l.en ? "Multiple sources" : "مصادر متعددة", unconfirmed: l.en ? "Unconfirmed" : "غير مؤكد" }[key];
+  const note = l.en ? "Breaking labels, AI analysis and source counts alone are not human verification." : "وسم العاجل وتحليل الذكاء الاصطناعي وأعداد المصادر وحدها ليست تحققاً بشرياً.";
   const translation = translated ? `<p data-translation-review="${humanTranslation ? "reviewed" : "unconfirmed"}">${humanTranslation ? (l.en ? "Human translation review recorded." : "مراجعة بشرية للترجمة مسجلة.") : (l.en ? "Human translation review is not established." : "لم تُثبت مراجعة بشرية للترجمة.")}</p>` : "";
   return `<div data-server-trust="${key}"><p><strong class="pn-badge pn-trust-badge pn-trust-badge--${key}">${status}</strong></p><p data-trust-note>${note}</p>${translation}</div>`;
 }
@@ -335,7 +292,8 @@ ${schema ? `<meta property="article:published_time" content="${escapeHTML(schema
 <link rel="alternate" type="application/rss+xml" title="WRLDLINE NEWS RSS" href="${PUBLIC_ORIGIN}/rss.xml"><link rel="alternate" type="application/atom+xml" title="WRLDLINE NEWS Atom" href="${PUBLIC_ORIGIN}/atom.xml">
 ${!noindex ? '<script src="/analytics-config.js?v=20261115-1" defer></script><script src="/analytics.js?v=20261115-1" defer></script>' : ""}
 ${!noindex ? '<script src="/site-editor.js?v=20261129-simple-composer" defer></script>' : ""}
-${enhance ? '<link rel="stylesheet" href="/article-trust.css?v=20261219-readerfix"><script src="/share.js?v=20261115-canonical" defer></script><script src="/public-news.js?v=20261219-readerfix" defer></script><script src="/verification-grade.js?v=20261220-trustedsource-a11y" defer></script><script src="/article-trust.js?v=20261220-trustedsource" defer></script>' : ""}`;  const html = `<!doctype html><html lang="${escapeHTML(lang)}" dir="${direction}" data-theme="dark"><head>${head}</head><body class="wl-public-news">
+${enhance ? '<link rel="stylesheet" href="/article-trust.css?v=20261219-readerfix"><script src="/share.js?v=20261115-canonical" defer></script><script src="/public-news.js?v=20261219-readerfix" defer></script><script src="/verification-grade.js?v=20261220-a11y-contrast" defer></script><script src="/article-trust.js?v=20261219-readerfix" defer></script>' : ""}`;
+  const html = `<!doctype html><html lang="${escapeHTML(lang)}" dir="${direction}" data-theme="dark"><head>${head}</head><body class="wl-public-news">
 <a class="skip-link" href="#mainContent">${l.en ? "Skip to content" : "تجاوز إلى المحتوى"}</a>
 <header class="wl-header public-news-header"><div class="wl-container wl-masthead"><a class="wl-brand" href="/" aria-label="WRLDLINE NEWS"><span class="wl-brand-mark" aria-hidden="true">W</span><span class="wl-brand-copy"><strong>WRLDLINE</strong><small>GLOBAL NEWS NETWORK</small></span></a><a class="wl-account" href="/account.html">${l.en ? "My account" : "حسابي"}</a></div>
 <nav class="wl-container public-news-nav" aria-label="${l.en ? "News navigation" : "تصفح الأخبار"}">${registryNav(l, currentPath)}</nav></header>
