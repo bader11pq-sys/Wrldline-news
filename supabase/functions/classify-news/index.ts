@@ -109,7 +109,7 @@ Deno.serve(async (req: Request) => {
         && isFreshForLabel(article.published_at);
       const update = {
         category: ruled.category,
-        topics: [ruled.category, ...ruled.secondary.filter((v: string) => v !== "world")],
+        topics: [ruled.category, ...ruled.secondary.filter((v) => v !== "world")],
         classification_confidence: ruled.confidence,
         classification_reason: ("rules:" + ruled.reason).slice(0, 300),
         classification_model_version: RULES_VERSION,

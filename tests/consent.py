@@ -23,7 +23,15 @@ async def run(mode):
         await page.goto("http://127.0.0.1:4173/account.html", wait_until="domcontentloaded")
         await page.wait_for_timeout(1000)
         banner = page.locator(".wrldline-consent")
+        # Consent is opt-in: nothing is measured and no banner is forced on the
+        # reader. The dialog opens from the privacy settings button, so the test
+        # walks the reader's real path before choosing.
+        assert await banner.count() == 0, "Consent dialog must not be forced on the reader"
         before = len(events)
+        settings = page.locator(".wrldline-privacy-settings")
+        if await settings.count():
+            await settings.first.click()
+            await page.wait_for_timeout(200)
         if await banner.count() and await page.locator(f'.wrldline-consent [data-consent="{mode}"]').count():
             await page.locator(f'.wrldline-consent [data-consent="{mode}"]').click()
             await page.wait_for_timeout(500)

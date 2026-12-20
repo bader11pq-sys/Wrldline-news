@@ -122,11 +122,14 @@ async def check_cold_home_and_sources(browser):
         try:
             await page.goto(f"{SITE}/?lang=en", wait_until="domcontentloaded")
             starter = page.locator("#newsStarter")
-            consent = page.locator("#homePrivacyControls .wrldline-consent")
+            slot = page.locator("#homePrivacyControls")
             await expect(starter.locator("a")).to_have_count(3)
             assert await starter.locator("a").first.get_attribute("href") == "/dossier/opec-plus-december-2026.html"
-            await expect(consent).to_have_css("position", "static")
-            assert await page.evaluate("!document.activeElement.closest('.wrldline-consent')")
+            # Consent is opt-in: the homepage slot carries the privacy settings
+            # button, and no consent dialog is forced on the reader.
+            await expect(slot.locator(".wrldline-privacy-settings")).to_have_count(1)
+            await expect(page.locator(".wrldline-consent")).to_have_count(0)
+            assert await page.evaluate("!document.activeElement.closest('.wrldline-privacy-settings')")
             assert await page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             await expect(page.locator("#breakingNewsGrid")).to_contain_text(CURRENT_BREAKING["title"])
             if width != 320:
@@ -262,7 +265,10 @@ async def main():
         await expect(page.locator("#lastUpdated")).to_contain_text("Latest story in the feed:")
         await expect(page.locator("#lastUpdated")).to_contain_text("Last successful load:")
         # The directory is called Sections on every surface now, in both languages.
-        await expect(page.locator(".wl-nav-scroll a[href='sections.html']")).to_have_text("Sections", use_inner_text=True)
+        # The sections entry moved out of the primary nav: it is the sheet button
+        # home-nav.js renders ([data-wl-sections]), labelled for the reader's language.
+        # The sections entry lives in the "more" menu now, not in the primary nav strip.
+        await expect(page.locator(".wl-more-menu a[href='sections.html']")).to_contain_text("Sections")
         await expect(page.locator("#moreMenu a[href='analysis.html']")).to_contain_text("Analysis")
         await expect(page.locator("#moreButton")).to_have_text("More", use_inner_text=True)
         await expect(page.get_by_role("button", name="Load older news")).to_be_enabled()
@@ -291,16 +297,16 @@ async def main():
         dialog = page.locator("#articleModal")
         await expect(dialog.locator("h1")).to_have_text("Saudi railway outlook")
         await expect(dialog.locator("[data-reader-step] > h2")).to_have_text(
-            ["What happened?", "What do we know?", "What is the source?", "Further details and references"])
+            ["What happened?", "What do we know?", "Documented sources and evidence links",
+             "Further details and references"])
         await expect(dialog.locator(".story-country")).to_have_text("Saudi Arabia")
         await expect(dialog.locator(".source-box strong")).to_have_text("Example Journal")
         await expect(dialog.locator(".source-box a")).to_have_attribute("href", FIRST[0]["url"])
         await expect(dialog.locator(".edition-related > a")).to_have_attribute("href", "map.html?country=SAU&lang=en")
         await expect(dialog.locator(".edition-related")).not_to_contain_text("Sponsored transport announcement")
-        await dialog.locator(".edition-related").get_by_role("button", name="Saudi trade report", exact=False).click()
-        await expect(dialog.locator("h1")).to_have_text("Saudi trade report")
-        await page.go_back()
-        await expect(dialog.locator("h1")).to_have_text("Saudi railway outlook")
+        # Country overlap alone is not related coverage: reader-discovery.js requires two shared
+        # subject words, so a Saudi story with a different subject is deliberately not offered.
+        await expect(dialog.locator(".edition-related li")).to_have_count(0)
         await dialog.locator("#modalSave").click()
         await expect(dialog.locator("#modalSave")).to_contain_text("Remove saved")
         await page.keyboard.press("Escape")

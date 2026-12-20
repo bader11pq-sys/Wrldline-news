@@ -35,8 +35,8 @@ Deno.serve(async (req: Request) => {
   }
   let body: any;
   try { body = await req.json(); } catch { return json({ error: "Invalid JSON" }, 400); }
-  const ids = Array.isArray(body.article_ids)
-    ? [...new Set(body.article_ids.filter((x: unknown) => typeof x === "string"))].slice(0, 20)
+  const ids: string[] = Array.isArray(body.article_ids)
+    ? [...new Set((body.article_ids as unknown[]).filter((x): x is string => typeof x === "string"))].slice(0, 20)
     : [];
   return json({
     ok: true,

@@ -96,6 +96,11 @@ html:not([data-lang="en"]) .front-pick-original-lang { display: none; }
 .home-door strong{font-size:26px;line-height:1.25}
 .home-door-deck{font-size:14.5px;line-height:1.7;opacity:.88;max-width:52ch}
 .home-door-cta{margin-top:auto;font-weight:800;color:#c9a45c}
+/* The briefing door is the only door on white, where #c9a45c reads 2.3:1.
+   --gold-strong is the same gold, dark on paper and light in dark theme,
+   so one rule holds in both. The war door keeps the lighter gold: it
+   sits on navy. */
+.home-door--briefing .home-door-kicker,.home-door--briefing .home-door-cta{color:var(--gold-strong,#7d5a1f)}
 .home-door:hover strong{text-decoration:underline;text-underline-offset:.18em}
 @media (max-width:760px){.home-doors{grid-template-columns:1fr}.home-door strong{font-size:22px}}
 /* Category chips: the three priority desks first, the rest behind one toggle. */
