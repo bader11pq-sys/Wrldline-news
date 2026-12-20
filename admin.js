@@ -523,7 +523,11 @@ const credibilityLabel=value=>CREDIBILITY_LABELS[value]?CREDIBILITY_LABELS[value
 // (verification-grade.js TRUSTED_SOURCE_DEGREE_LIVE). One switch, reversible.
 const trustedSourceLive=()=>window.WRLDLINE_VERIFICATION?.TRUSTED_SOURCE_DEGREE_LIVE===true;
 const gateTrustedSourceOption=()=>{
- const select=$("credibilityStatus"),option=select&&select.querySelector('option[value="trusted_source"]');
+ const select=$("credibilityStatus");
+ // The admin DOM is not always a full document: test harnesses and partial renders hand us
+ // elements without querySelector. Absent lookup support means no option to gate, so the
+ // degree simply stays unavailable rather than throwing on load.
+ const option=select&&typeof select.querySelector==="function"?select.querySelector('option[value="trusted_source"]'):null;
  if(!option)return;
  const locked=!trustedSourceLive();
  option.disabled=locked;option.hidden=locked;
