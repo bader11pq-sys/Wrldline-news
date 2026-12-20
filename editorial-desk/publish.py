@@ -104,14 +104,35 @@ def lit(v):
     if isinstance(v, dict): return "'" + json.dumps(v, ensure_ascii=False).replace("'", "''") + "'::jsonb"
     return "'" + str(v).replace("'", "''") + "'"
 
+CATEGORY_AR = {
+    "politics": "سياسة",
+    "rights": "الحقوق والحريات",
+    "economy": "اقتصاد",
+    "security": "أمن ودفاع",
+    "world": "العالم",
+    "sports": "رياضة",
+    "tech": "تقنية",
+    "culture": "ثقافة",
+    "health": "صحة",
+    "science": "علوم",
+    "environment": "بيئة",
+    "society": "مجتمع",
+    "uncategorized": "أخبار",
+}
+
+
 def render_cover(s):
-    """Render a branded cover (navy/gold, category + headline).
+    """Render a branded cover (navy/gold, category kicker + brand only).
 
     LAST RESORT ONLY: a real suitable photo always comes first (see
-    EDITORIAL_DESK.md). Arabic shaping uses Pillow/libraqm natively
-    (direction="rtl"); arabic_reshaper presentation forms are NOT used
-    because Noto Kufi Arabic lacks those glyphs and rendered empty
-    boxes on 2026-12-16. Verify any cover visually before publishing.
+    EDITORIAL_DESK.md). The cover carries no headline: text baked into
+    artwork goes stale the moment the story is edited, and it repeats
+    the title the reader already sees beside the card.
+
+    Arabic shaping uses Pillow/libraqm natively (direction="rtl");
+    arabic_reshaper presentation forms are NOT used because Noto Kufi
+    Arabic lacks those glyphs and rendered empty boxes on 2026-12-16.
+    Verify any cover visually before publishing.
     """
     from PIL import Image, ImageDraw, ImageFont, features
     if not features.check("raqm"):
@@ -120,33 +141,36 @@ def render_cover(s):
     img = Image.new("RGB", (W, H), (10, 18, 38))
     d = ImageDraw.Draw(img)
     d.rectangle([28, 28, W-28, H-28], outline=(201, 162, 39), width=3)
-    cat_ar = {"politics": "سياسة", "economy": "اقتصاد", "rights": "الحقوق والحريات"}.get(s["category"], s["category"])
-    f_cat = ImageFont.truetype("/usr/share/fonts/truetype/noto/NotoKufiArabic-Bold.ttf", 44)
-    f_title = ImageFont.truetype("/usr/share/fonts/truetype/noto/NotoKufiArabic-Bold.ttf", 52)
+    f_cat = ImageFont.truetype("/usr/share/fonts/truetype/noto/NotoKufiArabic-Bold.ttf", 60)
     f_brand = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 34)
-    d.text((W-70, 60), cat_ar, font=f_cat, fill=(201, 162, 39), anchor="ra",
-           direction="rtl", language="ar")
-    # Noto Kufi Arabic lacks some punctuation glyphs (e.g. ':'); strip them
-    # so a cover can never show an empty box.
-    import re
-    cover_title = re.sub(r"[:;؛«»\"'()\[\]{}|\\/@#^*_+=<>~`%٪$€£]", " ",
-                         s["title"].replace("%", " بالمئة ").replace("٪", " بالمئة "))
-    words, lines, cur = cover_title.split(), [], ""
-    for w in words:
-        if len(cur + " " + w) > 34 and cur:
-            lines.append(cur); cur = w
-        else:
-            cur = (cur + " " + w).strip()
-    if cur: lines.append(cur)
-    y = 200
-    for line in lines[:4]:
-        d.text((W-70, y), line, font=f_title, fill=(245, 242, 235), anchor="ra",
-               direction="rtl", language="ar"); y += 82
+    # An unmapped category draws no kicker at all: a raw Latin slug on the
+    # artwork is worse than an empty band.
+    cat_ar = CATEGORY_AR.get(str(s.get("category") or "").strip().lower())
+    if cat_ar:
+        d.text((W//2, H//2 - 20), cat_ar, font=f_cat, fill=(201, 162, 39), anchor="mm",
+               direction="rtl", language="ar")
+        d.line([(W//2 - 90, H//2 + 40), (W//2 + 90, H//2 + 40)], fill=(201, 162, 39), width=2)
     d.text((70, H-80), "WRLDLINE NEWS", font=f_brand, fill=(201, 162, 39))
     return img
 
-def upload_cover(s):
-    """Render the last-resort branded cover and upload to news-media."""
+
+def cover_date_folder(s):
+    """Riyadh calendar date of the story, used as the cover's storage folder."""
+    from datetime import datetime, timedelta, timezone
+    riyadh = timezone(timedelta(hours=3))
+    try:
+        stamp = datetime.fromisoformat(str(s["published_at"]).replace("Z", "+00:00"))
+        return stamp.astimezone(riyadh).date().isoformat()
+    except (KeyError, TypeError, ValueError):
+        return datetime.now(riyadh).date().isoformat()
+
+
+def upload_cover(s, path=None):
+    """Render the last-resort branded cover and upload to news-media.
+
+    path overrides the storage path; the re-render of existing covers passes
+    the object's current path so its public URL never changes.
+    """
     import io, urllib.request
     sys.path.insert(0, "/opt/muse/skills/custom-connector-setup/bin")
     from dynamic_credentials import add_surrogate_to_request, read_json_response
@@ -157,7 +181,7 @@ def upload_cover(s):
     with urllib.request.urlopen(req, timeout=60) as r:
         keys = read_json_response(r)
     svc = next(k["api_key"] for k in keys if k.get("name") == "service_role")
-    path = f"editorial/2026-12-16/{s['slug']}.webp"
+    path = path or f"editorial/{cover_date_folder(s)}/{s['slug']}.webp"
     up = urllib.request.Request(
         f"https://vmaxbnogmmfyrcucapnq.supabase.co/storage/v1/object/news-media/{path}",
         data=buf.getvalue(), method="POST")
