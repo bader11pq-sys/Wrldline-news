@@ -43,18 +43,23 @@
     if (scope.document && !scope.document.getElementById("verification-grade-css")) {
       var style = scope.document.createElement("style");
       style.id = "verification-grade-css";
+      // Two tones per grade, one meaning. --vg keeps the border and the 12% tint
+      // that identify the grade at a glance. The label uses --vg-ink on light
+      // pages and --vg-ink-dark in dark theme: the same hue, pushed far enough
+      // from the tint behind it that the 11px bold text clears 4.5:1 both ways.
+      // Nothing about which colour means which grade changed.
       style.textContent =
-        ".verification-grade{--vg:#8a94a6;display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border:1px solid var(--vg);border-radius:999px;background:color-mix(in srgb,var(--vg) 12%,transparent);color:var(--vg);font-size:11px;font-weight:700;line-height:1.7;white-space:nowrap}" +
-        ".verification-grade--confirmed{--vg:#2e7d4f}" +
-        ".verification-grade--trusted_source{--vg:#0f766e}" +
-        ".verification-grade--multi{--vg:#2563eb}" +
-        ".verification-grade--preliminary{--vg:#7c6aae}" +
-        ".verification-grade--single{--vg:#64748b}" +
-        ".verification-grade--unconfirmed{--vg:#b8860b}" +
-        ".verification-grade--disputed{--vg:#b03a3a}" +
-        ".verification-grade--corrected{--vg:#b8860b}" +
-        ".verification-grade--retracted{--vg:#b03a3a}";
-      (scope.document.head || scope.document.documentElement).appendChild(style);
+        ".verification-grade{--vg:#8a94a6;--vg-ink:#4c5666;--vg-ink-dark:#c5cfdb;display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border:1px solid var(--vg);border-radius:999px;background:color-mix(in srgb,var(--vg) 12%,transparent);color:var(--vg-ink,var(--vg));font-size:11px;font-weight:700;line-height:1.7;white-space:nowrap}" +
+        ".verification-grade--confirmed{--vg:#2e7d4f;--vg-ink:#23603a;--vg-ink-dark:#96dcb2}" +
+        ".verification-grade--trusted_source{--vg:#0f766e;--vg-ink:#0b5c55;--vg-ink-dark:#7fd8ce}" +
+        ".verification-grade--multi{--vg:#2563eb;--vg-ink:#1c4fc0;--vg-ink-dark:#a9c6ff}" +
+        ".verification-grade--preliminary{--vg:#7c6aae;--vg-ink:#5f4d8f;--vg-ink-dark:#cfc3fa}" +
+        ".verification-grade--single{--vg:#64748b;--vg-ink:#46536a;--vg-ink-dark:#c3cfdd}" +
+        ".verification-grade--unconfirmed{--vg:#b8860b;--vg-ink:#6d4f0c;--vg-ink-dark:#f0cd7a}" +
+        ".verification-grade--disputed{--vg:#b03a3a;--vg-ink:#942a2a;--vg-ink-dark:#f7b3b3}" +
+        ".verification-grade--corrected{--vg:#b8860b;--vg-ink:#6d4f0c;--vg-ink-dark:#f0cd7a}" +
+        ".verification-grade--retracted{--vg:#b03a3a;--vg-ink:#942a2a;--vg-ink-dark:#f7b3b3}" +
+        "html[data-theme=\"dark\"] .verification-grade{color:var(--vg-ink-dark,var(--vg-ink))}";      (scope.document.head || scope.document.documentElement).appendChild(style);
     }
   }
 })(typeof window !== "undefined" ? window : globalThis, function () {

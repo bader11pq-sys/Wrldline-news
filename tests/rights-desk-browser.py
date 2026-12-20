@@ -60,22 +60,24 @@ async def main():
             await expect(page.locator(".rf-intro h1")).to_have_text("News for people.", use_inner_text=True)
 
             if width == 375:
-                # The chips mirror the registry primary bar and the Sections tab opens
-                # the shared registry drawer, which is the only all-sections sheet.
+                # The chips mirror the registry primary bar link for link, and the Sections
+                # tab opens the shared sections sheet, which is the only all-sections surface.
+                # The old drawer (#siteDrawer with <summary> groups and a directory link) is
+                # retired; the sheet lists every registry section directly.
                 chips = page.locator(".wlm-chips")
+                primary = page.locator(".wl-nav-scroll a")
+                chip_hrefs = await chips.locator("a").evaluate_all("els => els.map(e => e.getAttribute('href'))")
+                primary_hrefs = await primary.evaluate_all("els => els.map(e => e.getAttribute('href'))")
+                assert chip_hrefs == primary_hrefs, (chip_hrefs, primary_hrefs)
                 await expect(chips.locator('a[href="/section/rights"]')).to_have_text("Rights & Freedoms")
-                await expect(chips.locator('a[href="/section/politics"]')).to_have_text("Politics & World")
-                await expect(chips.locator('a[href="sections.html"]')).to_have_count(1)
-                sections_tab = page.locator('.wlm-tab[aria-controls="siteDrawer"]')
+                sections_tab = page.locator('.wlm-tab[aria-controls="wlmSectionsSheet"]')
                 await sections_tab.click()
-                drawer = page.locator("#siteDrawer")
-                await expect(drawer.locator('summary', has_text="Rights & Freedoms")).to_be_visible()
-                await drawer.locator('summary', has_text="Rights & Freedoms").click()
-                await expect(drawer.locator('a[href="/section/rights"]').first).to_be_visible()
-                directory = drawer.locator('a[href="sections.html"]')
-                await expect(directory).to_be_visible()
-                await expect(directory.locator('span[lang="en"]')).to_have_text("Open the full sections directory")
-                await page.keyboard.press("Escape")
+                sheet = page.locator("#wlmSectionsSheet")
+                await expect(sheet).to_be_visible()
+                await expect(sheet.locator('a[href="/section/rights"]').first).to_be_visible()
+                await expect(sheet.locator('a[href="/section/politics"]').first).to_be_visible()
+                await sheet.locator(".wlm-close").click()
+                await expect(sheet).not_to_be_visible()
                 await expect(sections_tab).to_be_focused()
 
             extras_summary = page.locator("#homeExtras > summary")

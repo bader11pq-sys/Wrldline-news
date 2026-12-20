@@ -299,3 +299,9 @@ html[data-theme="light"] .shorts-body {
 .shorts-copy{padding-block-end:max(1.2rem,env(safe-area-inset-bottom))}
 .shorts-dock{position:relative;z-index:7}
 .shorts-body .wrldline-consent{bottom:calc(76px + env(safe-area-inset-bottom));max-height:min(62dvh,34rem);z-index:8}
+
+/* home-nav.js injects the floating site nav on this page too. On phones it lands on top of
+   the shorts dock and swallows the tap on "Previous", which sent readers back to the
+   homepage instead of the previous story. Shorts carries its own back link and menu, so the
+   floating nav is suppressed at the width where the dock is on screen. */
+@media (max-width: 900px) { .shorts-body .wl-home-nav { display: none !important; } }
