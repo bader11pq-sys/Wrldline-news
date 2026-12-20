@@ -11,6 +11,7 @@
   const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
   const states = {
     confirmed: ["مؤكد", "Confirmed"],
+    trusted_source: ["مؤكد من مصدر موثوق", "Confirmed from a trusted source"],
     unconfirmed: ["غير مؤكد", "Unconfirmed"],
     multi: ["مصادر متعددة", "Multiple sources"],
     preliminary: ["أولي", "Preliminary"],
@@ -107,9 +108,25 @@
     // story status never upgrade it. Corrected/retracted stay distinct.
     // The one grade (verification-grade.js), same as card/box/meter.
     const gradeApi = scope.WRLDLINE_VERIFICATION || (typeof require === "function" ? require("./verification-grade.js") : null);
-    const current = gradeApi ? gradeApi.grade(record, lang).state : "unconfirmed";
+    // get_public_article_trust() returns the credibility record, which does not
+    // always carry the documented source list the grade counts. Fill it from the
+    // source links the server already rendered on this page, so the panel and the
+    // badge on the same page are decided by the same function on the same facts.
+    const domSources = doc && doc.querySelectorAll
+      ? Array.from(doc.querySelectorAll(".pn-source-list a[href]")).slice(0, 8)
+          .map(a => [String(a.textContent || "").trim(), a.getAttribute("href")])
+          .filter(row => row[1])
+      : [];
+    const gradedRecord = (Array.isArray(record.sources) && record.sources.length) || !domSources.length
+      ? record
+      : Object.assign({}, record, { sources: domSources });
+    const graded = gradeApi ? gradeApi.grade(gradedRecord, lang) : null;
+    const current = graded ? graded.state : "unconfirmed";
+    // The named wire travels inside the label, so this box can never show
+    // «مؤكد من مصدر موثوق» without saying who confirmed it.
+    const currentLabel = (graded && graded.label) || pair(states[current], lang);
     const header = node("div", null, "wl-trust-header");
-    header.append(node("h2", text("المصداقية والسياق", "Credibility & context", lang)), node("span", pair(states[current], lang), "wl-trust-badge wl-trust-badge--" + current + " verification-grade verification-grade--" + current));
+    header.append(node("h2", text("المصداقية والسياق", "Credibility & context", lang)), node("span", currentLabel, "wl-trust-badge wl-trust-badge--" + current + " verification-grade verification-grade--" + current));
     root.append(header, node("p", text("هذا تقييم تحريري للأدلة، وليس ضمانًا للحقيقة. ثقة الذكاء الاصطناعي لا تعني التحقق من الخبر.", "This is an editorial assessment of evidence, not a guarantee of truth. AI confidence does not verify a story.", lang), "wl-trust-disclaimer"));
     root.append(node("p", text("آخر مراجعة بشرية: ", "Last human review: ", lang) + stamp(record.trust_reviewed_at, lang), "wl-trust-meta"));
     if (record.trust_needs_review) root.append(node("p", text("يلزم تقييم جديد؛ قد تكون الأدلة أو النص قد تغيرت منذ آخر مراجعة.", "A new assessment is needed; evidence or text may have changed since the last review.", lang), "wl-trust-warning"));
