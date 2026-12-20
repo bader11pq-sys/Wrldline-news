@@ -105,19 +105,21 @@
   </fieldset>
   <fieldset class="credibility-quick" id="credibilityQuick">
    <legend>حالة المصداقية — تغيير فوري بنقرة واحدة</legend>
-   <p class="muted credibility-help" id="credibilityHelp">اختر الحالة ليُحفظ التغيير مباشرة. لا يلزم إرفاق روابط مصادر أو كتابة ملاحظة. تُسجَّل هوية المحرر ووقت التغيير في سجل التدقيق تلقائيًا.</p>
+   <p class="muted credibility-help" id="credibilityHelp">اختر الحالة ليُحفظ التغيير مباشرة. لا يلزم إرفاق روابط مصادر أو كتابة ملاحظة. تُسجَّل هوية المحرر ووقت التغيير في سجل التدقيق تلقائيًا. درجة «مؤكد من مصدر موثوق» تُقبل فقط إذا كان رابط الوكالة الموثوقة (رويترز، أسوشيتد برس، فرانس برس، بي بي سي) مسجَّلاً في مصادر الخبر، وتظهر للقارئ باسم الوكالة دائماً.</p>
    <div class="grid">
     <div><label for="credibilityStatus">حالة المصداقية</label>
      <select id="credibilityStatus" aria-describedby="credibilityHelp credibilitySaveState">
-      <option value="unconfirmed">غير مؤكد</option>
-      <option value="single">مصدر واحد</option>
-      <option value="multi">مؤكد من مصادر متعددة</option>
       <option value="confirmed">مؤكد</option>
-      <option value="field_confirmed">تأكيد ميداني</option>
-      <option value="official_confirmed">تأكيد رسمي</option>
+      <option value="trusted_source">مؤكد من مصدر موثوق</option>
+      <option value="multi">مصادر متعددة</option>
+      <option value="preliminary">أولي</option>
+      <option value="single">مصدر واحد</option>
+      <option value="unconfirmed">غير مؤكد</option>
       <option value="disputed">متنازع عليه</option>
       <option value="corrected">مصحّح</option>
       <option value="retracted">مسحوب</option>
+      <option value="field_confirmed">تأكيد ميداني (يظهر للقارئ: مؤكد)</option>
+      <option value="official_confirmed">تأكيد رسمي (يظهر للقارئ: مؤكد)</option>
      </select></div>
     <div><label for="credibilityNote">ملاحظة داخلية (اختياري)</label><input id="credibilityNote" maxlength="500" placeholder="لماذا تغيّرت الحالة؟"></div>
    </div>
@@ -181,7 +183,7 @@
 <label for="documentedSources">المصادر الموثقة وروابط الأدلة</label><textarea id="documentedSources" dir="auto" placeholder="Reuters | https://..."></textarea>
 <div class="grid"><div><label for="verificationNote">ملاحظة التحقق الظاهرة (عربي)</label><textarea id="verificationNote" maxlength="1200"></textarea></div><div><label for="verificationNoteEn">Verification note (English)</label><textarea id="verificationNoteEn" maxlength="1200" dir="ltr"></textarea></div></div>
 <div class="grid"><div><label for="imageCredit">ائتمان الصورة وترخيصها</label><input id="imageCredit" maxlength="600"></div><div><label for="storySlug">الرابط المختصر</label><input id="storySlug" dir="ltr" maxlength="180" placeholder="editorial-story-slug"></div></div>
-<div class="grid"><div><label for="publishedAt">وقت النشر</label><input id="publishedAt" type="datetime-local"></div><div><label for="countryCode">رمز الدولة</label><input id="countryCode" dir="ltr" maxlength="2" placeholder="SA"></div></div>
+<div class="grid"><div><label for="publishedAt">وقت النشر (UTC)</label><input id="publishedAt" type="datetime-local"></div><div><label for="countryCode">رمز الدولة</label><input id="countryCode" dir="ltr" maxlength="2" placeholder="SA"></div></div>
 <div class="grid"><div><label for="city">المدينة / مكان الحدث</label><input id="city" maxlength="120"></div><div><label for="region">المنطقة</label><input id="region" maxlength="120"></div></div>
 <div class="grid"><div><label for="latitude">خط العرض</label><input id="latitude" type="number" step="any" min="-90" max="90" dir="ltr"></div><div><label for="longitude">خط الطول</label><input id="longitude" type="number" step="any" min="-180" max="180" dir="ltr"></div></div>
 <div class="grid"><div><label for="eventType">نوع الحدث</label><input id="eventType" maxlength="120" placeholder="diplomacy / conflict / economy"></div><div><label for="geoScope">النطاق الجغرافي</label><select id="geoScope"><option value="">غير محدد</option><option value="local">محلي</option><option value="national">وطني</option><option value="regional">إقليمي</option><option value="global">عالمي</option></select></div></div>
@@ -210,7 +212,7 @@
 <div id="status" class="status" role="status" aria-live="polite">يلزم تسجيل الدخول للمتابعة.</div>
 </main>
 <script src="editorial-display.js?v=20261122-metadata" defer></script><script src="reader-prose.js?v=20261122-longread1" defer></script><script src="editor-workspace.js?v=20261125-perf" defer></script>
-<script src="editorial-assist.js?v=20261125-1" defer></script><script src="article-editions.js?v=20261122-bilingual" defer></script><script src="editor-editions.js?v=20261122-bilingual" defer></script><script src="editorial-draft-review.js?v=20261124-human-gate" defer></script><script src="admin.js?v=20261219-noteen1" defer onerror="document.getElementById('status').textContent='تعذر تحميل كود لوحة التحرير. أعد تحميل الصفحة أو افتحها في Safari دون مانع محتوى.';"></script><script src="language.js?v=20261219-perf1" defer></script>
+<script src="editorial-assist.js?v=20261125-1" defer></script><script src="article-editions.js?v=20261122-bilingual" defer></script><script src="editor-editions.js?v=20261122-bilingual" defer></script><script src="editorial-draft-review.js?v=20261124-human-gate" defer></script><script src="verification-grade.js?v=20261220-trustedsource" defer></script><script src="admin.js?v=20261219-noteen1" defer onerror="document.getElementById('status').textContent='تعذر تحميل كود لوحة التحرير. أعد تحميل الصفحة أو افتحها في Safari دون مانع محتوى.';"></script><script src="language.js?v=20261219-perf1" defer></script>
 <script src="admin-updates.js?v=20261219-perf1" defer></script>
 <script src="newsroom-desk-model.js?v=20261126-1" defer></script>
 <script src="newsroom-desk.js?v=20261126-1" defer></script>

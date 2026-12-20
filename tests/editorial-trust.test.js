@@ -193,3 +193,56 @@ test("trust SQL retains atomic grant hardening and SSR publication boundary",()=
  assert.match(sql,/cardinality\(p_article_ids\)>200/);
  assert.ok(sql.indexOf("revoke select on table public.%I")<sql.lastIndexOf("commit;"));
 });
+
+function gateHarness(live){
+ const {doc}=dom(),elements=new Map(),writes=[];
+ const option=new Element("option",doc);option.value="trusted_source";
+ const select=new Element("select",doc);
+ select.querySelector=selector=>{assert.equal(selector,'option[value="trusted_source"]');return option;};
+ elements.set("credibilityStatus",select);
+ doc.getElementById=id=>{if(!elements.has(id))elements.set(id,new Element("div",doc));return elements.get(id);};
+ const context={document:doc,$:doc.getElementById,t:(ar,en)=>en,currentLang:()=>"en",cachedArticles:[],trustSchemaAvailable:true,
+  db:{rpc:async(name)=>{writes.push(name);return {error:null};}},message:()=>{},loadArticles:async()=>{},confirm:()=>true,URL,console,
+  window:{WRLDLINE_VERIFICATION:{TRUSTED_SOURCE_DEGREE_LIVE:live}}};
+ vm.createContext(context);
+ const admin=fs.readFileSync(require.resolve("../admin.js"),"utf8");
+ vm.runInContext(admin.slice(admin.indexOf("// Editorial trust editor:")),context);
+ return {context,select,option,writes};
+}
+
+test("closed gate hides the trusted-source grade and writes nothing on load",()=>{
+ const {option,writes}=gateHarness(false);
+ assert.equal(option.disabled,true);
+ assert.equal(option.hidden,true);
+ assert.deepEqual(writes,[]);
+});
+
+test("closed gate rewrites a forced trusted-source selection back to the saved grade",()=>{
+ const {context,select,writes}=gateHarness(false);
+ select.value="trusted_source";select.dataset.saved="confirmed";
+ vm.runInContext("gateTrustedSourceOption()",context);
+ assert.equal(select.value,"confirmed");
+ assert.deepEqual(writes,[]);
+});
+
+test("open gate leaves the trusted-source grade selectable and still writes nothing on load",()=>{
+ const {option,writes}=gateHarness(true);
+ assert.equal(Boolean(option.disabled),false);
+ assert.equal(Boolean(option.hidden),false);
+ assert.deepEqual(writes,[]);
+});
+
+test("gate tolerates an element without querySelector instead of throwing on load",()=>{
+ const {doc}=dom(),elements=new Map(),writes=[];
+ const select=new Element("select",doc);select.value="unconfirmed";
+ elements.set("credibilityStatus",select);
+ doc.getElementById=id=>{if(!elements.has(id))elements.set(id,new Element("div",doc));return elements.get(id);};
+ const context={document:doc,$:doc.getElementById,t:(ar,en)=>en,currentLang:()=>"en",cachedArticles:[],trustSchemaAvailable:true,
+  db:{rpc:async(name)=>{writes.push(name);return {error:null};}},message:()=>{},loadArticles:async()=>{},confirm:()=>true,URL,console,
+  window:{WRLDLINE_VERIFICATION:{TRUSTED_SOURCE_DEGREE_LIVE:false}}};
+ vm.createContext(context);
+ const admin=fs.readFileSync(require.resolve("../admin.js"),"utf8");
+ vm.runInContext(admin.slice(admin.indexOf("// Editorial trust editor:")),context);
+ assert.deepEqual(writes,[]);
+ assert.equal(select.value,"unconfirmed");
+});

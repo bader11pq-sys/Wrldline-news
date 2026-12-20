@@ -8,9 +8,10 @@ const root = path.join(__dirname, "..");
 const read = file => fs.readFileSync(path.join(root, file), "utf8");
 const html = read("admin.html");
 const js = read("admin.js");
-const migration = read("supabase/migrations/20261126120000_editor_credibility_quick_switch.sql");
+const migration = read("supabase/migrations/20261126120000_editor_credibility_quick_switch.sql")
+  + read("supabase/migrations/20261220180000_trusted_source_degree.sql");
 
-const STATUSES = ["unconfirmed", "single", "multi", "confirmed", "field_confirmed", "official_confirmed", "disputed", "corrected", "retracted"];
+const STATUSES = ["unconfirmed", "single", "multi", "confirmed", "trusted_source", "preliminary", "field_confirmed", "official_confirmed", "disputed", "corrected", "retracted"];
 
 test("the editorial dashboard exposes one immediate credibility selector", () => {
   const fieldset = html.match(/<fieldset class="credibility-quick" id="credibilityQuick">[\s\S]*?<\/fieldset>/);
