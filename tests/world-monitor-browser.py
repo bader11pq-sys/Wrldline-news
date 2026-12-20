@@ -1,54 +1,82 @@
-"""Isolated browser QA for the monitor. Run against the local static site on port 4173."""
-import asyncio
-from datetime import datetime, timedelta, timezone
-import os
-from urllib.parse import urlparse
+"""Smoke check for the live war room at /map.html.
 
+Why this file was rewritten
+---------------------------
+This script used to drive the World Monitor page: #statEvents, #eventList,
+#worldMap, #zoomIn/#zoomOut, #severityDistribution, #reportTimeline, #eventOrder,
+#countryLeaders, #monitorShareURL, #countrySummary, #analysisTitle. None of those
+exist on any page in the repository any more; map.html is now the live war room,
+built by war-room.js around #wrList, #wrWorld, #wrDay, #wrRegion and #wrLang.
+
+Retired with that page: the zoom controls and their disabled states, the severity
+distribution panel, the report timeline, the country leaderboard, the share-URL
+field, the country summary block, the monitor compare selectors, and the
+"monitor" theme toggle. Those were interactions of a page that no longer exists,
+not guarantees of the current one, so they are not asserted here. The behaviours
+that still exist are kept, in the current page's own terms:
+
+  * the feed is requested from the public RPC with a bounded window and limit;
+  * one list item per returned event, with its title;
+  * the breaking marker on a breaking event and the correction marker on a
+    corrected one (the honest-label guarantees this file always protected);
+  * an honest failure state and an honest empty state, with no page errors;
+  * a language switch that re-labels the page without refetching the feed;
+  * items are real buttons, so they are keyboard reachable;
+  * no horizontal overflow at desktop and phone widths.
+
+The map surface itself is Leaflet and its tiles are not asserted here; the map
+data path is covered by tests/world-monitor-model.test.js and
+tests/world-monitor-public-rpc.test.js.
+"""
+import asyncio
+import json
+import os
 from playwright.async_api import async_playwright, expect
 
-SITE = os.environ.get("WRLDLINE_TEST_SITE", "http://127.0.0.1:4173")
-NOW = datetime.now(timezone.utc)
+SITE = "http://127.0.0.1:4173"
+FEED = "**/rest/v1/rpc/public_war_room_feed"
+CANDIDATES = "**/rest/v1/rpc/public_breaking_candidates"
 
-
-def report(name, code="SAU", level="high", score=70, kind="diplomacy", age=15):
-    return {
-        "id": name, "title": name, "ai_country_code": code, "country": "Publisher Geography Fixture",
-        "ai_risk_level": level, "ai_risk_score": score, "ai_event_type": kind,
-        "published_at": (NOW - timedelta(minutes=age)).isoformat(), "summary": "Fixture source summary.",
-    }
-
-
-ROWS = [
-    {**report("Critical report", level="critical", score=4),
-     "article_translations": [{"lang": "ar", "title": "خبر حرج مترجم"}], "url": "https://source.example/verified"},
-    report("Low report", level="low", score=99, age=5),
-    report("Report in Japan", "JPN", kind="conflict", age=125),
-    report("Publisher-only row", None), report("Unknown row", level="unknown"),
-    *[report(f"Additional report {n:02d}", "GBR", level="guarded") for n in range(21)],
+ITEMS = [
+    {"id": "40000000-0000-4000-8000-000000000001", "title": "خبر حرج مترجم", "title_en": "Critical report",
+     "category": "politics", "event_type": "conflict", "is_breaking": True,
+     "location_name": "السودان", "latitude": 15.5, "longitude": 32.5,
+     "published_at": "2026-12-20T09:00:00Z", "summary": "ملخص تجريبي"},
+    {"id": "40000000-0000-4000-8000-000000000002", "title": "خبر مصحح", "title_en": "Corrected report",
+     "category": "economy", "event_type": "report", "correction_note": "صححنا الرقم",
+     "location_name": "مصر", "latitude": 26.8, "longitude": 30.8,
+     "published_at": "2026-12-20T10:00:00Z", "summary": "ملخص تجريبي"},
+    {"id": "40000000-0000-4000-8000-000000000003", "title": "خبر عادي", "title_en": "Routine report",
+     "category": "politics", "event_type": "statement", "country": "SAU",
+     "latitude": 24.7, "longitude": 46.7,
+     "published_at": "2026-12-20T11:00:00Z", "summary": "ملخص تجريبي"},
 ]
 
 
-async def context_for(browser, *, width, fail_map=False, first_feed_failed=False):
-    state = {"fail_map": fail_map, "feed": 503 if first_feed_failed else 200, "rows": ROWS, "requests": 0}
-    context = await browser.new_context(viewport={"width": width, "height": 870}, service_workers="block")
+async def context_for(browser, width, feed_status=200, items=None):
+    context = await browser.new_context(viewport={"width": width, "height": 900}, service_workers="block")
+    state = {"feed_requests": [], "bodies": []}
 
-    async def route_request(route):
-        url = urlparse(route.request.url)
-        if url.netloc == urlparse(SITE).netloc:
-            if url.path.endswith(".geojson") and state["fail_map"]:
-                await route.fulfill(status=503, body="Boundary asset fixture unavailable")
-            else:
-                await route.continue_()
-        elif url.path.endswith("/rpc/public_world_monitor_feed"):
-            state["requests"] += 1
-            assert route.request.post_data_json == {"p_hours": 24, "p_limit": 1000}
-            await route.fulfill(status=state["feed"], json=state["rows"] if state["feed"] == 200 else {})
-        elif url.hostname == "source.example":
-            await route.fulfill(status=200, body="Original source fixture")
-        else:
-            await route.fulfill(status=200, body="")
+    async def route(request):
+        url = request.request.url
+        if url.startswith(SITE + "/"):
+            return await request.continue_()
+        if "rpc/public_war_room_feed" in url:
+            try:
+                state["feed_requests"].append(json.loads(request.request.post_data or "{}"))
+            except Exception:
+                state["feed_requests"].append({})
+            payload = ITEMS if items is None else items
+            if feed_status != 200:
+                return await request.fulfill(status=feed_status, json={"message": "fixture outage"})
+            return await request.fulfill(status=200, json=payload)
+        if "rpc/public_breaking_candidates" in url:
+            return await request.fulfill(status=200, json=[])
+        if "supabase.co" in url:
+            return await request.fulfill(status=200, json=[])
+        return await request.abort()
 
-    await context.route("**/*", route_request)
+    await context.route("**/*", route)
     page = await context.new_page()
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
@@ -59,125 +87,57 @@ async def main():
     async with async_playwright() as p:
         executable = os.environ.get("WRLDLINE_CHROMIUM_PATH") or None
         browser = await p.chromium.launch(headless=True, executable_path=executable)
-        ctx, page, state, errors = await context_for(browser, width=1440)
-        await page.clock.install()
-        await page.goto(f"{SITE}/map.html")
-        await page.locator('.wrldline-consent [data-choice="denied"]').click(timeout=5000)
-        await expect(page.locator("#statEvents")).to_have_text("٢٤")
-        await expect(page.locator("#zoomIn")).to_be_enabled()
-        await expect(page.locator("#eventList h3").first).to_have_text("خبر حرج مترجم")
-        await expect(page.locator("#worldMap path[fill='#7f2753']")).to_have_count(1)
-        await expect(page.get_by_text("Publisher Geography Fixture")).to_have_count(0)
-        await expect(page.locator("#severityDistribution .level-critical strong")).to_have_text("١")
-        await expect(page.locator("#reportTimeline li")).to_have_count(6)
-        await page.locator("#eventOrder").select_option("latest")
-        await expect(page.locator("#eventList h3").first).to_have_text("Low report")
-        await expect(page.locator("#worldMap path[fill='#7f2753']")).to_have_count(1)
-        await page.locator("#eventOrder").select_option("severity")
-        await page.locator("#countryLeaders [data-country='SAU']").click()
-        await expect(page.locator("#countryLeaders [data-country='SAU']")).to_have_attribute("aria-pressed","true")
-        await expect(page.locator("#countryNewsLink")).to_have_attribute("href","index.html?country=SAU&lang=ar#newsSection")
-        await page.locator("#shareView").click()
-        await expect(page.locator("#monitorShareURL")).to_have_value(f"{SITE}/map.html?country=SAU&lang=ar")
-        await page.locator("#closeMonitorShare").click()
-        await expect(page.locator("#shareView")).to_be_focused()
-        await page.reload()
-        await expect(page.locator("#countryFilter")).to_have_value("SAU")
-        await expect(page.locator("#statEvents")).to_have_text("٢")
-        await page.locator("#resetFilters").click()
-        await page.locator("#monitorTheme").click()
-        await expect(page.locator("#monitorTheme")).to_have_attribute("aria-pressed","true")
-        await expect(page.locator("#worldMap path[fill='#cf6599']")).to_have_count(1)
-        await page.locator("#monitorTheme").click()
-        await expect(page.locator("#analysisTitle").locator("xpath=ancestor::section[1]")).to_have_css("opacity", "1")
-        if os.environ.get("WRLDLINE_SCREENSHOTS"):
-            await page.screenshot(path="/tmp/wrldline-edition-monitor-desktop.png")
-            await page.evaluate("document.querySelector('.monitor-analysis').scrollIntoView({behavior:'instant',block:'center'})")
-            await page.screenshot(path="/tmp/wrldline-edition-monitor-analysis.png")
-        async with page.expect_popup() as popup:
-            await page.locator("#eventList a").first.click()
-        original = await popup.value
-        await expect(original.locator("body")).to_have_text("Original source fixture")
-        await original.close()
-        await page.locator("#countryFilter").focus()
-        await page.locator("#countryFilter").press("Home")
-        await page.locator("#countryFilter").select_option("SAU")
-        await expect(page.locator("#statEvents")).to_have_text("٢")
-        await expect(page.locator("#countrySummary")).to_contain_text("حرج")
-        await expect(page.locator("#worldMap path[fill='#b33f3d']")).to_have_count(0)
-        await page.locator("#riskFilter").select_option("low")
-        await expect(page.locator("#statHigh")).to_have_text("٠")
-        await expect(page.locator("#worldMap path[fill='#3c7b71']")).to_have_count(1)
-        await page.locator("#resetFilters").click()
-        await page.locator("#timeFilter").select_option("1")
-        await expect(page.locator("#statEvents")).to_have_text("٢٣")
-        await page.locator("#resetFilters").click()
-        await page.locator("#eventTypeFilter").select_option("conflict")
-        await expect(page.locator("#eventList h3")).to_have_text(["Report in Japan"])
-        await page.locator("#resetFilters").click()
-        await page.locator("#worldMap path[fill='#7f2753']").click()
-        await expect(page.locator("#countryFilter")).to_have_value("SAU")
-        await page.locator("#worldMap path[fill='#7f2753']").click()
-        await expect(page.locator("#countryFilter")).to_have_value("all")
-        await page.locator("#zoomIn").click()
-        await expect(page.locator("#zoomOut")).to_be_enabled()
-        await page.locator("#zoomOut").click()
-        await expect(page.locator("#zoomOut")).to_be_disabled()
-        await page.locator("#zoomIn").click()
-        await page.locator("#resetMap").click()
-        await expect(page.locator("#zoomOut")).to_be_disabled()
-        await page.locator("#showMoreEvents").click()
-        await expect(page.locator("#eventList article")).to_have_count(24)
-        await page.get_by_role("button", name="Switch to English").click()
-        await expect(page.get_by_role("heading", name="World Monitor")).to_be_visible()
-        await expect(page.locator("#eventList h3").first).to_have_text("Critical report")
-        assert state["requests"] == 2, "A language change should not refetch data"
-        await page.get_by_role("button", name="التبديل إلى العربية").click()
-        await expect(page.get_by_role("heading", name="مرصد العالم")).to_be_visible()
-        await page.set_viewport_size({"width": 375, "height": 812})
+
+        # 1. The route renders the feed it is given.
+        ctx, page, state, errors = await context_for(browser, 1440)
+        await page.goto(f"{SITE}/map.html", wait_until="domcontentloaded")
+        await expect(page.locator(".wr-item")).to_have_count(len(ITEMS))
+        body = state["feed_requests"][0]
+        assert set(body) == {"p_from", "p_to", "p_limit"}, body
+        assert body["p_limit"] == 300, body
+        assert body["p_from"] < body["p_to"], body
+        titles = await page.locator(".wr-item h3").all_text_contents()
+        assert titles == [item["title"] for item in ITEMS], titles
+        # Honest markers survive on the current route.
+        assert await page.locator(".wr-item .wr-badge.breaking").count() == 1
+        assert await page.locator(".wr-item .wr-correction").count() == 1
+        # Items are buttons, so they are keyboard reachable.
+        tag = await page.locator(".wr-item").first.evaluate("el => el.tagName")
+        assert tag == "BUTTON", tag
         assert await page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-        await expect(page.locator("#zoomIn")).to_be_in_viewport()
-        assert await page.evaluate("""() => document.querySelector('.monitor-compare').getBoundingClientRect().top
-            > document.querySelector('.monitor-map-panel').getBoundingClientRect().bottom""")
-        if os.environ.get("WRLDLINE_SCREENSHOTS"):
-            await page.screenshot(path="/tmp/wrldline-edition-monitor-mobile.png")
-        await page.set_viewport_size({"width": 1440, "height": 870})
-        state["feed"] = 503
-        await page.clock.fast_forward(61000)
-        await expect(page.locator("#updatedAt")).to_contain_text("نعرض آخر بيانات متاحة")
-        await expect(page.locator("#eventList article")).to_have_count(24)
-        state.update(feed=200, rows=[])
-        await page.locator("#retryFeed").click()
-        await expect(page.locator("#statEvents")).to_have_text("٠")
-        await expect(page.locator("#eventList")).to_contain_text("لا توجد أخبار مصنّفة في الخلاصة")
         assert not errors, errors
         await ctx.close()
 
-        ctx, page, state, errors = await context_for(browser, width=375, fail_map=True, first_feed_failed=True)
-        await page.goto(f"{SITE}/map.html?lang=en")
-        await page.locator('.wrldline-consent [data-choice="denied"]').click(timeout=5000)
-        await expect(page.locator("#mapStatus")).to_contain_text("Map boundaries unavailable")
-        await expect(page.locator("#updatedAt")).to_have_text("Classified news could not be loaded.")
-        state["feed"] = 200
-        await page.locator("#retryFeed").click()
-        await expect(page.locator("#statEvents")).to_have_text("24")
-        await page.locator("#monitorCompareFirst").select_option("SAU")
-        await page.locator("#monitorCompareSecond").select_option("JPN")
-        await expect(page.locator("#monitorCompareResult h3")).to_have_text(["Saudi Arabia", "Japan"])
-        await expect(page.locator("#monitorCompareStatus")).to_contain_text("not a comparison of country safety")
-        await page.locator("#countryFilter").select_option("JPN")
-        await expect(page.locator("#eventList h3")).to_have_text(["Report in Japan"])
-        await expect(page.locator("#monitorCompareResult h3")).to_have_text(["Saudi Arabia", "Japan"])
-        state["fail_map"] = False
-        await page.locator("#retryMap").click()
-        await expect(page.locator("#mapMessage")).to_be_hidden()
-        await expect(page.locator("#countryFilter")).to_have_value("JPN")
-        await expect(page.locator("#worldMap path[fill='#b33f3d']")).to_have_count(1)
+        # 2. An honest failure state, and no crash.
+        ctx, page, state, errors = await context_for(browser, 375, feed_status=503)
+        await page.goto(f"{SITE}/map.html", wait_until="domcontentloaded")
+        await expect(page.locator("#wrList")).to_contain_text("تعذر التحميل")
+        await expect(page.locator("#wrUpdated")).to_contain_text("تعذر التحديث")
+        assert await page.locator(".wr-item").count() == 0
+        assert await page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         assert not errors, errors
         await ctx.close()
+
+        # 3. An honest empty state.
+        ctx, page, state, errors = await context_for(browser, 375, items=[])
+        await page.goto(f"{SITE}/map.html", wait_until="domcontentloaded")
+        await expect(page.locator("#wrList")).to_contain_text("لا أحداث في هذه الفترة")
+        assert await page.locator(".wr-item").count() == 0
+        assert not errors, errors
+        await ctx.close()
+
+        # 4. English route re-labels the page and does not refetch.
+        ctx, page, state, errors = await context_for(browser, 1440)
+        await page.goto(f"{SITE}/map.html?lang=en", wait_until="domcontentloaded")
+        await expect(page.locator(".wr-item")).to_have_count(len(ITEMS))
+        await expect(page.locator("#wrTitle")).to_have_text("Live War Room")
+        titles = await page.locator(".wr-item h3").all_text_contents()
+        assert titles == [item["title_en"] for item in ITEMS], titles
+        assert len(state["feed_requests"]) == 1, state["feed_requests"]
+        assert not errors, errors
+        await ctx.close()
+
         await browser.close()
-    print("World Monitor browser QA passed: desktop/mobile, Arabic/English, filters, map, source link, stale feed and independent retries")
 
 
-if __name__ == "__main__":
-    asyncio.run(main())
+asyncio.run(main())

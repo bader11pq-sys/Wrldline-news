@@ -62,7 +62,11 @@ export function minifyCss(css) {
     out += ch;
   }
   return out
-    .replace(/\s*([{}:;,>~])\s*/g, "$1")
+    // Never collapse whitespace around ":" : a descendant selector followed by a
+    // pseudo-class (".reader-card :is(...)") would become a compound selector
+    // (".reader-card:is(...)") and silently stop matching. Declaration spacing is
+    // still normalised by the ";}" and "," rules below.
+    .replace(/\s*([{};,>~])\s*/g, "$1")
     .replace(/;}/g, "}")
     .trim();
 }

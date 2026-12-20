@@ -52,13 +52,16 @@ test('initial HTML contains published summary, reader impact context, canonical 
   assert.ok(html.includes(a.ai_summary));
   assert.ok(html.includes(a.ai_reader_impact));
   assert.ok(html.includes(a.ai_watch_next));
-  assert.ok(html.includes("لماذا يهم؟"));
+  // ai_reader_impact and ten_why_it_matters_* are separate sections: the impact
+  // step is headed «أثر الخبر على القارئ», the why step «لماذا يهم؟».
+  assert.ok(html.includes("أثر الخبر على القارئ"));
   assert.deepEqual([...html.matchAll(/data-reader-step="([^"]+)"/g)].map(match => match[1]),
     ['event', 'known', 'source', 'impact', 'watch', 'details']);
   assert.ok(html.includes("https://wa.me/?text="));
   assert.ok(html.includes("https://twitter.com/intent/tweet?text="));
   assert.ok(html.includes("https://t.me/share/url?url="));
-  assert.ok(html.includes("ما الذي نراقبه تالياً؟"));
+  assert.ok(html.includes("ما الذي نتابعه؟")); // watch step heading
+  assert.ok(html.includes("لماذا يهم؟") === false, "why step must not appear without ten_why_it_matters_*");
   assert.ok(html.includes("لا يُعد تحققاً بشرياً أو تنبؤاً أو نصيحة مالية شخصية"));
   assert.match(html, new RegExp('<link rel="canonical" href="' + ORIGIN + '/news/' + a.id + '">'));
   assert.ok(html.includes('href="' + a.source_url + '"'));

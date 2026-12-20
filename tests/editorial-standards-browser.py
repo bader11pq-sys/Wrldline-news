@@ -97,12 +97,17 @@ async def test_handoff(browser):
 
     await ctx.route("**/*", net)
     await p.goto(f"{SITE}/contact.html?lang=en")
+    # Consent is opt-in: the dialog is opened from the privacy settings button,
+    # it is never forced on the reader.
+    await expect(p.locator(".wrldline-consent")).to_have_count(0)
+    await p.locator(".wrldline-privacy-settings").first.click()
     await expect(p.get_by_role("dialog", name="Measurement and privacy settings")).to_have_attribute("lang", "en")
     await p.get_by_role("button", name="Decline or withdraw").click()
     await p.goto(f"{SITE}/?lang=en")
-    await expect(p.locator('a[data-editorial-page="about"]')).to_have_attribute("href", "/about-en.html")
+    # The registry link now appears twice (header and footer), so scope to the first.
+    await expect(p.locator('a[data-editorial-page="about"]').first).to_have_attribute("href", "/about-en.html")
     # Registry links carry both languages; the English span is the visible label on /?lang=en.
-    await expect(p.locator('a[data-editorial-page="about"] span[lang="en"]')).to_have_text("Editorial standards")
+    await expect(p.locator('a[data-editorial-page="about"] span[lang="en"]').first).to_have_text("Editorial standards")
     await p.locator("#newsGrid .reader-story-link").first.click()
     await expect(p.locator("#articleModal h1")).to_have_text(TITLE)
     await p.get_by_role("link", name="Report an error", exact=True).click()
