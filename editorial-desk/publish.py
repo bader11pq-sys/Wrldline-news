@@ -22,7 +22,8 @@ dossier_slug, (Arabic «ليش يهمني؟ ووش بعد؟»; fall back to
 reader_impact/watch_next), en: {title, body, summary_short,
 why_it_matters, what_next}
 """
-import json, os, subprocess, sys, uuid
+import hashlib, json, os, re, subprocess, sys, uuid
+from datetime import datetime, timedelta, timezone
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".deps"))
 
 API = ["python3", "/home/hatch/workspace/custom-connectors/custom.supabase/bin/supabase_api.py",
@@ -121,13 +122,55 @@ CATEGORY_AR = {
 }
 
 
+AR_MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
+             "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
+AR_WEEKDAYS = ["الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت", "الأحد"]
+RIYADH = timezone(timedelta(hours=3))
+
+
+def parse_published_at(raw):
+    """Parse an ISO timestamp from Postgres, normalising the fraction first.
+
+    Postgres returns fractional seconds trimmed of trailing zeros (".86"),
+    which datetime.fromisoformat rejects below six digits on Python 3.10;
+    an unparsed stamp used to fall through to "today" and file a cover
+    under the wrong date without any error.
+    """
+    s = str(raw).replace("Z", "+00:00")
+    s = re.sub(r"\.(\d+)", lambda m: "." + (m.group(1) + "000000")[:6], s)
+    try:
+        return datetime.fromisoformat(s)
+    except ValueError:
+        return datetime.fromisoformat(s[:10] + "T00:00:00+00:00")
+
+
+def riyadh_datetime(raw):
+    return parse_published_at(raw).astimezone(RIYADH)
+
+
+def cover_dateline(s):
+    """Arabic dateline: weekday, day, month, year in Asia/Riyadh."""
+    d = riyadh_datetime(s["published_at"])
+    return f"{AR_WEEKDAYS[d.weekday()]} {d.day} {AR_MONTHS[d.month - 1]} {d.year}"
+
+
+def cover_code(article_id):
+    """Deterministic four-digit archival number for an article UUID."""
+    digest = hashlib.sha256(str(article_id).encode("utf-8")).hexdigest()
+    return 1000 + (int(digest[:8], 16) % 9000)
+
+
 def render_cover(s):
-    """Render a branded cover (navy/gold, category kicker + brand only).
+    """Render a branded cover: kicker, dateline, archival number, brand.
 
     LAST RESORT ONLY: a real suitable photo always comes first (see
     EDITORIAL_DESK.md). The cover carries no headline: text baked into
     artwork goes stale the moment the story is edited, and it repeats
-    the title the reader already sees beside the card.
+    the title the reader already sees beside the card. What makes each
+    cover unique is the story's own identity, not its wording: the
+    Riyadh dateline plus a four-digit number derived from the article
+    UUID. Both are stable, so the same story always renders the same
+    card. A story dict without an "id" renders without the number.
 
     Arabic shaping uses Pillow/libraqm natively (direction="rtl");
     arabic_reshaper presentation forms are NOT used because Noto Kufi
@@ -142,27 +185,32 @@ def render_cover(s):
     d = ImageDraw.Draw(img)
     d.rectangle([28, 28, W-28, H-28], outline=(201, 162, 39), width=3)
     f_cat = ImageFont.truetype("/usr/share/fonts/truetype/noto/NotoKufiArabic-Bold.ttf", 60)
+    f_date = ImageFont.truetype("/usr/share/fonts/truetype/noto/NotoKufiArabic-Regular.ttf", 31)
+    f_code = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 30)
     f_brand = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 34)
     # An unmapped category draws no kicker at all: a raw Latin slug on the
     # artwork is worse than an empty band.
     cat_ar = CATEGORY_AR.get(str(s.get("category") or "").strip().lower())
     if cat_ar:
-        d.text((W//2, H//2 - 20), cat_ar, font=f_cat, fill=(201, 162, 39), anchor="mm",
+        d.text((W//2, H//2 - 74), cat_ar, font=f_cat, fill=(201, 162, 39), anchor="mm",
                direction="rtl", language="ar")
-        d.line([(W//2 - 90, H//2 + 40), (W//2 + 90, H//2 + 40)], fill=(201, 162, 39), width=2)
+        d.line([(W//2 - 100, H//2 - 12), (W//2 + 100, H//2 - 12)], fill=(201, 162, 39), width=2)
+    if s.get("published_at"):
+        d.text((W//2, H//2 + 44), cover_dateline(s), font=f_date, fill=(206, 198, 180),
+               anchor="mm", direction="rtl", language="ar")
+    if s.get("id"):
+        d.text((W-70, H-80), f"\u2116 {cover_code(s['id'])}", font=f_code,
+               fill=(201, 162, 39), anchor="ra")
     d.text((70, H-80), "WRLDLINE NEWS", font=f_brand, fill=(201, 162, 39))
     return img
 
 
 def cover_date_folder(s):
     """Riyadh calendar date of the story, used as the cover's storage folder."""
-    from datetime import datetime, timedelta, timezone
-    riyadh = timezone(timedelta(hours=3))
     try:
-        stamp = datetime.fromisoformat(str(s["published_at"]).replace("Z", "+00:00"))
-        return stamp.astimezone(riyadh).date().isoformat()
+        return riyadh_datetime(s["published_at"]).date().isoformat()
     except (KeyError, TypeError, ValueError):
-        return datetime.now(riyadh).date().isoformat()
+        return datetime.now(RIYADH).date().isoformat()
 
 
 def upload_cover(s, path=None):
@@ -218,7 +266,8 @@ def publish(s):
     if not s.get("image_url"):
         s["image_url"] = upload_cover(s)
         s.setdefault("image_credit", "غلاف تحريري من غرفة تحرير وردلاين نيوز")
-    aid = str(uuid.uuid4())
+    s.setdefault("id", str(uuid.uuid4()))  # so the cover can carry the story number
+    aid = s["id"]
     url = f"editorial-{s['slug']}-{aid[:8]}"
     entities = s.get("entities", [])
     if s.get("image_credit"):
