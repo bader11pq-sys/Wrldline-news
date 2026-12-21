@@ -204,7 +204,7 @@ async def check_supplemental_sections(browser):
                                  popular=(200, [FIRST[1]]))
         state["section_gates"]["exclusive"] = asyncio.Event()
         await open_home(page, "?lang=en")
-        await expect(page.locator("#newsGrid .reader-story-link")).to_have_count(24)
+        await expect(page.locator("#newsGrid .reader-story-link, .wl-r6-hero .reader-story-link")).to_have_count(24)
         await expect(page.locator("#popularStoriesGrid")).to_contain_text("Saudi trade report", timeout=2000)
         await expect(page.locator("#exclusiveNewsGrid")).to_have_text("Loading exclusive stories…")
         await expect(page.locator("#breakingFeedNotice")).to_contain_text("This section could not load.")
@@ -260,7 +260,9 @@ async def main():
         context, page, state, errors = await setup(browser, 1440)
         await open_home(page, "?lang=en")
         cards = page.locator("#newsGrid .reader-story-link")
-        await expect(cards).to_have_count(24)
+        hero = page.locator(".wl-r6-hero .reader-story-link")
+        # The hero holds one of the 24 stories, so the total is the grid plus the hero slot.
+        await expect(page.locator("#newsGrid .reader-story-link, .wl-r6-hero .reader-story-link")).to_have_count(24)
         await expect(page.locator("#connectionLabel")).to_have_text("News feed loaded")
         await expect(page.locator("#lastUpdated")).to_contain_text("Latest story in the feed:")
         await expect(page.locator("#lastUpdated")).to_contain_text("Last successful load:")
@@ -282,17 +284,21 @@ async def main():
         await page.locator("#countryFilter").select_option("SAU")
         await page.locator("#formatFilter").select_option("analysis")
         await page.locator("#sortFilter").select_option("oldest")
-        await expect(cards).to_have_text(["Saudi railway outlook"])
+        # The hero is pinned and sits outside the filtered set, so the filtered grid holds only
+        # the matches that are not in the hero slot.
+        await expect(hero).to_have_text(["Saudi railway outlook"])
+        await expect(cards).to_have_count(0)
         assert parse_qs(urlparse(page.url).query) == {
             "country": ["SAU"], "format": ["analysis"], "lang": ["en"], "sort": ["oldest"],
         }
         await page.reload()
-        await expect(cards).to_have_text(["Saudi railway outlook"])
-        await expect(page.locator("#newsGrid .content-analysis")).to_have_text("Analysis")
+        await expect(hero).to_have_text(["Saudi railway outlook"])
+        await expect(cards).to_have_count(0)
+        await expect(page.locator(".wl-r6-hero .content-analysis")).to_have_text("Analysis")
         await page.locator("#loadMoreButton").click()
-        await expect(cards).to_have_text(["Earlier railway analysis", "Saudi railway outlook"])
+        await expect(cards).to_have_text(["Earlier railway analysis"])
         assert 24 in state["offsets"]
-        trigger = cards.filter(has_text="Saudi railway outlook")
+        trigger = page.locator("#newsGrid .reader-story-link, .wl-r6-hero .reader-story-link").filter(has_text="Saudi railway outlook")
         await trigger.click()
         dialog = page.locator("#articleModal")
         await expect(dialog.locator("h1")).to_have_text("Saudi railway outlook")
@@ -349,7 +355,7 @@ async def main():
                 await expect(page.locator("#lastUpdated")).to_have_text("Update unavailable")
                 state["home_failure"] = False
                 await page.locator("#newsGrid [data-reader-action=retry]").click()
-            await expect(page.locator("#newsGrid .reader-story-link")).to_have_count(24)
+            await expect(page.locator("#newsGrid .reader-story-link, .wl-r6-hero .reader-story-link")).to_have_count(24)
             await page.get_by_role("button", name="التبديل إلى العربية").click()
             await expect(page.locator("#editionMonitorTitle")).to_have_text("مرصد العالم")
             if mode == "empty":
@@ -369,14 +375,14 @@ async def main():
         cards = page.locator("#newsGrid .reader-story-link")
         refresh = page.locator("#feedRefreshButton")
         meta = page.locator("#lastUpdated")
-        await expect(cards).to_have_count(1)
+        await expect(page.locator("#newsGrid .reader-story-link, .wl-r6-hero .reader-story-link")).to_have_count(1)
         await expect(meta).to_contain_text("No new stories in the past 6 hours.")
         old_meta = await meta.text_content()
         await expect(refresh).not_to_have_attribute("aria-busy", "true")
         state["home_failure"] = True
         await refresh.click()
         await expect(meta).to_have_text("Refresh failed; showing last loaded news. " + old_meta)
-        await expect(cards).to_have_count(1)
+        await expect(page.locator("#newsGrid .reader-story-link, .wl-r6-hero .reader-story-link")).to_have_count(1)
         await expect(refresh).not_to_have_attribute("aria-busy", "true")
 
         state["home_failure"], state["first"] = False, []
@@ -387,7 +393,7 @@ async def main():
         state["first"] = [{**FIRST[0], "published_at": None}]
         await refresh.click()
         await expect(meta).to_contain_text("Latest publication date unavailable")
-        await expect(cards).to_have_count(1)
+        await expect(page.locator("#newsGrid .reader-story-link, .wl-r6-hero .reader-story-link")).to_have_count(1)
         await expect(refresh).not_to_have_attribute("aria-busy", "true")
         state["first"] = FIRST
         await refresh.click()
