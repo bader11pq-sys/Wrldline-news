@@ -81,7 +81,25 @@ async function main() {
     const latest = builds[0];
     pagesSha = latest?.commit || null;
     record('pages build status', latest?.status === 'built', `${latest?.status} @ ${pagesSha?.slice(0, 7)} (${latest?.created_at})`);
-    record('pages serves the release commit', pagesSha === mainSha, `pages=${pagesSha?.slice(0, 7) || 'unknown'} release=${mainSha.slice(0, 7)}`);
+    // A promote can sit at the approval gate for hours, and main moves on while it
+    // waits. What matters is that the served bytes come from a commit that contains
+    // the release, not that Pages is still sitting on exactly that commit.
+    const pagesCommitKnown = Boolean(pagesSha) && (() => {
+      try { execFileSync('git', ['cat-file', '-e', `${pagesSha}^{commit}`], { stdio: 'ignore' }); return true; }
+      catch { return false; }
+    })();
+    const pagesContainsRelease = pagesSha === mainSha || (pagesCommitKnown && (() => {
+      try { execFileSync('git', ['merge-base', '--is-ancestor', mainSha, pagesSha], { stdio: 'ignore' }); return true; }
+      catch { return false; }
+    })());
+    record('pages serves the release commit', pagesContainsRelease,
+      pagesSha === mainSha
+        ? `pages=${pagesSha.slice(0, 7)} release=${mainSha.slice(0, 7)}`
+        : pagesContainsRelease
+          ? `pages=${pagesSha.slice(0, 7)} is ahead of release=${mainSha.slice(0, 7)} and contains it`
+          : pagesCommitKnown
+            ? `pages=${pagesSha?.slice(0, 7)} does not contain release=${mainSha.slice(0, 7)}`
+            : `pages=${pagesSha?.slice(0, 7) || 'unknown'} is not in the local history (checkout needs fetch-depth 0)`);
     const failed = builds.filter(b => b.status === 'errored');
     record('no failed pages builds in the last five', failed.length === 0, failed.length ? `${failed.length} errored: ${failed.map(b => b.commit?.slice(0, 7)).join(', ')}` : 'none');
   } catch (error) {
