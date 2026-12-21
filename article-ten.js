@@ -752,6 +752,21 @@
     else if (body) body.prepend(root);
     else host.prepend(root);
 
+    // Keep the story first. The reading-level toolbar and the verification badge
+    // stay above it; the why/next context, the 30-second panel, the deeper-reading
+    // list and the share row move below the opening step, so the first paragraph
+    // follows the headline instead of sitting under three blocks of context.
+    var tail = el(doc, "div", "wl-ten-tail");
+    tail.dir = rtl ? "rtl" : "ltr";
+    tail.lang = lang;
+    [quick, whyHolder, deep, actions].forEach(function (node) { tail.append(node); });
+    var opening = host.querySelector(".reader-step");
+    if (opening && opening.parentElement) opening.after(tail);
+    else if (body) body.append(tail);
+    else host.append(tail);
+    var shareRow = host.querySelector(".article-actions");
+    if (shareRow && shareRow.parentElement && tail.parentElement) tail.after(shareRow);
+
     // Existing sections toggled per level. Only elements visible at enhance
     // time are managed, so originally-hidden content stays hidden.
     var managed = Array.prototype.slice.call(
@@ -804,6 +819,7 @@
         managed.forEach(function (node) { node.hidden = false; });
         delete host.dataset.wlTenLevel;
         root.remove();
+        if (tail.parentElement) tail.remove();
       }
     };
   }

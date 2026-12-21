@@ -120,3 +120,43 @@
   .wl-ten-level,.wl-ten-deep-link,.wl-ten-share-button{transition:none}
   .wl-ten-deep-link:hover{transform:none}
 }
+
+/* Reader first screen: weight and spacing only. No wording, badge or editorial
+   rule changes; the story itself is moved by article-ten.js. */
+
+/* The context block now lives outside .wl-ten, so it carries the same palette
+   for its children. */
+.wl-ten-tail{
+  --wl-ten-navy:#0d1a2b; --wl-ten-navy2:#1d3550; --wl-ten-gold:#c99b55;
+  --wl-ten-gold-strong:#7d5a1f; --wl-ten-paper:#f5f2ea; --wl-ten-ink:#101b2b;
+  --wl-ten-muted:#5c6878; --wl-ten-line:#e2dccf;
+  display:grid; gap:14px; margin:8px 0;
+}
+
+/* 1. The reading-level control stays where it is, but stops competing with the
+      headline: an underline for the active level instead of a filled navy pill. */
+.wl-ten .wl-ten-levels{background:transparent;border-color:var(--wl-ten-line);padding:0 2px;gap:2px}
+.wl-ten .wl-ten-level{padding:6px 12px;font-size:12.5px}
+.wl-ten .wl-ten-level.is-active{
+  background:transparent;color:var(--wl-ten-navy);font-weight:800;
+  box-shadow:inset 0 -2px 0 var(--wl-ten-gold);
+}
+
+/* 2. The verification line keeps every word and its state colour, as one
+      compact row instead of a full tinted card. */
+.wl-ten .wl-ten-badge{padding:0;border:0;background:transparent;font-size:12.5px;gap:6px;flex-wrap:wrap;row-gap:2px}
+.wl-ten .wl-ten-badge-dot{width:8px;height:8px}
+.wl-ten .wl-ten-badge-label{color:var(--wl-ten-ink)}
+
+/* 3. Tighter header to story spacing. */
+.modal-article-body .wl-ten{margin:10px 0 4px;gap:10px}
+
+/* 4. A quiet marker for where the story itself begins. */
+.modal-article-body > .reader-step:first-of-type{
+  border-top:2px solid var(--wl-ten-gold);
+  padding-top:12px;
+}
+
+/* 5. The context block reads as secondary to the story. */
+.wl-ten-tail .wl-ten-why-block{padding:14px 16px}
+.wl-ten-tail .wl-ten-why-block h2{font-size:14px}
