@@ -168,6 +168,41 @@
     }
   }
 
+  /* The feed's own click handler is bound to #newsGrid, and the hero sits outside
+   * the grid, so a click on the hero card would do nothing. Mirror that handler
+   * on the hero itself: the headline button opens the story, the save button
+   * saves it, and a click anywhere else on the card (the image included) opens
+   * it too. Links and other buttons inside the card keep their own behaviour. */
+  function openStory(id) {
+    if (!id) return;
+    var fn = window.openArticle || (window.WRLDLINE_UI && window.WRLDLINE_UI.openArticle);
+    if (typeof fn === "function") fn(id);
+  }
+  function onHeroClick(event) {
+    var target = event.target;
+    if (!target || !target.closest) return;
+    var save = target.closest("[data-save]");
+    if (save) {
+      event.preventDefault();
+      if (typeof window.toggleSaved === "function") window.toggleSaved(save.dataset.save);
+      return;
+    }
+    var open = target.closest("[data-open]");
+    if (open) {
+      event.preventDefault();
+      openStory(open.dataset.open);
+      return;
+    }
+    if (target.closest("a,button,input,select,textarea")) return;
+    var card = target.closest("." + CARD);
+    if (card) openStory(storyId(card));
+  }
+  function bindHero() {
+    if (!heroEl || heroEl.dataset.wlHeroClick) return;
+    heroEl.dataset.wlHeroClick = "1";
+    heroEl.addEventListener("click", onHeroClick);
+  }
+
   /* The feed head already titles this block أحدث الأخبار, so no second heading
    * is added: the newest cards simply lead the grid, newest first. Idempotent -
    * running it again on an ordered grid moves nothing. */
@@ -195,6 +230,7 @@
     var host = heroEl.parentNode;
     if (host && host.firstElementChild !== heroEl) host.insertBefore(heroEl, host.firstElementChild);
     if (!heroId) heroId = storyId(heroEl.querySelector("." + CARD));
+    bindHero();
     dropHeroCopy(g);
     pruneEmptyGroups(g);
     buildLatest(g);
