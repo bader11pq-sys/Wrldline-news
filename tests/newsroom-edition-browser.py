@@ -204,7 +204,7 @@ async def check_supplemental_sections(browser):
                                  popular=(200, [FIRST[1]]))
         state["section_gates"]["exclusive"] = asyncio.Event()
         await open_home(page, "?lang=en")
-        await expect(page.locator("#newsGrid .reader-story-link")).to_have_count(24)
+        await expect(page.locator("#newsGrid .reader-story-link, .wl-r6-hero .reader-story-link")).to_have_count(24)
         await expect(page.locator("#popularStoriesGrid")).to_contain_text("Saudi trade report", timeout=2000)
         await expect(page.locator("#exclusiveNewsGrid")).to_have_text("Loading exclusive stories…")
         await expect(page.locator("#breakingFeedNotice")).to_contain_text("This section could not load.")
@@ -260,7 +260,8 @@ async def main():
         context, page, state, errors = await setup(browser, 1440)
         await open_home(page, "?lang=en")
         cards = page.locator("#newsGrid .reader-story-link")
-        await expect(cards).to_have_count(24)
+        # The hero holds one of the 24 stories, so the total is the grid plus the hero slot.
+        await expect(page.locator("#newsGrid .reader-story-link, .wl-r6-hero .reader-story-link")).to_have_count(24)
         await expect(page.locator("#connectionLabel")).to_have_text("News feed loaded")
         await expect(page.locator("#lastUpdated")).to_contain_text("Latest story in the feed:")
         await expect(page.locator("#lastUpdated")).to_contain_text("Last successful load:")
@@ -349,7 +350,7 @@ async def main():
                 await expect(page.locator("#lastUpdated")).to_have_text("Update unavailable")
                 state["home_failure"] = False
                 await page.locator("#newsGrid [data-reader-action=retry]").click()
-            await expect(page.locator("#newsGrid .reader-story-link")).to_have_count(24)
+            await expect(page.locator("#newsGrid .reader-story-link, .wl-r6-hero .reader-story-link")).to_have_count(24)
             await page.get_by_role("button", name="التبديل إلى العربية").click()
             await expect(page.locator("#editionMonitorTitle")).to_have_text("مرصد العالم")
             if mode == "empty":

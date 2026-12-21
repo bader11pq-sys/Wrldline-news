@@ -1,10 +1,14 @@
-/* WRLDLINE — r6 stage 3b: open the interface with the rights lead that concerns Arabs.
+/* WRLDLINE — r6 stage 3d: rights-and-Arab hero, plus a latest-news band that
+ * survives the feed's own re-renders.
  *
- * Badr's rule (messages 200933358 and 200990285): the hero is pinned to
- * الحقوق والحريات, and specifically to a story that concerns Arabs, because the
- * platform is for an Arab audience.
+ * Badr's rules:
+ *   - The hero is pinned to الحقوق والحريات, specifically to a story that
+ *     concerns Arabs, because the platform is for an Arab audience
+ *     (messages 200933358 and 200990285).
+ *   - Directly under the hero the reader gets أحدث الأخبار across every
+ *     section, not the first section group (message 201102215).
  *
- * How the story is chosen:
+ * How the hero story is chosen:
  *   1. If the feed's own lead is a rights story about an Arab country, it stays
  *      the hero - it already satisfies both conditions and it is the top story.
  *   2. Otherwise the first card under الحقوق والحريات whose country tag is Arab
@@ -14,9 +18,19 @@
  * Whichever card is displaced takes the chosen card's place, so no story is
  * lost and none is duplicated.
  *
- * Country comes from the card's own .story-country chip, the same tag the card
- * renders. Pure reordering of existing nodes: no data, no content, no routes.
- * Reversible by removing the script tag.
+ * How the latest band works: the feed head already titles the block
+ * أحدث الأخبار, so no second heading is added; the newest cards (by each card's
+ * own time[datetime]) are moved to the top of the grid. Cards are moved, never
+ * copied, so the count never changes.
+ *
+ * Why the observer: script.js re-renders #newsGrid whenever the feed refreshes
+ * (first paint, then again when fresh rows land, and on every filter change).
+ * That render rebuilds the grid from its own data, so it puts the hero story
+ * back as a card and restores feed order. This script therefore re-applies its
+ * two rules after every render instead of only once. Country comes from the
+ * card's own .story-country chip, the same tag the card renders. Pure
+ * reordering of existing nodes: no data, no content, no routes. Reversible by
+ * removing the script tag.
  */
 (function () {
   var RIGHTS = "الحقوق والحريات";
@@ -26,11 +40,42 @@
     "الاردن", "فلسطين", "مصر", "ليبيا", "تونس", "الجزائر", "المغرب", "موريتانيا",
     "السودان", "الصومال", "جيبوتي", "جزر القمر", "العرب", "الخليج", "الشرق الأوسط"
   ];
-  var tries = 0;
+  var CARD = "news-card";
+  var HEAD = "wl-front-group-heading";
+  var BAND = "wl-r6-latest-card";
+  var LATEST_COUNT = 6;
+  var PASS_DELAY = 0;
 
+  var heroEl = null;
+  var heroId = "";
+  var observer = null;
+  var queued = false;
+  var tries = 0;
+  var poll = null;
+
+  function grid() {
+    return document.getElementById("newsGrid");
+  }
+  function clean(text) {
+    return (text || "").replace(/\s+/g, " ").trim();
+  }
   function label(card, sel) {
     var el = card.querySelector(sel);
-    return el ? (el.textContent || "").replace(/\s+/g, " ").trim() : "";
+    return el ? clean(el.textContent) : "";
+  }
+  function isCard(node) {
+    return !!node && !!node.classList && node.classList.contains(CARD);
+  }
+  function isHead(node) {
+    return !!node && !!node.classList && node.classList.contains(HEAD);
+  }
+  function storyId(card) {
+    return card && card.dataset ? (card.dataset.storyId || "") : "";
+  }
+  function stampOf(card) {
+    var t = card.querySelector("time[datetime]");
+    var v = t ? Date.parse(t.getAttribute("datetime")) : NaN;
+    return isNaN(v) ? 0 : v;
   }
   function isRights(card) {
     return label(card, ".category-label") === RIGHTS;
@@ -46,34 +91,30 @@
   function cardsAfter(head) {
     var out = [];
     var n = head.nextElementSibling;
-    while (n && !(n.classList && n.classList.contains("wl-front-group-heading"))) {
-      if (n.classList && n.classList.contains("news-card")) out.push(n);
+    while (n && !isHead(n)) {
+      if (isCard(n)) out.push(n);
       n = n.nextElementSibling;
     }
     return out;
   }
 
-  function build() {
-    var grid = document.getElementById("newsGrid");
-    if (!grid) return false;
-    var feedLead = grid.querySelector(".news-card");
+  /* Build the hero once. Later renders leave it alone: the pick is pinned. */
+  function buildHero() {
+    if (heroEl && heroEl.isConnected) return true;
+    var g = grid();
+    if (!g) return false;
+    var feedLead = g.querySelector("." + CARD);
     if (!feedLead || !feedLead.querySelector("h3")) return false;
-    if (document.querySelector(".wl-r6-hero")) return true;
     var main = document.querySelector("main");
     if (!main) return false;
 
     var heroHead = feedLead.previousElementSibling;
-    if (!heroHead || !heroHead.classList || !heroHead.classList.contains("wl-front-group-heading")) {
-      heroHead = null;
-    }
+    if (!isHead(heroHead)) heroHead = null;
 
-    var heads = [].slice.call(grid.querySelectorAll(".wl-front-group-heading"));
+    var heads = [].slice.call(g.querySelectorAll("." + HEAD));
     var rightsHead = null;
     for (var i = 0; i < heads.length; i++) {
-      if ((heads[i].textContent || "").replace(/\s+/g, " ").trim() === RIGHTS) {
-        rightsHead = heads[i];
-        break;
-      }
+      if (clean(heads[i].textContent) === RIGHTS) { rightsHead = heads[i]; break; }
     }
 
     var heroCard = feedLead;
@@ -102,10 +143,106 @@
     if (heroHead) hero.appendChild(heroHead);
     hero.appendChild(heroCard);
     main.insertBefore(hero, main.firstElementChild);
+    heroEl = hero;
+    heroId = storyId(heroCard);
     return true;
   }
 
-  var iv = setInterval(function () {
-    if (build() || ++tries > 60) clearInterval(iv);
+  /* A re-render creates a fresh card for the story the hero already holds.
+   * Remove that copy so the story appears exactly once on the page. */
+  function dropHeroCopy(g) {
+    if (!heroId) return;
+    var copies = [].slice.call(g.querySelectorAll("." + CARD));
+    for (var i = 0; i < copies.length; i++) {
+      if (storyId(copies[i]) === heroId) copies[i].remove();
+    }
+  }
+
+  /* Removing the hero's copy can leave its group heading with nothing under it.
+   * A heading is empty when nothing sits between it and the next heading. */
+  function pruneEmptyGroups(g) {
+    var heads = [].slice.call(g.querySelectorAll("." + HEAD));
+    for (var i = 0; i < heads.length; i++) {
+      var next = heads[i].nextElementSibling;
+      if (!next || isHead(next)) heads[i].remove();
+    }
+  }
+
+  /* The feed head already titles this block أحدث الأخبار, so no second heading
+   * is added: the newest cards simply lead the grid, newest first. Idempotent -
+   * running it again on an ordered grid moves nothing. */
+  function buildLatest(g) {
+    var cards = [].slice.call(g.children).filter(isCard);
+    if (!cards.length) return false;
+    if (!g.querySelector("." + HEAD)) return false; /* filtered view: leave the reader's order alone */
+    var ranked = cards
+      .map(function (c, i) { return { c: c, v: stampOf(c), i: i }; })
+      .sort(function (a, b) { return b.v - a.v || a.i - b.i; });
+    var n = Math.min(LATEST_COUNT, ranked.length);
+    for (var k = 0; k < n; k++) {
+      var want = ranked[k].c;
+      if (g.children[k] !== want) g.insertBefore(want, g.children[k] || null);
+      want.classList.add(BAND);
+    }
+    for (var j = n; j < ranked.length; j++) ranked[j].c.classList.remove(BAND);
+    return true;
+  }
+
+  function pass() {
+    var g = grid();
+    if (!g) return false;
+    if (!buildHero()) return false;
+    var host = heroEl.parentNode;
+    if (host && host.firstElementChild !== heroEl) host.insertBefore(heroEl, host.firstElementChild);
+    if (!heroId) heroId = storyId(heroEl.querySelector("." + CARD));
+    dropHeroCopy(g);
+    pruneEmptyGroups(g);
+    buildLatest(g);
+    return true;
+  }
+
+  /* Our own reordering must not wake the observer, or every pass would trigger
+   * the next one. Disconnect for the pass, then watch again. */
+  function apply() {
+    if (observer) observer.disconnect();
+    var ok = false;
+    try {
+      ok = pass();
+    } catch (error) {
+      if (window.console && console.warn) console.warn("WRLDLINE r6 hero pass skipped:", error && error.message);
+    }
+    if (observer) {
+      var g = grid();
+      if (g) observer.observe(g, { childList: true });
+    }
+    return ok;
+  }
+
+  function schedule() {
+    if (queued) return;
+    queued = true;
+    setTimeout(function () {
+      queued = false;
+      apply();
+    }, PASS_DELAY);
+  }
+
+  function watch() {
+    var g = grid();
+    if (!g || observer) return;
+    observer = new MutationObserver(schedule);
+    observer.observe(g, { childList: true });
+  }
+
+  watch();
+  document.addEventListener("wrldline:news", schedule);
+  window.addEventListener("pageshow", schedule);
+
+  poll = setInterval(function () {
+    var ok = apply();
+    if (ok || ++tries > 60) {
+      clearInterval(poll);
+      poll = null;
+    }
   }, 250);
 })();

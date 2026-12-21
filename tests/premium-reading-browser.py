@@ -23,7 +23,8 @@ async def home(browser, width):
     headlines = display.get_by_role("button", name="Headlines")
     cards = display.get_by_role("button", name="Cards")
     grid = page.locator("#newsGrid")
-    links = grid.locator(".reader-story-link")
+    # The hero slot holds one of the 24 stories, so count the grid and the hero together.
+    links = page.locator("#newsGrid .reader-story-link, .wl-r6-hero .reader-story-link")
     await expect(links).to_have_count(24)
     await expect(headlines if width < 700 else cards).to_have_attribute("aria-pressed", "true")
     await page.locator("#countryFilter").select_option("SAU")
