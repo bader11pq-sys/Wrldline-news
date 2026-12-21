@@ -335,6 +335,7 @@
     { path: "originals/saudi-ports-2025.html", reason: "Single data-analysis article, not a subsection; reached from economy.html related links, dossier/index.html and the sitemap." },
     { path: "originals/index.html", reason: "Permanent redirect to /section/economy; the former Originals desk was retired 2026-12-17 and its story remains reachable from the economy dashboards page, dossiers and search/sitemap, not as a section branch." },
     { path: "404.html", reason: "Static not-found page with its own home link; not a destination in the data or reference directory." },
+    { path: "en/story.html", reason: "English reading page for one published story, reached by article id from the English edition; noindex until an English canonical exists, so it is not a directory destination." },
     { path: "article.html", reason: "Legacy article deep-link redirect to /news/<id>; noindex and not a navigation destination." },
     { path: "preview/index.html", reason: "Noindex review copy of the home page served at /preview/; duplicates index.html so the interface can be reviewed before it ships, and is never a navigation destination." },
     { path: "rights-cases/egypt-press-freedom-2026-11.html", reason: "Case file, reached from rights-cases/index.html." },
