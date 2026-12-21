@@ -46,7 +46,12 @@ test('initial HTML contains published summary, reader impact context, canonical 
   const f = fixture([a]), response = await get(await workerFor(f), '/news/' + a.id, { headers: { Cookie: 'private=session', Authorization: 'Bearer private-session' } });
   const html = await response.text(), ld = schema(html);
   assert.equal(response.status, 200);
-  assert.match(html, /<html lang="ar" dir="rtl" data-theme="dark">/);
+  // Worker pages open on the light default; /theme.js applies the reader saved choice
+  // (the same wrldline:theme key the home page writes) before first paint.
+  assert.match(html, /<html lang="ar" dir="rtl" data-theme="light">/);
+  assert.match(html, /<script src="\/theme\.js\?v=20261221-theme"><\/script>/);
+  assert.match(html, /<button class="wl-icon-btn" id="themeButton" type="button" aria-label="التبديل إلى المظهر الداكن"/);
+  assert.match(html, /data-label-light="التبديل إلى المظهر الفاتح"/);
   assert.ok(html.includes('<h1>' + a.title + '</h1>'));
   assert.ok(html.includes(a.summary));
   assert.ok(html.includes(a.ai_summary));
