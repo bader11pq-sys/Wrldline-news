@@ -1,0 +1,175 @@
+/* WRLDLINE — r6 approved interface, stage 2: article header + trust box.
+ * Scope: article pages only ([data-public-article] inside body.wl-public-news).
+ * No DOM edits, no route changes, no script changes, no grade semantics.
+ * Colours follow the stage-1 band so home and article read as one site.
+ */
+
+/* ---------- header block ---------- */
+body.wl-public-news [data-public-article] {
+  font-family: "IBM Plex Sans Arabic", "Noto Kufi Arabic", system-ui, sans-serif;
+}
+
+body.wl-public-news [data-public-article] .public-news-kicker {
+  font-size: 12px !important;
+  letter-spacing: .01em;
+  color: #7a5f14 !important;
+  gap: 6px 10px;
+  margin-block: 4px 0;
+  flex-wrap: nowrap;
+}
+
+body.wl-public-news [data-public-article] .pn-badge--original {
+  background: #fff6dd !important;
+  border: 1px solid #d9b43a !important;
+  color: #7a5f14 !important;
+  border-radius: 99px !important;
+  padding: 2px 8px !important;
+  font-size: 10.5px !important;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+body.wl-public-news [data-public-article] h1 {
+  font-family: "IBM Plex Sans Arabic", "Noto Kufi Arabic", system-ui, sans-serif !important;
+  font-size: clamp(26px, 3.1vw, 40px) !important;
+  line-height: 1.46 !important;
+  font-weight: 700 !important;
+  letter-spacing: -.005em;
+  color: #0b1728 !important;
+  margin-block: 14px 0 !important;
+  text-wrap: balance;
+}
+
+body.wl-public-news [data-public-article] .public-news-meta {
+  font-size: 12.5px !important;
+  color: #5c6b7a !important;
+  gap: 8px 22px !important;
+  border-block-end: 1px solid #e4dac4 !important;
+  padding-block-end: 14px !important;
+  margin-block: 14px 22px !important;
+}
+
+/* standfirst */
+body.wl-public-news [data-public-article] .public-news-summary {
+  font-size: clamp(17px, 2vw, 19px) !important;
+  line-height: 1.95 !important;
+  color: #24313d !important;
+  border-inline-start: 3px solid #d9b43a;
+  padding-inline-start: 16px;
+  margin-block: 20px 26px !important;
+}
+
+body.wl-public-news [data-public-article] .public-news-summary p {
+  line-height: inherit;
+}
+
+/* hero image */
+body.wl-public-news [data-public-article] .public-news-image img {
+  border-radius: 12px !important;
+}
+
+/* ---------- trust box ---------- */
+body.wl-public-news [data-public-article] .pn-verification-note,
+body.wl-public-news [data-public-article] #articleTrust {
+  background: #fffcf1 !important;
+  border: 1px solid #e6dcc4 !important;
+  border-block-start: 3px solid #d9b43a !important;
+  border-radius: 12px !important;
+  padding: 16px 18px !important;
+  margin-block: 18px !important;
+}
+
+body.wl-public-news [data-public-article] #articleTrust:empty {
+  display: none !important;
+}
+
+body.wl-public-news [data-public-article] .pn-verification-note h3,
+body.wl-public-news [data-public-article] #articleTrust h3 {
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: .04em;
+  color: #8a6d1f !important;
+  margin-block: 0 8px !important;
+}
+
+body.wl-public-news [data-public-article] .pn-verification-note p,
+body.wl-public-news [data-public-article] #articleTrust p {
+  font-size: 14px !important;
+  line-height: 1.9 !important;
+  color: #33414f !important;
+}
+
+body.wl-public-news [data-public-article] .pn-trust-badge {
+  background: #fff6dd !important;
+  border: 1px solid #d9b43a !important;
+  color: #7a5f14 !important;
+  border-radius: 99px !important;
+  padding: 2px 10px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+}
+
+/* ---------- dark ---------- */
+[data-theme="dark"] body.wl-public-news [data-public-article] h1 {
+  color: #f4f7fa !important;
+}
+
+[data-theme="dark"] body.wl-public-news [data-public-article] .public-news-kicker {
+  color: #e0c169 !important;
+}
+
+[data-theme="dark"] body.wl-public-news [data-public-article] .pn-badge--original {
+  background: #1b2434 !important;
+  border-color: #e0c169 !important;
+  color: #e0c169 !important;
+}
+
+[data-theme="dark"] body.wl-public-news [data-public-article] .public-news-meta {
+  color: #9fb0c2 !important;
+  border-block-end-color: #2a415c !important;
+}
+
+[data-theme="dark"] body.wl-public-news [data-public-article] .public-news-summary {
+  color: #cfdae6 !important;
+  border-inline-start-color: #e0c169;
+}
+
+[data-theme="dark"] body.wl-public-news [data-public-article] .pn-verification-note,
+[data-theme="dark"] body.wl-public-news [data-public-article] #articleTrust {
+  background: #122238 !important;
+  border-color: #2a415c !important;
+  border-block-start-color: #e0c169 !important;
+}
+
+[data-theme="dark"] body.wl-public-news [data-public-article] .pn-verification-note h3,
+[data-theme="dark"] body.wl-public-news [data-public-article] #articleTrust h3 {
+  color: #e0c169 !important;
+}
+
+[data-theme="dark"] body.wl-public-news [data-public-article] .pn-verification-note p,
+[data-theme="dark"] body.wl-public-news [data-public-article] #articleTrust p {
+  color: #c3d2df !important;
+}
+
+[data-theme="dark"] body.wl-public-news [data-public-article] .pn-trust-badge {
+  background: #1b2434 !important;
+  border-color: #e0c169 !important;
+  color: #e0c169 !important;
+}
+
+/* ---------- mobile ---------- */
+@media (max-width: 720px) {
+  body.wl-public-news [data-public-article] h1 {
+    font-size: 25px !important;
+    line-height: 1.5 !important;
+  }
+  body.wl-public-news [data-public-article] .public-news-summary {
+    font-size: 16px !important;
+    line-height: 1.9 !important;
+    padding-inline-start: 12px;
+  }
+  body.wl-public-news [data-public-article] .pn-verification-note,
+  body.wl-public-news [data-public-article] #articleTrust {
+    padding: 14px !important;
+  }
+}
