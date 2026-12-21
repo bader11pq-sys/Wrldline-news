@@ -1,0 +1,190 @@
+/* WRLDLINE — r6 approved interface, stage 1: latest-news band only.
+ * Scope: #newsSection. No DOM edits, no route changes, no script changes.
+ * Card order per Badr's decision (image top). Verification grades keep all
+ * eight live states and their text; only the pill skin changes.
+ */
+
+/* --- section head: approved gold rule --- */
+#newsSection h2 {
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  padding-bottom: 10px;
+  border-bottom: 3px solid #c9a227;
+}
+
+/* --- filter chips --- */
+#newsSection .chip {
+  min-height: 30px;
+  padding: 0 12px;
+  border: 1px solid #e4dac4 !important;
+  background: #fffdf7 !important;
+  color: #3c4a58 !important;
+  border-radius: 99px !important;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+#newsSection .chip.active,
+#newsSection .chip[aria-pressed="true"] {
+  background: #0b1728 !important;
+  border-color: #0b1728 !important;
+  color: #fffdf7 !important;
+}
+
+/* --- card geometry: image on top, approved scale --- */
+#newsSection .news-card {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px;
+  padding: 12px;
+  background: #fffdf7 !important;
+  border: 1px solid #e4dac4 !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+
+#newsSection .news-card::before { content: none !important; }
+
+#newsSection .news-card .card-image,
+#newsSection .news-card .image-placeholder {
+  order: 0 !important;
+  width: 100%;
+  height: 150px !important;
+  min-height: 0 !important;
+  max-height: 150px !important;
+  aspect-ratio: auto !important;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+#newsSection .news-card .card-content {
+  order: 1 !important;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#newsSection .news-card .story-meta { order: -1; gap: 8px; font-size: 10.5px; }
+
+#newsSection .news-card .category-label {
+  color: #7d5a1f !important;
+  font-weight: 700;
+  font-size: 11px;
+}
+
+#newsSection .news-card h3,
+#newsSection .news-card h3 button {
+  font-size: 15px !important;
+  line-height: 1.6 !important;
+  font-weight: 700 !important;
+  color: #0d1824 !important;
+}
+
+#newsSection .news-card p {
+  font-size: 12.5px !important;
+  line-height: 1.8 !important;
+  color: #3c4a58 !important;
+  -webkit-line-clamp: 2 !important;
+}
+
+#newsSection .news-card .story-source {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid #e4dac4;
+}
+
+#newsSection .news-card .story-source,
+#newsSection .news-card .story-source a,
+#newsSection .news-card .story-source time { font-size: 10.5px !important; color: #5c6b7a !important; }
+
+/* lead card: larger image + headline */
+#newsSection .news-card.wl-lead-card .card-image,
+#newsSection .news-card.wl-lead-card .image-placeholder { height: 300px !important; max-height: 300px !important; }
+
+#newsSection .news-card.wl-lead-card h3,
+#newsSection .news-card.wl-lead-card h3 button { font-size: 21px !important; line-height: 1.5 !important; }
+
+/* --- no-image variant: no empty area, approved treatment --- */
+#newsSection .news-card:has(.image-placeholder) {
+  border-top: 3px solid #c9a227 !important;
+  padding: 14px !important;
+}
+
+#newsSection .news-card:has(.image-placeholder) .image-placeholder { display: none !important; }
+
+#newsSection .news-card:has(.image-placeholder) h3,
+#newsSection .news-card:has(.image-placeholder) h3 button { font-size: 18px !important; line-height: 1.55 !important; }
+
+/* --- the verdict pill: same eight grades, approved skin --- */
+#newsSection .verification-grade {
+  border-radius: 99px !important;
+  padding: 3px 9px !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  border: 1px solid #d3c6a9 !important;
+  background: #fffdf7 !important;
+  color: #3c4a58 !important;
+}
+
+#newsSection .verification-grade--confirmed,
+#newsSection .verification-grade--trusted_source {
+  background: #c9a227 !important;
+  border-color: #c9a227 !important;
+  color: #2b2205 !important;
+}
+
+#newsSection .verification-grade--confirmed::before,
+#newsSection .verification-grade--trusted_source::before { content: "✓ "; font-weight: 800; }
+
+#newsSection .verification-grade--multi {
+  background: transparent !important;
+  border-color: #c9a227 !important;
+  color: #7d5a1f !important;
+}
+
+/* --- dark mode: navy band, approved surfaces --- */
+html[data-theme="dark"] #newsSection { background: #0b1728; }
+
+html[data-theme="dark"] #newsSection .news-card {
+  background: #122238 !important;
+  border-color: #2a415c !important;
+}
+
+html[data-theme="dark"] #newsSection .news-card:has(.image-placeholder) { border-color: #2a415c !important; border-top-color: #e8c65a !important; }
+
+html[data-theme="dark"] #newsSection .news-card h3,
+html[data-theme="dark"] #newsSection .news-card h3 button { color: #f4efe4 !important; }
+
+html[data-theme="dark"] #newsSection .news-card p { color: #cfc6b7 !important; }
+
+html[data-theme="dark"] #newsSection .news-card .story-source { border-top-color: #2a415c !important; }
+html[data-theme="dark"] #newsSection .news-card .story-source,
+html[data-theme="dark"] #newsSection .news-card .story-source a,
+html[data-theme="dark"] #newsSection .news-card .story-source time { color: #9fb0c2 !important; }
+
+html[data-theme="dark"] #newsSection .chip { background: #122238 !important; border-color: #2a415c !important; color: #cfc6b7 !important; }
+
+html[data-theme="dark"] #newsSection .chip.active,
+html[data-theme="dark"] #newsSection .chip[aria-pressed="true"] { background: #f4efe4 !important; border-color: #f4efe4 !important; color: #0b1728 !important; }
+
+html[data-theme="dark"] #newsSection .verification-grade { background: #122238 !important; border-color: #2a415c !important; color: #cfc6b7 !important; }
+
+html[data-theme="dark"] #newsSection .verification-grade--confirmed,
+html[data-theme="dark"] #newsSection .verification-grade--trusted_source { background: #e8c65a !important; border-color: #e8c65a !important; color: #2b2205 !important; }
+
+html[data-theme="dark"] #newsSection h2 { color: #f4efe4; border-bottom-color: #e8c65a; }
+
+/* --- mobile: the approved card keeps its image (live hides it to save data) --- */
+@media (max-width: 720px) {
+  #newsSection .news-card .card-image { display: block !important; }
+  #newsSection .news-card .card-image,
+  #newsSection .news-card .image-placeholder { height: 180px !important; max-height: 180px !important; }
+  #newsSection .news-card.wl-lead-card .card-image,
+  #newsSection .news-card.wl-lead-card .image-placeholder { height: 210px !important; max-height: 210px !important; }
+  #newsSection .news-card h3,
+  #newsSection .news-card h3 button { font-size: 15px !important; }
+  /* keep the meta row on one line at phone widths */
+  #newsSection .news-card .story-meta { font-size: 9.5px !important; gap: 5px !important; }
+  #newsSection .news-card .story-meta > * { flex: 0 0 auto; }
+}

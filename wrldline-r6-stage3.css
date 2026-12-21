@@ -1,0 +1,230 @@
+/* WRLDLINE — r6 approved interface, stage 3: identity + type across the site.
+ * Loaded after home.bundle.css, so these token values replace the teal-era set
+ * everywhere the bundle uses them. No selector surgery, no DOM edits, no
+ * route changes, no script changes.
+ *
+ * Identity per Badr's decision 3: cream / gold / navy replace teal.
+ * Type per decision 4: IBM Plex Sans Arabic for body and display.
+ */
+
+:root {
+  /* type */
+  --font-body: "IBM Plex Sans Arabic", "Segoe UI", system-ui, sans-serif;
+  --font-display: "IBM Plex Sans Arabic", "Noto Kufi Arabic", system-ui, sans-serif;
+
+  /* paper + surfaces (cream) */
+  --paper: #f8f3e4;
+  --paper-2: #f1e9d6;
+  --surface: #fffdf7;
+  --surface-2: #f4eddb;
+  --surface-3: #ece2cc;
+
+  /* ink */
+  --ink: #0b1728;
+  --ink-2: #26333f;
+  --muted: #5c6b7a;
+  --muted-2: #7b8794;
+
+  /* rules */
+  --line: #e4dac4;
+  --line-strong: #d3c6ab;
+
+  /* navy */
+  --navy: #0b1725;
+  --navy-2: #122238;
+  --navy-3: #1b3350;
+
+  /* gold */
+  --gold: #b8912f;
+  --gold-strong: #8a6d1f;
+  --gold-soft: #f7ecd2;
+
+  /* teal retired: its accents become navy slate */
+  --teal: #2f4a68;
+  --teal-soft: #e7eef5;
+}
+
+html[data-theme="dark"] {
+  --paper: #071120;
+  --paper-2: #0b1624;
+  --surface: #122238;
+  --surface-2: #16293f;
+  --surface-3: #1d3350;
+
+  --ink: #f4f7fa;
+  --ink-2: #d4dce7;
+  --muted: #9fb0c2;
+  --muted-2: #8494a6;
+
+  --line: #2a415c;
+  --line-strong: #3a5471;
+
+  --navy: #050b14;
+  --navy-2: #0b1624;
+  --navy-3: #14283e;
+
+  --gold: #e0c169;
+  --gold-strong: #f0d492;
+  --gold-soft: #2a2316;
+
+  --teal: #7fa8cc;
+  --teal-soft: #12233a;
+}
+
+/* The "الأخبار من أجل الإنسان" opening band ships its own teal sub-theme,
+ * scoped on .wl-home. Retire the teal, keep its structure. */
+.wl-home {
+  --rf-cover: #0b1725;
+  --rf-cover-end: #1b3350;
+  --rf-cover-text: #fff9eb;
+  --rf-cover-muted: #d4dce7;
+  --rf-cover-accent: #e0c169;
+  --rf-cover-line: #ffffff2e;
+  --rf-solid: #0b1725;
+  --rf-paper: #f8f3e4;
+  --rf-ink: #0b1728;
+  --rf-muted: #5c6b7a;
+  --rf-line: #e4dac4;
+  --rf-accent: #8a6d1f;
+  --rf-on: #fffdf7;
+}
+
+html[data-theme="dark"] .wl-home {
+  --rf-cover: #050b14;
+  --rf-cover-end: #122238;
+  --rf-cover-text: #f4f7fa;
+  --rf-cover-muted: #b7c6d6;
+  --rf-cover-accent: #e0c169;
+  --rf-solid: #122238;
+  --rf-paper: #0b1624;
+  --rf-ink: #f4f7fa;
+  --rf-muted: #9fb0c2;
+  --rf-line: #2a415c;
+  --rf-accent: #e0c169;
+  --rf-on: #0b1725;
+}
+
+/* ---------- contrast repairs (found by the automated sweep) ---------- */
+/* light: gold text sat at 2.96-3.84 on cream */
+.category-label,
+.translation-badge { color: #7d5a1f !important; }
+.exclusive-tag { background: #7d5a1f !important; color: #fffdf7 !important; }
+.news-card .source-link,
+.news-card .source-link *,
+.news-card .source-missing,
+.news-card .TIME,
+.news-card time { color: #5c6b7a !important; }
+
+/* dark: headings and controls had inherited the near-black navy */
+html[data-theme="dark"] .wl-front-group-heading { color: #e0c169 !important; }
+html[data-theme="dark"] .rf-view-switch button { color: #d4dce7 !important; }
+html[data-theme="dark"] .rf-view-switch button[aria-selected="true"],
+html[data-theme="dark"] .rf-view-switch button.is-active { color: #0b1725 !important; background: #e0c169 !important; }
+html[data-theme="dark"] .wl-section-link { color: #e0c169 !important; }
+html[data-theme="dark"] .exclusive-tag { background: #e0c169 !important; color: #0b1725 !important; }
+html[data-theme="dark"] .wl-badge--live { background: #b03a3a !important; color: #fffdf7 !important; }
+html[data-theme="dark"] .source-link,
+html[data-theme="dark"] .source-missing,
+html[data-theme="dark"] .TIME,
+html[data-theme="dark"] time { color: #9fb0c2 !important; }
+html[data-theme="dark"] .category-label,
+html[data-theme="dark"] .translation-badge { color: #f0d492 !important; }
+
+/* dark: raise specificity where the bundle's own !important still won */
+html[data-theme="dark"] .wl-home .source-link,
+html[data-theme="dark"] .wl-home .source-link *,
+html[data-theme="dark"] .wl-home .source-missing,
+html[data-theme="dark"] .wl-home time,
+html[data-theme="dark"] .wl-home .TIME { color: #9fb0c2 !important; }
+html[data-theme="dark"] .wl-home a.wl-section-link,
+html[data-theme="dark"] .wl-home a.wl-section-link * { color: #e0c169 !important; }
+html[data-theme="dark"] .wl-home .rf-view-switch button,
+html[data-theme="dark"] .wl-home .rf-view-switch button * { color: #d4dce7 !important; }
+html[data-theme="dark"] .wl-home .rf-view-switch button[aria-selected="true"],
+html[data-theme="dark"] .wl-home .rf-view-switch button[aria-selected="true"] * { color: #0b1725 !important; }
+
+/* dark: ID-level where the band's own ID rules still win */
+html[data-theme="dark"] #newsSection .category-label,
+html[data-theme="dark"] #newsSection .translation-badge { color: #f0d492 !important; }
+html[data-theme="dark"] #newsSection .source-link,
+html[data-theme="dark"] #newsSection .source-link *,
+html[data-theme="dark"] #newsSection .source-missing,
+html[data-theme="dark"] #newsSection .TIME,
+html[data-theme="dark"] #newsSection time { color: #9fb0c2 !important; }
+html[data-theme="dark"] .rf-view-switch,
+html[data-theme="dark"] .rf-view-switch * { color: #d4dce7 !important; }
+html[data-theme="dark"] .rf-view-switch button[aria-selected="true"],
+html[data-theme="dark"] .rf-view-switch button[aria-selected="true"] * { color: #0b1725 !important; }
+html[data-theme="dark"] #newsSection a.wl-section-link,
+html[data-theme="dark"] #newsSection a.wl-section-link * { color: #e0c169 !important; }
+
+/* dark: meta text outside the news band */
+html[data-theme="dark"] body.wl-home .source-link,
+html[data-theme="dark"] body.wl-home .source-link *,
+html[data-theme="dark"] body.wl-home .source-missing,
+html[data-theme="dark"] body.wl-home time,
+html[data-theme="dark"] body.wl-home .TIME { color: #9fb0c2 !important; }
+
+/* dark: last two offenders, pushed past the bundle's own specificity */
+html[data-theme="dark"] body.wl-home .wl-feed .rf-view-switch *,
+html[data-theme="dark"] body.wl-home .wl-feed .rf-view-switch button { color: #d4dce7 !important; }
+html[data-theme="dark"] body.wl-home .wl-feed .rf-view-switch button[aria-selected="true"],
+html[data-theme="dark"] body.wl-home .wl-feed .rf-view-switch button[aria-selected="true"] * { color: #0b1725 !important; }
+html[data-theme="dark"] body.wl-home .wl-main-grid a.wl-section-link,
+html[data-theme="dark"] body.wl-home .wl-main-grid a.wl-section-link * { color: #e0c169 !important; }
+
+/* dark: feature band links and the front-pick card */
+html[data-theme="dark"] .wl-feature a.wl-section-link,
+html[data-theme="dark"] .wl-feature a.wl-section-link * { color: #e0c169 !important; }
+/* front-pick cards carry their own gradient surface; their own colours are
+ * correct there, so nothing is overridden here. */
+
+/* ---------- stage 3b: the main story opens the page ---------- */
+.wl-r6-hero {
+  padding-block-start: 18px;
+  padding-block-end: 6px;
+}
+.wl-r6-hero .wl-front-group-heading {
+  margin-block: 0 10px;
+}
+.wl-r6-hero .news-card {
+  width: 100%;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+  padding: 0 !important;
+  overflow: hidden;
+  background: #fffdf7 !important;
+}
+html[data-theme="dark"] .wl-r6-hero .news-card { background: #122238 !important; }
+.wl-r6-hero .news-card .card-image {
+  height: 100% !important;
+  max-height: 420px !important;
+  min-height: 340px;
+  border-radius: 0 !important;
+  object-fit: contain;
+  background: #0b1725;
+}
+.wl-r6-hero .news-card .card-content {
+  padding: 28px 30px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  justify-content: center;
+}
+.wl-r6-hero .news-card h3 {
+  font-size: clamp(22px, 2.3vw, 31px) !important;
+  line-height: 1.5 !important;
+}
+@media (max-width: 900px) {
+  .wl-r6-hero .news-card { grid-template-columns: 1fr; }
+  .wl-r6-hero .news-card .card-image {
+    height: 220px !important;
+    max-height: 220px !important;
+    min-height: 0;
+  }
+  .wl-r6-hero .news-card .card-content { padding: 16px !important; }
+  .wl-r6-hero .news-card h3 { font-size: 20px !important; }
+}
+@media (max-width: 720px) {
+  .wl-r6-hero { padding-block-start: 12px; }
+}
