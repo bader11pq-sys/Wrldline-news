@@ -53,6 +53,42 @@
     return out;
   }
 
+
+  /* Directly under the hero, the reader gets أحدث الأخبار across every section,
+   * not the first section group. The newest cards are moved into that band
+   * (never copied), so nothing appears twice and no card is lost. */
+  var LATEST_TITLE = "أحدث الأخبار";
+  var LATEST_COUNT = 6;
+
+  function stampOf(card) {
+    var t = card.querySelector("time[datetime]");
+    var v = t ? Date.parse(t.getAttribute("datetime")) : NaN;
+    return isNaN(v) ? 0 : v;
+  }
+
+  function buildLatest() {
+    var grid = document.getElementById("newsGrid");
+    if (!grid || grid.querySelector(".wl-r6-latest-card")) return !!grid;
+    var cards = [].slice.call(grid.querySelectorAll(".news-card"));
+    if (!cards.length) return false;
+    var proto = grid.querySelector(".wl-front-group-heading");
+    if (!proto) return false;
+    var ranked = cards
+      .map(function (c, i) { return { c: c, v: stampOf(c), i: i }; })
+      .sort(function (a, b) { return b.v - a.v || a.i - b.i; });
+    /* The feed head already titles this block "أحدث الأخبار", so no second
+     * heading is added; the newest cards simply lead the grid. */
+    var n = Math.min(LATEST_COUNT, ranked.length);
+    var anchor = grid.firstElementChild;
+    for (var k = 0; k < n; k++) {
+      var card = ranked[k].c;
+      if (card.parentNode !== grid) continue;
+      grid.insertBefore(card, anchor);
+      card.classList.add("wl-r6-latest-card");
+    }
+    return true;
+  }
+
   function build() {
     var grid = document.getElementById("newsGrid");
     if (!grid) return false;
@@ -102,6 +138,7 @@
     if (heroHead) hero.appendChild(heroHead);
     hero.appendChild(heroCard);
     main.insertBefore(hero, main.firstElementChild);
+    buildLatest();
     return true;
   }
 
