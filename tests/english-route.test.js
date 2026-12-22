@@ -31,16 +31,16 @@ async function run(request) {
 test('the uuid form is rewritten to the by-id page and keeps the origin response', async () => {
   const { seen, response } = await run(new Request(`${ORIGIN}/en/${ID}`));
   assert.equal(response.status, 200);
-  assert.deepEqual(seen, [`${ORIGIN}/en/story?id=${ID}`]);
+  assert.deepEqual(seen, [`${ORIGIN}/global.html?article=${ID}`]);
 });
 
 test('a trailing slash on the uuid form is rewritten the same way', async () => {
   const { seen } = await run(new Request(`${ORIGIN}/en/${ID}/`));
-  assert.deepEqual(seen, [`${ORIGIN}/en/story?id=${ID}`]);
+  assert.deepEqual(seen, [`${ORIGIN}/global.html?article=${ID}`]);
 });
 
 test('the page itself, and every other /en/ path, is proxied untouched', async () => {
-  for (const pathname of ['/en/story', `/en/story?id=${ID}`, '/en/', '/en/story.html', '/en/not-a-uuid', '/en/global']) {
+  for (const pathname of ['/en/story', `/global.html?article=${ID}`, '/en/', '/en/story.html', '/en/not-a-uuid', '/en/global']) {
     const { seen } = await run(new Request(`${ORIGIN}${pathname}`));
     assert.deepEqual(seen, [`${ORIGIN}${pathname}`], `${pathname} must reach the origin unchanged`);
   }
