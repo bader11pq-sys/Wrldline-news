@@ -302,14 +302,16 @@ async function start() {
     return;
   }
 
-  let row, reading;
+  let row, reading, trust;
   try {
-    const [news, read] = await Promise.all([
+    const [news, read, trustRow] = await Promise.all([
       rpc("public_news_article", { p_id: id }),
-      rpc("public_article_reading", { p_id: id, p_lang: "en" }).catch(() => null)
+      rpc("public_article_reading", { p_id: id, p_lang: "en" }).catch(() => null),
+      rpc("get_public_article_trust", { p_article_id: id, p_lang: "en" }).catch(() => null)
     ]);
     row = Array.isArray(news) ? news[0] : news;
     reading = Array.isArray(read) ? read[0] : read;
+    trust = Array.isArray(trustRow) ? trustRow[0] : trustRow;
   } catch {
     fail("The story could not load. Check the connection and reload.");
     return;
@@ -340,7 +342,11 @@ async function start() {
   }
 
   const fixture = HEADLINE_FIXTURES[row.id];
-  const headline = has(row.title_en) ? row.title_en : (fixture || "");
+  // The reviewed translation carries the English headline the desk approved;
+  // it lives on the trust record, not on the published article row.
+  const reviewed = (trust && trust.reviewed_translation) || {};
+  const reviewedTitle = has(reviewed.title) ? reviewed.title.trim() : "";
+  const headline = has(row.title_en) ? row.title_en : (reviewedTitle || fixture || "");
   if (!headline) {
     fail("This story has an English translation but no English headline yet. The original Arabic story is on the newsroom site.");
     originalLink.href = storyUrl(row.id);
@@ -351,7 +357,7 @@ async function start() {
     row,
     body,
     headline,
-    headlineIsFixture: !has(row.title_en),
+    headlineIsFixture: !has(row.title_en) && !reviewedTitle,
     editionEligible
   });
 }
