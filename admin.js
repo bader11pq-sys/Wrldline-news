@@ -18,6 +18,7 @@ const utcInputToISO=value=>{
 let cachedArticles=[];
 let trustSchemaAvailable=false;
 let editorialExtrasAvailable=false;
+let activeExtrasLoaded=true;
 let canSetBreaking=false;
 let activeArticle=null, editorLoadVersion=0;
 const workspace=window.WLEditorWorkspace;
@@ -109,7 +110,7 @@ async function uploadSelectedMedia(){
  return {url:pub.data.publicUrl,type:file.type.startsWith("video/")?"video":"image",path:uploaded.data.path};
 }
 function resetForm(){
- activeArticle=null;editorLoadVersion++;
+ activeArticle=null;activeExtrasLoaded=true;editorLoadVersion++;
  resetTrustEditor();
  editionEditor?.attach(null,null);
  const original=$("originalArticleLanguage");
@@ -329,15 +330,25 @@ async function editArticle(ref,restoring=false){
  const version=++editorLoadVersion;
  workspace?.saved("جارٍ تحميل النص الكامل…");
  $("articleComposer").scrollIntoView({block:"start"});
- const fields=listCore+",summary"+(editorialExtrasAvailable?","+editorExtra:"");
  form.inert=true;
  $("restoreWorkingDraft").disabled=true;
- let result;
- try{result=await db.from("articles").select(fields).eq("id",ref.id).single();}
+ // Load the extended columns for this story itself. Relying on the list query's
+ // global flag left them empty whenever the story was opened before that query
+ // finished (the desk's "open in editor" button, or a restored working draft).
+ let result,extrasLoaded=false;
+ try{result=await db.from("articles").select(listCore+",summary,"+editorExtra).eq("id",ref.id).single();}
  catch(error){result={error};}
- finally{form.inert=false;$("restoreWorkingDraft").disabled=false;}
+ extrasLoaded=!result?.error;
+ if(result?.error){
+  try{result=await db.from("articles").select(listCore+",summary").eq("id",ref.id).single();}
+  catch(error){result={error};}
+ }
+ form.inert=false;$("restoreWorkingDraft").disabled=false;
  if(version!==editorLoadVersion)return false;
  if(result.error){workspace?.saved("تعذّر فتح المقال: "+result.error.message);return false;}
+ activeExtrasLoaded=extrasLoaded;editorialExtrasAvailable=extrasLoaded;
+ for(const field of ["articleKind","sponsorName","sponsorUrl"])if($(field))$(field).disabled=!extrasLoaded;
+ if($("classifyButton"))$("classifyButton").disabled=!extrasLoaded;
  const a=result.data;
  a.country=window.WLEditorial.eventCountry(a);
  resetTrustEditor();
@@ -353,6 +364,7 @@ async function editArticle(ref,restoring=false){
  syncPublishButtons();workspace?.markClean();workspace?.showSavedDraft();workspace?.saved("");
  $("title").focus({preventScroll:true});
  void loadTrustContext(a.id,version);
+ if(!extrasLoaded)message("فُتح الخبر بدون الحقول الموسعة (المصادر، ملاحظة التحقق، الوسوم، الموقع). الحفظ موقوف لهذا الخبر حتى تُحمَّل. أعد تحميل الصفحة ثم افتحه من جديد.");
  return true;
 }
 async function loadTrustContext(id,version){
@@ -371,6 +383,7 @@ $("articleForm").addEventListener("submit",async e=>{
   const id=$("articleId").value,button=$("saveButton"),draftButton=$("saveDraftButton");
   if(button.disabled||editionEditor?.saving()||(editionEditor?.isDirty()&&!confirm("هناك تغييرات غير محفوظة في النسخة الأخرى. هل تحفظ الأصل وتغلقها؟")))return;
   const previous=activeArticle?.id===id?activeArticle:null;
+ if(previous&&!activeExtrasLoaded){const blockReason="لم تُحمّل الحقول الموسعة لهذا الخبر، والحفظ سيمسح المصادر وملاحظة التحقق والوسوم والموقع. أعد تحميل الصفحة، افتح الخبر، ثم احفظ.";message(blockReason);workspace?.saved(blockReason);return;}
   const status=e.submitter===draftButton&&previous?.editorial_status!=="published"?"draft":$("editorialStatus").value;
   const title=$("title").value.trim(),summary=workspace?.getBody()??$("summary").value;
   const originalLang=$("originalArticleLanguage").value;
@@ -405,7 +418,6 @@ $("articleForm").addEventListener("submit",async e=>{
    if(!canSetBreaking)delete payload.is_breaking;
    if(previous&&previous.country===payload.event_country){delete payload.country;delete payload.event_country;}
    if(previous&&(previous.correction_note||null)===payload.correction_note)payload.corrected_at=previous.corrected_at||null;
-   if(!editorialExtrasAvailable){for(const field of ["media_type","content_type","sponsor_name","sponsor_url","ai_summary","ten_why_it_matters_ar","ten_why_it_matters_en","ten_what_next_ar","ten_what_next_en","ai_reader_impact","ai_watch_next","sources","verification_note","verification_note_en","image_credit","ai_country_code","ai_location_name","ai_region","ai_latitude","ai_longitude","ai_event_type","geographic_scope","topics","entities","live_event_slug","dossier_slug","live_event_what_changed_ar","live_event_what_changed_en"])delete payload[field];}
    if(id&&status==="published"&&previous?.editorial_status!=="published"&&!$("publishedAt").value)payload.published_at=new Date().toISOString();
    const query=id?db.from("articles").update(payload).eq("id",id).eq("editorial_status",previous?.editorial_status||"draft").select("id").single():db.from("articles").insert({...payload,lang:originalLang,source_language:originalLang,published_at:new Date().toISOString()}).select("id").single();
    const result=await query;
