@@ -1,7 +1,8 @@
-// The composer's stored grade must come from the documented sources, the same
-// rule publish.py enforces at publish and verification-grade.js draws on the
-// page. This exercises the derivation in admin.js without a database and
-// without writing any story.
+// The composer's stored verification counts must come from the documented
+// sources list, so they stop drifting away from the sources they describe.
+// Counts only: this path never rewrites a grade, never touches a
+// confirmation and blocks nothing. Exercised without a database and without
+// writing any story.
 // Run: node --test tests/admin-verification-derivation.test.cjs
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -13,10 +14,10 @@ const root = join(here, "..");
 const adminJs = readFileSync(join(root, "admin.js"), "utf8");
 
 // Pull the shipped function out of admin.js verbatim.
-const start = adminJs.indexOf("function documentedGrade(");
-assert.ok(start > 0, "admin.js still defines documentedGrade");
+const start = adminJs.indexOf("function documentedSourceCounts(");
+assert.ok(start > 0, "admin.js defines documentedSourceCounts");
 const end = adminJs.indexOf("\n}\n", start) + 3;
-const documentedGrade = new Function(adminJs.slice(start, end) + "\nreturn documentedGrade;")();
+const documentedSourceCounts = new Function(adminJs.slice(start, end) + "\nreturn documentedSourceCounts;")();
 
 const france = [
   { name: "Ministry of the Interior", url: "https://elections.interieur.gouv.fr/a", official: true },
@@ -28,40 +29,33 @@ const france = [
   { name: "Melenchon 2027 foreign policy", url: "https://melenchon2027.fr/f" }
 ];
 
-test("seven documented links on five domains derive multi with the official count", () => {
-  const d = documentedGrade(france, "https://www.lemonde.fr/a");
-  assert.equal(d.count, 5, "distinct domains, not links");
-  assert.equal(d.official, 1);
-  assert.equal(d.grade, "multi");
-  assert.equal(d.sourceInList, true, "www is normalised away before comparing");
+test("seven documented links on five domains count five, with the official count", () => {
+  const c = documentedSourceCounts(france);
+  assert.equal(c.count, 5, "distinct domains, not links");
+  assert.equal(c.official, 1);
 });
 
-test("one documented source derives single, one official source official_confirmed", () => {
-  assert.equal(documentedGrade([{ name: "Party", url: "https://party.fr/p" }], "https://party.fr/p").grade, "single");
-  assert.equal(documentedGrade([{ name: "Ministry", url: "https://gov.sa/a", official: true }], "https://gov.sa/a").grade, "official_confirmed");
+test("one documented source counts one, an empty list counts nothing", () => {
+  assert.deepEqual(documentedSourceCounts([{ name: "Party", url: "https://party.fr/p" }]), { count: 1, official: 0 });
+  assert.deepEqual(documentedSourceCounts([{ name: "Ministry", url: "https://gov.sa/a", official: true }]), { count: 1, official: 1 });
+  assert.deepEqual(documentedSourceCounts([]), { count: 0, official: 0 });
 });
 
-test("the original source link must be one of the documented sources", () => {
-  assert.equal(documentedGrade(france, "https://example.com/z").sourceInList, false);
-  assert.equal(documentedGrade(france, null).sourceInList, true, "no link recorded, nothing to contradict");
+test("a source without a name or a real URL is not counted", () => {
+  assert.equal(documentedSourceCounts([{ name: "", url: "https://a.com/x" }, { name: "B", url: "not a url" }]).count, 0);
 });
 
-test("an empty list derives nothing, so the save writes no grade", () => {
-  const d = documentedGrade([], "https://apnews.com/x");
-  assert.equal(d.count, 0);
-});
-
-test("the save path writes the counts and never invents a held grade", () => {
+test("the save writes the three counts and the timestamp, and nothing else", () => {
   assert.match(adminJs, /sources:documentedSources,/, "the payload reuses the parsed list");
-  assert.match(adminJs, /payload\.verification_source_count=derivedGrade\.count/);
-  assert.match(adminJs, /payload\.verification_independent_count=derivedGrade\.count/);
-  assert.match(adminJs, /payload\.verification_official_count=derivedGrade\.official/);
-  assert.match(adminJs, /const humanHeld=\["confirmed","trusted_source"\]\.includes\(heldVerification\)/);
-  assert.match(adminJs, /if\(!humanHeld\)payload\.verification=derivedGrade\.grade/, "a held grade is left alone");
+  assert.match(adminJs, /payload\.verification_source_count=documentedCounts\.count/);
+  assert.match(adminJs, /payload\.verification_independent_count=documentedCounts\.count/);
+  assert.match(adminJs, /payload\.verification_official_count=documentedCounts\.official/);
+  assert.match(adminJs, /payload\.verification_updated_at=new Date\(\)\.toISOString\(\)/);
+  assert.doesNotMatch(adminJs, /payload\.verification=/, "no grade is written by this path");
 });
 
-test("publishing is blocked only for a contradicting story, never for a draft", () => {
-  assert.match(adminJs, /status==="published"&&!derivedGrade\.sourceInList/, "source link outside the list blocks publish");
-  assert.match(adminJs, /status==="published"&&!humanHeld&&chosen&&CREDIBILITY_VALUES\.includes\(chosen\)/, "a contradicting status blocks publish");
-  assert.doesNotMatch(adminJs, /status==="draft"&&!derivedGrade\.sourceInList/, "drafts are never blocked");
+test("no new publish block was introduced", () => {
+  assert.doesNotMatch(adminJs, /status==="published"&&!derivedGrade/);
+  assert.doesNotMatch(adminJs, /status==="published"&&!humanHeld/);
+  assert.doesNotMatch(adminJs, /derivedGrade/, "the grade-deriving helper is gone");
 });
