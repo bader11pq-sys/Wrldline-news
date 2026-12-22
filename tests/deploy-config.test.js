@@ -51,6 +51,7 @@ const EXPECTED_ROUTES = [
   'al-ghaib.us.ci/article-sitemap*',
   'al-ghaib.us.ci/rss.xml*',
   'al-ghaib.us.ci/atom.xml*',
+  'al-ghaib.us.ci/en/*',
   'al-ghaib.us.ci/__version'
 ];
 
@@ -71,7 +72,7 @@ test('no route can shadow a GitHub Pages path', () => {
     /^al-ghaib\.us\.ci\/?$/i,              // the home page
     /^al-ghaib\.us\.ci\/\*/i,              // catch-all
     /^al-ghaib\.us\.ci\/\*\.\w+$/i,        // *.html style sweep
-    /^al-ghaib\.us\.ci\/(?!news|section|article-sitemap|news-sitemap|rss\.xml|atom\.xml|__version)/i
+    /^al-ghaib\.us\.ci\/(?!news|section|article-sitemap|news-sitemap|rss\.xml|atom\.xml|en|__version)/i
   ];
   for (const route of config.routes) {
     assert.ok(!forbidden.some(re => re.test(route.pattern)), `route would shadow Pages: ${route.pattern}`);
