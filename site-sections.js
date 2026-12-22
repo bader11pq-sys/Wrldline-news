@@ -25,7 +25,7 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
 
-  const VERSION = "wrldline-sections-5";
+  const VERSION = "wrldline-sections-6";
 
   /* Site-level links that are not sections but belong in navigation. */
   const CORE_LINKS = {
@@ -248,20 +248,27 @@
     home: ["live-event", "dossiers", "watchlist", "mirror", "context-room", "shorts"],
     map: ["news-map", "countries"],
     "daily-briefing": ["dossier-digest", "office-edition", "newsletter"],
-    rights: ["rights-desk", "rights-cases", "rights-guides", "promises", "ask"],
+    /* rights-desk (rights.html) is deliberately absent: the door itself is the
+     * rights desk, and listing rights.html beside it put two entries with one
+     * subject in the same list. The page keeps its route and stays linked from
+     * the rights section page and the guides anchor below. */
+    rights: ["rights-cases", "rights-guides", "promises", "ask"],
     history: ["history-explore", "history-studies", "history-compare", "history-library"]
   };
 
   /* The single More menu, ordered in groups. MORE_MENU is its flat form for
    * surfaces and tests that need a plain ordered list. */
   const MORE_GROUPS = [
+    { key: "more-sections", ar: "الأقسام الإخبارية", en: "News sections",
+      items: ["politics", "economy", "rights", "tech", "society", "environment", "sections"] },
+    /* Products behind the five doors, in the order the doors themselves sit:
+     * home, map, briefing, rights, history. Doors are not repeated here — they
+     * are the primary bar. */
     { key: "more-doors", ar: "تحت الأبواب الخمسة", en: "Under the five doors",
       items: ["daily-briefing", "live-event", "dossiers", "watchlist", "mirror", "context-room", "shorts",
               "news-map", "countries", "dossier-digest", "office-edition",
-              "rights-desk", "rights-cases", "promises", "ask",
+              "rights-cases", "promises", "ask",
               "history-explore", "history-studies", "history-compare", "history-library"] },
-    { key: "more-sections", ar: "الأقسام الإخبارية", en: "News sections",
-      items: ["politics", "economy", "tech", "society", "environment", "sections"] },
     { key: "more-understand", ar: "الفهم والتحليل", en: "Understanding & analysis",
       items: ["analysis", "balance", "impact", "claims", "explainers", "reading", "reader-guide", "dossier-impact", "archive"] },
     { key: "more-data", ar: "البيانات والمراجع", en: "Data & reference",
@@ -335,7 +342,6 @@
     { path: "originals/saudi-ports-2025.html", reason: "Single data-analysis article, not a subsection; reached from economy.html related links, dossier/index.html and the sitemap." },
     { path: "originals/index.html", reason: "Permanent redirect to /section/economy; the former Originals desk was retired 2026-12-17 and its story remains reachable from the economy dashboards page, dossiers and search/sitemap, not as a section branch." },
     { path: "404.html", reason: "Static not-found page with its own home link; not a destination in the data or reference directory." },
-    { path: "en/story.html", reason: "English reading page for one published story, reached by article id from the English edition; noindex until an English canonical exists, so it is not a directory destination." },
     { path: "article.html", reason: "Legacy article deep-link redirect to /news/<id>; noindex and not a navigation destination." },
     { path: "preview/index.html", reason: "Noindex review copy of the home page served at /preview/; duplicates index.html so the interface can be reviewed before it ships, and is never a navigation destination." },
     { path: "rights-cases/egypt-press-freedom-2026-11.html", reason: "Case file, reached from rights-cases/index.html." },

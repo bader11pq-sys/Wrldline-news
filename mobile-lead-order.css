@@ -1,0 +1,10 @@
+/* Mobile lead card: the story opens with its headline, then the image.
+   Mirrors the pattern the news grid already uses for its cards
+   (.wl-home #newsGrid .reader-card>.card-image{order:2}).
+   Scoped to the hero card and to the single-column mobile layout only,
+   so the two-column desktop card is untouched. */
+@media (max-width: 900px) {
+  .wl-r6-hero .news-card .card-content { order: 1; }
+  .wl-r6-hero .news-card .card-image { order: 2; }
+  .wl-r6-hero .news-card .image-placeholder { order: 2; }
+}
