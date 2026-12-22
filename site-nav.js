@@ -91,9 +91,10 @@
     return `<h3 class="wl-drawer-group">${bi(ar, en)}</h3>`;
   }
 
-  function drawerLink(item, nested) {
+  function drawerLink(item, nested, label) {
     const active = isActive(item);
-    return `<a class="wl-drawer-link${nested ? " is-sub" : ""}${active ? " is-active" : ""}" href="${esc(hrefOf(item))}"${editorialAttr(item)}${active ? ' aria-current="page"' : ""}>${bi(item.ar, item.en)}</a>`;
+    const text = label ? bi(label.ar, label.en) : bi(item.ar, item.en);
+    return `<a class="wl-drawer-link${nested ? " is-sub" : ""}${active ? " is-active" : ""}" href="${esc(hrefOf(item))}"${editorialAttr(item)}${active ? ' aria-current="page"' : ""}>${text}</a>`;
   }
 
   function drawerHTML() {
@@ -104,11 +105,14 @@
       if (!children) return `<div class="wl-drawer-list">${drawerLink(door)}</div>`;
       return `<details class="wl-drawer-desk">
         <summary>${bi(door.ar, door.en)}</summary>
-        <div class="wl-drawer-sub">${drawerLink(door, true)}${children}</div>
+        <div class="wl-drawer-sub">${drawerLink(door, true, { ar: "صفحة القسم", en: "Desk page" })}${children}</div>
       </details>`;
     }).join("");
 
-    const more = (registry.MORE_GROUPS || []).slice(1).map(group =>
+    /* The drawer shows door products under the doors themselves, so the
+     * "under the five doors" group is the one group it leaves out. Skip it by
+     * key, not by position: group order follows the reader's priority. */
+    const more = (registry.MORE_GROUPS || []).filter(group => group.key !== "more-doors").map(group =>
       `<section class="wl-drawer-block">${drawerSectionHeading(group.ar, group.en)}<div class="wl-drawer-list">${group.items.map(key => drawerLink(registry.item(key))).join("")}</div></section>`
     ).join("");
 

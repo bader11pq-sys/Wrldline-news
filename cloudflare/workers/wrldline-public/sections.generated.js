@@ -1,4 +1,4 @@
-/* GENERATED FILE - do not edit. Source: site-sections.js (wrldline-sections-5).
+/* GENERATED FILE - do not edit. Source: site-sections.js (wrldline-sections-6).
  * Regenerate with: node scripts/build-sections.mjs */
 export const SECTION_ROUTES = [
   {
@@ -174,6 +174,104 @@ export const PRIMARY_NAV = [
 ];
 export const MORE_MENU = [
   {
+    "key": "politics",
+    "slug": "politics",
+    "kind": "news",
+    "ar": "السياسة والعالم",
+    "en": "Politics & World",
+    "href": "/section/politics",
+    "arIntro": "القرار السياسي والدبلوماسية والانتخابات، والتطورات الدولية التي تمسّ المنطقة.",
+    "enIntro": "Political decisions, diplomacy, elections, and international developments that affect the region.",
+    "children": [
+      "world",
+      "security"
+    ],
+    "group": "news"
+  },
+  {
+    "key": "economy",
+    "slug": "economy",
+    "kind": "news",
+    "ar": "الاقتصاد والطاقة",
+    "en": "Economy & Energy",
+    "href": "/section/economy",
+    "arIntro": "النفط والغاز والتجارة والشحن والأسواق والموازنات، بأرقام منسوبة إلى مصادرها.",
+    "enIntro": "Oil, gas, trade, shipping, markets and budgets, with every figure attributed to its source.",
+    "children": [
+      "economy-dashboards"
+    ],
+    "group": "news"
+  },
+  {
+    "key": "rights",
+    "slug": "rights",
+    "kind": "news",
+    "ar": "الحقوق والحريات",
+    "en": "Rights & Freedoms",
+    "href": "/section/rights",
+    "arIntro": "الحريات المدنية والسياسية والعدالة والقانون، مع فصل الاتهام عن الحكم.",
+    "enIntro": "Civil and political freedoms, justice and the law, keeping accusation separate from verdict.",
+    "children": [
+      "rights-desk",
+      "rights-cases",
+      "rights-guides"
+    ],
+    "group": "news"
+  },
+  {
+    "key": "tech",
+    "slug": "tech",
+    "kind": "news",
+    "ar": "التقنية والعلوم",
+    "en": "Technology & Science",
+    "href": "/section/tech",
+    "arIntro": "التقنية والذكاء الاصطناعي والبنية الرقمية والبحث العلمي، وتأثيرها على المنطقة.",
+    "enIntro": "Technology, AI, digital infrastructure and research, and their effect on the region.",
+    "children": [
+      "science"
+    ],
+    "group": "news"
+  },
+  {
+    "key": "society",
+    "slug": "society",
+    "kind": "news",
+    "ar": "المجتمع والثقافة والرياضة",
+    "en": "Society, Culture & Sport",
+    "href": "/section/society",
+    "arIntro": "التعليم والصحة والعمل والثقافة والرياضة، وكيف تؤثر في حياة الناس اليومية.",
+    "enIntro": "Education, health, work, culture and sport, and how they shape daily life.",
+    "children": [
+      "culture",
+      "sports",
+      "health"
+    ],
+    "group": "news"
+  },
+  {
+    "key": "environment",
+    "slug": "environment",
+    "kind": "news",
+    "ar": "البيئة والمناخ",
+    "en": "Environment & Climate",
+    "href": "/section/environment",
+    "arIntro": "المناخ والطاقة النظيفة والمياه والكربون، وأثر السياسات البيئية على الاقتصاد الخليجي.",
+    "enIntro": "Climate, clean energy, water and carbon, and how environmental policy lands on Gulf economies.",
+    "children": [],
+    "group": "news"
+  },
+  {
+    "key": "sections",
+    "kind": "core",
+    "href": "sections.html",
+    "ar": "الأقسام",
+    "en": "Sections",
+    "arNote": "خريطة الصحيفة الكاملة: الأقسام والمسارات والأدوات.",
+    "enNote": "The complete newspaper map: sections, desks and tools.",
+    "group": "core",
+    "children": []
+  },
+  {
     "key": "daily-briefing",
     "kind": "knowledge",
     "href": "daily-briefing.html",
@@ -295,19 +393,6 @@ export const MORE_MENU = [
     "children": []
   },
   {
-    "key": "rights-desk",
-    "kind": "subsection",
-    "href": "rights.html",
-    "ar": "مكتب الحقوق والحريات",
-    "en": "Rights desk",
-    "arNote": "الملفات والأدلة والتصحيحات.",
-    "enNote": "Case files, guides and corrections.",
-    "arIntro": "الملفات والأدلة والتصحيحات الخاصة بالحقوق والحريات.",
-    "enIntro": "The rights desk: case files, evidence and corrections.",
-    "group": "rights",
-    "children": []
-  },
-  {
     "key": "rights-cases",
     "kind": "subsection",
     "href": "rights-cases/index.html",
@@ -384,88 +469,6 @@ export const MORE_MENU = [
     "arNote": "الكتب والمراجع والمصادر.",
     "enNote": "Books, references and sources.",
     "group": "history",
-    "children": []
-  },
-  {
-    "key": "politics",
-    "slug": "politics",
-    "kind": "news",
-    "ar": "السياسة والعالم",
-    "en": "Politics & World",
-    "href": "/section/politics",
-    "arIntro": "القرار السياسي والدبلوماسية والانتخابات، والتطورات الدولية التي تمسّ المنطقة.",
-    "enIntro": "Political decisions, diplomacy, elections, and international developments that affect the region.",
-    "children": [
-      "world",
-      "security"
-    ],
-    "group": "news"
-  },
-  {
-    "key": "economy",
-    "slug": "economy",
-    "kind": "news",
-    "ar": "الاقتصاد والطاقة",
-    "en": "Economy & Energy",
-    "href": "/section/economy",
-    "arIntro": "النفط والغاز والتجارة والشحن والأسواق والموازنات، بأرقام منسوبة إلى مصادرها.",
-    "enIntro": "Oil, gas, trade, shipping, markets and budgets, with every figure attributed to its source.",
-    "children": [
-      "economy-dashboards"
-    ],
-    "group": "news"
-  },
-  {
-    "key": "tech",
-    "slug": "tech",
-    "kind": "news",
-    "ar": "التقنية والعلوم",
-    "en": "Technology & Science",
-    "href": "/section/tech",
-    "arIntro": "التقنية والذكاء الاصطناعي والبنية الرقمية والبحث العلمي، وتأثيرها على المنطقة.",
-    "enIntro": "Technology, AI, digital infrastructure and research, and their effect on the region.",
-    "children": [
-      "science"
-    ],
-    "group": "news"
-  },
-  {
-    "key": "society",
-    "slug": "society",
-    "kind": "news",
-    "ar": "المجتمع والثقافة والرياضة",
-    "en": "Society, Culture & Sport",
-    "href": "/section/society",
-    "arIntro": "التعليم والصحة والعمل والثقافة والرياضة، وكيف تؤثر في حياة الناس اليومية.",
-    "enIntro": "Education, health, work, culture and sport, and how they shape daily life.",
-    "children": [
-      "culture",
-      "sports",
-      "health"
-    ],
-    "group": "news"
-  },
-  {
-    "key": "environment",
-    "slug": "environment",
-    "kind": "news",
-    "ar": "البيئة والمناخ",
-    "en": "Environment & Climate",
-    "href": "/section/environment",
-    "arIntro": "المناخ والطاقة النظيفة والمياه والكربون، وأثر السياسات البيئية على الاقتصاد الخليجي.",
-    "enIntro": "Climate, clean energy, water and carbon, and how environmental policy lands on Gulf economies.",
-    "children": [],
-    "group": "news"
-  },
-  {
-    "key": "sections",
-    "kind": "core",
-    "href": "sections.html",
-    "ar": "الأقسام",
-    "en": "Sections",
-    "arNote": "خريطة الصحيفة الكاملة: الأقسام والمسارات والأدوات.",
-    "enNote": "The complete newspaper map: sections, desks and tools.",
-    "group": "core",
     "children": []
   },
   {
@@ -805,4 +808,4 @@ export const FOOTER_COLUMNS = [
     ]
   }
 ];
-export const REGISTRY_VERSION = "wrldline-sections-5";
+export const REGISTRY_VERSION = "wrldline-sections-6";

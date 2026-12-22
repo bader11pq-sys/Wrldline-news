@@ -233,6 +233,14 @@ h1,h2,h3,h4{font-family:var(--font-display);font-weight:700;line-height:1.4;lett
 .footer-grid a:hover{color:#fff}
 .footer-bottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.12);margin-top:24px;padding-top:14px;font-size:10.5px;color:#8fa2b7}
 
+/* The floating back/home pill (home-nav.js) is fixed 12px above the bottom of
+   the viewport and 40px tall. On narrow screens it sat on top of the footer's
+   last line. The footer reserves that strip, so the last line is readable and
+   every footer link stays clear of the pill. */
+@media (max-width: 900px){
+  .site-footer{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+}
+
 /* Responsive */
 @media(max-width:980px){
   .dossier-layout{grid-template-columns:1fr;gap:26px}

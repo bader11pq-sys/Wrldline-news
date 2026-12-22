@@ -37,7 +37,7 @@
  const loadRegistry=()=>{
   if(window.WRLDLINE_SITE_SECTIONS)return Promise.resolve(window.WRLDLINE_SITE_SECTIONS);
   if(!registryPromise)registryPromise=new Promise((resolve,reject)=>{
-   const sc=document.createElement('script');sc.src='/site-sections.js?v=nav-6';
+   const sc=document.createElement('script');sc.src='/site-sections.js?v=20261221-files1';
    sc.onload=()=>window.WRLDLINE_SITE_SECTIONS?resolve(window.WRLDLINE_SITE_SECTIONS):reject(new Error('registry missing'));
    sc.onerror=reject;document.head.appendChild(sc);
   });
@@ -53,9 +53,29 @@
   const en=document.documentElement.lang==='en';
   const label=item=>esc(en?item.en:item.ar);
   const note=item=>esc(en?(item.enNote||item.enIntro||''):(item.arNote||item.arIntro||''));
+  /* One sheet, one destination. A branch that already has its own card in this
+   * same sheet is dropped from the parent's sub-list, so /countries.html or
+   * /dossier/watchlist.html stop appearing three times in one screen. The
+   * destination is never lost: its own card carries it. */
+  const cardHrefs=new Set([
+   ...registry.PLATFORM_FEATURES.map(f=>href(registry.item(f.key).href)),
+   ...registry.NEWS_SECTIONS.map(s=>href(s.href))
+  ]);
+  /* Feature children are registry keys; desk children are already entries.
+   * The first time a destination is painted wins; every later repeat in the
+   * same sheet is dropped, so no destination is listed twice on one screen. */
+  const emitted=new Set(cardHrefs);
+  const branches=children=>(children||[])
+   .map(child=>typeof child==="string"?registry.item(child):child)
+   .filter(child=>{
+     if(!child||!child.href) return false;
+     const h=href(child.href);
+     if(emitted.has(h)) return false;
+     emitted.add(h); return true;
+   });
   const features=registry.PLATFORM_FEATURES.map(feature=>{
    const item=registry.item(feature.key);
-   const subs=(feature.children||[]).map(key=>registry.item(key))
+   const subs=branches(feature.children)
     .map(child=>'<li><a href="'+esc(href(child.href))+'">'+label(child)+'</a></li>').join('');
    return '<article class="wlm-feat'+((feature.children||[]).length>=4?' wlm-feat--wide':'')+'"'+(feature.tone?' style="--feat-tone:'+esc(feature.tone)+'"':'')+'>'
     +'<a class="wlm-feat-main" href="'+esc(href(item.href))+'">'
@@ -64,7 +84,7 @@
     +(subs?'<ul class="wlm-sec-sub">'+subs+'</ul>':'')+'</article>';
   }).join('');
   const desks=registry.NEWS_SECTIONS.map(section=>{
-   const subs=(section.children||[]).map(child=>'<li><a href="'+esc(href(child.href))+'">'+label(child)+'</a></li>').join('');
+   const subs=branches(section.children).map(child=>'<li><a href="'+esc(href(child.href))+'">'+label(child)+'</a></li>').join('');
    return '<article class="wlm-sec"><a class="wlm-sec-main" href="'+esc(href(section.href))+'"><strong>'+label(section)+'</strong><small>'+note(section)+'</small></a>'
     +(subs?'<ul class="wlm-sec-sub">'+subs+'</ul>':'')+'</article>';
   }).join('');

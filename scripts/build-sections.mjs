@@ -130,7 +130,7 @@ const html = `<!doctype html>
     </section>
   </main>
   <footer class="sec-footer"><div class="sec-wrap"><span lang="en" dir="ltr">WRLDLINE News</span><nav aria-label="Policies">${footerNav}</nav></div></footer>
-  <script src="language.js?v=20261126-sections" defer></script>
+  <script src="language.js?v=20261219-perf1" defer></script>
   <script src="sections.js?v=20261126-1" defer></script>
   <script src="home-nav.js" defer></script>
 </body>
@@ -146,7 +146,7 @@ const hrefFor = item => esc(item.href);
 const staticNav = registry.pick(registry.PRIMARY_NAV)
   .map(item => `<a href="${hrefFor(item)}" class="wl-nav-link" data-section-link>${bi(esc(item.ar), esc(item.en))}</a>`).join("");
 const moreIcon = key => key === "daily-briefing" ? "sun" : key === "history" ? "book" : key === "map" || key === "news-map" ? "map" : key === "markets" || key === "economy" ? "chart" : key === "shorts" || key === "dossiers" ? "layers" : key === "for-you" || key === "society" ? "user" : key === "context-room" || key === "sections" ? "compass" : key === "politics" || key === "countries" ? "globe" : key === "rights-desk" || key === "rights-cases" ? "scale" : key === "promises" ? "promise" : key === "mirror" ? "mirror" : key === "live-event" ? "bolt" : key === "watchlist" ? "clock" : key === "tech" ? "cpu" : key === "environment" ? "heart" : key === "how-we-edit" || key === "corrections" ? "check" : "spark";
-const staticMoreLink = item => `<a href="${hrefFor(item)}"><span class="wl-more-icon"><svg aria-hidden="true"><use href="#i-${moreIcon(item.key)}"/></svg></span><span>${bi(esc(item.ar), esc(item.en))}<small>${bi(esc(item.arNote), esc(item.enNote))}</small></span></a>`;
+const staticMoreLink = item => `<a href="${hrefFor(item)}"><span class="wl-more-icon"><svg aria-hidden="true"><use href="#i-${moreIcon(item.key)}"/></svg></span><span>${bi(esc(item.ar), esc(item.en))}<small>${bi(esc(item.arNote || item.arIntro || ""), esc(item.enNote || item.enIntro || ""))}</small></span></a>`;
 const staticMore = registry.MORE_GROUPS
   .map(group => `<div class="wl-more-group"><h3 class="wl-more-heading">${bi(esc(group.ar), esc(group.en))}</h3>${registry.pick(group.items).map(staticMoreLink).join("")}</div>`)
   .join("");

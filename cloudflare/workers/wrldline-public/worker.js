@@ -146,6 +146,9 @@ function labels(lang) {
     gate: en ? "Every story passes a publication gate before it appears: language, source standing, topic and a supported link to the region. Reaching the database is not enough to be published." : "لا يظهر الخبر لمجرد وصوله إلى قاعدة البيانات؛ تمر كل مادة ببوابة نشر تتحقق من اللغة ومكانة المصدر والموضوع وصلته المدعومة بالمنطقة.",
     more: en ? "More stories" : "المزيد من الأخبار",
     emptySection: en ? "No published story in this section yet. We do not pad sections with unrelated material." : "لا توجد مادة منشورة في هذا القسم بعد. لا نملأ الأقسام بمواد غير ذات صلة.",
+    unavailableTitle: en ? "This section's news couldn't load." : "تعذّر تحميل أخبار هذا القسم الآن.",
+    unavailableBody: en ? "Try again in a minute." : "جرّب مرة ثانية بعد دقيقة.",
+    retry: en ? "Try again" : "إعادة المحاولة",
     withdrawn: en ? "This story is no longer published" : "هذا الخبر لم يعد منشوراً",
     withdrawnBody: en ? "It did not pass, or no longer meets, our publication gate. The archive keeps the permanent record of what was published and corrected." : "لم يجتز بوابة النشر أو لم يعد مطابقاً لها. يحفظ الأرشيف سجل ما نُشر وصُحّح."
   };
@@ -330,7 +333,7 @@ ${canonical ? `<meta property="og:url" content="${escapeHTML(canonical)}">` : ""
 ${image ? `<meta property="og:image" content="${escapeHTML(image)}"><meta name="twitter:image" content="${escapeHTML(image)}">` : ""}
 <meta name="twitter:card" content="${image ? "summary_large_image" : "summary"}"><meta name="twitter:title" content="${escapeHTML(title)}"><meta name="twitter:description" content="${escapeHTML(description)}">
 ${schema ? `<meta property="article:published_time" content="${escapeHTML(schema.datePublished)}"><script nonce="${nonce}" type="application/ld+json">${jsonLD(schema)}</script>` : ""}
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/wrld.css?v=20261218-credit2"><link rel="stylesheet" href="/public-news.css?v=20261221-theme"><link rel="stylesheet" href="/quality.css?v=quality-2">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/wrld.css?v=20261218-credit2"><link rel="stylesheet" href="/public-news.css?v=20261222-release1"><link rel="stylesheet" href="/quality.css?v=quality-2">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@500;700&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="alternate" type="application/rss+xml" title="WRLDLINE NEWS RSS" href="${PUBLIC_ORIGIN}/rss.xml"><link rel="alternate" type="application/atom+xml" title="WRLDLINE NEWS Atom" href="${PUBLIC_ORIGIN}/atom.xml">
@@ -541,7 +544,13 @@ export function renderArticle(article, now, trust = null, related = []) {
     : sectionLabel
       ? `<a href="/news/">${l.news}</a> / ${escapeHTML(sectionLabel)}`
       : `<a href="/news/">${l.news}</a>`;
-  const body = `<nav class="public-news-breadcrumb" aria-label="${l.en ? "Breadcrumb" : "مسار الصفحة"}">${breadcrumb}</nav>
+  // A reader who arrives in Arabic must be able to reach the English edition of the
+  // same story, but only when a reviewed translation actually exists; otherwise the
+  // link would send them to a refusal.
+  const englishEdition = lang !== "en" && trust && trust.reviewed_translation && text(trust.reviewed_translation.title, 500)
+    ? `<a class="public-news-edition-link" href="/en/${encodeURIComponent(article.id)}" lang="en" hreflang="en">English</a>`
+    : "";
+  const body = `<nav class="public-news-breadcrumb" aria-label="${l.en ? "Breadcrumb" : "مسار الصفحة"}">${breadcrumb}${englishEdition}</nav>
 <article data-public-article data-audience-article data-article-id="${article.id}" data-category="${escapeHTML(text(article.category, 120))}" data-share-title="${escapeHTML(title)}" data-share-text="${escapeHTML(description)}" data-share-source="${escapeHTML(original.name)}" data-share-image="${escapeHTML(image)}" data-share-url="${canonical}">
 <p class="public-news-kicker">${typeBadge(article, lang)}<span data-kicker-label data-kicker-country="${escapeHTML(eventCountry)}">${escapeHTML([sectionLabel, eventCountry].filter(Boolean).join(" · "))}</span></p>
 <h1>${escapeHTML(title)}</h1><div class="public-news-meta"><span>${l.published}: <time datetime="${article.published_at}" title="${escapeHTML(dateLabel(article.published_at, lang))}">${escapeHTML(relativeLabel(article.published_at, lang, now))}</time></span>${by.length ? `<span>${l.author}: ${escapeHTML(by.join(" · "))}</span>` : ""}${original.name && !isOriginal ? `<span>${l.source}: ${escapeHTML(original.name)}</span>` : ""}${updated !== article.published_at ? `<span>${l.en ? "Updated" : "آخر تحديث"}: ${escapeHTML(dateLabel(updated, lang))}</span>` : ""}</div>
@@ -622,8 +631,27 @@ ${parentLine}<h1>${escapeHTML(title)}</h1><p class="pn-section-intro">${escapeHT
 <ul class="public-news-list pn-card-list">${articles.map(a => feedItem(a, lang, now)).join("")}</ul>
 ${!articles.length ? `<p class="public-news-summary">${l.emptySection}</p>` : ""}
 ${section.slug === "rights" ? `<section class="pn-rights-files" aria-labelledby="rightsFilesHeading"><h2 id="rightsFilesHeading">${l.en ? "Rights files and library" : "ملفات ومكتبة الحقوق والحريات"}</h2><p>${l.en ? "Reference case files and the rights guide sit with the news in one place." : "الملفات المرجعية ودليل الحقوق مع أخبار الحقوق في مكان واحد."}</p><nav class="pn-tabs"><a href="/rights-cases/index.html">${l.en ? "Case files" : "ملفات القضايا"}</a><a href="/rights.html#rightsGuides">${l.en ? "Rights guide" : "دليل الحقوق"}</a><a href="/rights.html">${l.en ? "Rights desk" : "مكتب الحقوق والحريات"}</a></nav></section>` : ""}
+${section.slug === "economy" ? `<section class="pn-rights-files" aria-labelledby="economyFilesHeading"><h2 id="economyFilesHeading">${l.en ? "Event files on this desk" : "ملفات الأحداث في هذا القسم"}</h2><p>${l.en ? "The energy and shipping files behind this desk's stories." : "ملفات الطاقة والشحن التي تشرح أخبار هذا القسم."}</p><nav class="pn-tabs"><a href="/dossier/hormuz-closure-2026.html">${l.en ? "Hormuz: a closed passage" : "هرمز: ممر مغلق"}</a><a href="/dossier/opec-plus-december-2026.html">${l.en ? "OPEC+ December" : "أوبك+ ديسمبر"}</a><a href="/dossier/qatarenergy-lng-2026.html">${l.en ? "QatarEnergy LNG" : "قطر للطاقة"}</a><a href="/dossier/">${l.en ? "All event files" : "كل ملفات الأحداث"}</a></nav></section>` : ""}
 <nav class="public-news-paging" aria-label="${l.more}"><a href="/news/">${l.news}</a><a href="/">${l.home}</a></nav>`;
   return htmlResponse({ title: `${title} | WRLDLINE NEWS`, description, canonical, alternatesFor: canonical, body, lang, currentPath: `/section/${section.slug}` });
+}
+
+/* A section page whose feed could not be read. The list is the whole point of
+   the page, so rather than a bare error the reader keeps the section's own
+   identity, the navigation and a way to try again. Three things are deliberate:
+   no stories are rendered, so nothing stale or unchecked is served; the copy
+   never claims the section is empty, because we do not know that; and the
+   response stays 503 with the same headers, so nothing about the status or
+   caching contract changes for crawlers or the edge. */
+/** @param {any} section @param {string} lang */
+function renderSectionUnavailable(section, lang) {
+  const l = labels(lang), title = l.en ? section.en : section.ar, intro = l.en ? section.introEn : section.intro;
+  const path = `/section/${section.slug}`, query = l.en ? "?lang=en" : "";
+  const body = `<p class="public-news-kicker">WRLDLINE · ${l.sections.toUpperCase()}</p>
+<h1>${escapeHTML(title)}</h1><p class="pn-section-intro">${escapeHTML(intro)}</p>
+<div class="pn-unavailable" role="alert" data-section-unavailable="1"><p><strong>${l.unavailableTitle}</strong> ${l.unavailableBody}</p></div>
+<nav class="public-news-paging" aria-label="${l.retry}"><a href="${escapeHTML(path + query)}">${l.retry}</a> <a href="/news/${query}">${l.news}</a> <a href="/${query}">${l.home}</a></nav>`;
+  return htmlResponse({ title: `${title} | WRLDLINE NEWS`, description: `${l.unavailableTitle} ${l.unavailableBody}`, body, lang, noindex: true, currentPath: path }, 503);
 }
 
 /** @param {PublicArticle[]} articles @param {Date} now */
@@ -653,6 +681,7 @@ export const OWNED_ROUTES = [
   "/article-sitemap*",
   "/rss.xml*",
   "/atom.xml*",
+  "/en/*",
   "/__version"
 ];
 
@@ -702,6 +731,17 @@ export function createWorker({ fetchImpl = globalThis.fetch.bind(globalThis), no
     if (path === "/__version" || path === "/__version.json") {
       if (!["GET", "HEAD"].includes(request.method)) return new Response("Method not allowed", { status: 405, headers: { Allow: "GET, HEAD", "Cache-Control": "no-store" } });
       return versionResponse(request, env);
+    }
+    // English reading permalink. /en/<uuid> is the clean form of the by-id page;
+    // only that exact shape is rewritten, and every other /en/ path is proxied to
+    // the origin untouched, so no static page is shadowed.
+    const englishId = path.match(/^\/en\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\/?$/i);
+    if (englishId) {
+      if (!["GET", "HEAD"].includes(request.method)) return new Response("Method not allowed", { status: 405, headers: { Allow: "GET, HEAD", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
+      const target = new URL(request.url);
+      target.pathname = "/global.html";
+      target.search = `?article=${englishId[1].toLowerCase()}`;
+      return fetchImpl(new Request(target.toString(), request));
     }
     const owned = path === "/news" || path.startsWith("/news/") || path.startsWith("/section/") || path.startsWith("/news-sitemap.xml") || path.startsWith("/article-sitemap") || path.startsWith("/rss.xml") || path.startsWith("/atom.xml");
     // Defensive origin preservation if an overbroad Cloudflare route is accidentally installed.
@@ -783,10 +823,17 @@ export function createWorker({ fetchImpl = globalThis.fetch.bind(globalThis), no
         const section = SECTION_BY_SLUG.get(sectionMatch[1]) || SECTION_BY_SLUG.get(SECTION_ALIASES.get(sectionMatch[1]) || "");
         if (!section) return finish(errorPage(404));
         if (path !== `/section/${section.slug}`) return finish(new Response(null, { status: 308, headers: { Location: `${PUBLIC_ORIGIN}/section/${section.slug}`, "Cache-Control": "no-store" } }));
+        const lang = url.searchParams.get("lang") === "en" ? "en" : "ar";
         /** @type {Record<string, unknown>[]} */
-        const rows = await rpc("public_section_feed", { p_category: section.key, p_limit: 30, p_before: clock.toISOString(), p_offset: 0 }, 30);
+        let rows;
+        try {
+          rows = await rpc("public_section_feed", { p_category: section.key, p_limit: 30, p_before: clock.toISOString(), p_offset: 0 }, 30);
+        } catch (error) {
+          console.warn(JSON.stringify({ event: "public_section_unavailable", section: section.slug, reason: error instanceof Error ? error.message : "unknown" }));
+          return finish(renderSectionUnavailable(section, lang));
+        }
         const articles = rows.map(row => projectArticle(row, clock)).filter(/** @returns {a is PublicArticle} */ a => Boolean(a)).sort((a, b) => b.published_at.localeCompare(a.published_at) || a.id.localeCompare(b.id));
-        return finish(renderSection(section, articles, url.searchParams.get("lang") === "en" ? "en" : "ar", clock));
+        return finish(renderSection(section, articles, lang, clock));
       }
 
       if (path === "/news/") {

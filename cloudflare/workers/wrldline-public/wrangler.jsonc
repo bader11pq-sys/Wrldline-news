@@ -28,6 +28,7 @@
     { "pattern": "al-ghaib.us.ci/article-sitemap*", "zone_name": "al-ghaib.us.ci" },
     { "pattern": "al-ghaib.us.ci/rss.xml*", "zone_name": "al-ghaib.us.ci" },
     { "pattern": "al-ghaib.us.ci/atom.xml*", "zone_name": "al-ghaib.us.ci" },
+    { "pattern": "al-ghaib.us.ci/en/*", "zone_name": "al-ghaib.us.ci" },
     { "pattern": "al-ghaib.us.ci/__version", "zone_name": "al-ghaib.us.ci" }
   ],
   "env": {
@@ -69,7 +70,8 @@
         { "pattern": "al-ghaib.us.ci/article-sitemap*", "zone_name": "al-ghaib.us.ci" },
         { "pattern": "al-ghaib.us.ci/rss.xml*", "zone_name": "al-ghaib.us.ci" },
         { "pattern": "al-ghaib.us.ci/atom.xml*", "zone_name": "al-ghaib.us.ci" },
-        { "pattern": "al-ghaib.us.ci/__version", "zone_name": "al-ghaib.us.ci" }
+        { "pattern": "al-ghaib.us.ci/en/*", "zone_name": "al-ghaib.us.ci" },
+    { "pattern": "al-ghaib.us.ci/__version", "zone_name": "al-ghaib.us.ci" }
       ]
     }
   }

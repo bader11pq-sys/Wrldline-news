@@ -47,8 +47,8 @@ function scaffold(doc) {
   <main id="main" lang="ar" dir="rtl">
   </main>
   <footer id="siteFooter"></footer>
-  <script src="site-sections.js?v=nav-3" defer></script>
-  <script src="site-nav.js?v=nav-3" defer></script>
+  <script src="site-sections.js?v=20261221-files1" defer></script>
+  <script src="site-nav.js?v=20261221-files1" defer></script>
   <script src="site-shell.js?v=20261123-editorial-priorities" defer></script>
 </body>
 </html>
