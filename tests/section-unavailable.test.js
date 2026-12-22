@@ -17,7 +17,7 @@ const article = (n = 1, extra = {}) => ({
   id: id(n), title: 'خبر منشور ' + n, summary: 'ملخص منشور قصير مع تفاصيل مسندة إلى المصدر.',
   author: null, lang: 'ar', category: 'world', country: 'العالم', source_name: 'Fixture News',
   source_url: 'https://source.example/story/' + n, published_at: new Date(NOW.getTime() - n * 60000).toISOString(),
-  is_breaking: false, verification: 'unconfirmed', editorial_status: 'published', ...extra
+  is_breaking: false, verification: 'unconfirmed', editorial_status: 'published', audience_lane: 'world', ...extra
 });
 const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json' } });
 
@@ -26,7 +26,14 @@ function fixture({ records = [], fail = null } = {}) {
   const fetchImpl = async (url, options) => {
     if (url instanceof Request) return new Response('origin preserved', { status: 200 });
     const name = new URL(url).pathname.split('/').at(-1), args = JSON.parse(options.body);
-    if (fail === 'all' || (fail === 'section' && name === 'public_section_feed')) return json({ message: 'upstream down' }, 500);
+    if (fail === 'all' || (fail === 'section' && (name === 'public_section_feed' || name === 'public_news_list'))) return json({ message: 'upstream down' }, 500);
+    // The world section reads the world lane rather than the 'world' category,
+    // because no article is filed under that category.
+    if (name === 'public_news_list') {
+      return json(records.filter(a => a.audience_lane === args.p_lane && a.editorial_status === 'published')
+        .sort((a, b) => b.published_at.localeCompare(a.published_at) || a.id.localeCompare(b.id)).slice(0, args.p_limit)
+        .map(a => ({ id: a.id, title: a.title, summary: a.summary, image_url: null, lang: a.lang, category: a.category, source_name: a.source_name, source_url: a.source_url, url: null, published_at: a.published_at, content_type: a.content_type || null, audience_lane: a.audience_lane })));
+    }
     if (name === 'public_section_feed') {
       return json(records.filter(a => a.category === args.p_category && a.editorial_status === 'published')
         .sort((a, b) => b.published_at.localeCompare(a.published_at) || a.id.localeCompare(b.id)).slice(0, args.p_limit)
