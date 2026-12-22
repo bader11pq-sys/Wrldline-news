@@ -863,14 +863,23 @@ export function createWorker({ fetchImpl = globalThis.fetch.bind(globalThis), no
         const trustPromise = env.PUBLIC_TRUST_ENABLED === "true"
           ? rpc("get_public_article_trust", { p_article_id: id, p_lang: language(article.lang) }, 1, true).catch(() => null)
           : Promise.resolve(null);
+        // The English edition link needs the reviewed English translation, and the
+        // trust record only carries that title when it is asked for in English:
+        // asking in the article's own language returns the record without it.
+        const englishTrustPromise = env.PUBLIC_TRUST_ENABLED === "true" && language(article.lang) !== "en"
+          ? rpc("get_public_article_trust", { p_article_id: id, p_lang: "en" }, 1, true).catch(() => null)
+          : Promise.resolve(null);
         const intelligencePromise = rpc("public_news_article_intelligence", { p_id: id }, 1)
           .then(/** @param {Record<string, unknown>[]} rows */ rows => (rows[0] && rows[0].id === id ? rows[0] : null))
           .catch(() => null);
         const relatedPromise = rpc("public_related_articles", { p_id: id, p_limit: 8 }, 8)
           .then(/** @param {Record<string, unknown>[]} rows */ rows => rows.map(row => projectArticle(row, clock)).filter(/** @returns {a is PublicArticle} */ a => Boolean(a && a.id !== id)))
           .catch(() => []);
-        const [trust, intelligence, related] = await Promise.all([trustPromise, intelligencePromise, relatedPromise]);
-        return finish(renderArticle(intelligence ? { ...article, ...intelligence } : article, clock, trust, topicRelated(article, related)));
+        const [trust, englishTrust, intelligence, related] = await Promise.all([trustPromise, englishTrustPromise, intelligencePromise, relatedPromise]);
+        const editionTrust = englishTrust && englishTrust.reviewed_translation
+          ? { ...(trust || {}), reviewed_translation: englishTrust.reviewed_translation }
+          : trust;
+        return finish(renderArticle(intelligence ? { ...article, ...intelligence } : article, clock, editionTrust, topicRelated(article, related)));
       }
       if (path === "/news-sitemap.xml") {
         // Dedicated projection: 1000 identifiers without article bodies. Asking
