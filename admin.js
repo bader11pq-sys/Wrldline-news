@@ -412,33 +412,16 @@ $("articleForm").addEventListener("submit",async e=>{
     if(!found.data){workspace?.saved("ملف الحدث الحي «"+liveSlug+"» غير موجود. اختر حدثاً من القائمة أو اترك الحقل فارغاً.");$("liveEventSlug").focus();return;}
    }
    const documentedSources=$("documentedSources").value.split(/\n+/).map(line=>line.split("|").map(x=>x.trim())).filter(p=>p[0]&&p[1]).map(p=>({name:p[0],url:p[1],official:/^(رسمي|official)$/i.test(p[2]||"")}));
-   const pendingSourceUrl=$("sourceUrl").value.trim()||null;
-   const derivedGrade=documentedGrade(documentedSources,pendingSourceUrl);
-   if(derivedGrade.count){
-    const heldVerification=String(previous?.verification||""),heldTrust=String(previous?.editorial_trust_status||"");
-    const humanHeld=["confirmed","trusted_source"].includes(heldVerification)||["confirmed","trusted_source"].includes(heldTrust);
-    const chosen=String($("credibilityStatus")?.value||"");
-    if(status==="published"&&!derivedGrade.sourceInList){
-     message(t("رابط المصدر الأصلي ليس ضمن المصادر الموثقة. أضفه إلى قائمة المصادر أو صحّح الرابط.","The original source link is not among the documented sources. Add it to the list, or fix the link."));
-     return;
-    }
-    if(status==="published"&&!humanHeld&&chosen&&CREDIBILITY_VALUES.includes(chosen)&&!["confirmed","trusted_source"].includes(chosen)&&chosen!==derivedGrade.grade){
-     message(t("الحالة المختارة تخالف المصادر الموثقة (","The chosen status disagrees with the documented sources (")+derivedGrade.count+t(" نطاق). صحّح القائمة أو الحالة قبل الحفظ."," domain(s)). Fix the list or the status before saving."));
-     return;
-    }
-   }
    uploaded=await uploadSelectedMedia();
    const imageUrl=uploaded?uploaded.url:($("imageUrl").value.trim()||null);
    const payload={title,summary,category:$("category").value,country:$("country").value.trim()||null,source_name:$("contentType").value==="editorial"?"WRLDLINE NEWS":$("source").value.trim(),url:$("sourceUrl").value.trim()||(!/^https?:\/\//i.test(previous?.url||"")&&previous?.url)||("editorial-"+Date.now()),image_url:imageUrl,media_type:uploaded?uploaded.type:(imageUrl?($("mediaType").value||"image"):null),editorial_status:status,is_breaking:$("isBreaking").checked,is_exclusive:$("isExclusive").checked,exclusive_reason:$("isExclusive").checked?($("exclusiveReason").value.trim()||null):null,content_type:$("articleKind").value,sponsor_name:$("articleKind").value==="sponsored"?($("sponsorName").value.trim()||null):null,sponsor_url:$("articleKind").value==="sponsored"?($("sponsorUrl").value.trim()||null):null,correction_note:$("correctionNote").value.trim()||null,corrected_at:$("correctionNote").value.trim()?new Date().toISOString():null};
-   Object.assign(payload,{ai_summary:$("shortSummary").value.trim()||null,ten_why_it_matters_ar:$("whyAr").value.trim()||null,ten_why_it_matters_en:$("whyEn").value.trim()||null,ten_what_next_ar:$("nextAr").value.trim()||null,ten_what_next_en:$("nextEn").value.trim()||null,ai_reader_impact:$("readerImpact").value.trim()||null,ai_watch_next:$("watchNext").value.trim()||null,sources:documentedSources,verification_note:$("verificationNote").value.trim()||null,verification_note_en:$("verificationNoteEn").value.trim()||null,image_credit:$("imageCredit").value.trim()||null,ai_country_code:$("countryCode").value.trim().toUpperCase()||null,ai_location_name:$("city").value.trim()||null,ai_region:$("region").value.trim()||null,ai_latitude:$("latitude").value===""?null:Number($("latitude").value),ai_longitude:$("longitude").value===""?null:Number($("longitude").value),ai_event_type:$("eventType").value.trim()||null,geographic_scope:$("geoScope").value||previous?.geographic_scope||"unknown",topics:$("tags").value.split(/[,،]/).map(x=>x.trim()).filter(Boolean),entities:$("entities").value.split(/\n+/).map(line=>line.split("|").map(x=>x.trim())).filter(p=>p[0]&&p[1]).map(p=>({type:p[0],name:p[1]})),live_event_slug:$("liveEventSlug").value.trim()||null,dossier_slug:($("dossierSlug").value.trim()||$("branchSlug").value.trim())||null,live_event_what_changed_ar:$("liveChangedAr").value.trim()||null,live_event_what_changed_en:$("liveChangedEn").value.trim()||null});if($("storySlug").value.trim())payload.url=$("storySlug").value.trim();if($("publishedAt").value)payload.published_at=utcInputToISO($("publishedAt").value);payload.source_url=pendingSourceUrl;payload.event_country=payload.country;
-   if(derivedGrade.count){
-    payload.verification_source_count=derivedGrade.count;
-    payload.verification_independent_count=derivedGrade.count;
-    payload.verification_official_count=derivedGrade.official;
+   Object.assign(payload,{ai_summary:$("shortSummary").value.trim()||null,ten_why_it_matters_ar:$("whyAr").value.trim()||null,ten_why_it_matters_en:$("whyEn").value.trim()||null,ten_what_next_ar:$("nextAr").value.trim()||null,ten_what_next_en:$("nextEn").value.trim()||null,ai_reader_impact:$("readerImpact").value.trim()||null,ai_watch_next:$("watchNext").value.trim()||null,sources:documentedSources,verification_note:$("verificationNote").value.trim()||null,verification_note_en:$("verificationNoteEn").value.trim()||null,image_credit:$("imageCredit").value.trim()||null,ai_country_code:$("countryCode").value.trim().toUpperCase()||null,ai_location_name:$("city").value.trim()||null,ai_region:$("region").value.trim()||null,ai_latitude:$("latitude").value===""?null:Number($("latitude").value),ai_longitude:$("longitude").value===""?null:Number($("longitude").value),ai_event_type:$("eventType").value.trim()||null,geographic_scope:$("geoScope").value||previous?.geographic_scope||"unknown",topics:$("tags").value.split(/[,،]/).map(x=>x.trim()).filter(Boolean),entities:$("entities").value.split(/\n+/).map(line=>line.split("|").map(x=>x.trim())).filter(p=>p[0]&&p[1]).map(p=>({type:p[0],name:p[1]})),live_event_slug:$("liveEventSlug").value.trim()||null,dossier_slug:($("dossierSlug").value.trim()||$("branchSlug").value.trim())||null,live_event_what_changed_ar:$("liveChangedAr").value.trim()||null,live_event_what_changed_en:$("liveChangedEn").value.trim()||null});if($("storySlug").value.trim())payload.url=$("storySlug").value.trim();if($("publishedAt").value)payload.published_at=utcInputToISO($("publishedAt").value);payload.source_url=$("sourceUrl").value.trim()||null;payload.event_country=payload.country;
+   const documentedCounts=documentedSourceCounts(documentedSources);
+   if(documentedCounts.count){
+    payload.verification_source_count=documentedCounts.count;
+    payload.verification_independent_count=documentedCounts.count;
+    payload.verification_official_count=documentedCounts.official;
     payload.verification_updated_at=new Date().toISOString();
-    const heldVerification=String(previous?.verification||""),heldTrust=String(previous?.editorial_trust_status||"");
-    const humanHeld=["confirmed","trusted_source"].includes(heldVerification)||["confirmed","trusted_source"].includes(heldTrust);
-    if(!humanHeld)payload.verification=derivedGrade.grade;
    }
    if(!canSetBreaking)delete payload.is_breaking;
    if(previous&&previous.country===payload.event_country){delete payload.country;delete payload.event_country;}
@@ -558,12 +541,12 @@ const CREDIBILITY_LABELS={
 };
 const CREDIBILITY_VALUES=Object.keys(CREDIBILITY_LABELS);
 
-/* Derive the stored verification grade from the documented sources list.
-   Same rule publish.py enforces at publish and verification-grade.js shows
-   on the page: two or more distinct domains -> multi, one official source ->
-   official_confirmed, otherwise single. The grade and the counts are never
-   taken from what the form claims. */
-function documentedGrade(sources,sourceUrl){
+/* Count the documented sources a story actually records, so the stored
+   verification counts stop drifting away from the list. This counts only:
+   it never decides or rewrites a grade, never touches a confirmation, and
+   blocks nothing. Two distinct domains or more is what publish.py and the
+   page's badge call «مصادر متعددة»; the count is all this writes. */
+function documentedSourceCounts(sources){
  const rows=Array.isArray(sources)?sources:[];
  const hosts=Object.create(null);let official=0;
  for(const s of rows){
@@ -572,10 +555,7 @@ function documentedGrade(sources,sourceUrl){
   if(!host||!s||!String(s.name||"").trim())continue;
   hosts[host]=1;if(s.official)official++;
  }
- const count=Object.keys(hosts).length;
- let sourceHost="";
- try{sourceHost=String(new URL(String(sourceUrl||"")).hostname||"").toLowerCase().replace(/^www\./,"");}catch(_){sourceHost="";}
- return {grade:count>=2?"multi":(official?"official_confirmed":"single"),count,official,sourceInList:!sourceHost||!!hosts[sourceHost]};
+ return {count:Object.keys(hosts).length,official:official};
 }
 
 const credibilityLabel=value=>CREDIBILITY_LABELS[value]?CREDIBILITY_LABELS[value][0]:t("غير مؤكد","Unconfirmed");
