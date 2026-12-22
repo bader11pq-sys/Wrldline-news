@@ -580,9 +580,11 @@ function feedItem(article, lang, now) {
   const section = sectionOf(article);
   const sectionLabel = section ? section.ar : "";
   const excerpt = text(article.summary).replace(/^[ \t]*(?:#{2,4}|[•●▪])[ \t]+/gmu, "").replace(/\s+/gu, " ").trim().slice(0, 220);
-  // The hash carries the reader's edition preference to the article page; it is
-  // never sent to the server, so it cannot affect canonicalisation.
-  const link = articleURL(article.id) + (lang === "en" ? "#lang=en" : "");
+  // The reader's edition preference has to reach the server: a fragment never
+  // does, which is why an English listing used to open the story in Arabic with
+  // no way back. ?lang=en is visible to the story route, which honours it only
+  // when a reviewed English edition exists.
+  const link = lang === "en" ? `${PUBLIC_ORIGIN}/news/${article.id.toLowerCase()}?lang=en` : articleURL(article.id);
   return `<li class="pn-card"><article data-site-editor-row="${escapeHTML(article.id)}"><p class="pn-card-top">${typeBadge(article, lang)}${sectionLabel ? `<a class="pn-card-section" href="/section/${section.slug}">${escapeHTML(sectionLabel)}</a>` : ""}</p><h2><a href="${link}" lang="${originalLang}" dir="auto">${escapeHTML(text(article.title, 1000) || labels(lang).news)}</a></h2><p class="pn-card-summary" lang="${originalLang}" dir="auto">${escapeHTML(excerpt)}</p><p class="pn-card-meta"><span>${escapeHTML(s.name || (lang === "en" ? "Source unavailable" : "المصدر غير متاح"))}</span><time datetime="${article.published_at}" title="${escapeHTML(dateLabel(article.published_at, lang))}">${escapeHTML(relativeLabel(article.published_at, lang, now))}</time></p></article></li>`;
 }
 
@@ -878,6 +880,18 @@ export function createWorker({ fetchImpl = globalThis.fetch.bind(globalThis), no
         if (!article || article.id !== id) return finish(errorPage(404));
         // A withdrawn story must stop being indexable and stop being served.
         if (article.audience_lane === "excluded" || article.audience_lane === "leisure") return finish(errorPage(410));
+        // An English reader arriving from the English listing keeps English, but
+        // only when a reviewed translation exists: the same predicate the story
+        // page uses for its «English» link, so nobody is sent to a refusal.
+        if (!match[2] && match[1] === id && url.searchParams.get("lang") === "en") {
+          const englishTrust = env.PUBLIC_TRUST_ENABLED === "true"
+            ? await rpc("get_public_article_trust", { p_article_id: id, p_lang: language(article.lang) }, 1, true).catch(() => null)
+            : null;
+          const trustRow = Array.isArray(englishTrust) ? englishTrust[0] : englishTrust;
+          if (trustRow && trustRow.reviewed_translation && text(trustRow.reviewed_translation.title, 500)) {
+            return finish(new Response(null, { status: 308, headers: { Location: `${PUBLIC_ORIGIN}/en/${id}`, "Cache-Control": "no-store" } }));
+          }
+        }
         if (match[2] || match[1] !== id || url.search) return finish(new Response(null, { status: 308, headers: { Location: articleURL(id), "Cache-Control": "no-store" } }));
         // The three optional panels are independent: fetch them together so the
         // reader waits once, not three times. Each may fail without taking the

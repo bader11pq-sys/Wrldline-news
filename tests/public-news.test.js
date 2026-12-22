@@ -318,7 +318,10 @@ test('English archive keeps original titles and passes language to article links
   assert.match(html, /<html lang="en" dir="ltr"/);
   assert.match(html, /<h1>Published news<\/h1>/);
   assert.match(html, /href="\/news\/" lang="ar">العربية<\/a>/);
-  assert.ok(html.includes(`${ORIGIN}/news/${id(1)}#lang=en" lang="ar"`));
+  // The edition choice travels as ?lang=en so the story route can honour it;
+  // a fragment never reached the worker, which is why the story opened in Arabic.
+  assert.ok(html.includes(`${ORIGIN}/news/${id(1)}?lang=en" lang="ar"`));
+  assert.ok(!html.includes(`${ORIGIN}/news/${id(1)}#lang=en"`));
   assert.match(html, /href="\/news\/\?page=2&amp;lang=en">Next page/);
   const arabic = await (await get(worker, '/news/?lang=ar')).text();
   assert.match(arabic, /<html lang="ar" dir="rtl"/);
