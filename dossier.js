@@ -7,6 +7,33 @@
   const FOLLOW_KEY = "wl_dossiers_followed_v1";
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+  /* Arabic counting: 1 → واحدة, 2 → مثنى, 3–10 → جمع, 11+ → مفرد */
+  const arabicCount = (value, forms) => {
+    const n = Math.abs(Number(value) || 0);
+    if (n === 1) return forms.one;
+    if (n === 2) return forms.two;
+    if (n >= 3 && n <= 10) return forms.few;
+    return forms.many;
+  };
+  const CARD_FORMS = { one: "بطاقة واحدة", two: "بطاقتان", few: "بطاقات", many: "بطاقة" };
+  const RESULT_FORMS = { one: "نتيجة واحدة", two: "نتيجتان", few: "نتائج", many: "نتيجة" };
+  const STAT_FORMS = {
+    cards: { one: "بطاقة متابعة", two: "بطاقتا متابعة", few: "بطاقات متابعة", many: "بطاقة متابعة" },
+    files: { one: "ملف كامل", two: "ملفان كاملان", few: "ملفات كاملة", many: "ملف كامل" },
+    active: { one: "بطاقة بحالة نشطة", two: "بطاقتان بحالة نشطة", few: "بطاقات بحالة نشطة", many: "بطاقة بحالة نشطة" },
+    sources: { one: "إحالة إلى مصدر", two: "إحالتان إلى مصدر", few: "إحالات إلى مصادر", many: "إحالة إلى مصدر" },
+  };
+  /* Stat words follow the number actually shown, so a filtered or partial
+   * feed never reads "4 ملف كامل". */
+  function syncStatLabels() {
+    $$("[data-stat-label]").forEach((node) => {
+      const forms = STAT_FORMS[node.dataset.statLabel];
+      const figure = node.parentElement?.querySelector("b");
+      if (!forms || !figure) return;
+      node.textContent = arabicCount(figure.textContent, forms);
+    });
+  }
+
   const esc = (v = "") => String(v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   /* Theme */
@@ -121,8 +148,11 @@
         if (ok) shown++;
       });
       if (empty) empty.hidden = shown !== 0;
-      if (counter) counter.textContent = `${shown} ${shown === 1 ? "ملف" : "ملفات"}`;
-      if (searchStatus) searchStatus.textContent = query.value ? `${shown} نتيجة` : "";
+      const total = $$("[data-dossier-card]", cardsHost).length;
+      if (counter) counter.textContent = shown === total
+        ? `${total} ${arabicCount(total, CARD_FORMS)}`
+        : `${shown} من ${total} ${arabicCount(total, CARD_FORMS)}`;
+      if (searchStatus) searchStatus.textContent = query.value ? (shown === 0 ? "لا نتائج مطابقة" : `${shown} ${arabicCount(shown, RESULT_FORMS)}`) : "";
     }
     $$("[data-filter-status]").forEach((chip) => chip.addEventListener("click", () => {
       status.value = chip.dataset.filterStatus;
@@ -136,7 +166,15 @@
       $$("[data-filter-sector]").forEach((c) => { c.classList.toggle("is-on", c.dataset.filterSector === sector.value); c.setAttribute("aria-pressed", String(c.dataset.filterSector === sector.value)); });
       apply();
     });
+    /* Verified case files: a card that has a published rights case gets one
+     * link to it. Cards without a verified pair are left untouched. */
+    function linkCaseFiles() {
+      const links = window.WRLDLINE_FILE_LINKS;
+      if (links && typeof links.applyCaseLinks === "function") links.applyCaseLinks(cardsHost);
+    }
+
     document.addEventListener("wrldline:dossiers-updated", () => {
+      linkCaseFiles();
       const rows = $$("[data-dossier-card]", cardsHost);
       const tags = new Set(rows.flatMap(card => (card.dataset.sectors || "").split("|").filter(Boolean)));
       const filters = $(".index-body .filters");
@@ -156,6 +194,7 @@
       ["#dossierTotal", "#dossierActive", "#dossierSourceTotal"].forEach((id, i) => {
         const node = $(id); if (node) node.textContent = String(totals[i]);
       });
+      syncStatLabels();
       apply();
     });
     search?.addEventListener("input", () => {
@@ -169,6 +208,7 @@
       followChip.setAttribute("aria-pressed", String(followedOnly.value));
       apply();
     });
+    syncStatLabels();
     apply();
   }
 
