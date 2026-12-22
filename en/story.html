@@ -31,6 +31,9 @@
   .ctx section{background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--gold);border-radius:14px;padding:14px 16px}
   .ctx h2{margin:0 0 6px;font-size:14px;color:#7d5a1f;letter-spacing:.02em}
   .ctx p{margin:0;font-size:15px}
+  .story-image{margin:0 0 18px}
+  .story-image img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+  .story-image figcaption{margin-top:6px;font-size:12px;color:var(--muted);direction:auto}
   .body p{margin:0 0 16px;font-size:17px}
   .sources{margin:22px 0 0;padding:16px;background:#fff;border:1px solid var(--line);border-radius:14px;font-size:14px}
   .sources h2{margin:0 0 4px;font-size:14px;color:#7d5a1f}
@@ -65,7 +68,8 @@
   const SB = "https://vmaxbnogmmfyrcucapnq.supabase.co";
   const KEY = "sb_publishable_D3c88u75_LcEN460Y3Jcpw__EfqUnBx";
   const params = new URLSearchParams(location.search);
-  const id = (params.get("id") || "").toLowerCase();
+  const pathId = (location.pathname.match(/^\/en\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\/?$/i) || [])[1];
+  const id = (params.get("id") || pathId || "").toLowerCase();
   const main = document.getElementById("main");
   const foot = document.getElementById("foot");
   document.getElementById("switch").href = "/news/" + id;
@@ -181,6 +185,8 @@
       complete: reading && reading.complete === true,
       publishedAt: article && article.published_at,
       category: clean(article && article.category),
+      imageUrl: clean(article && article.image_url),
+      imageCredit: clean(article && article.image_credit),
       verification: clean((trust && trust.verification) || (article && article.verification)),
       needsReview: !!(trust && trust.trust_needs_review),
       correctionNote: clean(trust && trust.correction_note),
@@ -222,6 +228,10 @@
       + '<p class="summary">' + esc(standfirst(record.summary, record.body)) + "</p>"
       + '<div class="meta"><span><span class="dot ' + esc(scope.tone) + '"></span>' + esc(scope.chip) + "</span>"
       + (date ? "<span>" + esc(date) + "</span>" : "") + "</div>"
+      + (record.imageUrl && /^https?:\/\//i.test(record.imageUrl)
+          ? '<figure class="story-image"><img src="' + esc(record.imageUrl) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">'
+            + (record.imageCredit ? '<figcaption>' + esc(record.imageCredit) + "</figcaption>" : "") + "</figure>"
+          : "")
       + '<div class="trust"><h2>How this was checked</h2>'
       + "<p>" + esc(scope.text) + "</p>"
       + '<p class="counts">Sources documented: ' + esc(String(record.documentedSources))
