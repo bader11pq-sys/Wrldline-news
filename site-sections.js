@@ -330,6 +330,7 @@
     { path: "history-dossier.html", reason: "Historical dossier template rendered from history-dossier.html?id=…; reached from the encyclopedia." },
     { path: "history-atlas.html", reason: "Standalone interactive time-map atlas; linked from history-explore.html and intentionally kept outside the shared shell." },
     { path: "about-en.html", reason: "English edition of about.html, served through the language switch." },
+    { path: "global.html", reason: "English story reader template rendered from global.html?article=…; reached from a translated story's English edition link and from /en/<uuid>." },
     { path: "corrections-en.html", reason: "English edition of corrections.html, served through the language switch." },
     { path: "quality.html", reason: "Editorial quality dashboard for the editor-in-chief; noindex and deliberately outside reader navigation." },
     { path: "admin.html", reason: "Editorial administration, authenticated; deliberately outside reader navigation." },
