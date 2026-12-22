@@ -763,16 +763,16 @@ export function createWorker({ fetchImpl = globalThis.fetch.bind(globalThis), no
     };
     const clock = now(), deadline = Date.now() + 20000;
     /** @param {string} name @param {Record<string, unknown>} args @param {number} maxRows @param {boolean} [scalar] @returns {Promise<any>} */
-    async function rpc(name, args, maxRows, scalar = false) {
+    async function rpc(name, args, maxRows, scalar = false, timeoutMs = 8000) {
       const rpcStarted = Date.now();
       try {
-        return await rpcCall(name, args, maxRows, scalar);
+        return await rpcCall(name, args, maxRows, scalar, timeoutMs);
       } finally {
         rpcTimings.push(`${name.replace(/^public_/, "")};dur=${Date.now() - rpcStarted}`);
       }
     }
     /** @param {string} name @param {Record<string, unknown>} args @param {number} maxRows @param {boolean} scalar @returns {Promise<any>} */
-    async function rpcCall(name, args, maxRows, scalar) {
+    async function rpcCall(name, args, maxRows, scalar, timeoutMs = 8000) {
       const base = safeURL(env?.SUPABASE_URL);
       if (!base || !base.startsWith("https://") || !env?.SUPABASE_ANON_KEY) throw new Error("Public backend unconfigured");
       const baseURL = new URL(base);
@@ -781,7 +781,7 @@ export function createWorker({ fetchImpl = globalThis.fetch.bind(globalThis), no
       if (remaining <= 0) throw new Error("Backend deadline exceeded");
       const response = await fetchImpl(`${baseURL.origin}/rest/v1/rpc/${name}`, {
         method: "POST", headers: { apikey: env.SUPABASE_ANON_KEY, "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(args), signal: AbortSignal.timeout(Math.min(remaining, 8000)), redirect: "manual"
+        body: JSON.stringify(args), signal: AbortSignal.timeout(Math.min(remaining, timeoutMs)), redirect: "manual"
       });
       // Never forward caller cookies or Authorization; publishable sb_* keys use apikey only.
       if (!response.ok) {
@@ -825,12 +825,19 @@ export function createWorker({ fetchImpl = globalThis.fetch.bind(globalThis), no
         if (path !== `/section/${section.slug}`) return finish(new Response(null, { status: 308, headers: { Location: `${PUBLIC_ORIGIN}/section/${section.slug}`, "Cache-Control": "no-store" } }));
         const lang = url.searchParams.get("lang") === "en" ? "en" : "ar";
         /** @type {Record<string, unknown>[]} */
+        // The section feed is the whole page, so it gets more room than the other
+        // calls and one retry: a slow first read from the edge otherwise turns a
+        // section that answers 200 into a retry page. Two attempts, each bounded by
+        // the request deadline, still fail a real outage.
         let rows;
-        try {
-          rows = await rpc("public_section_feed", { p_category: section.key, p_limit: 30, p_before: clock.toISOString(), p_offset: 0 }, 30);
-        } catch (error) {
-          console.warn(JSON.stringify({ event: "public_section_unavailable", section: section.slug, reason: error instanceof Error ? error.message : "unknown" }));
-          return finish(renderSectionUnavailable(section, lang));
+        for (let attempt = 1; attempt <= 2; attempt += 1) {
+          try {
+            rows = await rpc("public_section_feed", { p_category: section.key, p_limit: 30, p_before: clock.toISOString(), p_offset: 0 }, 30, false, 10000);
+            break;
+          } catch (error) {
+            console.warn(JSON.stringify({ event: "public_section_unavailable", section: section.slug, attempt, reason: error instanceof Error ? error.message : "unknown" }));
+            if (attempt === 2) return finish(renderSectionUnavailable(section, lang));
+          }
         }
         const articles = rows.map(row => projectArticle(row, clock)).filter(/** @returns {a is PublicArticle} */ a => Boolean(a)).sort((a, b) => b.published_at.localeCompare(a.published_at) || a.id.localeCompare(b.id));
         return finish(renderSection(section, articles, lang, clock));
@@ -863,23 +870,14 @@ export function createWorker({ fetchImpl = globalThis.fetch.bind(globalThis), no
         const trustPromise = env.PUBLIC_TRUST_ENABLED === "true"
           ? rpc("get_public_article_trust", { p_article_id: id, p_lang: language(article.lang) }, 1, true).catch(() => null)
           : Promise.resolve(null);
-        // The English edition link needs the reviewed English translation, and the
-        // trust record only carries that title when it is asked for in English:
-        // asking in the article's own language returns the record without it.
-        const englishTrustPromise = env.PUBLIC_TRUST_ENABLED === "true" && language(article.lang) !== "en"
-          ? rpc("get_public_article_trust", { p_article_id: id, p_lang: "en" }, 1, true).catch(() => null)
-          : Promise.resolve(null);
         const intelligencePromise = rpc("public_news_article_intelligence", { p_id: id }, 1)
           .then(/** @param {Record<string, unknown>[]} rows */ rows => (rows[0] && rows[0].id === id ? rows[0] : null))
           .catch(() => null);
         const relatedPromise = rpc("public_related_articles", { p_id: id, p_limit: 8 }, 8)
           .then(/** @param {Record<string, unknown>[]} rows */ rows => rows.map(row => projectArticle(row, clock)).filter(/** @returns {a is PublicArticle} */ a => Boolean(a && a.id !== id)))
           .catch(() => []);
-        const [trust, englishTrust, intelligence, related] = await Promise.all([trustPromise, englishTrustPromise, intelligencePromise, relatedPromise]);
-        const editionTrust = englishTrust && englishTrust.reviewed_translation
-          ? { ...(trust || {}), reviewed_translation: englishTrust.reviewed_translation }
-          : trust;
-        return finish(renderArticle(intelligence ? { ...article, ...intelligence } : article, clock, editionTrust, topicRelated(article, related)));
+        const [trust, intelligence, related] = await Promise.all([trustPromise, intelligencePromise, relatedPromise]);
+        return finish(renderArticle(intelligence ? { ...article, ...intelligence } : article, clock, trust, topicRelated(article, related)));
       }
       if (path === "/news-sitemap.xml") {
         // Dedicated projection: 1000 identifiers without article bodies. Asking
