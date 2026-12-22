@@ -325,7 +325,7 @@ function pageShell({ title, description, canonical, body, jsonLd, extraHead = ""
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@400;600;700;800&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@400;600;700;800&display=swap"></noscript>
-<link rel="stylesheet" href="/dossier.css?v=20261129-polish">
+<link rel="stylesheet" href="/dossier.css?v=20261221-dockclear">
 <link rel="alternate" type="application/rss+xml" title="ملفات WRLDLINE" href="/dossier/feed.xml">
 ${extraHead}
 <script type="application/ld+json">${jsonLd}</script>
@@ -338,7 +338,7 @@ ${renderHeader(activeNav)}
 <main id="main">${body}</main>
 ${renderFooter()}
 ${detail ? `<script src="/event-desk.js?v=20261122-event" defer></script>
-<script src="/dossier.js?v=20261217-relative" defer></script>` : `<script src="/dossier.js?v=${livePublications ? (activeNav === "/dossier/" ? "20261217-relative-time" : "20261124-live-sync") : "20261119-1"}" defer></script>${livePublications ? '\n<script src="/editorial-publications.js?v=20261124-live-sync" defer></script>' : ''}`}
+<script src="/file-links.js?v=20261221-file-links" defer></script><script src="/dossier.js?v=20261221-files1" defer></script>` : `<script src="/file-links.js?v=20261221-file-links" defer></script><script src="/dossier.js?v=20261221-files1" defer></script>${livePublications ? '\n<script src="/editorial-publications.js?v=20261124-live-sync" defer></script>' : ''}`}
   <script src="../home-nav.js?v=${livePublications && activeNav === "/dossier/" ? "20261218-single-nav" : "20261218-single-nav"}" defer></script>
 </body>
 </html>`;
@@ -539,6 +539,9 @@ function renderDossier(d, now, catalog = []) {
 function renderIndex(list, now) {
   const canonical = `${ORIGIN}/dossier/`;
   const active = list.filter((d) => d.status === "active").length;
+  const sources = list.reduce((n, d) => n + d.sources.length, 0);
+  const arCount = (n, forms) => (n === 1 ? forms.one : n === 2 ? forms.two : n >= 3 && n <= 10 ? forms.few : forms.many);
+  const cardWord = (n) => arCount(n, { one: "بطاقة واحدة", two: "بطاقتان", few: "بطاقات", many: "بطاقة" });
   const sectors = [...new Set(list.flatMap((d) => d.sectors))];
   const cards = list.map((d) => {
     const status = STATUS[d.status];
@@ -556,7 +559,7 @@ function renderIndex(list, now) {
   <span class="kicker">LIVE EVENT DOSSIERS</span>
   <h1>ملفات الأحداث الحية</h1>
   <p class="lead">كل ملف يجمع ما حدث، وما تغيّر، وميزان الروايات، والسياق، والأثر على الخليج، وما نراقبه تالياً — بمصادر مؤرخة وحالة تحقق واضحة.</p>
-  <div class="index-stats"><div><b id="dossierTotal">${list.length}</b><span>ملفات منشورة</span></div><div><b id="dossierActive">${active}</b><span>ملف نشط</span></div><div><b id="dossierSourceTotal">${list.reduce((n, d) => n + d.sources.length, 0)}</b><span>مصدراً موثقاً</span></div></div>
+  <div class="index-stats"><div><b id="dossierTotal">${list.length}</b><span data-stat-label="cards">${arCount(list.length, { one: "بطاقة متابعة", two: "بطاقتا متابعة", few: "بطاقات متابعة", many: "بطاقة متابعة" })}</span></div><div><b id="dossierFullFiles">${list.length}</b><span data-stat-label="files">${arCount(list.length, { one: "ملف كامل", two: "ملفان كاملان", few: "ملفات كاملة", many: "ملف كامل" })}</span></div><div><b id="dossierActive">${active}</b><span data-stat-label="active">${arCount(active, { one: "بطاقة بحالة نشطة", two: "بطاقتان بحالة نشطة", few: "بطاقات بحالة نشطة", many: "بطاقة بحالة نشطة" })}</span></div><div><b id="dossierSourceTotal">${sources}</b><span data-stat-label="sources">${arCount(sources, { one: "إحالة إلى مصدر", two: "إحالتان إلى مصدر", few: "إحالات إلى مصادر", many: "إحالة إلى مصدر" })}</span></div></div>
   ${renderSuiteNav("/dossier/")}
 </div></section>
 <section class="wrap index-body">
@@ -574,7 +577,7 @@ function renderIndex(list, now) {
     <span class="filter-sep" aria-hidden="true"></span>
     ${sectors.map((s) => `<button type="button" class="chip" data-filter-sector="${attr(s)}">${esc(s)}</button>`).join("")}
   </div>
-  <p class="muted" id="filterStatus" role="status" aria-live="polite">${list.length} ملفاً</p>
+  <p class="muted" id="filterStatus" role="status" aria-live="polite">${list.length} ${cardWord(list.length)}</p>
   <div class="cards" id="dossierCards">${cards}</div>
   <p class="empty" id="dossierEmpty" hidden>لا توجد ملفات مطابقة لهذا الاختيار.</p>
   <section class="index-note">
