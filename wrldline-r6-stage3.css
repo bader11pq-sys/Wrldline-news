@@ -201,7 +201,8 @@ html[data-theme="dark"] .wl-r6-hero .news-card { background: #122238 !important;
   max-height: 420px !important;
   min-height: 340px;
   border-radius: 0 !important;
-  object-fit: contain;
+  object-fit: cover;
+  object-position: center;
   background: #0b1725;
 }
 .wl-r6-hero .news-card .card-content {
