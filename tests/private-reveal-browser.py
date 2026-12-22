@@ -112,7 +112,6 @@ def run():
         mpage.goto(f"{base}/index.html")
         mpage.wait_for_timeout(1600)
         check(mpage.locator("[data-wlr-veil]").count() == 1, "owner mobile: reveal must render")
-        mpage.screenshot(path="/downloads/reveal-owner-mobile.png")
         mctx.close()
         b.close()
     print("private-reveal browser regression: ok")
