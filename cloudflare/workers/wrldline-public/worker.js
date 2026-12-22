@@ -829,17 +829,32 @@ export function createWorker({ fetchImpl = globalThis.fetch.bind(globalThis), no
         // calls and one retry: a slow first read from the edge otherwise turns a
         // section that answers 200 into a retry page. Two attempts, each bounded by
         // the request deadline, still fail a real outage.
-        let rows;
-        for (let attempt = 1; attempt <= 2; attempt += 1) {
+        // The world section is a lane, not a category: no article is filed under
+        // the 'world' category, so the category feed would always be empty while
+        // the lane that holds that material is full. Every other section keeps
+        // reading its own category.
+        /** @type {PublicArticle[]} */
+        let articles;
+        if (section.key === "world") {
           try {
-            rows = await rpc("public_section_feed", { p_category: section.key, p_limit: 30, p_before: clock.toISOString(), p_offset: 0 }, 30, false, 10000);
-            break;
+            articles = await listFeed(30, 0, "world");
           } catch (error) {
-            console.warn(JSON.stringify({ event: "public_section_unavailable", section: section.slug, attempt, reason: error instanceof Error ? error.message : "unknown" }));
-            if (attempt === 2) return finish(renderSectionUnavailable(section, lang));
+            console.warn(JSON.stringify({ event: "public_section_unavailable", section: section.slug, attempt: 1, reason: error instanceof Error ? error.message : "unknown" }));
+            return finish(renderSectionUnavailable(section, lang));
           }
+        } else {
+          let rows;
+          for (let attempt = 1; attempt <= 2; attempt += 1) {
+            try {
+              rows = await rpc("public_section_feed", { p_category: section.key, p_limit: 30, p_before: clock.toISOString(), p_offset: 0 }, 30, false, 10000);
+              break;
+            } catch (error) {
+              console.warn(JSON.stringify({ event: "public_section_unavailable", section: section.slug, attempt, reason: error instanceof Error ? error.message : "unknown" }));
+              if (attempt === 2) return finish(renderSectionUnavailable(section, lang));
+            }
+          }
+          articles = rows.map(row => projectArticle(row, clock)).filter(/** @returns {a is PublicArticle} */ a => Boolean(a)).sort((a, b) => b.published_at.localeCompare(a.published_at) || a.id.localeCompare(b.id));
         }
-        const articles = rows.map(row => projectArticle(row, clock)).filter(/** @returns {a is PublicArticle} */ a => Boolean(a)).sort((a, b) => b.published_at.localeCompare(a.published_at) || a.id.localeCompare(b.id));
         return finish(renderSection(section, articles, lang, clock));
       }
 
