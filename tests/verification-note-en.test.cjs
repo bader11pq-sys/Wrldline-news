@@ -37,7 +37,7 @@ const adminJs = read("admin.js");
 assert.match(adminJs, /\$\("verificationNoteEn"\)\.value=a\.verification_note_en\|\|""/, "panel loads the English note");
 assert.match(adminJs, /verification_note_en:\$\("verificationNoteEn"\)\.value\.trim\(\)\|\|null/, "panel saves the English note");
 assert.match(adminJs, /verification_note,verification_note_en/, "panel selects the English note column");
-assert.match(read("admin.html"), /admin\.js\?v=20261221-composerfix/, "admin.js cache-busted past the unwired build and the composer round-trip fixes");
+assert.match(read("admin.html"), /admin\.js\?v=20261222-extrasload/, "admin.js cache-busted past the unwired build and the composer round-trip fixes");
 console.log("verification-note-en wiring: ok");
 
 // Composer round-trip: a re-save must never write null into a NOT NULL column,
@@ -49,7 +49,8 @@ assert.match(adminHtml, /<option value="unknown">/, "geographic scope offers the
 assert.doesNotMatch(adminHtml, /<option value="global">/, "geographic scope drops the value the check constraint rejects");
 assert.match(adminJs, /geographic_scope:\$\("geoScope"\)\.value\|\|previous\?\.geographic_scope\|\|"unknown"/, "save never writes null into geographic_scope");
 assert.match(adminJs, /geoSelect\.add\(new Option\(geoValue,geoValue\)\)/, "loader keeps a stored scope the menu lacks");
-assert.match(adminJs, /"sources","verification_note","verification_note_en"/, "extras leave the payload when their columns were unavailable");
+assert.match(adminJs, /if\(previous&&!activeExtrasLoaded\)/, "a save cannot silently drop fields the editor could not load");
+assert.match(adminJs, /select\(listCore\+",summary,"\+editorExtra\)/, "opening a story loads its own extended columns instead of trusting the list probe");
 assert.match(adminJs, /const saveReason=/, "save failures name the reason instead of [object Object]");
 assert.match(adminJs, /utcInputToISO\(\$\("publishedAt"\)\.value\)/, "publish time is written back as UTC");
 console.log("composer round-trip: ok");
