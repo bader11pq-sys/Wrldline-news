@@ -739,8 +739,8 @@ export function createWorker({ fetchImpl = globalThis.fetch.bind(globalThis), no
     if (englishId) {
       if (!["GET", "HEAD"].includes(request.method)) return new Response("Method not allowed", { status: 405, headers: { Allow: "GET, HEAD", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
       const target = new URL(request.url);
-      target.pathname = "/en/story";
-      target.search = `?id=${englishId[1].toLowerCase()}`;
+      target.pathname = "/global.html";
+      target.search = `?article=${englishId[1].toLowerCase()}`;
       return fetchImpl(new Request(target.toString(), request));
     }
     const owned = path === "/news" || path.startsWith("/news/") || path.startsWith("/section/") || path.startsWith("/news-sitemap.xml") || path.startsWith("/article-sitemap") || path.startsWith("/rss.xml") || path.startsWith("/atom.xml");
