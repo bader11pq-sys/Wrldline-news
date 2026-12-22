@@ -53,6 +53,7 @@ jobs:
           python tests/touch-targets-browser.py
           python tests/accessibility-browser.py
           python tests/newsroom-desk-browser.py
+          python tests/english-story-browser.py
   source-freshness:
     # Opt-in prevents missing secrets and duplicate pg_cron scheduling from being
     # silently treated as working monitors. Only protected trusted branches get secrets.
