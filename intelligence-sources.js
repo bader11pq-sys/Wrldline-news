@@ -10,10 +10,54 @@
       return ["http:", "https:"].includes(url.protocol) && !url.username && !url.password ? url.href : "";
     } catch { return ""; }
   };
-  let rows = [], checkedAt = 0, phase = "idle";
+  let rows = [], checkedAt = 0, phase = "idle", groupedByCitations = false;
   const dates = new Intl.DateTimeFormat("ar-SA-u-ca-gregory", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Riyadh" });
   const numbers = new Intl.NumberFormat("ar-SA");
   const normalize = value => String(value ?? "").normalize("NFKC").toLowerCase().replace(/[\u064b-\u065f\u0670\u0640]/g, "").replace(/[آأإٱ]/g, "ا").trim();
+  // Two names for the same outlet are common in the documented citations:
+  // «أناضول» and «الأناضول», or an agency word in front of a name. The merge
+  // below is deliberately narrow. It folds a definite-article form into the bare
+  // form only when both are actually present in the sample, so a name that is
+  // always written with the article is left alone. It never merges two different
+  // products that share a root («الجزيرة» and «الجزيرة نت»), because that is an
+  // editorial call, not a spelling variant.
+  const agencyPrefix = /^(?:وكالة|وكاله)\s+/;
+  const aliasKey = value => normalize(value).replace(agencyPrefix, "").replace(/\s+/g, " ").trim();
+  function mergeAliases(list) {
+    const groups = new Map();
+    for (const row of list) {
+      const key = aliasKey(row.name);
+      if (!groups.has(key)) groups.set(key, { key, bare: "", rows: [] });
+      const group = groups.get(key);
+      group.rows.push(row);
+      const bare = key.replace(/^ال/, "");
+      if (bare !== key && bare.length >= 3) group.bare = bare;
+    }
+    const present = new Set(groups.keys());
+    const merged = new Map();
+    for (const group of groups.values()) {
+      const target = group.bare && present.has(group.bare) ? group.bare : group.key;
+      const current = merged.get(target) || { name: "", url: "", scopeLabel: "", langLabel: "", count: 0, corrections: 0, latest: null, best: 0 };
+      for (const row of group.rows) {
+        current.count += row.count;
+        current.corrections += row.corrections;
+        if (!current.url && row.url) current.url = row.url;
+        if (row.latest && (!current.latest || row.latest > current.latest)) current.latest = row.latest;
+        if (row.count > current.best) { current.best = row.count; current.name = row.name; current.scopeLabel = row.scopeLabel; current.langLabel = row.langLabel; }
+      }
+      merged.set(target, current);
+    }
+    return [...merged.values()].map(row => ({
+      name: row.name || "المصدر غير متاح",
+      url: row.url,
+      scopeLabel: row.scopeLabel || "غير محدد",
+      langLabel: row.langLabel || "غير محددة",
+      count: row.count,
+      corrections: row.corrections,
+      latest: row.latest,
+      freshnessLabel: freshness(row.latest)[1]
+    }));
+  }
   function freshness(value) {
     const age = Date.now() - Date.parse(value || "");
     if (!Number.isFinite(age) || age < 0) return ["unknown", "وقت الرصد غير متاح"];
@@ -32,7 +76,7 @@
       : rows.length ? "لا توجد مصادر تطابق التصفية." : "لا توجد مصادر مرصودة في عينة آخر 72 ساعة.";
     status.textContent = phase === "loading" ? (checkedAt ? "جارٍ تحديث العينة؛ نعرض القراءة السابقة." + sample : "جارٍ بناء دليل المصادر من الأخبار المنشورة…")
       : phase === "error" ? (checkedAt ? "تعذر تحديث الدليل؛ نعرض العينة السابقة." + sample : "تعذر تحميل دليل المصادر. أعد المحاولة أو تصفّح الأرشيف.")
-      : count + sample;
+      : count + sample + (groupedByCitations ? "" : " الدليل مجمّع حالياً حسب الاسم المسجّل، وسيتحول إلى المصادر الموثّقة بعد تطبيق تحديث قاعدة البيانات.");
     retry.hidden = phase !== "error" && !(phase === "loading" && document.activeElement === retry);
     retry.setAttribute("aria-disabled", String(phase === "loading"));
     $("sourceSearch").disabled = !checkedAt;
@@ -48,17 +92,34 @@
     phase = "loading";
     render();
     try {
-      const response = await fetch(API + "/rest/v1/rpc/public_source_directory", {
-        method: "POST",
-        headers: { apikey: KEY, "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify({ p_hours: 72, p_limit: 300 }),
-        credentials: "omit",
-        cache: "no-store",
-        signal: AbortSignal.timeout(8000)
-      });
-      if (!response.ok) throw new Error("HTTP " + response.status);
-      const data = await response.json();
-      if (!Array.isArray(data) || data.length > 300) throw new Error("Invalid directory response");
+      // The documented citations are the publisher list. The older function groups
+      // by the desk's own source name, which is the same label on almost every
+      // story, so it is kept only as a fallback until the citations function is
+      // applied to the database. If neither answers the page keeps its last sample.
+      const CITATIONS_RPC = "/rest/v1/rpc/public_source_citations";
+      const LEGACY_RPC = "/rest/v1/rpc/public_source_directory";
+      let data = null;
+      for (const path of [CITATIONS_RPC, LEGACY_RPC]) {
+        try {
+          const response = await fetch(API + path, {
+            method: "POST",
+            headers: { apikey: KEY, "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({ p_hours: 72, p_limit: 300 }),
+            credentials: "omit",
+            cache: "no-store",
+            signal: AbortSignal.timeout(8000)
+          });
+          if (!response.ok) continue;
+          const body = await response.json();
+          if (!Array.isArray(body) || body.length > 300) continue;
+          data = body;
+          groupedByCitations = path === CITATIONS_RPC;
+          break;
+        } catch (error) {
+          console.warn("WRLDLINE source directory endpoint unavailable:", path, error.message);
+        }
+      }
+      if (!data) throw new Error("no directory endpoint answered");
       const scope = { international: "دولي", regional: "إقليمي", national: "وطني", local: "محلي", unknown: "غير محدد" };
       const langs = { ar: "العربية", en: "الإنجليزية", fr: "الفرنسية", unknown: "غير محددة" };
       rows = data.filter(item => item && typeof item === "object").map(item => {
@@ -81,6 +142,7 @@
           freshnessLabel
         };
       });
+      rows = mergeAliases(rows);
       checkedAt = Date.now();
       phase = "ready";
     } catch (error) {
