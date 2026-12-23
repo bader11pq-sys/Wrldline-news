@@ -10,13 +10,15 @@
  *   confirmed   مؤكد            editorial_trust_status="confirmed", no pending
  *                               re-review, or a documented official statement
  *                               (verification="official_confirmed")
- *   multi       مصادر متعددة    two or more crossed DOCUMENTED sources
- *                               (verification="multi" written by the desk only
- *                               when >=2 source URLs are recorded) — neither
- *                               confirmed nor unconfirmed; its own grade.
- *                               An explicit lower grade (single/preliminary/
- *                               unconfirmed) is never overridden by a stale
- *                               source count left from an earlier claim.
+ *   multi       مصادر متعددة    a grade the desk records itself when a story
+ *                               rests on more than one independent source.
+ *                               Never produced by counting links: Badr decided
+ *                               on 2026-12-23 that public documented sources
+ *                               alone do not raise the badge, and that a source
+ *                               which only corroborates another is not a second
+ *                               source. An explicit lower grade
+ *                               (single/preliminary/unconfirmed) is never
+ *                               overridden by a stale source count.
  *   trusted_source  مؤكد من مصدر موثوق
  *                               ONE report from a top-tier independent wire
  *                               (Reuters/AP/AFP/BBC), set by the desk. It is
@@ -170,6 +172,8 @@
     if (Array.isArray(a.evidence)) a.evidence.forEach(function (e) { if (e) noteUrl(e.evidence_url || e.url); });
     var documentedCount = Object.keys(documentedDomains).length;
     var hasDocumentedList = Array.isArray(a.sources) || Array.isArray(raw.sources) || Array.isArray(a.evidence);
+    // Distinct documented domains, counted once each: a corroborating link to a
+    // source already listed is not a second source. Display only, never a grade.
     if (documentedCount) sourceCount = documentedCount;
 
     var state = "";
@@ -190,21 +194,16 @@
       if (wire) state = "trusted_source";
     }
     if (!state) {
-      // Explicit lower grades are authoritative: a stale source_count from
-      // an earlier inflated claim must not resurrect «مصادر متعددة» after
-      // the desk downgraded the story (2026-12-17).
+      // The badge is the desk's, never the link count's (Badr, 2026-12-23):
+      // public documented sources alone do not raise the grade, and a source
+      // that only corroborates another is not a second source. So the counts
+      // below decide nothing here; they are still returned for the panels that
+      // state «N مصدرًا», and a stale count can no longer resurrect a grade the
+      // desk downgraded (2026-12-17).
       if (verification === "preliminary") state = "preliminary";
       else if (verification === "single") state = "single";
-      // "unconfirmed" is also the normalize/default value, so recorded
-      // independent sources may still speak over it below; single and
-      // preliminary are deliberate desk grades and always win.
-      // Two crossed documented sources are their own grade: «مصادر متعددة»,
-      // never upgraded to مؤكد and never dropped to غير مؤكد. The count
-      // alone only speaks when no explicit grade was recorded.
-      else if (documentedCount >= 2) state = "multi";
-      else if (!hasDocumentedList && (verification === "multi" || verification === "confirmed" ||
-               verification === "field_confirmed" || sourceCount >= 2)) state = "multi";
-      else if (documentedCount === 1 || sourceCount === 1 || (hasDocumentedList && verification === "multi")) state = "single";
+      else if (verification === "multi" || verification === "confirmed" ||
+               verification === "field_confirmed") state = "multi";
       else state = "unconfirmed";
     }
 

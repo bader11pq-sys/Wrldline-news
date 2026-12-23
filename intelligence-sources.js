@@ -15,18 +15,27 @@
   const numbers = new Intl.NumberFormat("ar-SA");
   const normalize = value => String(value ?? "").normalize("NFKC").toLowerCase().replace(/[\u064b-\u065f\u0670\u0640]/g, "").replace(/[آأإٱ]/g, "ا").trim();
   // Two names for the same outlet are common in the documented citations:
-  // «أناضول» and «الأناضول», or an agency word in front of a name. The merge
-  // below is deliberately narrow. It folds a definite-article form into the bare
-  // form only when both are actually present in the sample, so a name that is
-  // always written with the article is left alone. It never merges two different
-  // products that share a root («الجزيرة» and «الجزيرة نت»), because that is an
-  // editorial call, not a spelling variant.
+  // «أناضول» and «الأناضول», an agency word in front of a name, or the headline
+  // appended after a dash. Rows are grouped by the host they link to; when a row
+  // has no usable link the narrow name rule applies: a definite-article form is
+  // folded into the bare form only when both are present in the sample. Two
+  // different products that share a root («الجزيرة» and «الجزيرة نت») stay apart
+  // unless their links say they are one host. Counts are never added together.
   const agencyPrefix = /^(?:وكالة|وكاله)\s+/;
-  const aliasKey = value => normalize(value).replace(agencyPrefix, "").replace(/\s+/g, " ").trim();
+  // A citation name sometimes carries the story headline after a dash
+  // («الأناضول — التحالف يعلن…»). That is the same outlet, not another one.
+  const headlineSuffix = /\s+[—–-]\s+/;
+  const aliasKey = value => normalize(String(value ?? "").split(headlineSuffix)[0]).replace(agencyPrefix, "").replace(/\s+/g, " ").trim();
+  // The recorded link is the strongest identity a citation has: two spellings
+  // that point at one host are one publisher. Rows without a usable link fall
+  // back to the name.
+  const hostKey = value => {
+    try { return new URL(String(value || "")).hostname.replace(/^www\./i, "").toLowerCase(); } catch { return ""; }
+  };
   function mergeAliases(list) {
     const groups = new Map();
     for (const row of list) {
-      const key = aliasKey(row.name);
+      const key = hostKey(row.url) || aliasKey(row.name);
       if (!groups.has(key)) groups.set(key, { key, bare: "", rows: [] });
       const group = groups.get(key);
       group.rows.push(row);
@@ -39,11 +48,22 @@
       const target = group.bare && present.has(group.bare) ? group.bare : group.key;
       const current = merged.get(target) || { name: "", url: "", scopeLabel: "", langLabel: "", count: 0, corrections: 0, latest: null, best: 0 };
       for (const row of group.rows) {
-        current.count += row.count;
-        current.corrections += row.corrections;
+        // Never add the variants up: the same story cited under two spellings,
+        // or a source that only corroborates another, is not a second source
+        // (Badr, 2026-12-23). The largest single count is the honest number.
+        current.count = Math.max(current.count, row.count);
+        current.corrections = Math.max(current.corrections, row.corrections);
         if (!current.url && row.url) current.url = row.url;
         if (row.latest && (!current.latest || row.latest > current.latest)) current.latest = row.latest;
-        if (row.count > current.best) { current.best = row.count; current.name = row.name; current.scopeLabel = row.scopeLabel; current.langLabel = row.langLabel; }
+        // Show the publisher's own name, not a variant with a story headline
+        // stuck to it, and prefer the shortest spelling of the busiest form.
+        const label = String(row.name || "").split(headlineSuffix)[0].trim();
+        if (row.count > current.best || (row.count === current.best && label && (!current.name || label.length < current.name.length))) {
+          current.best = row.count;
+          current.name = label;
+          current.scopeLabel = row.scopeLabel;
+          current.langLabel = row.langLabel;
+        }
       }
       merged.set(target, current);
     }
