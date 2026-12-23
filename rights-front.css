@@ -24,11 +24,13 @@
 .wl-detainee-card-counts{display:block;font-size:.72rem;font-weight:700;color:#6d4f0c}
 .wl-detainee-card-cta{display:inline-flex;align-items:center;gap:.3rem;min-block-size:44px;font-size:.8rem;font-weight:750;text-decoration:underline;text-underline-offset:.22em}
 @media(max-width:700px){
-  .wl-detainee-card{padding:.3rem .6rem;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:.5rem}
+  /* Stacked on a phone: the title, the counts, then the way in on its own row,
+     so the card reads in one pass instead of three cramped columns. */
+  .wl-detainee-card{padding:.5rem .65rem 0;grid-template-columns:minmax(0,1fr);gap:0;align-content:start}
   .wl-detainee-card .wl-kicker,.wl-detainee-card-deck{display:none}
-  .wl-detainee-card strong{font-size:.95rem;grid-column:1;grid-row:1}
-  .wl-detainee-card-counts{font-size:.66rem;grid-column:1;grid-row:2}
-  .wl-detainee-card-cta{grid-column:2;grid-row:1/3;min-block-size:44px;font-size:.75rem}
+  .wl-detainee-card strong{font-size:1.02rem;grid-column:1;grid-row:1;line-height:1.3}
+  .wl-detainee-card-counts{font-size:.7rem;grid-column:1;grid-row:2;margin-block-start:.1rem}
+  .wl-detainee-card-cta{grid-column:1;grid-row:3;min-block-size:44px;font-size:.8rem;margin-block-start:.3rem;border-block-start:1px solid var(--rf-line);justify-content:space-between;padding-block-start:.15rem}
 }
 
 /* The two door cards carry both languages as spans too; show one. */
@@ -79,11 +81,11 @@ html[lang="en"] :is(.rf-opening,.rf-start-row,.wl-nav-rights,.wl-nav-sections,.r
    slogan and the detainees card only. They sit as a slim strip between the hero
    and the feed, on the page paper rather than the cover card, so the news is
    still one click away. */
-.rf-start-row{padding-block:.1rem .4rem}
-.rf-start-row .rf-start{margin-block-start:0}
-.rf-start-row .rf-start a{color:var(--rf-ink)}
-.rf-start-row .rf-start a:first-child{background:var(--rf-solid);color:var(--rf-on)}
-.rf-start-row .rf-start a:first-child b{color:var(--rf-on)}
+.rf-start-row{padding-block:.5rem .45rem}
+.rf-start-row .rf-start{margin-block-start:0;gap:.1rem .9rem}
+.rf-start-row .rf-start a{color:var(--rf-ink);background:none;padding-inline:0;text-decoration:none;border-block-end:1px solid color-mix(in srgb,var(--rf-ink) 26%,transparent)}
+.rf-start-row .rf-start a:first-child{color:var(--rf-ink);border-block-end:1px solid var(--rf-accent);border-radius:0}
+.rf-start-row .rf-start a:first-child b{color:var(--rf-accent)}
 .rf-start-row .rf-start b{color:var(--rf-accent)}
 .rf-desk{position:relative;display:grid;grid-template-columns:minmax(4rem,31%) 1fr;align-items:center;gap:.75rem;color:var(--rf-ink);min-inline-size:0;padding:.55rem 1rem .55rem .55rem;border:1px solid var(--rf-line);border-inline-start:3px solid var(--rf-accent);text-decoration:none!important;background:var(--rf-paper)}
 .rf-desk img{inline-size:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block}
@@ -229,7 +231,8 @@ html[lang="en"] .rf-view-switch [lang="ar"],html:not([lang="en"]) .rf-view-switc
 }
 @media(max-width:700px){
   .rf-opening{border-radius:.72rem;padding:var(--rf-space-3);gap:var(--rf-space-2)}
-  .rf-intro h1{font-size:clamp(1.55rem,6.8vw,2.34rem)}
+  .rf-intro h1{font-size:clamp(1.72rem,7.7vw,2.5rem);line-height:1.08;margin:.12em 0 .1em;letter-spacing:-.03em}
+  .rf-eyebrow{letter-spacing:.05em}
   .rf-intro p{font-size:var(--rf-type-sm);line-height:1.6;margin-block-start:.32rem}
   .rf-desk{grid-template-columns:3.55rem minmax(0,1fr);gap:.53rem;padding:.25rem .4rem;min-block-size:57px}
   .rf-desk strong{font-size:.98rem;margin:0}
