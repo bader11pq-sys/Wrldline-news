@@ -1,6 +1,19 @@
 /* The detainees front-door band carries both languages as spans, like the
    opening block above it. Show only the active one or the two headings and the
    two decks run into each other on one line. */
+/* Front-door ribbon: the detainee section stated in one compact line at the top
+   of the homepage, so the news feed keeps its place in the first screen. */
+.wl-detainee-ribbon{padding-block:.55rem .6rem;border-block-end:1px solid var(--line,#e4e2dc);background:var(--soft,#f2f1ed)}
+.wl-detainee-ribbon-in{display:flex;align-items:center;justify-content:space-between;gap:.6rem 1.2rem;flex-wrap:wrap}
+.wl-detainee-ribbon-copy{display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap;min-width:0}
+.wl-detainee-ribbon .wl-kicker{font-size:10px;letter-spacing:.14em;color:var(--gold-2,#8c6726)}
+.wl-detainee-ribbon h2{margin:0;font-size:1.05rem;line-height:1.5}
+.wl-detainee-ribbon p{margin:0;font-size:.8rem;color:var(--muted,#6d7480)}
+.wl-detainee-ribbon .wl-detainee-links{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap}
+.wl-detainee-ribbon .wl-section-link{font-size:.78rem;padding:.12rem .5rem;border:1px solid var(--line,#e4e2dc);border-radius:999px;background:#fff;white-space:nowrap}
+.wl-detainee-ribbon .wl-detainee-open{font-weight:750;text-decoration:underline;text-underline-offset:.2em;white-space:nowrap}
+@media(max-width:560px){.wl-detainee-ribbon-copy p{display:none}}
+
 #detaineesBand span[lang="en"]{display:none}
 html[lang="en"] #detaineesBand span[lang="ar"],html[data-lang="en"] #detaineesBand span[lang="ar"]{display:none}
 html[lang="en"] #detaineesBand span[lang="en"],html[data-lang="en"] #detaineesBand span[lang="en"]{display:inline}
