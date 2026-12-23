@@ -38,6 +38,14 @@ test('the page prefers citations and falls back to the older directory', () => {
   assert.match(js, /for \(const path of \[CITATIONS_RPC, LEGACY_RPC\]\)/);
 });
 
+test('the merge never adds a corroborating citation up as a second source', () => {
+  const js = read('intelligence-sources.js');
+  assert.doesNotMatch(js, /current\.count \+= row\.count/, 'counts must not be summed across variants');
+  assert.match(js, /current\.count = Math\.max\(current\.count, row\.count\)/, 'the largest single count is the honest number');
+  assert.match(js, /hostKey\(row\.url\) \|\| aliasKey\(row\.name\)/, 'rows are grouped by the host they link to');
+  assert.match(js, /headlineSuffix/, 'a headline appended after a dash is not a second publisher');
+});
+
 test('the spelling merge only folds a form that is actually present', () => {
   const js = read('intelligence-sources.js');
   assert.match(js, /function mergeAliases/);
