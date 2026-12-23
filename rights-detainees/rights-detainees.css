@@ -1,0 +1,5 @@
+/* rights-detainees — shell styles. The dossier agent hands the final, self-contained
+   file; this keeps the page readable and on-brand until it lands. */
+.wlrd-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.wlrd-grid[hidden]{display:none}
+.rd-panel{background:#fffdf7;border:1px solid rgba(201,162,39,.28);border-radius:14px;padding:22px}
