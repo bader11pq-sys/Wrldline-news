@@ -98,6 +98,15 @@
     return out;
   }
 
+  /* The page's own reading strip sits directly under the front door, so the
+   * lead-story hero goes below it: the strip keeps its place on every visit
+   * (Badr, 2026-12-23). Falls back to the element after the opening. */
+  function anchorAfterOpening(host, opening) {
+    var next = opening ? opening.nextElementSibling : null;
+    while (next && next.classList && next.classList.contains("rf-start-row")) next = next.nextElementSibling;
+    return next;
+  }
+
   /* Build the hero once. Later renders leave it alone: the pick is pinned. */
   function buildHero() {
     if (heroEl && heroEl.isConnected) return true;
@@ -147,7 +156,7 @@
      * card stay at the top on a returning visit too (Badr, 2026-12-23). */
     var opening = main.querySelector(".wl-hero");
     if (opening && opening.parentNode === main) {
-      main.insertBefore(hero, opening.nextElementSibling);
+      main.insertBefore(hero, anchorAfterOpening(main, opening));
     } else {
       main.insertBefore(hero, main.firstElementChild);
     }
@@ -242,7 +251,7 @@
       for (var k = 0; k < host.children.length; k++) {
         if (host.children[k].classList && host.children[k].classList.contains("wl-hero")) { opening = host.children[k]; break; }
       }
-      if (opening && opening !== heroEl) host.insertBefore(heroEl, opening.nextElementSibling);
+      if (opening && opening !== heroEl) host.insertBefore(heroEl, anchorAfterOpening(host, opening));
       else host.insertBefore(heroEl, host.firstElementChild);
     }
     if (!heroId) heroId = storyId(heroEl.querySelector("." + CARD));
