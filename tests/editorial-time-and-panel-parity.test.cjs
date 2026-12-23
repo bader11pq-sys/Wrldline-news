@@ -27,12 +27,15 @@ test("the publish-time field keeps UTC on the way in and out", () => {
 });
 
 test("the reader credibility panel grades the same facts as the badge", () => {
-  // The public trust RPC alone cannot produce «مصادر متعددة»: without the
-  // documented source list a two-source story grades as غير مؤكد.
+  // A count never makes a grade (Badr, 2026-12-23): two documented sources with
+  // no desk grade read غير مؤكد, exactly like the badge above them.
   assert.equal(grade({ verification: "unconfirmed" }, "ar").state, "unconfirmed");
-  assert.equal(grade({ verification: "unconfirmed", sources: [["A", "https://a.example/x"], ["B", "https://b.example/y"]] }, "ar").state, "multi");
-  // So the panel must merge in the links the server already rendered, and hand
-  // that record to the one grade function.
+  const counted = grade({ verification: "unconfirmed", sources: [["A", "https://a.example/x"], ["B", "https://b.example/y"]] }, "ar");
+  assert.equal(counted.state, "unconfirmed");
+  assert.equal(counted.sourceCount, 2, "the panel still states how many sources were read");
+  // The links still matter for the wire check, so the panel must merge in the
+  // ones the server already rendered, and hand that record to the one grade
+  // function.
   assert.match(trust, /querySelectorAll\("\.pn-source-list a\[href\]"\)/, "panel reads the rendered source links");
   assert.match(trust, /Object\.assign\(\{\}, record, \{ sources: domSources \}\)/, "panel merges them into the record");
   assert.match(trust, /gradeApi\.grade\(gradedRecord, lang\)/, "panel uses the shared grade function");

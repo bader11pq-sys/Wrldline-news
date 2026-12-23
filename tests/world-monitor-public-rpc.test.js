@@ -31,13 +31,15 @@ test("war room public RPC requests use only the publishable key and never caller
 test("source directory uses database-side aggregation and safe external links", () => {
   const script = read("intelligence-sources.js");
   const html = read("sources.html");
-  assert.match(script, /\/rest\/v1\/rpc\/public_source_directory/);
+  assert.match(script, /const CITATIONS_RPC = "\/rest\/v1\/rpc\/public_source_citations"/);
+  assert.match(script, /for \(const path of \[CITATIONS_RPC, LEGACY_RPC\]\)/);
   assert.match(script, /p_hours: 72, p_limit: 300/);
   assert.doesNotMatch(script, /\/rest\/v1\/articles\?/);
   assert.match(script, /credentials: "omit"/);
   assert.match(script, /safeUrl/);
   const versionedSource = "/"+html.match(/src="(intelligence-sources\.js\?v=[\w-]+)"/)?.[1];
-  assert.equal(versionedSource, "/intelligence-sources.js?v=20261123-reader-start");
+  assert.equal(versionedSource, "/intelligence-sources.js?v=20261222-citations1");
+  assert.match(script, /public_source_citations/);
   assert.match(html, /id="sourceRetry" hidden/);
 });
 
