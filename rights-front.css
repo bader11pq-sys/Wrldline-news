@@ -1,3 +1,45 @@
+/* The detainees front-door band carries both languages as spans, like the
+   opening block above it. Show only the active one or the two headings and the
+   two decks run into each other on one line. */
+/* Front-door ribbon: the detainee section stated in one compact line at the top
+   of the homepage, so the news feed keeps its place in the first screen. */
+.wl-detainee-ribbon{padding-block:.55rem .6rem;border-block-end:1px solid var(--line,#e4e2dc);background:var(--soft,#f2f1ed)}
+.wl-detainee-ribbon-in{display:flex;align-items:center;justify-content:space-between;gap:.6rem 1.2rem;flex-wrap:wrap}
+.wl-detainee-ribbon-copy{display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap;min-width:0}
+.wl-detainee-ribbon .wl-kicker{font-size:10px;letter-spacing:.14em;color:var(--gold-2,#8c6726)}
+.wl-detainee-ribbon h2{margin:0;font-size:1.05rem;line-height:1.5}
+.wl-detainee-ribbon p{margin:0;font-size:.8rem;color:var(--muted,#6d7480)}
+.wl-detainee-ribbon .wl-detainee-links{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap}
+.wl-detainee-ribbon .wl-section-link{display:inline-flex;align-items:center;min-height:44px;font-size:.78rem;padding:.35rem .7rem;border:1px solid var(--line,#e4e2dc);border-radius:999px;background:#fff;white-space:nowrap}
+.wl-detainee-ribbon .wl-detainee-open{display:inline-flex;align-items:center;min-height:44px;padding:.35rem .6rem;font-weight:750;text-decoration:underline;text-underline-offset:.2em;white-space:nowrap}
+@media(max-width:560px){.wl-detainee-ribbon-copy p{display:none}}
+
+/* The detainee front door lives inside the hero row, beside the intro and the
+   rights desk, so it is the first thing a visitor sees without pushing the news
+   feed down the page. */
+.wl-detainee-card{position:relative;display:grid;gap:.18rem;align-content:center;min-inline-size:0;padding:.55rem .9rem .6rem;border:1px solid var(--rf-line,#e4e2dc);border-inline-start:3px solid var(--rf-accent,#b1873c);background:var(--rf-paper,#fff);color:var(--rf-ink,#13171d);text-decoration:none!important}
+.wl-detainee-card .wl-kicker{font-size:9.5px;letter-spacing:.13em;color:#6d4f0c}
+.wl-detainee-card strong{display:block;font-size:clamp(1.02rem,1.9vw,1.4rem);line-height:1.32}
+.wl-detainee-card-deck{display:block;font-size:.76rem;line-height:1.55;color:var(--rf-muted,#6d7480)}
+.wl-detainee-card-counts{display:block;font-size:.72rem;font-weight:700;color:#6d4f0c}
+.wl-detainee-card-cta{display:inline-flex;align-items:center;gap:.3rem;min-block-size:44px;font-size:.8rem;font-weight:750;text-decoration:underline;text-underline-offset:.22em}
+@media(max-width:700px){
+  .wl-detainee-card{order:-1;padding:.3rem .6rem;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:.5rem}
+  .wl-detainee-card .wl-kicker,.wl-detainee-card-deck{display:none}
+  .wl-detainee-card strong{font-size:.95rem;grid-column:1;grid-row:1}
+  .wl-detainee-card-counts{font-size:.66rem;grid-column:1;grid-row:2}
+  .wl-detainee-card-cta{grid-column:2;grid-row:1/3;min-block-size:44px;font-size:.75rem}
+}
+
+/* The two door cards carry both languages as spans too; show one. */
+.home-doors span[lang="en"]{display:none}
+html[lang="en"] .home-doors span[lang="ar"],html[data-lang="en"] .home-doors span[lang="ar"]{display:none}
+html[lang="en"] .home-doors span[lang="en"],html[data-lang="en"] .home-doors span[lang="en"]{display:inline}
+
+#detaineesBand span[lang="en"]{display:none}
+html[lang="en"] #detaineesBand span[lang="ar"],html[data-lang="en"] #detaineesBand span[lang="ar"]{display:none}
+html[lang="en"] #detaineesBand span[lang="en"],html[data-lang="en"] #detaineesBand span[lang="en"]{display:inline}
+
 /* Reader-first front page. Existing news, account, and archive flows keep their contracts. */
 .wl-home{
   --rf-paper:#f7f5ee;
@@ -23,7 +65,7 @@ html[lang="en"] :is(.rf-opening,.wl-nav-rights,.wl-nav-sections,.rf-extra summar
 .wl-home .wl-hero{background:var(--rf-paper);color:var(--rf-ink);padding-block:clamp(.85rem,2.3vw,2rem) 0;border-block-end:1px solid var(--rf-line)}
 .wl-home .wl-hero::before,.wl-home .wl-hero::after{display:none}
 .wl-nav-rights{color:var(--rf-accent)!important;font-weight:800;border-block-end:2px solid currentColor}
-.rf-opening{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(15rem,1fr);align-items:center;gap:clamp(.8rem,3vw,2.6rem);padding-block-end:clamp(.8rem,2vw,1.45rem)}
+.rf-opening{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(11.5rem,.78fr) minmax(13rem,.95fr);align-items:center;gap:clamp(.8rem,3vw,2.6rem);padding-block-end:clamp(.8rem,2vw,1.45rem)}
 .rf-intro{min-inline-size:0}
 .rf-eyebrow{color:var(--rf-accent);font-size:clamp(.75rem,1.2vw,.875rem);font-weight:750}
 .rf-intro h1{font-family:var(--font, "IBM Plex Sans Arabic", system-ui, sans-serif);font-weight:700;font-size:clamp(2rem,4.45vw,4.25rem);letter-spacing:-.034em;margin:.18em 0;line-height:1.13;text-wrap:balance;color:var(--rf-ink)}
