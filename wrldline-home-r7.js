@@ -17,7 +17,9 @@
     try{
       var info=zoneInfo();
       var t=new Intl.DateTimeFormat('ar-u-nu-arab',{hour:'2-digit',minute:'2-digit',hour12:true}).format(new Date());
-      el.innerHTML='<span>'+info.name+'</span><b>'+t+'</b>';
+      var place=document.createElement('span'); place.textContent=info.name;
+      var time=document.createElement('b'); time.textContent=t;
+      el.replaceChildren(place,time);
       el.setAttribute('title','توقيت جهازك حسب المنطقة الزمنية: '+(info.zone||'غير معروفة'));
     }catch(e){}
   }
@@ -60,7 +62,9 @@
       var src=card.querySelector('.story-source-name a, .source-link, .story-source a');
       if(src){
         var cr=document.createElement('div'); cr.className='wl-credit';
-        cr.innerHTML='<b>المصدر:</b> '+src.textContent.replace('↗','').trim();
+        var lab=document.createElement('b'); lab.textContent='المصدر:';
+        cr.appendChild(lab);
+        cr.appendChild(document.createTextNode(' '+src.textContent.replace('↗','').trim()));
         ph.appendChild(cr);
       }
     }
