@@ -1,6 +1,8 @@
 """Rights desk, reader-first homepage, and opt-in preview fetches."""
 import asyncio
+import json
 import os
+from datetime import datetime, timedelta, timezone
 from urllib.parse import urlparse
 
 from playwright.async_api import async_playwright, expect
@@ -9,9 +11,121 @@ BASE = os.environ.get("WRLDLINE_TEST_SITE", "http://127.0.0.1:4173").rstrip("/")
 SOURCE = "https://www.coe.int/en/web/octopus/-/jordan"
 
 
+# The populated lead only exists when the feed returns stories, which the main
+# fixture above deliberately does not do (it answers every Supabase call with []).
+# These bounds apply only to that populated case; the empty-feed page keeps the
+# original #newsSection < 620 assertion untouched.
+LEAD_FEED_BOUNDS = {375: 1.55, 1440: 1.35}
+# Measured 2026-12-24 with webfonts blocked, the way CI runs them, on a 900px-tall
+# viewport: with the three-row fixture above, #newsSection top was 1214px at 375
+# and 943px at 1440. The published lead card (lead-v6: photo plus a two-line
+# headline) is taller than the r7 model these bounds were first written against;
+# the same page with the live feed puts the feed at about 1349px on a 390-wide
+# screen and about 1100px at 1440. The bound is a viewport multiple rather than a
+# pixel count so it keeps its meaning if the test viewport changes, and it sits
+# above the worst measured case while still catching a lead that runs away past
+# a screen and a half on a phone.
+
+
+def home_news_rows(count=3):
+    """Rows in the shape public_home_news_recent_v3 returns, dated now."""
+    now = datetime.now(timezone.utc)
+    rows = []
+    for index in range(count):
+        published = (now - timedelta(minutes=25 + index * 20)).isoformat()
+        rows.append({
+            "id": f"00000000-0000-4000-8000-00000000000{index}",
+            "title": f"خبر تجريبي رقم {index + 1} للتحقق من ترتيب الصفحة",
+            "summary": "ملخص تجريبي قصير يتحقق من ارتفاع بطاقة الخبر الرئيسي ومن موضع آخر الأخبار تحتها.",
+            "ai_summary": None,
+            "source_name": "WRLDLINE NEWS",
+            "source_url": "https://example.invalid/fixture/story",
+            "url": f"fixture-story-{index + 1}",
+            "published_at": published,
+            "image_url": None,
+            "image_credit": None,
+            "category": "سياسة",
+            "country": "مصر",
+            "event_country": "مصر",
+            "is_breaking": False,
+            "is_exclusive": False,
+            "exclusive_type": None,
+            "lang": "ar",
+            "content_type": "article",
+            "media_type": "text",
+            "source_language": "ar",
+            "source_scope": "international",
+            "sources": [],
+            "verification_source_count": 2,
+            "verification_independent_count": 1,
+            "verification_official_count": 1,
+            "verification_conflict_count": 0,
+            "verification_correction_count": 0,
+            "verification_retraction_count": 0,
+            "editorial_trust_status": "verified",
+            "trust_needs_review": False,
+        })
+    return rows
+
+
+async def check_populated_lead(pw, browser):
+    """The lead sits above the feed and the feed still starts inside the first screen and a bit."""
+    for width, factor in LEAD_FEED_BOUNDS.items():
+        context = await browser.new_context(viewport={"width": width, "height": 900}, service_workers="block",
+                                            has_touch=width == 375, reduced_motion="reduce")
+        rows = home_news_rows()
+
+        async def route_fixture(route):
+            req = route.request
+            target = urlparse(req.url)
+            if target.netloc == urlparse(BASE).netloc:
+                await route.continue_()
+            elif target.hostname and target.hostname.endswith(".supabase.co"):
+                cors = {"access-control-allow-origin": "*", "access-control-allow-headers": "*"}
+                body = json.dumps(rows) if "public_home_news_recent_v3" in req.url else "[]"
+                await route.fulfill(status=204 if req.method == "OPTIONS" else 200, headers=cors,
+                                    content_type="application/json", body=body)
+            else:
+                await route.abort()
+
+        await context.route("**/*", route_fixture)
+        page = await context.new_page()
+        page.set_default_timeout(15000)
+        await page.goto(f"{BASE}/index.html", wait_until="load")
+        decline = page.locator(".wrldline-consent [data-choice=denied]")
+        if await decline.is_visible():
+            await decline.click()
+        # the published lead card (lead-v6) is the one that ships; this fixture
+        # only proves where it sits, not how it looks
+        await expect(page.locator(".wl-r6-hero .wl-lead-card.lead-v6")).to_be_visible()
+        geometry = await page.evaluate(
+            """() => {
+                const opening = document.querySelector('main .wl-hero').getBoundingClientRect();
+                const lead = document.querySelector('.wl-r6-hero').getBoundingClientRect();
+                const feed = document.querySelector('#newsSection').getBoundingClientRect();
+                return {openingTop: opening.top, openingBottom: opening.bottom,
+                        leadTop: lead.top, leadBottom: lead.bottom, feedTop: feed.top,
+                        viewport: innerHeight, overflow: document.documentElement.scrollWidth - innerWidth,
+                        clock: (document.querySelector('.lead-v6-clock') || {}).textContent || '',
+                        liveBadges: document.querySelectorAll('.lead-v6-live').length};
+            }"""
+        )
+        print(f"populated lead at {width}: {geometry}")
+        assert geometry["openingTop"] < geometry["leadTop"], (width, geometry)
+        assert geometry["leadTop"] < geometry["feedTop"], (width, geometry)
+        gap = geometry["feedTop"] - geometry["leadBottom"]
+        assert 0 <= gap <= 48, (width, gap)
+        assert geometry["feedTop"] < factor * geometry["viewport"], (width, factor, geometry)
+        assert geometry["overflow"] <= 0, (width, geometry)
+        assert geometry["clock"].strip(), (width, geometry)
+        assert geometry["liveBadges"] == 0, (width, geometry)
+        await context.close()
+
+
 async def main():
     async with async_playwright() as pw:
         browser = await pw.chromium.launch(executable_path=os.environ.get("WRLDLINE_CHROMIUM_PATH") or None)
+        await check_populated_lead(pw, browser)
         for width in (375, 1440):
             context = await browser.new_context(viewport={"width": width, "height": 900}, service_workers="block",
                                                 has_touch=width == 375, reduced_motion="reduce")
@@ -40,7 +154,7 @@ async def main():
             decline = page.locator(".wrldline-consent [data-choice=denied]")
             if await decline.is_visible():
                 await decline.click()
-            await expect(page.locator(".rf-intro h1")).to_have_text("الأخبار من أجل الإنسان.", use_inner_text=True)
+            await expect(page.locator(".rf-intro h1")).to_have_text("صوت للي ماله صوت", use_inner_text=True)
             await page.wait_for_function("""() => {
                 const mark = document.querySelector('header .wl-brand-mark img');
                 return mark?.complete && mark.naturalWidth === 132 && mark.currentSrc.endsWith('.webp');
@@ -57,7 +171,7 @@ async def main():
             await page.locator('.rf-start a[href="#newsSection"]').click()
             await expect(page.locator("#newsSection")).to_be_focused()
             await page.locator("#languageButton").click()
-            await expect(page.locator(".rf-intro h1")).to_have_text("News for people.", use_inner_text=True)
+            await expect(page.locator(".rf-intro h1")).to_have_text("A voice for the voiceless", use_inner_text=True)
 
             if width == 375:
                 # The chips mirror the registry primary bar link for link, and the Sections
@@ -99,7 +213,10 @@ async def main():
             desk_requests = []
             page.on("request", lambda req: desk_requests.append(req.url)
                     if req.is_navigation_request() or urlparse(req.frame.url).path.endswith("/rights.html") else None)
-            await page.locator(".rf-desk").click()
+            # The hero no longer carries the rights desk card (Badr, 2026-12-23:
+            # the hero is the slogan plus the detainees card), so the desk page
+            # is opened directly; everything below still checks the desk itself.
+            await page.goto(f"{BASE}/rights.html")
             await expect(page.locator("#rightsTitle")).to_be_visible()
             await page.wait_for_function("document.querySelector('.rd-hero img')?.naturalWidth > 0")
             assert await page.evaluate("document.documentElement.scrollWidth <= innerWidth")
