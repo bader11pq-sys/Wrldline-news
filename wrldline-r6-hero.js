@@ -142,7 +142,15 @@
     hero.setAttribute("data-hero-rule", "rights-arab");
     if (heroHead) hero.appendChild(heroHead);
     hero.appendChild(heroCard);
-    main.insertBefore(hero, main.firstElementChild);
+    /* The page's own opening block keeps the front door. This lead-story hero
+     * goes directly under it, never above it, so the slogan and the detainees
+     * card stay at the top on a returning visit too (Badr, 2026-12-23). */
+    var opening = main.querySelector(".wl-hero");
+    if (opening && opening.parentNode === main) {
+      main.insertBefore(hero, opening.nextElementSibling);
+    } else {
+      main.insertBefore(hero, main.firstElementChild);
+    }
     heroEl = hero;
     heroId = storyId(heroCard);
     return true;
@@ -228,7 +236,15 @@
     if (!g) return false;
     if (!buildHero()) return false;
     var host = heroEl.parentNode;
-    if (host && host.firstElementChild !== heroEl) host.insertBefore(heroEl, host.firstElementChild);
+    if (host && host.firstElementChild !== heroEl) {
+      /* Keep the page's own opening block first; this hero sits right under it. */
+      var opening = null;
+      for (var k = 0; k < host.children.length; k++) {
+        if (host.children[k].classList && host.children[k].classList.contains("wl-hero")) { opening = host.children[k]; break; }
+      }
+      if (opening && opening !== heroEl) host.insertBefore(heroEl, opening.nextElementSibling);
+      else host.insertBefore(heroEl, host.firstElementChild);
+    }
     if (!heroId) heroId = storyId(heroEl.querySelector("." + CARD));
     bindHero();
     dropHeroCopy(g);
