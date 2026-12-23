@@ -79,13 +79,28 @@ test("source URLs must be HTTPS and free of credentials", () => {
   }
 });
 
+test("the lead-story hero never lands above the page's opening block", () => {
+  // Badr, 2026-12-23: the slogan and the detainees card stay at the top on a
+  // returning visit too, so the feed's own lead hero goes under the opening.
+  const r6 = read("wrldline-r6-hero.js");
+  assert.match(r6, /opening\.nextElementSibling/, "the returning-visit hero is inserted under .wl-hero");
+  assert.match(r6, /classList\.contains\("wl-hero"\)/, "the reorder pass looks for the opening block");
+  assert.match(r6, /main\.insertBefore\(hero, main\.firstElementChild\)/, "a fallback prepend exists for pages with no opening block");
+  const home = read("index.html");
+  assert.match(home, /<section class="wl-hero">[\s\S]*?class="rf-eyebrow"[\s\S]*?<h1>[\s\S]*?صوت للي ماله صوت/);
+  const hero = home.slice(home.indexOf('<section class="wl-hero">'), home.indexOf('<div class="wl-container wl-main">'));
+  assert.ok(hero.length > 0, "the opening block is on the page");
+  assert.doesNotMatch(hero, /الأخبار من أجل الإنسان/, "the old headline is gone from the hero");
+});
+
+
 test("the six desks appear in order and link to existing content", () => {
   const sections = read("sections.html");
   const registry = require(resolve(root, "site-sections.js"));
   assert.deepEqual([...sections.matchAll(/<article class="sec-card" id="desk-[^"]+">[\s\S]*?<h2><a class="sec-title"[^>]*><span lang="ar">([^<]+)<\/span>/g)].map(match => match[1]),
     registry.NEWS_SECTIONS.map(section => section.ar));
   const homepage = read("index.html");
-  assert.match(homepage, /الأخبار من أجل الإنسان/);
+  assert.match(homepage, /صوت للي ماله صوت/);
   assert.match(homepage, /<div class="wl-nav-scroll" data-nav="primary">[\s\S]*href="sections\.html"/);
   assert.doesNotMatch(sections, /<iframe\b/i);
   for (const [, src] of sections.matchAll(/<script\b[^>]*src="([^"]+)"/gi)) {

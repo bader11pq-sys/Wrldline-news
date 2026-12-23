@@ -40,7 +40,7 @@ async def main():
             decline = page.locator(".wrldline-consent [data-choice=denied]")
             if await decline.is_visible():
                 await decline.click()
-            await expect(page.locator(".rf-intro h1")).to_have_text("الأخبار من أجل الإنسان.", use_inner_text=True)
+            await expect(page.locator(".rf-intro h1")).to_have_text("صوت للي ماله صوت", use_inner_text=True)
             await page.wait_for_function("""() => {
                 const mark = document.querySelector('header .wl-brand-mark img');
                 return mark?.complete && mark.naturalWidth === 132 && mark.currentSrc.endsWith('.webp');
@@ -57,7 +57,7 @@ async def main():
             await page.locator('.rf-start a[href="#newsSection"]').click()
             await expect(page.locator("#newsSection")).to_be_focused()
             await page.locator("#languageButton").click()
-            await expect(page.locator(".rf-intro h1")).to_have_text("News for people.", use_inner_text=True)
+            await expect(page.locator(".rf-intro h1")).to_have_text("A voice for the voiceless", use_inner_text=True)
 
             if width == 375:
                 # The chips mirror the registry primary bar link for link, and the Sections
