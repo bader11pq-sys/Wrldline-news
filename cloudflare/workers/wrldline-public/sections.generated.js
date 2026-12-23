@@ -156,6 +156,7 @@ export const PRIMARY_NAV = [
     "children": [
       "rights-desk",
       "rights-cases",
+      "rights-detainees",
       "rights-guides"
     ],
     "group": "news"
@@ -214,6 +215,7 @@ export const MORE_MENU = [
     "children": [
       "rights-desk",
       "rights-cases",
+      "rights-detainees",
       "rights-guides"
     ],
     "group": "news"
@@ -390,6 +392,19 @@ export const MORE_MENU = [
     "arNote": "إصدار موجز لغرفة الأخبار.",
     "enNote": "A compact newsroom edition.",
     "group": "today",
+    "children": []
+  },
+  {
+    "key": "rights-detainees",
+    "kind": "subsection",
+    "href": "rights-detainees/index.html",
+    "ar": "ابطالنا المعتقلين",
+    "en": "Detained, still held",
+    "arNote": "ملف لكل معتقل رأي ما زال محتجزاً، بمصادر وتواريخ.",
+    "enNote": "A file for each prisoner of opinion still detained, with sources and dates.",
+    "arIntro": "ملفات عربية لمعتقلي الرأي الذين ما زالوا محتجزين، دولة بدولة.",
+    "enIntro": "Arabic files on prisoners of opinion still held, country by country.",
+    "group": "rights",
     "children": []
   },
   {
