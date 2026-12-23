@@ -398,7 +398,7 @@ export const MORE_MENU = [
     "key": "rights-detainees",
     "kind": "subsection",
     "href": "rights-detainees/index.html",
-    "ar": "ابطالنا المعتقلين",
+    "ar": "أبطالنا المعتقلين",
     "en": "Detained, still held",
     "arNote": "ملف لكل معتقل رأي ما زال محتجزاً، بمصادر وتواريخ.",
     "enNote": "A file for each prisoner of opinion still detained, with sources and dates.",
