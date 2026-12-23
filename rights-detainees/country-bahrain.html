@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>البحرين · ابطالنا المعتقلين · WRLDLINE News</title>
+<style>
+:root{--navy:#0e2038;--navy-2:#1a3352;--navy-3:#3d5675;--gold:#b1873c;--gold-2:#8c6726;--gold-soft:#f5eddd;
+--ink:#13171d;--ink-2:#333a44;--muted:#6d7480;--line:#e4e2dc;--soft:#f2f1ed;--paper:#fbfaf7;--card:#fff;
+--kufi:'Noto Kufi Arabic','Noto Sans Arabic',sans-serif;--sans:'Noto Sans Arabic',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.9}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1020px;margin:0 auto;padding:0 30px}
+.topbar{background:var(--navy);border-bottom:2px solid var(--gold)}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 0;flex-wrap:wrap}
+.brand{font-family:var(--kufi);font-size:19px;letter-spacing:.06em;color:#fff;font-weight:700}
+.brand span{color:var(--gold);font-weight:400;font-size:14px;letter-spacing:.18em}
+.crumbs{font-family:var(--kufi);font-size:12.5px;color:rgba(255,255,255,.66)}
+.crumbs a{color:rgba(255,255,255,.66)}
+.crumbs i{font-style:normal;color:rgba(255,255,255,.35);margin:0 7px}
+.head{padding:44px 0 6px}
+.kicker{font-family:var(--kufi);font-size:12px;letter-spacing:.12em;color:var(--gold-2);margin:0 0 10px;
+display:flex;align-items:center;gap:10px}
+.kicker:after{content:"";flex:0 0 46px;height:2px;background:var(--gold);display:block}
+h1{font-family:var(--kufi);font-size:52px;line-height:1.25;margin:0 0 14px;color:var(--navy);font-weight:700}
+.deck{font-size:19px;color:var(--ink-2);margin:0 0 18px;max-width:44em}
+.meta-line{display:flex;flex-wrap:wrap;gap:18px;font-family:var(--kufi);font-size:12.5px;color:var(--muted);
+border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:11px 0;margin:6px 0 34px}
+.meta-line b{color:var(--ink-2);font-weight:600}
+.pick-title{font-family:var(--kufi);font-size:15px;color:var(--navy);margin:0 0 16px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:0 0 40px}
+.ccard{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px 22px;display:block;
+transition:border-color .15s,box-shadow .15s}
+.ccard:hover{border-color:var(--gold);box-shadow:0 2px 14px rgba(14,32,56,.07)}
+.ccard .cn{font-family:var(--kufi);font-size:23px;color:var(--navy);font-weight:700;margin:0 0 4px;
+display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.ccard .cn em{font-style:normal;font-family:var(--kufi);font-size:13px;color:#fff;background:var(--navy);
+border-radius:20px;padding:3px 11px;font-weight:600}
+.ccard .ct{font-family:var(--kufi);font-size:12px;color:var(--gold-2);letter-spacing:.06em;margin:0 0 14px}
+.faces{display:flex;gap:8px;margin:0 0 14px}
+.faces img{width:58px;height:58px;object-fit:cover;border-radius:4px;border:1px solid var(--line);background:var(--soft)}
+.ccard .go{font-family:var(--kufi);font-size:13px;color:var(--navy-2);border-top:1px solid var(--line);
+padding-top:12px;display:flex;justify-content:space-between;align-items:center}
+.ccard .go span{color:var(--gold-2)}
+.note{background:var(--soft);border-right:3px solid var(--gold);padding:16px 18px;font-size:14.5px;
+color:var(--ink-2);margin:0 0 44px;line-height:1.9}
+.list{display:grid;gap:14px;margin:0 0 44px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 18px;display:grid;
+grid-template-columns:96px 1fr;gap:18px;align-items:start}
+.pcard:hover{border-color:var(--gold)}
+.pcard img{width:96px;height:96px;object-fit:cover;border-radius:4px;border:1px solid var(--line)}
+.pcard .pn{font-family:var(--kufi);font-size:21px;color:var(--navy);margin:0 0 6px;font-weight:700}
+.pcard .pd{font-size:15px;color:var(--ink-2);margin:0 0 10px}
+.pcard .pm{font-family:var(--kufi);font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:14px}
+.pcard .pm b{color:var(--navy-2);font-weight:600}
+.foot{background:var(--navy);margin-top:44px}
+.foot-in{padding:18px 0;font-family:var(--kufi);font-size:11.5px;color:rgba(255,255,255,.62);line-height:2;
+white-space:normal;overflow-wrap:anywhere}
+.foot a{color:var(--gold)}
+.back{font-family:var(--kufi);font-size:13px;color:var(--navy-2);display:inline-block;margin:0 0 26px}
+@media(max-width:720px){
+ .wrap{padding:0 18px}
+ h1{font-size:34px}
+ .deck{font-size:17px}
+ .pick{grid-template-columns:1fr}
+ .pcard{grid-template-columns:74px 1fr;gap:14px}
+ .pcard img{width:74px;height:74px}
+}
+</style></head>
+<body>
+<div class="topbar"><div class="wrap topbar-in">
+  <div class="brand">WRLDLINE <span>News</span></div>
+  <div class="crumbs"><a href="../rights-cases/index.html">ملفات القضايا</a><i>/</i><a href="index.html">ابطالنا المعتقلين</a><i>/</i>البحرين</div>
+</div></div>
+<main class="wrap">
+  <header class="head">
+    <p class="kicker">ملفات الاحتجاز · Bahrain</p>
+    <h1>البحرين</h1>
+    <p class="deck">1 ملفات لمعتقلين ما زالوا محتجزين، لكل ملف مصادره وتاريخ آخر توثيق.</p>
+  </header>
+  <div class="meta-line"><span>آخر تحديث تحريري: <b>2026-12-23</b></span><span>1 ملفات</span></div>
+  <a class="back" href="index.html">→ كل الدول</a>
+<div class="list"><a class="pcard" href="abduljalil-al-singace.html">
+      <img src="photos/abduljalil-al-singace.webp" alt="عبدالجليل السنقيس">
+      <div>
+        <p class="pn">عبدالجليل السنقيس</p>
+        <p class="pd">أستاذ هندسة ميكانيكية بحريني، معتقل منذ مارس 2011 ومحكوم بالمؤبد. مضرب عن الطعام الصلب منذ سنوات احتجاجاً على مصادرة أبحاثه.</p>
+        <p class="pm"><span><b>محكوم بالمؤبد، ومحتجز في منشأة صحية</b></span><span>آخر توثيق: 31 أغسطس 2026، سكولارز آت ريسك</span></p>
+      </div>
+    </a></div>
+</main>
+<div class="foot"><div class="wrap"><div class="foot-in">ملف من سلسلة «ابطالنا المعتقلين» في قسم الحقوق والحريات · آخر تحديث تحريري 23 ديسمبر 2026 · حقوق النشر لـ WRLDLINE · للتصحيح أو حق الرد: <a href="../corrections.html">صفحة التصحيحات</a></div></div></div>
+<script src="../home-nav.js?v=20261218-single-nav" defer></script></body></html>
