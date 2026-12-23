@@ -1,0 +1,102 @@
+/* WRLDLINE home: the approved opening (slogan, independent-journalism line,
+   detainee card inside the opening), the Kufi display type, and the desk
+   controls panel. Light and dark follow the site theme attribute set by the
+   header button (data-theme + wrldline:theme). The published lead card keeps
+   its own stylesheet (lead-v6.css); nothing here touches it. */
+
+.wl-home .rf-opening{background:none;border:0;border-block-start:3px solid var(--rf-accent);border-radius:0;padding:.8rem 0 .15rem;color:var(--rf-ink);grid-template-columns:minmax(0,1fr);gap:.7rem}
+.rf-intro h1{color:var(--rf-ink);font-size:clamp(2.05rem,9vw,3.05rem);line-height:1.02;letter-spacing:-.045em;margin:.16em 0 .1em}
+.rf-eyebrow{color:var(--rf-accent);font-size:.7rem;letter-spacing:.14em}
+/* the opening is flat here, so the eyebrow sits on paper: #8a6d1f measured 4.42:1 */
+html:not([data-theme="dark"]) .rf-eyebrow{color:#7a5f1a}
+.wl-detainee-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.1rem .7rem;background:var(--rf-solid);color:var(--rf-on);border:0;border-radius:0;padding:.6rem .8rem;min-inline-size:0}
+.wl-detainee-card .wl-kicker{grid-column:1;grid-row:1;color:color-mix(in srgb,var(--rf-on) 60%,transparent);font-size:.58rem;letter-spacing:.16em}
+.wl-detainee-card strong{grid-column:1;grid-row:2;color:var(--rf-on);font-size:1.08rem;line-height:1.25}
+.wl-detainee-card-deck{display:none}
+.wl-detainee-card-counts{grid-column:1;grid-row:3;color:color-mix(in srgb,var(--rf-on) 78%,transparent);font-size:.68rem;margin:0}
+.wl-detainee-card-cta{grid-column:2;grid-row:1/4;color:var(--rf-on);border:0;padding:0;margin:0;min-block-size:44px;font-size:.78rem;justify-content:flex-end}
+.rf-start-row{padding-block:.5rem .25rem;border-block-end:1px solid var(--rf-line)}
+@media(min-width:701px){
+  .wl-home .rf-opening{grid-template-columns:minmax(0,1.5fr) minmax(17rem,1fr);align-items:center;gap:2rem;padding-block-start:1.05rem}
+  .rf-intro h1{font-size:clamp(2.45rem,4.15vw,3.3rem)}
+  .wl-detainee-card{padding:.9rem 1.05rem}
+  .wl-detainee-card strong{font-size:1.24rem}
+  .wl-detainee-card-cta{font-size:.82rem}
+}
+
+.rf-intro h1{font-family:"Noto Kufi Arabic",sans-serif;font-weight:700;font-size:clamp(1.7rem,7.2vw,2.4rem);line-height:1.22;letter-spacing:-.01em;margin:.2em 0 .12em}
+.rf-eyebrow{font-family:"Noto Kufi Arabic",sans-serif;font-weight:500;font-size:.62rem;letter-spacing:.08em}
+.wl-detainee-card strong{font-family:"Noto Kufi Arabic",sans-serif;font-weight:700;font-size:.95rem;line-height:1.42}
+.wl-detainee-card-counts{font-family:"Noto Kufi Arabic",sans-serif;font-weight:400;font-size:.64rem}
+.wl-detainee-card .wl-kicker{font-family:"Noto Kufi Arabic",sans-serif;letter-spacing:.14em}
+.wl-detainee-card-cta{font-family:"Noto Kufi Arabic",sans-serif;font-weight:500;font-size:.72rem}
+@media(min-width:701px){.rf-intro h1{font-size:clamp(1.9rem,3.1vw,2.5rem)}}
+
+/* ============ 1. the controls: one desk panel, three labelled columns ============ */
+.wl-home .wl-feed-controls{
+  display:block;overflow:hidden;
+  background:var(--surface);border:1px solid var(--rf-line);border-radius:.8rem;
+  padding:0;gap:0;
+}
+.wl-home .wl-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.wl-home .wl-ctl{
+  display:block;min-inline-size:0;min-block-size:66px;
+  padding:.34rem .58rem .3rem;
+  border-inline-start:1px solid var(--rf-line);
+}
+.wl-home .wl-ctl:first-child{border-inline-start:0}
+.wl-home .wl-ctl-k{
+  display:block;font-size:.55rem;font-weight:800;letter-spacing:.1em;
+  color:#8b7455;margin-block-end:.06rem;
+}
+.wl-home .wl-feed-controls select{
+  inline-size:100%;max-inline-size:100%;min-block-size:44px;
+  appearance:none;-webkit-appearance:none;border:0;background-color:transparent;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' fill='none' stroke='%238b7455' stroke-width='1.4' stroke-linecap='round'/></svg>");
+  background-repeat:no-repeat;background-position:left .05rem center;background-size:9px 6px;
+  padding:0 0 0 .95rem;color:var(--rf-ink);font:inherit;font-size:.78rem;font-weight:750;
+  text-overflow:ellipsis;
+}
+.wl-home .wl-acts{
+  display:flex;align-items:center;justify-content:space-between;gap:.4rem;
+  border-block-start:1px solid var(--rf-line);
+  background:color-mix(in srgb,var(--rf-accent) 8%,transparent);
+  padding:.1rem .35rem;
+}
+.wl-home .wl-acts button{
+  border:0;background:transparent;min-block-size:44px;padding-inline:.25rem;
+  font:inherit;font-size:.76rem;font-weight:750;color:var(--rf-ink-2,#4a4a45);
+  display:inline-flex;align-items:center;gap:.3rem;
+}
+.wl-home .wl-acts button.reader-refresh{color:#a2412a;font-weight:800}
+.wl-home .wl-acts button.follow-feed-toggle[aria-pressed="true"]{color:var(--rf-ink);text-decoration:underline;text-underline-offset:.2em}
+/* ============ 2. the section rail: soft pills, one ink pill ============ */
+.wl-home .wl-sticky-filters{padding-block:.35rem 0;border-block-end:0;background:transparent}
+.wl-home .category-chips{
+  gap:.3rem;padding-block:.1rem;
+  -webkit-mask-image:linear-gradient(to left,#000 calc(100% - 20px),transparent);
+  mask-image:linear-gradient(to left,#000 calc(100% - 20px),transparent);
+}
+.wl-home .category-chips .chip{
+  border:0!important;background:#f1ebdf!important;color:#5f5544!important;
+  font-size:.78rem;font-weight:750;padding-inline:.6rem!important;padding-block:0!important;
+  min-height:44px!important;min-block-size:44px!important;block-size:44px!important;border-radius:999px!important;
+  display:inline-flex!important;align-items:center!important;
+}
+.wl-home .category-chips .chip.active{background:var(--rf-solid)!important;color:var(--rf-on)!important}
+.wl-home .category-chips .chip--more{background:transparent!important;color:#a2412a!important;text-decoration:underline;text-underline-offset:.22em}
+
+/* ==== site theme tokens and control colours ==== */
+/* dark-theme token repair: the branch stylesheet pairs --rf-solid #122238 with
+   --rf-on #0b1725, so every ink block (detainee card, active chip, pressed view
+   switch) renders dark-on-dark once the site's own dark theme is on. */
+html[data-theme="dark"] .wl-home{--rf-solid:#1b3550;--rf-on:#f4f7fa}
+/* dark: enabled control labels. #a2412a and #4a4a45 measured 2.25:1 and 1.60:1
+   on the dark actions strip; the small column keys measured 3.74:1. */
+html[data-theme="dark"] .wl-home .wl-acts button{color:#e8eef5}
+html[data-theme="dark"] .wl-home .wl-acts button.reader-refresh{color:#f4a088}
+html[data-theme="dark"] .wl-home .wl-ctl-k{color:#d9c49b}
+/* light: the column keys sat at 4.44:1 */
+.wl-home .wl-ctl-k{color:#7a6446}
+/* disabled stays visibly different without relying on colour alone */
+.wl-home .wl-acts button:disabled{opacity:.45;text-decoration:none;cursor:not-allowed}

@@ -25,9 +25,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://vmaxbnogmmfyrcucapnq.supabase.co" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@500;700;800&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@500;700;800&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@500;700;800&display=swap"></noscript>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@500;700;800&family=Noto+Kufi+Arabic:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@500;700;800&family=Noto+Kufi+Arabic:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@500;700;800&family=Noto+Kufi+Arabic:wght@400;500;700&display=swap"></noscript>
   <link rel="manifest" href="manifest.json">
   <script>
   /* Start the main news read during head parsing. The RPC's time-to-first-byte is ~0.8 s and the
@@ -199,31 +199,26 @@
         <div class="rf-opening" data-language-managed>
           <div class="rf-intro">
             <div class="rf-eyebrow"><span lang="ar">صحافة عربية مستقلة</span><span lang="en">Independent Arab journalism</span></div>
-            <h1><span lang="ar">الأخبار من أجل الإنسان.</span><span lang="en">News for people.</span></h1>
-            <p><span lang="ar">منصة إعلامية عربية مستقلة للأخبار والتحقيقات والتوثيق والتوعية بالحقوق والحريات.</span><span lang="en">An independent Arab media platform for news, investigations, documentation, and public understanding of rights and freedoms.</span></p>
-            <nav class="rf-start" aria-label="ابدأ القراءة">
-              <a href="#newsSection"><span lang="ar">أحدث الأخبار</span><span lang="en">Latest news</span><b aria-hidden="true">↓</b></a>
-              <a href="daily-briefing.html"><span lang="ar">ملخص اليوم</span><span lang="en">Daily briefing</span><b aria-hidden="true">↗</b></a>
-            </nav>
+            <h1><span lang="ar">صوت للي ماله صوت</span><span lang="en">A voice for the voiceless</span></h1>
           </div>
           <a class="wl-detainee-card" id="detaineesBand" href="rights-detainees/index.html" data-language-managed>
             <span class="wl-kicker">DETAINED, STILL HELD</span>
-            <strong id="detaineesTitle"><span lang="ar">ابطالنا المعتقلين</span><span lang="en">Detained, still held</span></strong>
+            <strong id="detaineesTitle"><span lang="ar">أبطالنا المعتقلين</span><span lang="en">Detained, still held</span></strong>
             <span class="wl-detainee-card-deck"><span lang="ar">عشرة ملفات لمعتقلين ما زالوا خلف القضبان، لكل ملف مصادره ونسخة PDF تحفظها عندك.</span><span lang="en">Ten prisoners of opinion still behind bars, each with its sources and a PDF you can keep.</span></span>
             <span class="wl-detainee-card-counts"><span lang="ar">الإمارات ٣ · السعودية ٤ · الكويت ٢ · البحرين ١</span><span lang="en">UAE 3 · Saudi Arabia 4 · Kuwait 2 · Bahrain 1</span></span>
             <span class="wl-detainee-card-cta"><span lang="ar">افتح القسم</span><span lang="en">Open the section</span> <span aria-hidden="true">←</span></span>
-          </a>
-          <a class="rf-desk" href="rights.html" hreflang="ar">
-            <img src="assets/rights-file-small.webp" width="320" height="240" alt="" decoding="async">
-            <div><span class="rf-desk-label"><span lang="ar">دفتر الدليل</span><span lang="en">Evidence desk · Arabic</span></span>
-              <strong><span lang="ar">الحقوق والحريات</span><span lang="en">Rights &amp; freedoms</span></strong>
-              <span class="rf-desk-deck"><span lang="ar">من نصّ القانون إلى أثره على الناس</span><span lang="en">From the law to people’s lives</span></span>
-            </div><b class="rf-desk-arrow" aria-hidden="true">↗</b>
           </a>
         </div>
 
       </div>
     </section>
+
+    <div class="wl-container rf-start-row" data-language-managed>
+      <nav class="rf-start" aria-label="ابدأ القراءة">
+        <a href="#newsSection"><span lang="ar">أحدث الأخبار</span><span lang="en">Latest news</span><b aria-hidden="true">↓</b></a>
+        <a href="daily-briefing.html"><span lang="ar">ملخص اليوم</span><span lang="en">Daily briefing</span><b aria-hidden="true">↗</b></a>
+      </nav>
+    </div>
 
     <div class="wl-container wl-main">
       <div class="wl-main-grid">
@@ -647,11 +642,13 @@
   <script src="site-editor.js?v=20261129-simple-composer" defer></script>
   <link rel="stylesheet" href="article-ten.css?v=20261221-reader-first">
   <link rel="stylesheet" href="wrldline-r6-stage1.css?v=r6-s1">
-  <link rel="stylesheet" href="wrldline-r6-stage3.css?v=r6-s3c">
+  <link rel="stylesheet" href="wrldline-r6-stage3.css?v=r6-s3d">
   <link rel="stylesheet" href="mobile-lead-order.css?v=mobile-lead-1">
   <link rel="stylesheet" href="lead-v6.css?v=lead-v6-1">
-  <script src="wrldline-r6-hero.js?v=r6-h7" defer></script>
+  <link rel="stylesheet" href="wrldline-home-r8.css?v=r8-open-1">
+  <script src="wrldline-r6-hero.js?v=r6-h10" defer></script>
   <script src="lead-v6.js?v=lead-v6-1" defer></script>
+  <script src="wrldline-home-r8.js?v=r8-open-1" defer></script>
   <script src="verification-grade.js?v=20261220-trustedsource-a11y" defer></script>  <script src="article-ten.js?v=20261221-reader-first" defer></script>
   <script src="script.js?v=20261218-credit2" defer></script>
   <script src="newsroom-data.js?v=20261114-1" defer></script>
