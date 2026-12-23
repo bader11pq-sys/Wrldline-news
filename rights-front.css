@@ -1,3 +1,10 @@
+/* The detainees front-door band carries both languages as spans, like the
+   opening block above it. Show only the active one or the two headings and the
+   two decks run into each other on one line. */
+#detaineesBand span[lang="en"]{display:none}
+html[lang="en"] #detaineesBand span[lang="ar"],html[data-lang="en"] #detaineesBand span[lang="ar"]{display:none}
+html[lang="en"] #detaineesBand span[lang="en"],html[data-lang="en"] #detaineesBand span[lang="en"]{display:inline}
+
 /* Reader-first front page. Existing news, account, and archive flows keep their contracts. */
 .wl-home{
   --rf-paper:#f7f5ee;
