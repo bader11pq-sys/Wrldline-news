@@ -86,11 +86,17 @@ test("the lead-story hero never lands above the page's opening block", () => {
   assert.match(r6, /opening\.nextElementSibling/, "the returning-visit hero is inserted under .wl-hero");
   assert.match(r6, /classList\.contains\("wl-hero"\)/, "the reorder pass looks for the opening block");
   assert.match(r6, /main\.insertBefore\(hero, main\.firstElementChild\)/, "a fallback prepend exists for pages with no opening block");
+  assert.match(r6, /rf-start-row/, "the lead-story hero skips the reading strip so the strip stays under the front door");
   const home = read("index.html");
   assert.match(home, /<section class="wl-hero">[\s\S]*?class="rf-eyebrow"[\s\S]*?<h1>[\s\S]*?صوت للي ماله صوت/);
-  const hero = home.slice(home.indexOf('<section class="wl-hero">'), home.indexOf('<div class="wl-container wl-main">'));
+  const heroStart = home.indexOf('<section class="wl-hero">');
+  const hero = home.slice(heroStart, home.indexOf("</section>", heroStart));
   assert.ok(hero.length > 0, "the opening block is on the page");
   assert.doesNotMatch(hero, /الأخبار من أجل الإنسان/, "the old headline is gone from the hero");
+  // Badr, 2026-12-23: the hero holds the slogan and the detainees card only.
+  assert.doesNotMatch(hero, /class="rf-start"/, "the two reading links sit outside the hero");
+  assert.match(home, /<div class="wl-container rf-start-row"[\s\S]*?class="rf-start"/, "the reading links still exist below the hero");
+  assert.match(home, /<strong id="detaineesTitle"><span lang="ar">أبطالنا المعتقلين<\/span>/, "the card title keeps the hamza");
 });
 
 
