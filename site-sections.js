@@ -75,7 +75,7 @@
       enIntro: "Civil and political freedoms, justice and the law, keeping accusation separate from verdict.",
       children: [
         { key: "rights-desk", kind: "subsection", href: "rights.html", ar: "مكتب الحقوق والحريات", en: "Rights desk", arNote: "الملفات والأدلة والتصحيحات.", enNote: "Case files, guides and corrections." , arIntro: "الملفات والأدلة والتصحيحات الخاصة بالحقوق والحريات.", enIntro: "The rights desk: case files, evidence and corrections." },
-        { key: "rights-cases", kind: "subsection", href: "rights-cases/index.html", ar: "ملفات القضايا", en: "Case files", arNote: "ملفات مرجعية موثقة بالروابط.", enNote: "Reference case files with linked evidence." , arIntro: "ملفات قضايا موثقة بالروابط، مع فصل الاتهام عن الحكم.", enIntro: "Documented case files with linked evidence, keeping accusation separate from verdict." },
+        { key: "rights-cases", kind: "subsection", href: "rights-cases/index.html", ar: "ملفات القضايا", en: "Case files", arNote: "ملفات مرجعية موثقة بالروابط.", enNote: "Reference case files with linked evidence." , arIntro: "ملفات قضايا موثقة بالروابط، مع فصل الاتهام عن الحكم.", enIntro: "Documented case files with linked evidence, keeping accusation separate from verdict." }, { key: "rights-detainees", kind: "subsection", href: "rights-detainees/index.html", ar: "ابطالنا المعتقلين", en: "Detained, still held", arNote: "ملف لكل معتقل رأي ما زال محتجزاً، بمصادر وتواريخ.", enNote: "A file for each prisoner of opinion still detained, with sources and dates.", arIntro: "ملفات عربية لمعتقلي الرأي الذين ما زالوا محتجزين، دولة بدولة.", enIntro: "Arabic files on prisoners of opinion still held, country by country." },
         { key: "rights-guides", kind: "subsection", href: "rights.html#rightsGuides", ar: "الأدلة الحقوقية المبسّطة", en: "Plain-language rights guides", arNote: "ما يقوله القانون وما يعنيه عمليًا.", enNote: "What the law says and what it means in practice." , arIntro: "أدلة مبسطة تشرح ما يقوله القانون وما يعنيه عملياً.", enIntro: "Plain-language guides to what the law says and what it means in practice." }
       ]
     },
@@ -252,7 +252,7 @@
      * rights desk, and listing rights.html beside it put two entries with one
      * subject in the same list. The page keeps its route and stays linked from
      * the rights section page and the guides anchor below. */
-    rights: ["rights-cases", "rights-guides", "promises", "ask"],
+    rights: ["rights-detainees", "rights-cases", "rights-guides", "promises", "ask"],
     history: ["history-explore", "history-studies", "history-compare", "history-library"]
   };
 
@@ -267,7 +267,7 @@
     { key: "more-doors", ar: "تحت الأبواب الخمسة", en: "Under the five doors",
       items: ["daily-briefing", "live-event", "dossiers", "watchlist", "mirror", "context-room", "shorts",
               "news-map", "countries", "dossier-digest", "office-edition",
-              "rights-cases", "promises", "ask",
+              "rights-detainees", "rights-cases", "promises", "ask",
               "history-explore", "history-studies", "history-compare", "history-library"] },
     { key: "more-understand", ar: "الفهم والتحليل", en: "Understanding & analysis",
       items: ["analysis", "balance", "impact", "claims", "explainers", "reading", "reader-guide", "dossier-impact", "archive"] },
@@ -296,7 +296,7 @@
     { key: "mirror", icon: "mirror", children: ["history", "history-compare"], tone: "#a58fd6" },
     { key: "history", icon: "book", children: ["history-explore", "history-studies", "history-compare", "history-library"], tone: "#c69a5d" },
     { key: "live-event", icon: "bolt", children: ["dossiers", "watchlist"], tone: "#e06c4f" },
-    { key: "promises", icon: "promise", children: ["claims", "rights-cases"], tone: "#5cb98a" },
+    { key: "promises", icon: "promise", children: ["claims", "rights-cases", "rights-detainees"], tone: "#5cb98a" },
     { key: "ask", icon: "spark", children: ["explainers", "reader-guide"], tone: "#4fb3a9" },
     { key: "watchlist", icon: "clock", children: ["dossier-digest", "promises"], tone: "#5aa7c7" },
     { key: "context-room", icon: "compass", children: ["analysis", "balance"], tone: "#8d9bd8" },
@@ -352,6 +352,16 @@
     { path: "rights-cases/qatar-wages.html", reason: "Case file, reached from rights-cases/index.html." },
     { path: "rights-cases/sudan-civilian-drone-attacks-2026-11.html", reason: "Case file, reached from rights-cases/index.html." },
     { path: "rights-cases/example-detention.html", reason: "Case file, reached from rights-cases/index.html." },
+    { path: "rights-detainees/ahmed-mansoor.html", reason: "Detainee profile, reached from rights-detainees/index.html." },
+    { path: "rights-detainees/mohammed-al-roken.html", reason: "Detainee profile, reached from rights-detainees/index.html." },
+    { path: "rights-detainees/sultan-al-qasimi.html", reason: "Detainee profile, reached from rights-detainees/index.html." },
+    { path: "rights-detainees/abdulrahman-al-sadhan.html", reason: "Detainee profile, reached from rights-detainees/index.html." },
+    { path: "rights-detainees/noura-al-qahtani.html", reason: "Detainee profile, reached from rights-detainees/index.html." },
+    { path: "rights-detainees/osama-khalid.html", reason: "Detainee profile, reached from rights-detainees/index.html." },
+    { path: "rights-detainees/salman-al-odah.html", reason: "Detainee profile, reached from rights-detainees/index.html." },
+    { path: "rights-detainees/salman-al-khalidi.html", reason: "Detainee profile, reached from rights-detainees/index.html." },
+    { path: "rights-detainees/bader-al-hussainan.html", reason: "Detainee profile, reached from rights-detainees/index.html." },
+    { path: "rights-detainees/abduljalil-al-singace.html", reason: "Detainee profile, reached from rights-detainees/index.html." },
     { path: "desk-politics.html", reason: "In-depth bilingual desk guide, reached from its section card on sections.html." },
     { path: "desk-world.html", reason: "In-depth bilingual desk guide, reached from its section card on sections.html." },
     { path: "desk-security.html", reason: "In-depth bilingual desk guide, reached from its section card on sections.html." },
