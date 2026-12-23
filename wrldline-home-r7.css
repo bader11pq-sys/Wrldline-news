@@ -1,0 +1,183 @@
+/* WRLDLINE home: approved opening, Kufi display type, desk controls panel,
+   and Amal's sixth lead-story direction. Light and dark follow the site theme
+   attribute set by the header button (data-theme + wrldline:theme). */
+
+.wl-home .rf-opening{background:none;border:0;border-block-start:3px solid var(--rf-accent);border-radius:0;padding:.8rem 0 .15rem;color:var(--rf-ink);grid-template-columns:minmax(0,1fr);gap:.7rem}
+.rf-intro h1{color:var(--rf-ink);font-size:clamp(2.05rem,9vw,3.05rem);line-height:1.02;letter-spacing:-.045em;margin:.16em 0 .1em}
+.rf-eyebrow{color:var(--rf-accent);font-size:.7rem;letter-spacing:.14em}
+.wl-detainee-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.1rem .7rem;background:var(--rf-solid);color:var(--rf-on);border:0;border-radius:0;padding:.6rem .8rem;min-inline-size:0}
+.wl-detainee-card .wl-kicker{grid-column:1;grid-row:1;color:color-mix(in srgb,var(--rf-on) 60%,transparent);font-size:.58rem;letter-spacing:.16em}
+.wl-detainee-card strong{grid-column:1;grid-row:2;color:var(--rf-on);font-size:1.08rem;line-height:1.25}
+.wl-detainee-card-deck{display:none}
+.wl-detainee-card-counts{grid-column:1;grid-row:3;color:color-mix(in srgb,var(--rf-on) 78%,transparent);font-size:.68rem;margin:0}
+.wl-detainee-card-cta{grid-column:2;grid-row:1/4;color:var(--rf-on);border:0;padding:0;margin:0;min-block-size:44px;font-size:.78rem;justify-content:flex-end}
+.rf-start-row{padding-block:.5rem .25rem;border-block-end:1px solid var(--rf-line)}
+@media(min-width:701px){
+  .wl-home .rf-opening{grid-template-columns:minmax(0,1.5fr) minmax(17rem,1fr);align-items:center;gap:2rem;padding-block-start:1.05rem}
+  .rf-intro h1{font-size:clamp(2.45rem,4.15vw,3.3rem)}
+  .wl-detainee-card{padding:.9rem 1.05rem}
+  .wl-detainee-card strong{font-size:1.24rem}
+  .wl-detainee-card-cta{font-size:.82rem}
+}
+
+.rf-intro h1{font-family:"Noto Kufi Arabic",sans-serif;font-weight:700;font-size:clamp(1.7rem,7.2vw,2.4rem);line-height:1.22;letter-spacing:-.01em;margin:.2em 0 .12em}
+.rf-eyebrow{font-family:"Noto Kufi Arabic",sans-serif;font-weight:500;font-size:.62rem;letter-spacing:.08em}
+.wl-detainee-card strong{font-family:"Noto Kufi Arabic",sans-serif;font-weight:700;font-size:.95rem;line-height:1.42}
+.wl-detainee-card-counts{font-family:"Noto Kufi Arabic",sans-serif;font-weight:400;font-size:.64rem}
+.wl-detainee-card .wl-kicker{font-family:"Noto Kufi Arabic",sans-serif;letter-spacing:.14em}
+.wl-detainee-card-cta{font-family:"Noto Kufi Arabic",sans-serif;font-weight:500;font-size:.72rem}
+@media(min-width:701px){.rf-intro h1{font-size:clamp(1.9rem,3.1vw,2.5rem)}}
+
+/* ============ 1. the controls: one desk panel, three labelled columns ============ */
+.wl-home .wl-feed-controls{
+  display:block;overflow:hidden;
+  background:var(--surface);border:1px solid var(--rf-line);border-radius:.8rem;
+  padding:0;gap:0;
+}
+.wl-home .wl-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.wl-home .wl-ctl{
+  display:block;min-inline-size:0;min-block-size:66px;
+  padding:.34rem .58rem .3rem;
+  border-inline-start:1px solid var(--rf-line);
+}
+.wl-home .wl-ctl:first-child{border-inline-start:0}
+.wl-home .wl-ctl-k{
+  display:block;font-size:.55rem;font-weight:800;letter-spacing:.1em;
+  color:#8b7455;margin-block-end:.06rem;
+}
+.wl-home .wl-feed-controls select{
+  inline-size:100%;max-inline-size:100%;min-block-size:44px;
+  appearance:none;-webkit-appearance:none;border:0;background-color:transparent;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' fill='none' stroke='%238b7455' stroke-width='1.4' stroke-linecap='round'/></svg>");
+  background-repeat:no-repeat;background-position:left .05rem center;background-size:9px 6px;
+  padding:0 0 0 .95rem;color:var(--rf-ink);font:inherit;font-size:.78rem;font-weight:750;
+  text-overflow:ellipsis;
+}
+.wl-home .wl-acts{
+  display:flex;align-items:center;justify-content:space-between;gap:.4rem;
+  border-block-start:1px solid var(--rf-line);
+  background:color-mix(in srgb,var(--rf-accent) 8%,transparent);
+  padding:.1rem .35rem;
+}
+.wl-home .wl-acts button{
+  border:0;background:transparent;min-block-size:44px;padding-inline:.25rem;
+  font:inherit;font-size:.76rem;font-weight:750;color:var(--rf-ink-2,#4a4a45);
+  display:inline-flex;align-items:center;gap:.3rem;
+}
+.wl-home .wl-acts button.reader-refresh{color:#a2412a;font-weight:800}
+.wl-home .wl-acts button.follow-feed-toggle[aria-pressed="true"]{color:var(--rf-ink);text-decoration:underline;text-underline-offset:.2em}
+/* ============ 2. the section rail: soft pills, one ink pill ============ */
+.wl-home .wl-sticky-filters{padding-block:.35rem 0;border-block-end:0;background:transparent}
+.wl-home .category-chips{
+  gap:.3rem;padding-block:.1rem;
+  -webkit-mask-image:linear-gradient(to left,#000 calc(100% - 20px),transparent);
+  mask-image:linear-gradient(to left,#000 calc(100% - 20px),transparent);
+}
+.wl-home .category-chips .chip{
+  border:0!important;background:#f1ebdf!important;color:#5f5544!important;
+  font-size:.78rem;font-weight:750;padding-inline:.6rem!important;padding-block:0!important;
+  min-height:44px!important;min-block-size:44px!important;block-size:44px!important;border-radius:999px!important;
+  display:inline-flex!important;align-items:center!important;
+}
+.wl-home .category-chips .chip.active{background:var(--rf-solid)!important;color:var(--rf-on)!important}
+.wl-home .category-chips .chip--more{background:transparent!important;color:#a2412a!important;text-decoration:underline;text-underline-offset:.22em}
+
+/* ==== r7: Amal's sixth model, applied to the real page ==== */
+/* dark-theme token repair: the branch stylesheet pairs --rf-solid #122238 with
+   --rf-on #0b1725, so every ink block (detainee card, active chip, pressed view
+   switch) renders dark-on-dark once the site's own dark theme is on. */
+html[data-theme="dark"] .wl-home{--rf-solid:#1b3550;--rf-on:#f4f7fa}
+/* dark: enabled control labels. #a2412a and #4a4a45 measured 2.25:1 and 1.60:1
+   on the dark actions strip; the small column keys measured 3.74:1. */
+html[data-theme="dark"] .wl-home .wl-acts button{color:#e8eef5}
+html[data-theme="dark"] .wl-home .wl-acts button.reader-refresh{color:#f4a088}
+html[data-theme="dark"] .wl-home .wl-ctl-k{color:#d9c49b}
+/* light: the column keys sat at 4.44:1 */
+.wl-home .wl-ctl-k{color:#7a6446}
+/* disabled stays visibly different without relying on colour alone */
+.wl-home .wl-acts button:disabled{opacity:.45;text-decoration:none;cursor:not-allowed}
+.wl-r6-hero{
+  position:relative;border-radius:1.25rem;overflow:hidden;padding:0;
+  background:var(--wl-surface);border:1px solid var(--wl-line);
+  box-shadow:0 18px 45px -22px rgba(12,20,26,.45);
+  margin-block:.6rem .2rem;height:auto!important;min-height:0!important;
+}
+.wl-r6-hero[data-wltheme="light"]{--wl-surface:#fffdf8;--wl-ink:#10182b;--wl-muted:#3d465e;--wl-line:#e5e0d2;--wl-chip:#ffffffa8;--wl-chip-line:#ddd6c6;--wl-chip-ink:#3d465e;--wl-accent:#b91c1c}
+.wl-r6-hero[data-wltheme="dark"]{--wl-surface:#0d1620;--wl-ink:#fff9eb;--wl-muted:#d6d9e2;--wl-line:#ffffff2e;--wl-chip:#ffffff14;--wl-chip-line:#ffffff33;--wl-chip-ink:#f3f5fa;--wl-accent:#fca5a5}
+.wl-live-bar{
+  position:relative;display:flex;align-items:center;gap:.6rem;padding:.7rem .85rem;color:#fff;
+  background:linear-gradient(90deg,#7f1d1d,#dc2626,#ea580c,#c9a227,#ea580c,#dc2626,#7f1d1d);
+  background-size:300% 100%;animation:wlsweep 6s linear infinite;
+}
+.wl-live-bar::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.32);pointer-events:none}
+.wl-live-bar>*{position:relative;z-index:1}
+.wl-live-title{font-family:"Noto Kufi Arabic",sans-serif;font-weight:700;font-size:1.15rem;line-height:1.2;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.5);white-space:nowrap;flex:0 0 auto}
+.wl-live-side{display:flex;align-items:center;gap:.4rem;margin-inline-start:auto;font-size:.72rem;color:#fff;min-inline-size:0;flex:0 1 auto}
+.wl-live-badge{
+  display:inline-flex;align-items:center;gap:.28rem;background:#fff;color:#b91c1c;
+  border-radius:.4rem;padding:.16rem .55rem;font-weight:800;font-size:.72rem;
+}
+.wl-live-badge::before{content:"";inline-size:.34rem;block-size:.34rem;border-radius:50%;background:#dc2626;animation:wlpulse 1.6s ease-in-out infinite}
+.wl-live-badge[hidden]{display:none}
+.wl-clock{display:inline-flex;align-items:baseline;gap:.3rem;white-space:nowrap;background:rgba(0,0,0,.28);border-radius:999px;padding:.24rem .62rem;font-weight:700;min-inline-size:0;max-inline-size:62vw}
+.wl-clock b{font-weight:800;font-variant-numeric:tabular-nums}
+.wl-clock span{font-size:.66rem;font-weight:600;opacity:.95;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-inline-size:0}
+.wl-progress{block-size:3px;background:color-mix(in srgb,var(--wl-ink) 12%,transparent);position:relative;z-index:3}
+.wl-progress i{display:block;block-size:100%;inline-size:0%;background:linear-gradient(90deg,#dc2626,#ea580c,#c9a227);transition:inline-size .12s linear}
+.wl-r6-hero .wl-front-group-heading{display:none!important}
+.wl-r6-hero .news-card{
+  background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;
+  padding:0!important;display:flex!important;flex-direction:column;gap:.6rem;
+  min-height:0!important;height:auto!important;align-items:stretch!important;
+}
+.wl-r6-hero .news-card .card-content{display:flex;flex-direction:column;gap:.55rem;position:relative;isolation:isolate;padding:1.1rem 1rem .9rem}
+.wl-r6-hero .news-card .card-content>*{position:relative;z-index:1}
+.wl-glow{
+  position:absolute;inset:-30%;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(38% 55% at 15% 95%,rgba(220,38,38,.58),transparent 65%),
+    radial-gradient(38% 55% at 55% 105%,rgba(234,88,12,.52),transparent 65%),
+    radial-gradient(38% 55% at 90% 95%,rgba(201,162,39,.58),transparent 65%);
+  animation:wldrift 9s ease-in-out infinite alternate;
+}
+.wl-r6-hero[data-wltheme="light"] .wl-glow{opacity:.75}
+.wl-photo{position:relative;overflow:hidden;border-radius:.7rem;flex:none;background:#0b1e3f}
+.wl-photo .card-image{display:block;inline-size:100%!important;block-size:100%!important;max-block-size:none!important;object-fit:cover;border-radius:0!important;margin:0!important}
+.wl-r6-hero .news-card .wl-photo{order:-1}
+.wl-credit{
+  position:absolute;inset-inline:.5rem;bottom:.5rem;z-index:2;margin:0;
+  background:rgba(0,0,0,.5);color:#e8ecf6;border-radius:.5rem;padding:.24rem .55rem;
+  font-size:.62rem;line-height:1.5;
+}
+.wl-credit b{font-weight:700;color:#fff}
+.wl-r6-hero .news-card :is(h2,h3,.reader-story-link){font-family:"Noto Kufi Arabic",sans-serif;color:var(--wl-ink)!important;line-height:1.45!important;font-size:1.45rem!important;margin:0}
+.wl-r6-hero .news-card p{color:var(--wl-muted)!important;font-size:.9rem;line-height:1.85;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wl-r6-hero .news-card :is(.story-source,time){color:var(--wl-muted)!important;border-color:var(--wl-line)!important;font-size:.72rem}
+.wl-r6-hero .news-card :is(.story-source a,a[href]){color:var(--wl-muted)!important}
+.wl-r6-hero .news-card :is(.story-country,.badge,[class*="badge"],[class*="label"],[class*="pill"]){
+  background:var(--wl-chip)!important;border-color:var(--wl-chip-line)!important;color:var(--wl-chip-ink)!important;
+  border-radius:999px!important;font-size:.72rem!important;padding:.28rem .6rem!important;
+}
+.wl-r6-hero .news-card :is(.story-country,.badge,[class*="badge"],[class*="label"],[class*="pill"]) *{color:var(--wl-chip-ink)!important}
+.wl-cta{
+  align-self:flex-start;box-shadow:0 6px 16px -8px rgba(0,0,0,.5);margin-inline-start:0;display:inline-flex;align-items:center;gap:.35rem;border:0;border-radius:999px;
+  padding:.55rem 1.05rem;min-block-size:44px;font:inherit;font-size:.82rem;font-weight:900;color:#fff;
+  background:linear-gradient(90deg,#b91c1c,#c2410c);cursor:pointer;
+}
+.wl-cta::after{content:"←";font-size:.9rem}
+
+@keyframes wlsweep{0%{background-position:0% 50%}100%{background-position:-300% 50%}}
+@keyframes wlpulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.85)}}
+@keyframes wldrift{from{transform:translateX(-4%) scale(1)}to{transform:translateX(4%) scale(1.15)}}
+@media(prefers-reduced-motion:reduce){
+  .wl-live-bar,.wl-glow,.wl-live-badge::before{animation:none}
+  .wl-live-bar{background-position:20% 50%}.wl-glow{transform:none}
+}
+@media(min-width:901px){
+  .wl-r6-hero .news-card{flex-direction:row!important;align-items:stretch!important;gap:0}
+  .wl-r6-hero .news-card .wl-photo{order:2;inline-size:40%;min-block-size:100%}
+  .wl-r6-hero .news-card .card-content{order:1;flex:1 1 auto;padding:1.6rem 1.4rem 1.2rem}
+  .wl-r6-hero .news-card p{-webkit-line-clamp:3}
+  .wl-r6-hero .news-card :is(h2,h3,.reader-story-link){font-size:1.75rem!important}
+}
+
