@@ -1,38 +1,100 @@
-<!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="referrer" content="no-referrer">
-  <link rel="canonical" href="https://al-ghaib.us.ci/rights-detainees/">
-  <meta name="description" content="ملفات عربية لمعتقلي الرأي الذين ما زالوا محتجزين، دولة بدولة، بمصادر وتواريخ آخر توثيق.">
-  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../rights-desk.css?v=human-news-1">
-  <link rel="stylesheet" href="../human-news.css?v=premium-1">
-  <link rel="stylesheet" href="rights-detainees.css?v=shell-1">
-  <title>ابطالنا المعتقلين | WRLDLINE News</title>
-  <script src="../wl-i18n.js" data-i18n-packs="core"></script>
-</head>
-<body class="hn-cases">
-  <a class="rd-skip" href="#detaineeMain">تجاوز إلى المحتوى</a>
-  <header class="rd-bar"><div class="rd-wrap rd-bar-inner">
-    <a class="rd-wordmark" href="../index.html" aria-label="ورلدلاين نيوز، الرئيسية"><span lang="en" dir="ltr">WRLDLINE <span class="rd-period">News</span></span></a>
-    <nav class="rd-nav" aria-label="تنقّل الصحيفة"><a href="../index.html#newsSection">الأخبار</a><a href="../sections.html">الأقسام</a><a href="../rights.html">مكتب الحقوق</a><a href="index.html" aria-current="page">ابطالنا المعتقلين</a></nav>
-  </div></header>
-  <main class="rd-wrap hn-page" id="detaineeMain" tabindex="-1">
-    <header class="hn-head">
-      <p class="rd-kicker">مكتب الحقوق والحريات / ملفات الاحتجاز</p>
-      <h1>ابطالنا المعتقلين</h1>
-      <p class="rd-deck">ملفات عربية لمعتقلي الرأي الذين ما زالوا محتجزين، دولة بدولة، مع المصادر وتواريخ آخر توثيق.</p>
-    </header>
-    <section id="detainees" class="rd-panel" tabindex="-1" aria-labelledby="detaineesTitle">
-      <h2 class="hn-shelf-title" id="detaineesTitle">الملفات</h2>
-      <p class="hn-note" id="detaineesPending">هذا القسم قيد الإعداد. تُنشر هنا ملفات معتقلي الرأي الذين ما زالوا محتجزين، دولة بدولة، لكل ملف مصادره وتاريخ آخر توثيق.</p>
-      <!-- Builder note: rows are generated from editorial data (country, profile, last documented date)
-           once the files land. No profile is listed here until its sources are checked. -->
-      <div class="wlrd-grid" id="detaineeRows" hidden></div>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ابطالنا المعتقلين · WRLDLINE News</title>
+<meta name="description" content="ملفات عربية لمعتقلي الرأي الذين ما زالوا محتجزين، دولة بدولة، بمصادر وتواريخ آخر توثيق.">
+<link rel="canonical" href="https://al-ghaib.us.ci/rights-detainees/">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="rights-detainees.css">
+<style>
+  .dhero{padding:34px 0 10px}
+  .dgroup{margin:26px 0 10px}
+  .dgroupTitle{font-size:22px;margin:0 0 10px;color:var(--navy);display:flex;align-items:center;gap:10px}
+  .dcount{font-size:13px;color:var(--gold-2);border:1px solid var(--gold);border-radius:999px;padding:1px 9px}
+  .dlist{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+  .drow{display:grid;grid-template-columns:96px 1fr;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+  .dphoto{display:block;border-radius:10px;overflow:hidden;background:var(--soft)}
+  .dphoto img{display:block;width:100%;height:118px;object-fit:cover}
+  .dbody h3{margin:0 0 6px;font-size:19px;color:var(--navy)}
+  .dbody h3 a{color:inherit;text-decoration:none}
+  .ddeck{margin:0 0 8px;color:var(--ink-2);font-size:15.5px;line-height:1.85}
+  .dmeta{margin:0;color:var(--muted);font-size:13.5px}
+  @media (max-width:560px){.drow{grid-template-columns:1fr}.dphoto img{height:170px}}
+</style>
+</head><body>
+<div class="topbar"><div class="wrap topbar-in">
+  <a class="brand" href="../index.html">WRLDLINE <span>News</span></a>
+  <div class="crumbs"><a href="../rights-cases/index.html">ملفات القضايا</a><i>/</i>ابطالنا المعتقلين</div>
+</div></div>
+<main class="wrap">
+  <header class="dhero">
+    <p class="kicker">مكتب الحقوق والحريات · ملفات الاحتجاز</p>
+    <h1 class="lede">ابطالنا المعتقلين</h1>
+    <p class="deck">ملفات عربية لمعتقلي الرأي الذين ما زالوا محتجزين، دولة بدولة. لكل ملف مصادره وتاريخ آخر توثيق، والتهمة تُكتب كما أعلنتها السلطات لا كحكم.</p>
+    <p class="note">آخر تحديث تحريري: <time datetime="2026-12-23" dir="ltr">2026-12-23</time> · عشرة ملفات · أربع دول</p>
+  </header>
+    <section class="dgroup" id="uae" aria-labelledby="uaeTitle">
+      <h2 class="dgroupTitle" id="uaeTitle">الإمارات العربية المتحدة <span class="dcount">3</span></h2>
+      <ul class="dlist">
+      <li class="drow">
+        <a class="dphoto" href="ahmed-mansoor.html" tabindex="-1" aria-hidden="true"><img src="https://humena.org/wp-content/uploads/2026/11/ahmed-mansoor-10174-1024x1024.jpg.webp" alt="" loading="lazy"></a>
+        <div class="dbody">
+          <h3><a href="ahmed-mansoor.html">أحمد منصور</a></h3>
+          <p class="ddeck">مهندس وشاعر ومدافع عن حقوق الإنسان. حُكم عليه مرتين على ما كتبه، وما زال في العزل الانفرادي حتى آخر توثيق في 15 ديسمبر 2026.</p>
+          <p class="dmeta"><span>العزل الانفرادي، آخر توثيق 15 ديسمبر 2026</span> · <span>آخر توثيق: 15 ديسمبر 2026، مركز الخليج لحقوق الإنسان</span></p>
+        </div>
+      </li>
+      <li class="drow">
+        <a class="dphoto" href="mohammed-al-roken.html" tabindex="-1" aria-hidden="true"><img src="https://menarights.org/wp-content/uploads/2025/05/MohamedAlRoken-300x300.png" alt="" loading="lazy"></a>
+        <div class="dbody">
+          <h3><a href="mohammed-al-roken.html">محمد الركن</a></h3>
+          <p class="ddeck">محامٍ وأستاذ قانون ورئيس سابق لجمعية الحقوقيين الإماراتيين. أنهى عقوبة العشر سنوات في يوليو 2022 ولم يُفرج عنه، ثم حُكم عليه بالمؤبد في 10 يوليو 2024.</p>
+          <p class="dmeta"><span>محكوم بالمؤبد، آخر توثيق 26 مارس 2026</span> · <span>آخر توثيق: 26 مارس 2026، منا لحقوق الإنسان</span></p>
+        </div>
+      </li>
+      <li class="drow">
+        <a class="dphoto" href="sultan-al-qasimi.html" tabindex="-1" aria-hidden="true"><img src="https://menarights.org/wp-content/uploads/2025/05/SultanBink-300x300.png" alt="" loading="lazy"></a>
+        <div class="dbody">
+          <h3><a href="sultan-al-qasimi.html">سلطان بن كايد القاسمي</a></h3>
+          <p class="ddeck">أكاديمي ومدافع عن حقوق الإنسان، من أسرة حاكمة في رأس الخيمة. أنهى عقوبة العشر سنوات في مارس 2022 ولم يُفرج عنه، ثم حُكم عليه بالمؤبد في 10 يوليو 2024.</p>
+          <p class="dmeta"><span>محكوم بالمؤبد، آخر توثيق 26 مارس 2026</span> · <span>آخر توثيق: 26 مارس 2026، منا لحقوق الإنسان</span></p>
+        </div>
+      </li>
+      </ul>
     </section>
-  </main>
-  <footer class="rd-wrap rd-foot"><p>ورلدلاين نيوز — مكتب الحقوق والحريات. <a href="../rights.html">مكتب الحقوق</a> · <a href="../corrections.html">التصحيحات</a></p></footer>
-</body>
-</html>
+    <section class="dgroup" id="kuwait" aria-labelledby="kuwaitTitle">
+      <h2 class="dgroupTitle" id="kuwaitTitle">الكويت <span class="dcount">2</span></h2>
+      <ul class="dlist">
+      <li class="drow">
+        <a class="dphoto" href="salman-al-khalidi.html" tabindex="-1" aria-hidden="true"><img src="https://www.gc4hr.org/wp-content/uploads/2026/01/Salman-Al-Khalidi-2026.jpg" alt="" loading="lazy"></a>
+        <div class="dbody">
+          <h3><a href="salman-al-khalidi.html">سلمان الخالدي</a></h3>
+          <p class="ddeck">مدوّن كويتي ولاجئ سياسي في بريطانيا. سُلّم من العراق في يناير 2025، وحُكم عليه في 11 يناير 2026 بالسجن 15 سنة مع الشغل والنفاذ، والإبعاد بعد تنفيذ الحكم.</p>
+          <p class="dmeta"><span>محكوم بـ15 سنة مع الشغل والنفاذ</span> · <span>آخر توثيق: 3 فبراير 2026، سكايلاين إنترناشونال</span></p>
+        </div>
+      </li>
+      <li class="drow">
+        <a class="dphoto" href="bader-al-hussainan.html" tabindex="-1" aria-hidden="true"><img src="https://www.gc4hr.org/wp-content/uploads/2026/11/image-2.png" alt="" loading="lazy"></a>
+        <div class="dbody">
+          <h3><a href="bader-al-hussainan.html">بدر الحسينان</a></h3>
+          <p class="ddeck">صانع محتوى كوميدي كويتي. اعتُقل في 7 مارس 2026 بسبب مقطع ساخر على سناب شات، وحُكم عليه في يونيو بثلاث سنوات، وصار الحكم نهائياً في أغسطس.</p>
+          <p class="dmeta"><span>محكوم بثلاث سنوات</span> · <span>آخر توثيق: 11 نوفمبر 2026، مركز الخليج</span></p>
+        </div>
+      </li>
+      </ul>
+    </section>
+    <section class="dgroup" id="bahrain" aria-labelledby="bahrainTitle">
+      <h2 class="dgroupTitle" id="bahrainTitle">البحرين <span class="dcount">1</span></h2>
+      <ul class="dlist">
+      <li class="drow">
+        <a class="dphoto" href="abduljalil-al-singace.html" tabindex="-1" aria-hidden="true"><img src="https://www.gc4hr.org/wp-content/uploads/2024/04/202208mena_bahrain_alsingace_50.jpeg-e1742331815434.webp" alt="" loading="lazy"></a>
+        <div class="dbody">
+          <h3><a href="abduljalil-al-singace.html">عبدالجليل السنقيس</a></h3>
+          <p class="ddeck">أستاذ هندسة ميكانيكية بحريني، معتقل منذ مارس 2011 ومحكوم بالمؤبد. مضرب عن الطعام الصلب منذ سنوات احتجاجاً على مصادرة أبحاثه.</p>
+          <p class="dmeta"><span>محكوم بالمؤبد، ومحتجز في منشأة صحية</span> · <span>آخر توثيق: 31 أغسطس 2026، سكولارز آت ريسك</span></p>
+        </div>
+      </li>
+      </ul>
+    </section>
+  <div class="foot"><div class="foot-in">ملف من سلسلة «ابطالنا المعتقلين» في قسم الحقوق والحريات · للتصحيح أو حق الرد: <a href="../corrections.html">صفحة التصحيحات</a></div></div>
+</main><script src="../home-nav.js?v=20261218-single-nav" defer></script></body></html>
