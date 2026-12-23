@@ -99,7 +99,10 @@ async def main():
             desk_requests = []
             page.on("request", lambda req: desk_requests.append(req.url)
                     if req.is_navigation_request() or urlparse(req.frame.url).path.endswith("/rights.html") else None)
-            await page.locator(".rf-desk").click()
+            # The hero no longer carries the rights desk card (Badr, 2026-12-23:
+            # the hero is the slogan plus the detainees card), so the desk page
+            # is opened directly; everything below still checks the desk itself.
+            await page.goto(f"{BASE}/rights.html")
             await expect(page.locator("#rightsTitle")).to_be_visible()
             await page.wait_for_function("document.querySelector('.rd-hero img')?.naturalWidth > 0")
             assert await page.evaluate("document.documentElement.scrollWidth <= innerWidth")
