@@ -29,16 +29,19 @@ SCORES = (
         "rhythm": [0, 2.5], "tone": "felt", "pad": .09, "bass": .137, "drums": .08,
     },
     {
-        # The dossier lament. Same tonal centre and register as the reference
-        # Badr sent, but the parallel minor and the old Andalusian bass line
-        # (i-VII-VI-V in D minor), so it carries the same slow weight and reads
-        # sadder. Drumless, nothing sung, and the melody is written here.
-        "slug": "dossier-lament", "bpm": 66, "bars": 32, "seed": 71,
-        "chords": [(38, 53, 57, 62), (36, 52, 55, 60), (34, 50, 53, 58), (45, 52, 57, 61)],
-        "motif": [(0, 3, 12), (2, 2, 12), (3.5, 1, 12)],
-        "rhythm": [0, 2], "tone": "felt", "pad": .10, "bass": .10, "drums": 0,
-        "counter": [(1.0, 3, 24), (3.0, 2, 24)], "counter_gain": .085,
-        "strings": [(0, 1, 12), (2, 3, 12), (1.0, 2, 24)], "strings_gain": .095, "air": .008,
+        # The dossier lament. Slower and lower than the reference Badr sent, in
+        # the same tonal centre, with the second and sixth degrees held in the
+        # harmony (add9, maj7, a flat ninth over the dominant) because that is
+        # what carries grief. Nothing is struck: the bass is bowed and held, the
+        # melody blooms with a slow attack and long notes, and there are only two
+        # melodic events per bar, so the piece has space instead of a pulse.
+        # Drumless, nothing sung, and the melody is written here.
+        "slug": "dossier-lament", "bpm": 52, "bars": 24, "seed": 71,
+        "chords": [(38, 53, 57, 62, 64), (34, 50, 53, 57), (43, 50, 58, 57), (45, 52, 61, 55, 58)],
+        "motif": [(0, 3, 12), (1.5, 2, 12), (2.75, 1, 12)],
+        "rhythm": [0, 2], "tone": "felt", "pad": .12, "bass": .085, "drums": 0,
+        "strings": [(0, 2, 12), (2, 3, 12)], "strings_gain": .045, "air": .008,
+        "bass_sustain": True, "motif_length": 1.6, "attack": {"felt": .12},
     },
     {
         # Written for the detainee dossier: slow, drumless and minor throughout
@@ -76,7 +79,10 @@ def render(score, filename):
         attack, release = {
             "pad": (.58, .95), "bass": (.025, .22), "felt": (.012, .44),
             "mallet": (.006, .26), "bell": (.025, .85), "strings": (.34, 1.15),
+            "sub": (.30, 1.20),
         }[voice]
+        if voice in score.get("attack", {}):
+            attack = score["attack"][voice]
         time = np.arange(round((length + release) * RATE)) / RATE
         radians = 2 * np.pi * (440 * 2 ** ((pitch - 69) / 12)) * time
         sin = np.sin
@@ -87,6 +93,8 @@ def render(score, filename):
             signal = .75 * sin(radians) + .19 * sin(radians * 2) + .06 * sin(radians * 3)
         elif voice == "felt":
             signal = (.77 * sin(radians) + .17 * sin(radians * 2) + .06 * sin(radians * 3)) * np.exp(-time * 2.1)
+        elif voice == "sub":
+            signal = .82 * sin(radians) + .18 * sin(radians * 2)
         elif voice == "strings":
             signal = (.52 * sin(radians) + .26 * sin(radians * 2) + .13 * sin(radians * 3)
                       + .06 * sin(radians * 4) + .03 * sin(radians * 5))
@@ -121,7 +129,9 @@ def render(score, filename):
         swell = .70 if bar < 2 or last else (1.12 if 8 <= bar < 16 else .92)
         for j, pitch in enumerate(chord[1:]):
             note(now + j * .043, pitch, 3.65 * beat, score["pad"] * swell / 3, "pad", (j - 1) * .57)
-        if bar == 0 or last:
+        if score.get("bass_sustain"):
+            note(now, chord[0], 3.85 * beat, score["bass"] * swell, "sub", 0)
+        elif bar == 0 or last:
             note(now, chord[0], 2.3 * beat, score["bass"] * .75, "bass")
         else:
             for j, step in enumerate(score["rhythm"]):
@@ -137,7 +147,8 @@ def render(score, filename):
             motif = [(0, 2, 12), (2, 1, 12)]
         for j, (step, degree, octave) in enumerate(motif):
             raised = 12 if score["tone"] == "mallet" and 10 <= bar <= 13 and j == 0 else 0
-            note(now + step * beat, chord[degree] + octave + raised, (1.1 if score["tone"] == "bell" else .52) * beat,
+            note(now + step * beat, chord[degree] + octave + raised,
+                 (1.1 if score["tone"] == "bell" else score.get("motif_length", .52)) * beat,
                  (.102 if j == 0 else .068) * swell, score["tone"], (-1 if j % 2 else 1) * .38, echo=True)
         for step, degree, octave in score.get("counter", ()):
             note(now + step * beat, chord[degree] + octave, 1.5 * beat,
