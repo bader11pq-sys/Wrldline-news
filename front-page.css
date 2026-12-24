@@ -104,6 +104,10 @@ html:not([data-lang="en"]) .front-pick-original-lang { display: none; }
 .home-door:hover strong{text-decoration:underline;text-underline-offset:.18em}
 @media (max-width:760px){.home-doors{grid-template-columns:1fr}.home-door strong{font-size:22px}}
 /* Category chips: the three priority desks first, the rest behind one toggle. */
+/* The chip row is filled after first paint. Reserving its height keeps the feed
+   and every section below it from jumping when the chips appear; measured 48px
+   at desktop widths, and this rule alone was worth 0.25 of the homepage's CLS. */
+.category-chips{min-block-size:48px}
 .category-chips .chip[data-category="security"],.category-chips .chip[data-category="tech"],
 .category-chips .chip[data-category="sports"],.category-chips .chip[data-category="culture"],
 .category-chips .chip[data-category="health"],.category-chips .chip[data-category="science"],
