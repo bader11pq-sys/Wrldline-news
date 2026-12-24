@@ -114,6 +114,42 @@
     link.addEventListener("click", () => { try { localStorage.setItem("wrldline:language", other); } catch {} });
     bar.prepend(link);
   }
+  /* Reading theme. These pages render the header button themselves, so the saved
+     choice has to be applied and the button wired here; without this the control
+     writes nothing and the page stays light. Same key as the rest of the site. */
+  const THEME_KEY = "wrldline:theme";
+  const themeRoot = document.documentElement;
+  let savedTheme = null;
+  try { const v = localStorage.getItem(THEME_KEY); if (v === "dark" || v === "light") savedTheme = v; } catch {}
+  const THEME_MOON = '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/>';
+  const THEME_SUN = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/>';
+  const paintTheme = (button) => {
+    const dark = themeRoot.getAttribute("data-theme") === "dark";
+    const svg = button.querySelector("svg");
+    if (svg) svg.innerHTML = dark ? THEME_SUN : THEME_MOON;
+    button.setAttribute("aria-pressed", dark ? "true" : "false");
+  };
+  // Some pages ship their own theme wiring (the home page, the history app, the dossiers,
+  // the newsroom, shorts, the worker's theme.js). On those the button already works and a
+  // second handler would toggle twice per click, so the saved theme is applied here and the
+  // control is left to the page's own script.
+  const THEME_OWNERS = ["theme.js", "script.js", "history-app.js", "dossier.js", "newsroom-page.js", "shorts.js", "homepage-interactions.js"];
+  const themeOwnedElsewhere = [...document.querySelectorAll("script[src]")].some((script) => {
+    const src = script.getAttribute("src") || "";
+    return THEME_OWNERS.some((owner) => src.includes(owner));
+  });
+  const themeButton = document.getElementById("themeButton");
+  if (themeButton && !themeOwnedElsewhere) {
+    if (savedTheme) themeRoot.setAttribute("data-theme", savedTheme);
+    paintTheme(themeButton);
+    themeButton.addEventListener("click", () => {
+      const next = themeRoot.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      themeRoot.setAttribute("data-theme", next);
+      try { localStorage.setItem(THEME_KEY, next); } catch {}
+      paintTheme(themeButton);
+    });
+  }
+
   document.addEventListener("wrldline:language", (event) => {
     const next = event && event.detail && event.detail.lang;
     if ((next === "ar" || next === "en") && next !== lang) location.reload();
