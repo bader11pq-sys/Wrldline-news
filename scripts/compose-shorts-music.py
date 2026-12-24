@@ -1,7 +1,8 @@
-"""Render three original, instrumental newsroom scores from note patterns.
+"""Render the original, instrumental newsroom scores from note patterns.
 
-Usage: python scripts/compose-shorts-music.py (requires numpy and ffmpeg).
-No samples, remote services or existing songs are used.
+Usage: python scripts/compose-shorts-music.py [slug ...] (requires numpy and ffmpeg).
+With no slug every score is rendered; with one or more, only those are named.
+No samples, remote services or existing songs are used, and nothing is sung.
 """
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -26,6 +27,15 @@ SCORES = (
         "chords": [(45, 55, 60, 64), (41, 52, 57, 60), (36, 55, 59, 62), (43, 53, 57, 62)],
         "motif": [(.25, 2, 12), (1.25, 3, 12), (2.75, 1, 12), (3.5, 2, 12)],
         "rhythm": [0, 2.5], "tone": "felt", "pad": .09, "bass": .137, "drums": .08,
+    },
+    {
+        # Written for the detainee dossier: slow, drumless and minor throughout
+        # (i-VI-iv-v in D minor) with a falling three-note motif, so it reads as
+        # grief rather than as a newsroom cue. No percussion, nothing sung.
+        "slug": "dossier-memorial", "bpm": 60, "bars": 24, "seed": 53,
+        "chords": [(38, 53, 57, 62), (34, 50, 53, 58), (43, 50, 55, 58), (45, 52, 57, 60)],
+        "motif": [(0, 3, 12), (1.75, 2, 12), (3.0, 1, 12)],
+        "rhythm": [0, 2], "tone": "felt", "pad": .115, "bass": .13, "drums": 0,
     },
     {
         "slug": "world-in-focus", "bpm": 96, "bars": 24, "seed": 41,
@@ -132,9 +142,17 @@ def encode(wav, output):
 
 
 if __name__ == "__main__":
+    import sys
+
+    wanted = set(sys.argv[1:])
+    unknown = wanted - {score["slug"] for score in SCORES}
+    if unknown:
+        raise SystemExit(f"unknown score: {', '.join(sorted(unknown))}")
     with TemporaryDirectory() as tmp:
         wav = Path(tmp) / "score.wav"
         for score in SCORES:
+            if wanted and score["slug"] not in wanted:
+                continue
             render(score, wav)
             output = OUT / f"shorts-news-{score['slug']}.mp3"
             encode(wav, output)
