@@ -108,6 +108,23 @@ html:not([data-lang="en"]) .front-pick-original-lang { display: none; }
    and every section below it from jumping when the chips appear; measured 48px
    at desktop widths, and this rule alone was worth 0.25 of the homepage's CLS. */
 .category-chips{min-block-size:48px}
+
+/* The feed's height is reserved while it loads. The skeleton holds twenty-six
+   cards that mirror the real ones - same frame, no image block, since the feed
+   hides card images - but the real page also carries event stacks, so the grid
+   still ends taller than the placeholders. These are the measured heights of a
+   full first page at each layout. The reservation is tied to aria-busy, so a
+   filtered or empty feed never leaves a gap behind, and align-content keeps the
+   placeholders their own height instead of stretching them to fill it. */
+.wl-home #newsGrid[aria-busy="true"]{min-block-size:5508px;align-content:start}
+.wl-home #newsGrid[aria-busy="true"] .skeleton-card{min-block-size:259px}
+.wl-home #newsGrid[aria-busy="true"] .skeleton-card .card-content{gap:9px;padding:14px 12px}
+.wl-home #newsGrid[aria-busy="true"] .skeleton-card .sk-line{height:13px;border-radius:4px}
+.wl-home #newsGrid[aria-busy="true"] .sk-line--meta{width:34%;height:10px}
+.wl-home #newsGrid[aria-busy="true"] .sk-line--source{width:58%;height:10px;margin-block-start:auto}
+@media (max-width:1199px){.wl-home #newsGrid[aria-busy="true"]{min-block-size:6134px}.wl-home #newsGrid[aria-busy="true"] .skeleton-card{min-block-size:349px}}
+@media (max-width:1023px){.wl-home #newsGrid[aria-busy="true"]{min-block-size:5773px}.wl-home #newsGrid[aria-busy="true"] .skeleton-card{min-block-size:321px}}
+@media (max-width:700px){.wl-home #newsGrid[aria-busy="true"]{min-block-size:7343px}.wl-home #newsGrid[aria-busy="true"] .skeleton-card{min-block-size:186px}}
 .category-chips .chip[data-category="security"],.category-chips .chip[data-category="tech"],
 .category-chips .chip[data-category="sports"],.category-chips .chip[data-category="culture"],
 .category-chips .chip[data-category="health"],.category-chips .chip[data-category="science"],
