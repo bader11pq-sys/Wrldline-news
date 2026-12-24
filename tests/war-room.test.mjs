@@ -18,6 +18,10 @@ test("war room page is the live map surface", () => {
   assert.match(html, /data-layer="rights"/);
   assert.match(html, /data-window="hour"/);
   assert.match(html, /id="wrDay"/);
+  // The window chip used to read "today" while the feed window is a rolling
+  // 24 hours; the label now states the window it actually applies.
+  assert.match(html, /data-window="day"[^>]*data-en="Last 24 hours">آخر 24 ساعة</);
+  assert.doesNotMatch(html, /data-window="day"[^>]*>اليوم</);
   assert.match(html, /news-map\.html/);
 });
 
