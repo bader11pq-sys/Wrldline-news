@@ -666,5 +666,35 @@
   <script src="wl-modern.js?v=20261221-files1" defer></script>
   <script src="homepage-interactions.js?v=20261122-reader" defer></script>
   <script src="rights-front.js?v=premium-1" defer></script>
+  <script>
+  /* The tab title, og:title and the JSON-LD site name follow the reader's language.
+     The homepage ships the Arabic slogan; in English mode the same title reads in
+     English, so a shared link and the browser tab agree with the page. */
+  (function () {
+    var TITLES = {
+      ar: "صوت للي ماله صوت | WRLDLINE NEWS",
+      en: "A voice for those who have none | WRLDLINE NEWS"
+    };
+    function sync(lang) {
+      var next = TITLES[lang === "en" ? "en" : "ar"];
+      var other = TITLES[lang === "en" ? "ar" : "en"];
+      document.title = next;
+      var og = document.querySelector('meta[property="og:title"]');
+      if (og) og.setAttribute("content", next);
+      var tw = document.querySelector('meta[name="twitter:title"]');
+      if (tw) tw.setAttribute("content", next);
+      var blocks = document.querySelectorAll('script[type="application/ld+json"]');
+      for (var i = 0; i < blocks.length; i++) {
+        if (blocks[i].textContent.indexOf(other) !== -1) {
+          blocks[i].textContent = blocks[i].textContent.split(other).join(next);
+        }
+      }
+    }
+    sync(document.documentElement.lang);
+    document.addEventListener("wrldline:language", function (event) {
+      sync(event && event.detail ? event.detail.lang : document.documentElement.lang);
+    });
+  })();
+  </script>
 </body>
 </html>
