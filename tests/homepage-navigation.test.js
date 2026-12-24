@@ -21,8 +21,13 @@ test("the homepage paints the primary bar from the section registry", () => {
   assert.match(html, /<span lang="ar">المزيد<\/span><span lang="en">More<\/span>/);
 });
 
-test("the front surface is five doors only", () => {
-  assert.deepEqual(registry.PRIMARY_NAV, ["home", "map", "daily-briefing", "rights", "history"]);
+test("the front surface is the five doors plus Shorts, in that order", () => {
+  /* The five doors approved 2026-12-17 keep their order. On 2026-12-24 Badr
+   * promoted Shorts out of the More menu into the top bar, so the front
+   * surface is six entries: nothing already learned moved, and Shorts sits
+   * last. Shorts keeps its More-menu entry as well. */
+  assert.deepEqual(registry.PRIMARY_NAV, ["home", "map", "daily-briefing", "rights", "history", "shorts"]);
+  assert.equal(registry.PRIMARY_NAV.at(-1), "shorts", "Shorts is appended, not inserted");
 });
 
 test("the mobile tab bar puts Sections in the centre and keeps the briefing reachable", () => {

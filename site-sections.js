@@ -241,7 +241,11 @@
   /* Five doors only on the front surface (approved 2026-12-17): everything
    * else folds under its door or into the single grouped More menu below.
    * No page is removed; only the front door count shrinks. */
-  const PRIMARY_NAV = ["home", "map", "daily-briefing", "rights", "history"];
+  /* Shorts promoted out of the More menu into the top bar (Badr, 2026-12-24).
+   * The five doors approved on 2026-12-17 keep their order; Shorts is added
+   * at the end so nothing already learned moves. The More menu keeps its
+   * own Shorts entry as before. */
+  const PRIMARY_NAV = ["home", "map", "daily-briefing", "rights", "history", "shorts"];
 
   /* Sub-features folded under each door, shown in the drawer and More menu. */
   const DOOR_CHILDREN = {
