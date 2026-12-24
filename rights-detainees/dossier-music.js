@@ -1,7 +1,7 @@
 /* WRLDLINE dossier soundtrack.
  * One score, off until the reader asks for it: nothing is requested and nothing
  * plays on load, the choice is not remembered between pages, and there is a
- * single track (assets/shorts-news-dossier-memorial.mp3, rendered by
+ * single track (assets/shorts-news-dossier-lament.mp3, rendered by
  * scripts/compose-shorts-music.py). The button lives in the file's meta line so
  * it wraps with the rest of the page furniture at narrow widths.
  */
@@ -12,7 +12,7 @@
 
   const script = document.currentScript;
   const base = script && script.src ? script.src : location.href;
-  const asset = new URL("../assets/shorts-news-dossier-memorial.mp3?v=20261224-1", base).href;
+  const asset = new URL("../assets/shorts-news-dossier-lament.mp3?v=20261224-2", base).href;
 
   const LABEL = {
     off: "موسيقى الملف",
