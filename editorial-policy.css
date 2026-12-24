@@ -64,3 +64,13 @@
   .ed-definition div, .ed-log li { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { html:has(.editorial-policy) { scroll-behavior: auto; } }
+
+/* Dark reading theme: the saved choice in wrldline:theme, applied by theme.js before first paint. */
+html[data-theme="dark"] .editorial-policy{
+  --ed-paper:#0b1421;--ed-ink:#e6edf7;--ed-navy:#08121f;--ed-muted:#93a3b8;--ed-rule:#1e2b3d;--ed-accent:#e0b46a;
+  background:var(--ed-paper);color:var(--ed-ink)}
+html[data-theme="dark"] .ed-hero-note{background:#1b2436;border-inline-start-color:#ae7827}
+html[data-theme="dark"] .ed-hero-note p{color:#c8d5e6}
+html[data-theme="dark"] .ed-hero-note a{color:#e0b46a}
+html[data-theme="dark"] .ed-skip{background:#101b2d;color:#e6edf7}
+html[data-theme="dark"] .editorial-policy table tr:nth-child(even){background:#101b2d}
