@@ -17,7 +17,7 @@
 ],
 [
 "صوت للي ماله صوت. منصة إعلامية عربية مستقلة للأخبار والتحقيقات والتوثيق والتوعية بالحقوق والحريات.",
-"A voice for those who have none. An independent Arabic media platform for news, investigations, documentation and awareness of rights and freedoms."
+"A voice for the voiceless. An independent Arabic media platform for news, investigations, documentation and awareness of rights and freedoms."
 ],
 [
 "هل رصدت خطأ؟",
@@ -1465,7 +1465,7 @@
 ],
 [
 "WRLDLINE NEWS | صوت للي ماله صوت — من الخبر إلى الفهم",
-"WRLDLINE NEWS | A voice for those who have none"
+"WRLDLINE NEWS | A voice for the voiceless"
 ],
 [
 "السياسة والعالم",
@@ -1541,7 +1541,7 @@
 ],
 [
 "صوت للي ماله صوت.",
-"A voice for those who have none."
+"A voice for the voiceless."
 ],
 [
 "منصة إعلامية عربية مستقلة للأخبار والتحقيقات والتوثيق والتوعية بالحقوق والحريات.",
@@ -4313,7 +4313,7 @@
 ],
 [
 "صوت للي ماله صوت",
-"A voice for those who have none"
+"A voice for the voiceless"
 ],
 [
 "نجعل مساءلة السلطة جزءًا من العمل الصحفي، من دون إدانة بلا دليل أو تعميم على بلد أو جماعة.",
@@ -8025,7 +8025,7 @@
 ],
 [
 "دفتر الدليل / صوت للي ماله صوت",
-"Evidence notebook / A voice for those who have none"
+"Evidence notebook / A voice for the voiceless"
 ],
 [
 "ملفات القضايا الحقوقية",
@@ -16566,5 +16566,73 @@
 [
 "الخبر الدولي يصل مختصرًا: دولة، حدث، رقم. لكن وراءه جغرافيا وتاريخ ومؤسسات وتحالفات. هذا المرجع يجمع الأدوات التي تحتاجها لتضع أي حدث دولي في مكانه.",
 "International news arrives compressed: a country, an event, a number. Behind it lie geography, history, institutions and alliances. This reference gathers the tools you need to place any international event in context."
+],
+[
+"الصيغة",
+"Format"
+],
+[
+"الترتيب",
+"Order"
+],
+[
+"افتح وردلاين شورتس",
+"Open WRLDLINE Shorts"
+],
+[
+"كيف نحرر",
+"How we edit"
+],
+[
+"مصادر متعددة",
+"Multiple sources"
+],
+[
+"هذه الصفحة غير موجودة، أو انتقلت إلى عنوان آخر.",
+"This page does not exist or has moved to a new address."
+],
+[
+"✕ إغلاق",
+"✕ Close"
+],
+[
+"حدث حي",
+"Live event"
+],
+[
+"اسأل وردلاين · ASK WRLDLINE",
+"Ask WRLDLINE"
+],
+[
+"عندك سؤال عن خبر؟ اسألنا",
+"Have a question about a story? Ask us"
+],
+[
+"أرسل سؤالك",
+"Send your question"
+],
+[
+"سؤالك",
+"Your question"
+],
+[
+"حقوق وحريات",
+"Rights & Freedoms"
+],
+[
+"بريدك الإلكتروني (اختياري)",
+"Your email (optional)"
+],
+[
+"إرسال السؤال",
+"Send your question"
+],
+[
+"أسئلة أجبنا عنها",
+"Questions we have answered"
+],
+[
+"لا توجد إجابات منشورة بعد",
+"No answers published yet"
 ]
 ]
