@@ -144,7 +144,7 @@ test('live event page canonicalizes each event URL instead of collapsing all vie
 
 test('both pages are Arabic RTL by default with ?lang=en, publishable key only', () => {
   for (const html of [liveHtml, askHtml]) {
-    assert.match(html, /<html lang="ar" dir="rtl">/);
+    assert.match(html, /<html lang="ar" dir="rtl"(?: data-theme="light")?>/);
     assert.match(html, /\?lang=en/);
     assert.match(html, /design\.css/);
   }
