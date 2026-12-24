@@ -73,6 +73,7 @@
     "موسكو": "Moscow",
     "مسقط": "Muscat",
     "الناصرية": "Nasiriyah",
+    "نيويورك": "New York",
     "نيالا": "Nyala",
     "بالم بيتش": "Palm Beach",
     "باريس": "Paris",
