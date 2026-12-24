@@ -12,6 +12,22 @@ const signalGuide = readFileSync(
 const deskGuide = readFileSync(
   new URL("../editorial-desk/EDITORIAL_DESK.md", import.meta.url), "utf8");
 
+test("narrow screens wrap the controls instead of scrolling them off the edge", () => {
+  // At 320 and 390 the header row and the time bar used to run past the
+  // viewport: html clips, so the language switch and the date field were
+  // partly unreachable, and at 320 the language switch was off-screen
+  // entirely. Wrapping keeps every control inside the width at full size.
+  assert.match(css, /\.wr-head\{[^}]*flex-wrap:wrap/);
+  assert.match(css, /\.wr-timebar\{[^}]*flex-wrap:wrap/);
+  assert.doesNotMatch(css, /\.wr-timebar\{[^}]*flex-wrap:nowrap/);
+  assert.doesNotMatch(css, /\.wr-timebar\{[^}]*overflow-x:auto/);
+  // The legend and the zoom column clear the taller wrapped time bar.
+  assert.match(css, /\.wr-legend\{[^}]*bottom:104px/);
+  assert.match(css, /\.leaflet-top\.leaflet-left\{[^}]*bottom:104px/);
+  // Touch targets keep their size: no shrink rule on the header buttons.
+  assert.doesNotMatch(css, /\.wr-head \.wr-btn\{[^}]*transform:scale/);
+});
+
 test("war room page is the live map surface", () => {
   assert.match(html, /غرفة الحرب الحية/);
   assert.match(html, /war-room\.js/);
@@ -233,9 +249,9 @@ test("narrow map: one tap opens the cluster list, legend reads whole", () => {
   // 56px gutter, no nowrap scroll row to clip at the left edge
   // inset-inline:auto FIRST: after left/right it reset both to auto and
   // the legend tail slid back under the zoom buttons (Pages check)
-  assert.match(css, /\.wr-legend\{inset-inline:auto;left:56px;right:8px;bottom:62px;max-width:none;flex-wrap:wrap;overflow:visible/);
+  assert.match(css, /\.wr-legend\{inset-inline:auto;left:56px;right:8px;bottom:104px;max-width:none;flex-wrap:wrap;overflow:visible/);
   assert.match(css, /\.wr-legend-decay\{white-space:normal\}/);
-  assert.match(css, /\.leaflet-top\.leaflet-left\{top:auto;bottom:64px;left:8px\}/);
+  assert.match(css, /\.leaflet-top\.leaflet-left\{top:auto;bottom:104px;left:8px\}/);
   // fresh version strings so no cached pre-fix sheet/script is served
   assert.match(html, /war-room\.css\?v=20261217-visual-fix2/);
   assert.match(html, /war-room\.js\?v=20261217-quake-ar/);
