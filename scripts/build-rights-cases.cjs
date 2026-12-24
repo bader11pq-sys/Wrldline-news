@@ -172,7 +172,7 @@ function index(entries) {
   const published = entries.filter(x => x.type !== "example");
   const topics = [...new Set(published.map(x => x.topic))];
   const content = `    <header class="hn-head">
-      <p class="rd-kicker">دفتر الدليل / الأخبار من أجل الإنسان</p>
+      <p class="rd-kicker">دفتر الدليل / صوت للي ماله صوت</p>
       <h1>${title}</h1>
       <p class="rd-deck">${description}</p>
       <nav class="hn-jumps" aria-label="داخل دفتر الدليل"><a href="#files">الملفات المنشورة</a><a href="#labels">وسوم التحقق</a><a href="../rights.html#rightsGuides">دليل الحقوق</a></nav>
