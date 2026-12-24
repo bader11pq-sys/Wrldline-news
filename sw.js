@@ -71,7 +71,7 @@ self.addEventListener("fetch", event => {
   }
   if (url.origin !== self.location.origin) return;
   // Leave byte-range media requests to the browser's network stack.
-  if (request.headers.has("Range") || (url.pathname.startsWith("/assets/shorts-news-") && url.pathname.endsWith(".mp3"))) return;
+  if (request.headers.has("Range") || ((url.pathname.startsWith("/assets/shorts-news-") || url.pathname.startsWith("/assets/dossier-")) && url.pathname.endsWith(".mp3"))) return;
   // Do not persist account, email-management, or contact intent query strings in shared caches.
   if (url.pathname === "/account.html" || url.pathname === "/admin.html" || url.pathname === "/audience.html" || url.pathname === "/newsletter.html" || url.searchParams.has("token") ||
       (url.pathname === "/contact.html" && url.search)) return;
