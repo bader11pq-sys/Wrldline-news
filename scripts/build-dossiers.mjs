@@ -655,6 +655,27 @@ function renderIndexJson(list) {
 }
 
 
+/**
+ * The article page links a headline to its event file, and the Worker cannot
+ * read repository files at runtime. This emits the same index it serves, so
+ * slugs, short titles and keywords have one source of truth.
+ */
+function renderWorkerIndex(list) {
+  const rows = list
+    .filter((d) => d && d.slug && d.status !== "archived")
+    .map((d) => ({
+      slug: d.slug,
+      shortTitle: d.shortTitle || d.title || d.slug,
+      title: d.title || d.shortTitle || d.slug,
+      keywords: Array.isArray(d.keywords) ? d.keywords.filter(Boolean) : [],
+      updatedAt: d.updatedAt || "",
+    }));
+  return `/* GENERATED FILE - do not edit. Source: content/dossiers/*.json
+ * Regenerate with: node scripts/build-dossiers.mjs */
+export const DOSSIERS = ${JSON.stringify(rows, null, 2)};
+`;
+}
+
 const SUITE_PAGES = [
   ["/dossier/watchlist.html", "ما نراقبه"],
   ["/dossier/claims.html", "ميزان الادعاءات"],
@@ -1045,6 +1066,7 @@ function build({ quiet = false } = {}) {
   for (const d of list) fs.writeFileSync(path.join(OUT_DIR, `${d.slug}.html`), renderDossier(d, now, eventDesk), "utf8");
   fs.writeFileSync(path.join(OUT_DIR, "index.html"), withKnowledge(renderIndex(list, now), "dossier/index.html"), "utf8");
   fs.writeFileSync(path.join(OUT_DIR, "index.json"), renderIndexJson(list), "utf8");
+  fs.writeFileSync(path.join(ROOT, "cloudflare", "workers", "wrldline-public", "dossiers.generated.js"), renderWorkerIndex(list), "utf8");
   fs.writeFileSync(path.join(OUT_DIR, "feed.xml"), renderFeed(list), "utf8");
   fs.writeFileSync(path.join(OUT_DIR, "sitemap.xml"), renderSitemap(list), "utf8");
   fs.writeFileSync(path.join(OUT_DIR, "watchlist.html"), withKnowledge(renderWatchlist(list, watch, now), "dossier/watchlist.html"), "utf8");
