@@ -33,7 +33,7 @@
   function ensureButton() {
     var button = document.getElementById("themeButton");
     if (button) return button;
-    var host = document.querySelector(".ask-nav") || document.querySelector(".policy-nav");
+    var host = document.querySelector(".ask-nav") || document.querySelector(".policy-nav") || document.querySelector(".ed-header nav");
     if (!host) return null;
     if (!document.getElementById("wl-theme-toggle-css")) {
       var style = document.createElement("style");
@@ -45,7 +45,10 @@
     button.id = "themeButton";
     button.type = "button";
     button.className = "wl-theme-toggle";
-    button.setAttribute("aria-label", "تغيير المظهر");
+    var en = /^en/i.test(root.lang || "");
+    button.setAttribute("aria-label", en ? "Toggle theme" : "تغيير المظهر");
+    button.setAttribute("data-label-dark", en ? "Switch to dark theme" : "التبديل إلى المظهر الداكن");
+    button.setAttribute("data-label-light", en ? "Switch to light theme" : "التبديل إلى المظهر الفاتح");
     button.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24">' + MOON + "</svg>";
     host.appendChild(button);
     return button;
