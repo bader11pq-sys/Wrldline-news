@@ -25,11 +25,11 @@ test("the control starts silent and never autoplays", () => {
 test("one track, and it is the score rendered for this dossier", () => {
   const sources = script.match(/new URL\("([^"]+\.mp3[^"]*)"/g) || [];
   assert.equal(sources.length, 1, "the dossier plays exactly one file");
-  assert.match(sources[0], /\.\.\/assets\/shorts-news-dossier-memorial\.mp3\?v=/);
-  const asset = statSync(new URL("../assets/shorts-news-dossier-memorial.mp3", import.meta.url));
+  assert.match(sources[0], /\.\.\/assets\/shorts-news-dossier-lament\.mp3\?v=/);
+  const asset = statSync(new URL("../assets/shorts-news-dossier-lament.mp3", import.meta.url));
   assert.ok(asset.size > 200_000, "the rendered score should be present, not a placeholder");
   const composer = read("scripts/compose-shorts-music.py");
-  assert.match(composer, /"slug": "dossier-memorial"/);
+  assert.match(composer, /"slug": "dossier-lament"/);
   assert.match(composer, /"drums": 0\b/, "the dossier score carries no percussion");
   assert.match(composer, /if wanted and score\["slug"\] not in wanted/, "the composer can render one score on its own");
 });
