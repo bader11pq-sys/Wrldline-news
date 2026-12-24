@@ -130,8 +130,17 @@
     if (svg) svg.innerHTML = dark ? THEME_SUN : THEME_MOON;
     button.setAttribute("aria-pressed", dark ? "true" : "false");
   };
+  // Some pages ship their own theme wiring (the home page, the history app, the dossiers,
+  // the newsroom, shorts, the worker's theme.js). On those the button already works and a
+  // second handler would toggle twice per click, so the saved theme is applied here and the
+  // control is left to the page's own script.
+  const THEME_OWNERS = ["theme.js", "script.js", "history-app.js", "dossier.js", "newsroom-page.js", "shorts.js", "homepage-interactions.js"];
+  const themeOwnedElsewhere = [...document.querySelectorAll("script[src]")].some((script) => {
+    const src = script.getAttribute("src") || "";
+    return THEME_OWNERS.some((owner) => src.includes(owner));
+  });
   const themeButton = document.getElementById("themeButton");
-  if (themeButton) {
+  if (themeButton && !themeOwnedElsewhere) {
     paintTheme(themeButton);
     themeButton.addEventListener("click", () => {
       const next = themeRoot.getAttribute("data-theme") === "dark" ? "light" : "dark";
