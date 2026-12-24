@@ -26,6 +26,9 @@ h1{font-family:var(--kufi);font-size:52px;line-height:1.25;margin:0 0 14px;color
 .meta-line{display:flex;flex-wrap:wrap;gap:18px;font-family:var(--kufi);font-size:12.5px;color:var(--muted);
 border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:11px 0;margin:6px 0 34px}
 .meta-line b{color:var(--ink-2);font-weight:600}
+.meta-line [lang="en"]{display:none}
+html[lang="en"] .meta-line [lang="ar"]{display:none}
+html[lang="en"] .meta-line [lang="en"]{display:inline}
 .pick-title{font-family:var(--kufi);font-size:15px;color:var(--navy);margin:0 0 16px}
 .pick{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:0 0 40px}
 .ccard{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px 22px;display:block;
@@ -77,7 +80,7 @@ white-space:normal;overflow-wrap:anywhere}
     <h1>ابطالنا المعتقلين</h1>
     <p class="deck">ملفات عربية لمعتقلي الرأي الذين ما زالوا محتجزين. اختر الدولة، ثم اختر الملف الذي تريد قراءته.</p>
   </header>
-  <div class="meta-line"><span>آخر تحديث تحريري: <b>2026-12-23</b></span><span data-rd-files>10 ملفات</span><span data-rd-countries>4 دول</span></div>
+  <div class="meta-line"><span>آخر تحديث تحريري: <b>2026-12-23</b></span><span data-rd-files><span lang="ar">10 ملفات</span><span lang="en">10 files</span></span><span data-rd-countries><span lang="ar">4 دول</span><span lang="en">4 countries</span></span></div>
   <p class="pick-title">اختر الدولة أولًا</p>
 <div class="pick"><a class="ccard" href="country-uae.html">
       <p class="cn">الإمارات العربية المتحدة <em>3</em></p>
@@ -116,10 +119,11 @@ white-space:normal;overflow-wrap:anywhere}
     var em = card.querySelector("em");
     return n + (parseInt(em && em.textContent, 10) || 0);
   }, 0);
-  var en = document.documentElement.lang === "en";
+  /* Both languages are written at once and the language attribute picks one, so the
+     totals are right whichever script runs first. This page counts files, not dossiers. */
   var f = document.querySelector("[data-rd-files]"), c = document.querySelector("[data-rd-countries]");
-  if (f) f.textContent = en ? files + " files" : files + " ملفات";
-  if (c) c.textContent = en ? cards.length + " countries" : cards.length + " دول";
+  if (f) f.innerHTML = '<span lang="ar">' + files + ' ملفات</span><span lang="en">' + files + ' files</span>';
+  if (c) c.innerHTML = '<span lang="ar">' + cards.length + ' دول</span><span lang="en">' + cards.length + ' countries</span>';
 })();
 </script>
 <script src="../home-nav.js?v=20261218-single-nav" defer></script>
