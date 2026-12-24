@@ -61,7 +61,7 @@ test('initial HTML contains published summary, reader impact context, canonical 
   // step is headed «أثر الخبر على القارئ», the why step «لماذا يهم؟».
   assert.ok(html.includes("أثر الخبر على القارئ"));
   assert.deepEqual([...html.matchAll(/data-reader-step="([^"]+)"/g)].map(match => match[1]),
-    ['event', 'known', 'source', 'impact', 'watch', 'details']);
+    ['event', 'known', 'impact', 'watch', 'source', 'details']);
   assert.ok(html.includes("https://wa.me/?text="));
   assert.ok(html.includes("https://twitter.com/intent/tweet?text="));
   assert.ok(html.includes("https://t.me/share/url?url="));

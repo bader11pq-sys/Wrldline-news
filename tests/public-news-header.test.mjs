@@ -32,5 +32,7 @@ test("the narrow-screen rules do not reach the site shell", () => {
 });
 
 test("the public-news stylesheet link is versioned so the fix reaches readers", () => {
-  assert.match(worker, /public-news\.css\?v=20261222-release1/);
+  // The exact stamp moves whenever the stylesheet changes; what must hold is
+  // that the link carries a version at all, or a seven-day cache hides the fix.
+  assert.match(worker, /public-news\.css\?v=[0-9]{8}-[a-z0-9-]+/);
 });
