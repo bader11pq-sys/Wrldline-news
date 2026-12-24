@@ -53,3 +53,5 @@ html[data-theme="dark"] .ask-form input,html[data-theme="dark"] .ask-form select
 html[data-theme="dark"] .ask-form input::placeholder,html[data-theme="dark"] .ask-form textarea::placeholder{color:#8296ad}
 html[data-theme="dark"] .ask-status-err{background:#2a1620;border-color:#4a2530;color:#f0b7bd}
 html[data-theme="dark"] .ask-hint,html[data-theme="dark"] .ask-count{color:#93a3b8}
+html[data-theme="dark"] .ask-state{background:#101b2d;border-color:#243349;color:#c8d5e6}
+html[data-theme="dark"] .ask-state strong{color:#e6edf7}
