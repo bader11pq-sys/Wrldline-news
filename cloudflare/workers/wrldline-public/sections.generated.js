@@ -171,6 +171,17 @@ export const PRIMARY_NAV = [
     "enNote": "Countries, eras, chapters and sources.",
     "group": "history",
     "children": []
+  },
+  {
+    "key": "shorts",
+    "kind": "knowledge",
+    "href": "shorts.html",
+    "ar": "وردلاين شورتس",
+    "en": "WRLDLINE Shorts",
+    "arNote": "الأخبار بموجز عمودي سريع، خبراً بعد خبر.",
+    "enNote": "Short vertical briefings.",
+    "group": "today",
+    "children": []
   }
 ];
 export const MORE_MENU = [
