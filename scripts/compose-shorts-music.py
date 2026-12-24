@@ -15,6 +15,29 @@ import numpy as np
 RATE = 44100
 OUT = Path(__file__).resolve().parent.parent / "assets"
 
+# Maqam Nahawand on D (D E F G A Bb C), written as semitones above the tonic.
+# Two phrases: the first falls from the fifth and settles; the second climbs to
+# the octave, touches the flat sixth and comes back down. Each phrase is 24
+# beats, so a pair is twelve bars and the piece is two pairs.
+NAHAWAND_A = ((0, 7, 2.5), (2.5, 5, 1), (3.5, 3, 1.5), (5, 2, 1), (6, 0, 3),
+              (9.5, 3, 1), (10.5, 5, 1.5), (12, 7, 2), (14, 8, 2.5), (16.5, 7, 1.5),
+              (18, 5, 1), (19, 3, 1.5), (20.5, 2, 1), (21.5, 0, 2.5))
+NAHAWAND_B = ((0, 12, 2), (2, 10, 1.5), (3.5, 8, 2), (5.5, 7, 1), (6.5, 5, 2),
+              (9, 7, 1.5), (10.5, 8, 2), (13, 7, 1), (14, 5, 1.5), (16, 3, 2),
+              (18.5, 2, 1.5), (20, 0, 3))
+
+
+def phrase(base, notes):
+    return tuple((start + base, semis, length) for start, semis, length in notes)
+
+
+# The oud marks the phrase, it does not keep time: a low note where a phrase
+# begins and one where it lands, nothing in between.
+OUD_MARKS = ((0, 0, 3), (6, 7, 2.5), (12, 3, 3), (18, 10, 2.5),
+             (24, 0, 3), (30, 7, 2.5), (36, 3, 3), (42, 10, 2.5),
+             (48, 0, 3), (54, 7, 2.5), (60, 3, 3), (66, 10, 2.5),
+             (72, 0, 3), (78, 7, 2.5), (84, 3, 3), (90, 10, 2.5))
+
 SCORES = (
     {
         "slug": "briefing-pulse", "bpm": 108, "bars": 20, "seed": 17,
@@ -29,28 +52,20 @@ SCORES = (
         "rhythm": [0, 2.5], "tone": "felt", "pad": .09, "bass": .137, "drums": .08,
     },
     {
-        # The dossier lament. Slower and lower than the reference Badr sent, in
-        # the same tonal centre, with the second and sixth degrees held in the
-        # harmony (add9, maj7, a flat ninth over the dominant) because that is
-        # what carries grief. Nothing is struck: the bass is bowed and held, the
-        # melody blooms with a slow attack and long notes, and there are only two
-        # melodic events per bar, so the piece has space instead of a pulse.
-        # Drumless, nothing sung, and the melody is written here.
-        "slug": "dossier-lament", "bpm": 52, "bars": 24, "seed": 71,
-        "chords": [(38, 53, 57, 62, 64), (34, 50, 53, 57), (43, 50, 58, 57), (45, 52, 61, 55, 58)],
-        "motif": [(0, 3, 12), (1.5, 2, 12), (2.75, 1, 12)],
-        "rhythm": [0, 2], "tone": "felt", "pad": .12, "bass": .085, "drums": 0,
-        "strings": [(0, 2, 12), (2, 3, 12)], "strings_gain": .045, "air": .008,
-        "bass_sustain": True, "motif_length": 1.6, "attack": {"felt": .12},
-    },
-    {
-        # Written for the detainee dossier: slow, drumless and minor throughout
-        # (i-VI-iv-v in D minor) with a falling three-note motif, so it reads as
-        # grief rather than as a newsroom cue. No percussion, nothing sung.
-        "slug": "dossier-memorial", "bpm": 60, "bars": 24, "seed": 53,
-        "chords": [(38, 53, 57, 62), (34, 50, 53, 58), (43, 50, 55, 58), (45, 52, 57, 60)],
-        "motif": [(0, 3, 12), (1.75, 2, 12), (3.0, 1, 12)],
-        "rhythm": [0, 2], "tone": "felt", "pad": .115, "bass": .13, "drums": 0,
+        # The dossier cue Badr asked for: ney over oud and a low drone, in maqam
+        # Nahawand on D, so it belongs to these pages rather than sounding like a
+        # western soundtrack. Nothing is quantised hard: every note is nudged in
+        # time, detuned a few cents and varied in strength, and the ney carries
+        # breath noise and a vibrato that arrives after the note starts. The oud
+        # only marks phrases, so there is no pulse. Drumless, nothing sung.
+        "slug": "dossier-lament", "bpm": 50, "bars": 24, "seed": 83,
+        "chords": [(38,), (38,), (38,), (38,)],
+        "motif": (), "rhythm": [0], "tone": "oud",
+        "pad": 0, "bass": .06, "drums": 0,
+        "drone": 38, "tonic": 50,
+        "line": phrase(0, NAHAWAND_A) + phrase(24, NAHAWAND_B) + phrase(48, NAHAWAND_A) + phrase(72, NAHAWAND_B),
+        "line_gain": .19, "oud": OUD_MARKS, "oud_base": 38, "oud_gain": .07,
+        "humanize": .07, "humanize_gain": .3, "detune": .06, "quality": 2,
     },
     {
         "slug": "world-in-focus", "bpm": 96, "bars": 24, "seed": 41,
@@ -76,10 +91,15 @@ def render(score, filename):
         mix[first:last] += signal[:last - first, None] * gain
 
     def note(start, pitch, length, gain, voice, pan=0, echo=False):
+        if score.get("humanize"):
+            start = max(0.0, start + (rng.random() - .5) * score["humanize"])
+            gain *= 1 + (rng.random() - .5) * score.get("humanize_gain", .25)
+        if score.get("detune"):
+            pitch += (rng.random() - .5) * score["detune"]
         attack, release = {
             "pad": (.58, .95), "bass": (.025, .22), "felt": (.012, .44),
             "mallet": (.006, .26), "bell": (.025, .85), "strings": (.34, 1.15),
-            "sub": (.30, 1.20),
+            "sub": (.30, 1.20), "ney": (.17, .40), "oud": (.004, .55), "drone": (.85, 1.40),
         }[voice]
         if voice in score.get("attack", {}):
             attack = score["attack"][voice]
@@ -93,6 +113,23 @@ def render(score, filename):
             signal = .75 * sin(radians) + .19 * sin(radians * 2) + .06 * sin(radians * 3)
         elif voice == "felt":
             signal = (.77 * sin(radians) + .17 * sin(radians * 2) + .06 * sin(radians * 3)) * np.exp(-time * 2.1)
+        elif voice == "ney":
+            # A reed with breath: vibrato that arrives after the note speaks, a
+            # small slide into the pitch, and air noise riding the envelope.
+            vib = 1 + .007 * np.sin(2 * np.pi * 5.1 * np.maximum(time - .35, 0))
+            slide = 1 - .04 * np.exp(-time / .10)
+            phase = 2 * np.pi * (440 * 2 ** ((pitch - 69) / 12)) * time * slide * vib
+            breath = (np.convolve(rng.standard_normal(len(time)), np.ones(12) / 12, mode="same")
+                      * (.02 + .09 * np.exp(-time / .18)))
+            signal = .60 * sin(phase) + .18 * sin(2 * phase) + .08 * sin(3 * phase) + breath
+        elif voice == "oud":
+            # A short, woody pluck with the pick noise at the very start.
+            pick = rng.standard_normal(len(time)) * .12 * np.exp(-time * 45)
+            signal = ((.60 * sin(radians) + .22 * sin(radians * 2) + .11 * sin(radians * 3)
+                       + .05 * sin(radians * 4)) * np.exp(-time * 2.3) + pick)
+        elif voice == "drone":
+            signal = .78 * sin(radians) + .16 * sin(radians * 2) + .06 * sin(radians * 3)
+            signal *= .90 + .10 * sin(2 * np.pi * .33 * time)
         elif voice == "sub":
             signal = .82 * sin(radians) + .18 * sin(radians * 2)
         elif voice == "strings":
@@ -129,7 +166,12 @@ def render(score, filename):
         swell = .70 if bar < 2 or last else (1.12 if 8 <= bar < 16 else .92)
         for j, pitch in enumerate(chord[1:]):
             note(now + j * .043, pitch, 3.65 * beat, score["pad"] * swell / 3, "pad", (j - 1) * .57)
-        if score.get("bass_sustain"):
+        if score.get("drone"):
+            if bar == 0:
+                # One held note for the whole piece: a drone that re-attacks every
+                # bar would put a slow pulse under the melody.
+                note(now, score["drone"], end - now + .4, score["bass"], "drone", 0)
+        elif score.get("bass_sustain"):
             note(now, chord[0], 3.85 * beat, score["bass"] * swell, "sub", 0)
         elif bar == 0 or last:
             note(now, chord[0], 2.3 * beat, score["bass"] * .75, "bass")
@@ -142,20 +184,28 @@ def render(score, filename):
                 for j, step in enumerate((.5, 1, 1.5, 2.5, 3, 3.5)):
                     hit(now + step * beat, "tick", score["drums"] * (.42 if j % 3 == 0 else .24), (-1 if j % 2 == 0 else 1) * .27)
                 hit(now + (2 if score["tone"] == "bell" else 3) * beat, "brush", score["drums"] * .48)
-        motif = score["motif"] if bar % 4 != 3 else score["motif"][:2]
-        if bar == 0 or last:
-            motif = [(0, 2, 12), (2, 1, 12)]
-        for j, (step, degree, octave) in enumerate(motif):
-            raised = 12 if score["tone"] == "mallet" and 10 <= bar <= 13 and j == 0 else 0
-            note(now + step * beat, chord[degree] + octave + raised,
-                 (1.1 if score["tone"] == "bell" else score.get("motif_length", .52)) * beat,
-                 (.102 if j == 0 else .068) * swell, score["tone"], (-1 if j % 2 else 1) * .38, echo=True)
+        if score.get("motif"):
+            motif = score["motif"] if bar % 4 != 3 else score["motif"][:2]
+            if bar == 0 or last:
+                motif = [(0, 2, 12), (2, 1, 12)]
+            for j, (step, degree, octave) in enumerate(motif):
+                raised = 12 if score["tone"] == "mallet" and 10 <= bar <= 13 and j == 0 else 0
+                note(now + step * beat, chord[degree] + octave + raised,
+                     (1.1 if score["tone"] == "bell" else score.get("motif_length", .52)) * beat,
+                     (.102 if j == 0 else .068) * swell, score["tone"], (-1 if j % 2 else 1) * .38, echo=True)
         for step, degree, octave in score.get("counter", ()):
             note(now + step * beat, chord[degree] + octave, 1.5 * beat,
                  score.get("counter_gain", .05) * swell, "bell", .5, echo=True)
         for step, degree, octave in score.get("strings", ()):
             note(now + step * beat, chord[degree] + octave, 2.2 * beat,
                  score.get("strings_gain", .06) * swell, "strings", -.4)
+
+    for start_beat, semis, length in score.get("line", ()):
+        note(start_beat * beat, score["tonic"] + semis, length * beat,
+             score.get("line_gain", .14), "ney", 0, echo=True)
+    for start_beat, semis, length in score.get("oud", ()):
+        note(start_beat * beat, score.get("oud_base", 38) + semis, length * beat,
+             score.get("oud_gain", .09), "oud", .3)
 
     timeline = np.arange(len(mix)) / RATE
     if score.get("air"):
@@ -172,13 +222,13 @@ def render(score, filename):
         wav.writeframes(np.rint(samples * 32767).astype("<i2").tobytes())
 
 
-def encode(wav, output):
+def encode(wav, output, quality=5):
     profile = subprocess.run(
         ["ffmpeg", "-hide_banner", "-i", str(wav), "-af", "loudnorm=I=-22.5:TP=-3:LRA=9:print_format=json", "-f", "null", "-"],
         check=True, capture_output=True, text=True).stderr
     meter, _ = json.JSONDecoder().raw_decode(profile[profile.rfind("{"):])
     gain = min(-22.5 - float(meter["input_i"]), -3 - float(meter["input_tp"]))
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-af", f"volume={gain:.2f}dB", "-q:a", "5", "-codec:a", "libmp3lame", str(output)], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-af", f"volume={gain:.2f}dB", "-q:a", str(quality), "-codec:a", "libmp3lame", str(output)], check=True)
 
 
 if __name__ == "__main__":
@@ -195,5 +245,5 @@ if __name__ == "__main__":
                 continue
             render(score, wav)
             output = OUT / f"shorts-news-{score['slug']}.mp3"
-            encode(wav, output)
+            encode(wav, output, score.get("quality", 5))
             print(f"{output.name}: {output.stat().st_size // 1024} KiB")
