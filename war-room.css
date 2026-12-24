@@ -160,6 +160,9 @@ body.wr-popup-open .wr-controls,body.wr-popup-open .wr-viewbtns{opacity:0;pointe
    and its tail slid back under the zoom buttons. */
 .wr-legend{inset-inline:auto;left:56px;right:8px;bottom:104px;max-width:none;flex-wrap:wrap;overflow:visible;gap:4px 10px;padding:7px 10px}
 .wr-legend-decay{white-space:normal}
+/* The span rule above sets nowrap at higher specificity, so the decay sentence
+   needs its own selector to wrap, and a full-width basis to sit on its own row. */
+.wr-legend .wr-legend-decay{white-space:normal;flex:1 1 100%}
 .leaflet-top.leaflet-left{top:auto;bottom:104px;left:8px}
 /* Cluster card fits the narrow map without forcing a big auto-pan:
    narrower card, shorter scrolling list, tighter popup margins. */
