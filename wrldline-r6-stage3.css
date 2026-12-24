@@ -95,13 +95,13 @@ html[data-theme="dark"] .wl-home {
   --rf-cover-text: #f4f7fa;
   --rf-cover-muted: #b7c6d6;
   --rf-cover-accent: #e0c169;
-  --rf-solid: #122238;
+  --rf-solid: #1b3550;
   --rf-paper: #0b1624;
   --rf-ink: #f4f7fa;
   --rf-muted: #9fb0c2;
   --rf-line: #2a415c;
   --rf-accent: #e0c169;
-  --rf-on: #0b1725;
+  --rf-on: #f4f7fa;
 }
 
 /* ---------- contrast repairs (found by the automated sweep) ---------- */

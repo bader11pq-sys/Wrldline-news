@@ -64,9 +64,13 @@ def check(cond, msg):
     if not cond:
         raise AssertionError(msg)
 
+# Every context blocks service workers: the site registers /sw.js on load, and a
+# controlling worker fetches behind Playwright's route interception, so the SDK
+# this suite blocks would arrive for real and the "no account SDK" assertion would
+# fail on timing alone. The other suites in this job already block them.
 def run_case(b, base, rows, session, expect_seal, label, path="/index.html"):
     state = {"rows": rows, "acks": 0}
-    ctx = b.new_context(viewport=VIEWPORTS["desktop"], locale="ar-SA")
+    ctx = b.new_context(viewport=VIEWPORTS["desktop"], locale="ar-SA", service_workers="block")
     install_routes(ctx, extra=make_routes(state))
     page = ctx.new_page()
     errors = []
@@ -104,7 +108,7 @@ def run():
         # The site's usual entry path for the English edition is the same page.
         run_case(b, base, [{"reveal_key": "demo"}], "valid", True, "owner via /?lang=en", path="/?lang=en")
 
-        mctx = b.new_context(viewport=VIEWPORTS["mobile"], locale="ar-SA")
+        mctx = b.new_context(viewport=VIEWPORTS["mobile"], locale="ar-SA", service_workers="block")
         state = {"rows": [{"reveal_key": "demo"}], "acks": 0}
         install_routes(mctx, extra=make_routes(state))
         mpage = mctx.new_page()
