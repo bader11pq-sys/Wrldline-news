@@ -25,8 +25,36 @@
     var label = dark ? button.getAttribute("data-label-light") : button.getAttribute("data-label-dark");
     if (label) button.setAttribute("aria-label", label);
   }
-  function wire() {
+  var TOGGLE_CSS = ".wl-theme-toggle{appearance:none;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;margin-inline-start:6px;padding:0;border:1px solid rgba(201,164,92,.55);border-radius:999px;background:transparent;color:inherit;cursor:pointer;vertical-align:middle}" +
+    ".wl-theme-toggle:hover{border-color:#c9a45c;color:#c9a45c}" +
+    ".wl-theme-toggle:focus-visible{outline:2px solid #c9a45c;outline-offset:2px}" +
+    ".wl-theme-toggle svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}";
+  /* Pages without the shell still need the switch: put one in their own header. */
+  function ensureButton() {
     var button = document.getElementById("themeButton");
+    if (button) return button;
+    var host = document.querySelector(".ask-nav") || document.querySelector(".policy-nav") || document.querySelector(".ed-header nav");
+    if (!host) return null;
+    if (!document.getElementById("wl-theme-toggle-css")) {
+      var style = document.createElement("style");
+      style.id = "wl-theme-toggle-css";
+      style.textContent = TOGGLE_CSS;
+      (document.head || root).appendChild(style);
+    }
+    button = document.createElement("button");
+    button.id = "themeButton";
+    button.type = "button";
+    button.className = "wl-theme-toggle";
+    var en = /^en/i.test(root.lang || "");
+    button.setAttribute("aria-label", en ? "Toggle theme" : "تغيير المظهر");
+    button.setAttribute("data-label-dark", en ? "Switch to dark theme" : "التبديل إلى المظهر الداكن");
+    button.setAttribute("data-label-light", en ? "Switch to light theme" : "التبديل إلى المظهر الفاتح");
+    button.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24">' + MOON + "</svg>";
+    host.appendChild(button);
+    return button;
+  }
+  function wire() {
+    var button = ensureButton();
     if (!button) return;
     paint(button);
     button.addEventListener("click", function () {

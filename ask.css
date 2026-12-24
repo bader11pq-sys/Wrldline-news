@@ -44,3 +44,14 @@ body{margin:0;background:var(--wl-paper,#f4f6f9);color:var(--wl-ink,#102039);fon
 @media(max-width:820px){.ask-grid{grid-template-columns:1fr}}
 @media(max-width:600px){.ask-wrap{padding:26px 14px 50px}.ask-card{padding:18px}.ask-brand{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Dark reading theme: the saved choice in wrldline:theme, applied by theme.js before first paint. */
+html[data-theme="dark"]{--wl-ink:#e6edf7;--wl-paper:#0b1421;--wl-card:#101b2d;--wl-line:#1e2b3d;--wl-muted:#93a3b8;--wl-navy:#08121f;--wl-navy2:#12233a;background:#0b1421}
+html[data-theme="dark"] body{background:#0b1421;color:#e6edf7}
+html[data-theme="dark"] .ask-card,html[data-theme="dark"] .ask-qa,html[data-theme="dark"] .ask-how{background:#101b2d;border-color:#1e2b3d}
+html[data-theme="dark"] .ask-form input,html[data-theme="dark"] .ask-form select,html[data-theme="dark"] .ask-form textarea{background:#0d1826;border-color:#243349;color:#e6edf7}
+html[data-theme="dark"] .ask-form input::placeholder,html[data-theme="dark"] .ask-form textarea::placeholder{color:#8296ad}
+html[data-theme="dark"] .ask-status-err{background:#2a1620;border-color:#4a2530;color:#f0b7bd}
+html[data-theme="dark"] .ask-hint,html[data-theme="dark"] .ask-count{color:#93a3b8}
+html[data-theme="dark"] .ask-state{background:#101b2d;border-color:#243349;color:#c8d5e6}
+html[data-theme="dark"] .ask-state strong{color:#e6edf7}
