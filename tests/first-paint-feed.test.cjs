@@ -32,12 +32,18 @@ test("the arrival timestamp of the early read is reused so paging stays consiste
   assert.match(js, /const now=early\?early\.before:new Date\(\)\.toISOString\(\)/);
 });
 
-test("the empty grid reserves space and hides placeholders from assistive tech", () => {
+test("the empty grid mirrors the real feed card and hides placeholders from assistive tech", () => {
+  /* The skeleton is the real card with nothing in it: same frame, no image
+   * block (the homepage feed hides card images), and the same card count the
+   * feed renders. Anything else is a visible jump when the data lands. */
   const html = read("index.html");
   const at = html.indexOf('<div id="newsGrid"');
-  const grid = html.slice(at, at + 3000);
+  const grid = html.slice(at, html.indexOf('<aside class="reader-start"', at));
   assert.match(grid, /aria-busy="true"/);
-  assert.equal((grid.match(/class="skeleton-card"/g) || []).length, 6);
-  assert.equal((grid.match(/aria-hidden="true"/g) || []).length, 6, "placeholders must be hidden from screen readers");
-  assert.ok(read("home.bundle.css").includes(".skeleton-card .sk-img{aspect-ratio:16/10}"), "placeholder image must reserve its box");
+  assert.equal((grid.match(/skeleton-card/g) || []).length, 26, "one placeholder per card the feed renders");
+  assert.equal((grid.match(/aria-hidden="true"/g) || []).length, 26, "placeholders must be hidden from screen readers");
+  assert.ok(!grid.includes("sk-img"), "the skeleton draws no image box: the real card has none");
+  const bundle = read("home.bundle.css");
+  assert.ok(bundle.includes('#newsGrid[aria-busy="true"]{min-block-size:5508px'), "the loaded feed height is reserved");
+  assert.ok(bundle.includes('.skeleton-card{min-block-size:259px}'), "each placeholder is the height of a real card");
 });
