@@ -29,6 +29,18 @@ SCORES = (
         "rhythm": [0, 2.5], "tone": "felt", "pad": .09, "bass": .137, "drums": .08,
     },
     {
+        # The dossier lament. Same tonal centre and register as the reference
+        # Badr sent, but the parallel minor and the old Andalusian bass line
+        # (i-VII-VI-V in D minor), so it carries the same slow weight and reads
+        # sadder. Drumless, nothing sung, and the melody is written here.
+        "slug": "dossier-lament", "bpm": 66, "bars": 32, "seed": 71,
+        "chords": [(38, 53, 57, 62), (36, 52, 55, 60), (34, 50, 53, 58), (45, 52, 57, 61)],
+        "motif": [(0, 3, 12), (2, 2, 12), (3.5, 1, 12)],
+        "rhythm": [0, 2], "tone": "felt", "pad": .10, "bass": .10, "drums": 0,
+        "counter": [(1.0, 3, 24), (3.0, 2, 24)], "counter_gain": .085,
+        "strings": [(0, 1, 12), (2, 3, 12), (1.0, 2, 24)], "strings_gain": .095, "air": .008,
+    },
+    {
         # Written for the detainee dossier: slow, drumless and minor throughout
         # (i-VI-iv-v in D minor) with a falling three-note motif, so it reads as
         # grief rather than as a newsroom cue. No percussion, nothing sung.
@@ -63,7 +75,7 @@ def render(score, filename):
     def note(start, pitch, length, gain, voice, pan=0, echo=False):
         attack, release = {
             "pad": (.58, .95), "bass": (.025, .22), "felt": (.012, .44),
-            "mallet": (.006, .26), "bell": (.025, .85),
+            "mallet": (.006, .26), "bell": (.025, .85), "strings": (.34, 1.15),
         }[voice]
         time = np.arange(round((length + release) * RATE)) / RATE
         radians = 2 * np.pi * (440 * 2 ** ((pitch - 69) / 12)) * time
@@ -75,6 +87,10 @@ def render(score, filename):
             signal = .75 * sin(radians) + .19 * sin(radians * 2) + .06 * sin(radians * 3)
         elif voice == "felt":
             signal = (.77 * sin(radians) + .17 * sin(radians * 2) + .06 * sin(radians * 3)) * np.exp(-time * 2.1)
+        elif voice == "strings":
+            signal = (.52 * sin(radians) + .26 * sin(radians * 2) + .13 * sin(radians * 3)
+                      + .06 * sin(radians * 4) + .03 * sin(radians * 5))
+            signal *= .94 + .06 * sin(2 * np.pi * 4.6 * time)
         elif voice == "mallet":
             signal = (.81 * sin(radians) + .14 * sin(radians * 2) + .05 * sin(radians * 4.02)) * np.exp(-time * 4)
         else:
@@ -123,8 +139,21 @@ def render(score, filename):
             raised = 12 if score["tone"] == "mallet" and 10 <= bar <= 13 and j == 0 else 0
             note(now + step * beat, chord[degree] + octave + raised, (1.1 if score["tone"] == "bell" else .52) * beat,
                  (.102 if j == 0 else .068) * swell, score["tone"], (-1 if j % 2 else 1) * .38, echo=True)
+        for step, degree, octave in score.get("counter", ()):
+            note(now + step * beat, chord[degree] + octave, 1.5 * beat,
+                 score.get("counter_gain", .05) * swell, "bell", .5, echo=True)
+        for step, degree, octave in score.get("strings", ()):
+            note(now + step * beat, chord[degree] + octave, 2.2 * beat,
+                 score.get("strings_gain", .06) * swell, "strings", -.4)
 
     timeline = np.arange(len(mix)) / RATE
+    if score.get("air"):
+        # A quiet high band under the whole piece: the room, not an instrument.
+        grain = np.random.default_rng(score["seed"] + 7).standard_normal(len(mix))
+        span = max(2, round(RATE / 3500))
+        band = grain - np.convolve(grain, np.ones(span) / span, mode="same")
+        room = .6 + .4 * np.sin(2 * np.pi * timeline / 11.0)
+        mix += (band * score["air"] * room)[:, None]
     fades = np.minimum(1, timeline / .44) * np.minimum(1, np.maximum(0, (end + .83 - timeline) / 1.75))
     samples = np.clip(mix * fades[:, None] * 1.2, -1, 1)
     with wave.open(str(filename), "wb") as wav:
