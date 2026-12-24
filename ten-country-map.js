@@ -35,6 +35,63 @@
     "أوكرانيا": { en: "Ukraine", iso3: "UKR", code: "UA", lat: 50.45, lon: 30.52, placeAr: "كييف", placeEn: "Kyiv" },
     "الصين": { en: "China", iso3: "CHN", code: "CN", lat: 39.90, lon: 116.40, placeAr: "بكين", placeEn: "Beijing" }
   };
+  // City / place label translations for the map points. Keyed on the stored Arabic place label
+  // (ai_location_name). English mode uses these; an unknown place keeps its Arabic label rather
+  // than inventing a translation.
+  const PLACE_EN = {
+    "أبوظبي": "Abu Dhabi",
+    "عدن": "Aden",
+    "الراعي": "Al-Rai",
+    "الجزائر": "Algiers",
+    "عمّان": "Amman",
+    "أنقرة": "Ankara",
+    "أثينا": "Athens",
+    "بغداد": "Baghdad",
+    "باجل": "Bajil",
+    "البصرة": "Basra",
+    "بكين": "Beijing",
+    "بيروت": "Beirut",
+    "بورين": "Burin",
+    "القاهرة": "Cairo",
+    "كارمل": "Carmel",
+    "دمشق": "Damascus",
+    "الدوحة": "Doha",
+    "غزة": "Gaza",
+    "مدينة غزة": "Gaza City",
+    "جنيف": "Geneva",
+    "حماة": "Hama",
+    "الحسكة": "Hasakah",
+    "جازان": "Jazan",
+    "القدس": "Jerusalem",
+    "كرم أبو سالم": "Kerem Abu Salem",
+    "خان يونس": "Khan Younis",
+    "الخرطوم": "Khartoum",
+    "مدينة الكويت": "Kuwait City",
+    "كييف": "Kyiv",
+    "لندن": "London",
+    "المنامة": "Manama",
+    "موسكو": "Moscow",
+    "مسقط": "Muscat",
+    "الناصرية": "Nasiriyah",
+    "نيالا": "Nyala",
+    "بالم بيتش": "Palm Beach",
+    "باريس": "Paris",
+    "الرباط": "Rabat",
+    "الرياض": "Riyadh",
+    "صنعاء": "Sanaa",
+    "سديروت": "Sderot",
+    "ستاربيس": "Starbase",
+    "مضيق هرمز": "Strait of Hormuz",
+    "السويداء": "Sweida",
+    "تعز": "Taiz",
+    "طهران": "Tehran",
+    "تل أبيب": "Tel Aviv",
+    "طرابلس": "Tripoli",
+    "تونس": "Tunis",
+    "أورومتشي": "Urumqi",
+    "واشنطن": "Washington",
+    "زابوريجيا": "Zaporizhzhia",
+  };
   const MAIN_COUNTRIES = ["فلسطين", "سوريا", "السعودية", "مصر", "إيران"];
   const CATEGORIES = {
     politics: { ar: "سياسة", en: "Politics" },
@@ -59,8 +116,11 @@
     const byName = resolveCountry(a.event_country) || resolveCountry(a.country);
     const lat = Number(a.ai_latitude), lon = Number(a.ai_longitude);
     if (Number.isFinite(lat) && Number.isFinite(lon) && (lat !== 0 || lon !== 0)) {
-      return { lat, lon, labelAr: a.ai_location_name || (byName && byName.placeAr) || a.event_country || "",
-               labelEn: (byName && byName.placeEn) || a.event_country || "", countryAr: byName ? byName.ar : (a.event_country || "") };
+      const aiName = a.ai_location_name || "";
+      const arName = aiName || (byName && byName.placeAr) || a.event_country || "";
+      return { lat, lon, labelAr: arName,
+               labelEn: PLACE_EN[arName] || (aiName ? "" : ((byName && byName.placeEn) || a.event_country || "")),
+               countryAr: byName ? byName.ar : (a.event_country || "") };
     }
     if (byName) return { lat: byName.lat, lon: byName.lon, labelAr: byName.placeAr, labelEn: byName.placeEn, countryAr: byName.ar, region: !!byName.region };
     const byCode = resolveCountry(a.ai_country_code);
@@ -95,7 +155,17 @@
   if (typeof module !== "undefined" && module.exports) { module.exports = pure; return; }
   window.WLTenCountryMap = pure;
 
-  const lang = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "ar";
+  // Language follows the site switch: an explicit ?lang= wins, then the shared product helper,
+  // then the stored preference, then the document language. The URL alone is not the switch.
+  const langOf = () => {
+    const u = new URLSearchParams(location.search).get("lang");
+    if (u === "ar" || u === "en") return u;
+    try { const p = window.WLProduct && window.WLProduct.currentLang && window.WLProduct.currentLang(); if (p === "ar" || p === "en") return p; } catch { /* ignore */ }
+    try { const s = localStorage.getItem("wrldline:language"); if (s === "ar" || s === "en") return s; } catch { /* ignore */ }
+    const d = document.documentElement.lang;
+    return d === "en" ? "en" : "ar";
+  };
+  let lang = langOf();
   const t = (ar, en) => lang === "en" ? en : ar;
   const el = (tag, text, cls) => { const n = document.createElement(tag); if (text != null) n.textContent = String(text); if (cls) n.className = cls; return n; };
   const fmtDate = (v) => { const d = new Date(v); return Number.isNaN(d.getTime()) ? "" :
@@ -221,7 +291,7 @@
         c.setAttribute("cx", x + (i % 3 - 1) * 7); c.setAttribute("cy", y + (Math.floor(i / 3) % 3 - 1) * 7); c.setAttribute("r", 8);
         const label = document.createElementNS(svgNS, "text");
         label.setAttribute("x", x + 12); label.setAttribute("y", y + 4);
-        label.textContent = lang === "en" ? place.labelEn : place.labelAr;
+        label.textContent = lang === "en" ? (place.labelEn || place.labelAr) : place.labelAr;
         g.append(c, label);
         const open = () => { cardHost.textContent = ""; cardHost.append(storyCard(a)); };
         g.addEventListener("click", open);
@@ -232,7 +302,7 @@
       const list = el("ul", null, "ten-cm-maplist");
       shown.forEach(({ a, place }) => {
         const li = el("li");
-        const b = el("button", (lang === "en" ? place.labelEn : place.labelAr) + " — " + a.title);
+        const b = el("button", (lang === "en" ? (place.labelEn || place.labelAr) : place.labelAr) + " — " + a.title);
         b.type = "button"; b.addEventListener("click", () => { cardHost.textContent = ""; cardHost.append(storyCard(a)); });
         li.append(b); list.append(li);
       });
@@ -260,5 +330,19 @@
     }
   }
 
-  document.addEventListener("DOMContentLoaded", () => { mountCountry(); mountMap(); });
+  const remount = () => {
+    for (const id of ["tenCountryLive", "tenNewsMap"]) {
+      const host = document.getElementById(id);
+      if (host) host.replaceChildren();
+    }
+    mountCountry(); mountMap();
+  };
+  document.addEventListener("DOMContentLoaded", remount);
+  // language.js switches language in place and fires this event; the map has to redraw.
+  document.addEventListener("wrldline:language", () => {
+    const next = langOf();
+    if (next === lang) return;
+    lang = next;
+    remount();
+  });
 })();
