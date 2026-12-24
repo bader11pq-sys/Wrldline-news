@@ -12,7 +12,7 @@
 
   const script = document.currentScript;
   const base = script && script.src ? script.src : location.href;
-  const asset = new URL("../assets/shorts-news-dossier-lament.mp3?v=20261224-2", base).href;
+  const asset = new URL("../assets/shorts-news-dossier-lament.mp3?v=20261224-3", base).href;
 
   const LABEL = {
     off: "موسيقى الملف",
