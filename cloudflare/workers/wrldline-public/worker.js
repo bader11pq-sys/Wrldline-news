@@ -1,5 +1,7 @@
 /* WRLDLINE public summary SSR. Module Worker; no service-role key or user sessions. */
 import { SECTION_ROUTES, PRIMARY_NAV as REGISTRY_PRIMARY_NAV } from "./sections.generated.js";
+import { DOSSIERS } from "./dossiers.generated.js";
+import { matchDossier } from "./dossier-match.js";
 /** @typedef {Record<string, unknown> & {id: string, published_at: string}} PublicArticle */
 /** @typedef {{title: string, description: string, body: string, canonical?: string, alternatesFor?: string, lang?: string, image?: string, schema?: Record<string, unknown> | null, noindex?: boolean, enhance?: boolean, currentPath?: string}} PageOptions */
 /** @typedef {{SUPABASE_URL?: string, SUPABASE_ANON_KEY?: string, PUBLIC_TRUST_ENABLED?: string, ENVIRONMENT?: string, GIT_COMMIT?: string, DEPLOYED_AT?: string, WORKER_SERVICE?: string}} WorkerEnv */
@@ -333,7 +335,7 @@ ${canonical ? `<meta property="og:url" content="${escapeHTML(canonical)}">` : ""
 ${image ? `<meta property="og:image" content="${escapeHTML(image)}"><meta name="twitter:image" content="${escapeHTML(image)}">` : ""}
 <meta name="twitter:card" content="${image ? "summary_large_image" : "summary"}"><meta name="twitter:title" content="${escapeHTML(title)}"><meta name="twitter:description" content="${escapeHTML(description)}">
 ${schema ? `<meta property="article:published_time" content="${escapeHTML(schema.datePublished)}"><script nonce="${nonce}" type="application/ld+json">${jsonLD(schema)}</script>` : ""}
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/wrld.css?v=20261218-credit2"><link rel="stylesheet" href="/public-news.css?v=20261222-release1"><link rel="stylesheet" href="/quality.css?v=quality-2">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/wrld.css?v=20261218-credit2"><link rel="stylesheet" href="/public-news.css?v=20261225-context1"><link rel="stylesheet" href="/quality.css?v=quality-2">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@500;700&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="alternate" type="application/rss+xml" title="WRLDLINE NEWS RSS" href="${PUBLIC_ORIGIN}/rss.xml"><link rel="alternate" type="application/atom+xml" title="WRLDLINE NEWS Atom" href="${PUBLIC_ORIGIN}/atom.xml">
@@ -550,18 +552,25 @@ export function renderArticle(article, now, trust = null, related = []) {
   const englishEdition = lang !== "en" && trust && trust.reviewed_translation && text(trust.reviewed_translation.title, 500)
     ? `<a class="public-news-edition-link" href="/en/${encodeURIComponent(article.id)}" lang="en" hreflang="en">English</a>`
     : "";
+  // A cold reader arriving from a link needs the way into the running story,
+  // not only this one story: name the event file the headline belongs to.
+  const dossier = matchDossier(article, DOSSIERS);
+  const followFile = dossier
+    ? `<p class="public-news-follow-file"><a href="/dossier/${encodeURIComponent(dossier.slug)}.html">${l.en ? "Follow this event file" : `تابع ملف ${escapeHTML(dossier.shortTitle)}`}</a></p>`
+    : "";
   const body = `<nav class="public-news-breadcrumb" aria-label="${l.en ? "Breadcrumb" : "مسار الصفحة"}">${breadcrumb}${englishEdition}</nav>
 <article data-public-article data-audience-article data-article-id="${article.id}" data-category="${escapeHTML(text(article.category, 120))}" data-share-title="${escapeHTML(title)}" data-share-text="${escapeHTML(description)}" data-share-source="${escapeHTML(original.name)}" data-share-image="${escapeHTML(image)}" data-share-url="${canonical}">
 <p class="public-news-kicker">${typeBadge(article, lang)}<span data-kicker-label data-kicker-country="${escapeHTML(eventCountry)}">${escapeHTML([sectionLabel, eventCountry].filter(Boolean).join(" · "))}</span></p>
 <h1>${escapeHTML(title)}</h1><div class="public-news-meta"><span>${l.published}: <time datetime="${article.published_at}" title="${escapeHTML(dateLabel(article.published_at, lang))}">${escapeHTML(relativeLabel(article.published_at, lang, now))}</time></span>${by.length ? `<span>${l.author}: ${escapeHTML(by.join(" · "))}</span>` : ""}${original.name && !isOriginal ? `<span>${l.source}: ${escapeHTML(original.name)}</span>` : ""}${updated !== article.published_at ? `<span>${l.en ? "Updated" : "آخر تحديث"}: ${escapeHTML(dateLabel(updated, lang))}</span>` : ""}</div>
 <section class="pn-reading-step" data-reader-step="event"><h2>${l.event}</h2><div class="public-news-summary" data-reading-lead>${paragraphs(lead)}</div><p data-reading-missing${lead ? " hidden" : ""}>${l.noSummary}</p></section>
 <section class="pn-reading-step" data-reader-step="known"><h2>${l.known}</h2>${trustSummary(article, trust, lang, now)}${verificationNoteMarkup(" data-verification-note")}
+${followFile}
 ${correction ? `<aside class="public-news-correction" role="note"><h3>${l.correction}</h3><p>${escapeHTML(correction)}</p>${iso(article.corrected_at) ? `<time datetime="${escapeHTML(iso(article.corrected_at))}">${escapeHTML(dateLabel(article.corrected_at, lang))}</time>` : ""}</aside>` : ""}</section>
-<section class="pn-reading-step public-news-source" data-reader-step="source" data-primary-source="${isOriginal}"><h2>${l.sourceQuestion}</h2>${originalSources.length ? `<ul class="pn-source-list">${originalSources.map(item => `<li><a href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(item.name)} ↗</a></li>`).join("")}</ul>` : `<p data-source-missing>${l.missing}</p>`}</section>
 ${whyAr || whyEn ? `<section class="pn-reading-step pn-reading-context" data-reader-step="why"><h2>${l.why}</h2>${bilingual(whyAr, whyEn)}</section>` : ""}
 ${nextAr || nextEn ? `<section class="pn-reading-step pn-reading-context" data-reader-step="next"><h2>${l.next}</h2>${bilingual(nextAr, nextEn)}</section>` : ""}
 ${impact && !whyAr && !whyEn ? `<section class="pn-reading-step pn-reading-context" data-reader-step="impact"><h2>${l.impact}</h2><p dir="auto">${escapeHTML(impact)}</p><small data-ai-notice>${l.aiNotice}</small></section>` : ""}
 ${watch && !nextAr && !nextEn ? `<section class="pn-reading-step pn-reading-context" data-reader-step="watch"><h2>${l.watch}</h2><p dir="auto">${escapeHTML(watch)}</p><small data-ai-notice>${l.aiNotice}</small></section>` : ""}
+<section class="pn-reading-step public-news-source" data-reader-step="source" data-primary-source="${isOriginal}"><h2>${l.sourceQuestion}</h2>${originalSources.length ? `<ul class="pn-source-list">${originalSources.map(item => `<li><a href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(item.name)} ↗</a></li>`).join("")}</ul>` : `<p data-source-missing>${l.missing}</p>`}</section>
 <section class="pn-reading-step" data-reader-step="details"><h2>${l.details}</h2>
 <div class="public-news-summary" data-reading-body>${paragraphs(details)}</div>
 ${image ? `<figure class="public-news-image"><img src="${escapeHTML(image)}" alt="${escapeHTML(title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">${text(article.image_credit, 600) ? `<figcaption class="pn-image-credit">${l.en ? "Image: " : "الصورة: "}${escapeHTML(text(article.image_credit, 600))}</figcaption>` : ""}</figure>` : ""}
