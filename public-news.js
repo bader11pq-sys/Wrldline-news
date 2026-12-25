@@ -103,6 +103,11 @@
     for (const [selector, ar, en] of chrome) {
       document.querySelectorAll(selector).forEach(el => { el.textContent = text(ar, en); });
     }
+    // The article shell annotates chrome it renders server-side in the story's own
+    // language; read the label from the element instead of keeping a second table.
+    for (const el of document.querySelectorAll("[data-i18n-ar][data-i18n-en]")) {
+      el.textContent = el.dataset[lang === "en" ? "i18nEn" : "i18nAr"];
+    }
     if (permalink) permalink.textContent = text("الرابط الدائم للخبر", "Permanent article link");
     if (report) {
       report.textContent = text("أبلغ عن خطأ", "Report an error");
@@ -127,7 +132,8 @@
       const countryCode = window.WLEditorial?.eventCountryCode({event_country: country});
       const name = countryCode ? window.WLEditorial.countryName(countryCode, lang) : country;
       if (kicker) kicker.textContent = [category, name].filter(Boolean).join(" · ");
-      if (trail?.lastChild?.nodeType === Node.TEXT_NODE) trail.lastChild.textContent = " / " + category;
+      const sectionNode = trail?.querySelector("[data-breadcrumb-section]");
+      if (sectionNode) sectionNode.textContent = category;
     }
     for (const { node, match, suffix } of meta) node.textContent = text(...match) + suffix;
     for (const time of article.querySelectorAll("time[datetime]")) {

@@ -80,7 +80,7 @@ function registryNav(l, currentPath) {
   return items.map(item => {
     const href = item.href === "/news" ? newsHref : withLang(item.href);
     const current = currentPath && (currentPath === href.replace(/\?lang=en$/, "") || currentPath === href) ? ' aria-current="page"' : "";
-    return `<a href="${escapeHTML(href)}"${current}>${escapeHTML(l.en ? item.en : item.ar)}</a>`;
+    return `<a href="${escapeHTML(href)}"${current} data-i18n-ar="${escapeHTML(item.ar)}" data-i18n-en="${escapeHTML(item.en)}">${escapeHTML(l.en ? item.en : item.ar)}</a>`;
   }).join("");
 }
 
@@ -254,9 +254,9 @@ function typeBadge(article, lang) {
   const l = labels(lang);
   const kind = text(article.content_type, 40).toLowerCase();
   const isOriginal = kind === "original" || text(article.source_name, 120) === "WRLDLINE NEWS";
-  if (isOriginal) return `<span class="pn-badge pn-badge--original">${l.editorial}</span>`;
-  if (article.audience_lane === "world") return `<span class="pn-badge pn-badge--world">${l.en ? "Vetted world" : "دولي مختار"}</span>`;
-  return `<span class="pn-badge">${l.en ? "Attributed summary" : "ملخص منسوب"}</span>`;
+  if (isOriginal) return `<span class="pn-badge pn-badge--original" data-i18n-ar="من تحرير WRLDLINE" data-i18n-en="From the WRLDLINE desk">${l.editorial}</span>`;
+  if (article.audience_lane === "world") return `<span class="pn-badge pn-badge--world" data-i18n-ar="دولي مختار" data-i18n-en="Vetted world">${l.en ? "Vetted world" : "دولي مختار"}</span>`;
+  return `<span class="pn-badge" data-i18n-ar="ملخص منسوب" data-i18n-en="Attributed summary">${l.en ? "Attributed summary" : "ملخص منسوب"}</span>`;
 }
 /** @param {PublicArticle} article @param {Record<string, unknown> | null} record @param {string} lang @param {Date} now */
 function trustSummary(article, record, lang, now) {
@@ -341,7 +341,7 @@ ${schema ? `<meta property="article:published_time" content="${escapeHTML(schema
 <link rel="alternate" type="application/rss+xml" title="WRLDLINE NEWS RSS" href="${PUBLIC_ORIGIN}/rss.xml"><link rel="alternate" type="application/atom+xml" title="WRLDLINE NEWS Atom" href="${PUBLIC_ORIGIN}/atom.xml">
 ${!noindex ? '<script src="/analytics-config.js?v=20261115-1" defer></script><script src="/analytics.js?v=20261115-1" defer></script>' : ""}
 ${!noindex ? '<script src="/site-editor.js?v=20261129-simple-composer" defer></script>' : ""}
-${enhance ? '<link rel="stylesheet" href="/article-trust.css?v=20261219-readerfix"><link rel="stylesheet" href="/wrldline-r6-stage2.css?v=r6s2"><script src="/share.js?v=20261115-canonical" defer></script><script src="/public-news.js?v=20261225-reviewed-en" defer></script><script src="/verification-grade.js?v=20261220-trustedsource-a11y" defer></script><script src="/article-trust.js?v=20261220-trustedsource" defer></script>' : ""}`;  const html = `<!doctype html><html lang="${escapeHTML(lang)}" dir="${direction}" data-theme="light"><head>${head}</head><body class="wl-public-news">
+${enhance ? '<link rel="stylesheet" href="/article-trust.css?v=20261219-readerfix"><link rel="stylesheet" href="/wrldline-r6-stage2.css?v=r6s2"><script src="/share.js?v=20261115-canonical" defer></script><script src="/public-news.js?v=20261226-chrome1" defer></script><script src="/verification-grade.js?v=20261220-trustedsource-a11y" defer></script><script src="/article-trust.js?v=20261220-trustedsource" defer></script>' : ""}`;  const html = `<!doctype html><html lang="${escapeHTML(lang)}" dir="${direction}" data-theme="light"><head>${head}</head><body class="wl-public-news">
 <a class="skip-link" href="#mainContent">${l.en ? "Skip to content" : "تجاوز إلى المحتوى"}</a>
 <header class="wl-header public-news-header"><div class="wl-container wl-masthead"><a class="wl-brand" href="/" aria-label="WRLDLINE NEWS"><span class="wl-brand-mark" aria-hidden="true">W</span><span class="wl-brand-copy"><strong>WRLDLINE</strong><small>GLOBAL NEWS NETWORK</small></span></a><div class="pn-head-actions"><button class="wl-icon-btn" id="themeButton" type="button" aria-label="${l.en ? "Switch to dark theme" : "التبديل إلى المظهر الداكن"}" data-label-dark="${l.en ? "Switch to dark theme" : "التبديل إلى المظهر الداكن"}" data-label-light="${l.en ? "Switch to light theme" : "التبديل إلى المظهر الفاتح"}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></button><a class="wl-account" href="/account.html">${l.en ? "My account" : "حسابي"}</a></div>
 <nav class="wl-container public-news-nav" aria-label="${l.en ? "News navigation" : "تصفح الأخبار"}">${registryNav(l, currentPath)}</nav></header>
@@ -542,9 +542,9 @@ export function renderArticle(article, now, trust = null, related = []) {
   const shareCaption = encodeURIComponent(`${title} — ${description}`);
   const socialShare = `<div class="public-news-social" aria-label="${l.en ? "Share on social networks" : "مشاركة عبر الشبكات"}"><a href="https://wa.me/?text=${shareCaption}%20${shareUrl}" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="https://twitter.com/intent/tweet?text=${shareTitle}&url=${shareUrl}" target="_blank" rel="noopener noreferrer">X</a><a href="https://t.me/share/url?url=${shareUrl}&text=${shareTitle}" target="_blank" rel="noopener noreferrer">Telegram</a></div>`;
   const breadcrumb = section
-    ? `<a href="/news/">${l.news}</a> / <a href="/section/${section.slug}">${escapeHTML(sectionLabel)}</a>`
+    ? `<a href="/news/">${l.news}</a> / <a href="/section/${section.slug}"><span data-breadcrumb-section>${escapeHTML(sectionLabel)}</span></a>`
     : sectionLabel
-      ? `<a href="/news/">${l.news}</a> / ${escapeHTML(sectionLabel)}`
+      ? `<a href="/news/">${l.news}</a> / <span data-breadcrumb-section>${escapeHTML(sectionLabel)}</span>`
       : `<a href="/news/">${l.news}</a>`;
   // A reader who arrives in Arabic must be able to reach the English edition of the
   // same story, but only when a reviewed translation actually exists; otherwise the
@@ -573,7 +573,7 @@ ${watch && !nextAr && !nextEn ? `<section class="pn-reading-step pn-reading-cont
 <section class="pn-reading-step public-news-source" data-reader-step="source" data-primary-source="${isOriginal}"><h2>${l.sourceQuestion}</h2>${originalSources.length ? `<ul class="pn-source-list">${originalSources.map(item => `<li><a href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(item.name)} ↗</a></li>`).join("")}</ul>` : `<p data-source-missing>${l.missing}</p>`}</section>
 <section class="pn-reading-step" data-reader-step="details"><h2>${l.details}</h2>
 <div class="public-news-summary" data-reading-body>${paragraphs(details)}</div>
-${image ? `<figure class="public-news-image"><img src="${escapeHTML(image)}" alt="${escapeHTML(title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">${text(article.image_credit, 600) ? `<figcaption class="pn-image-credit">${l.en ? "Image: " : "الصورة: "}${escapeHTML(text(article.image_credit, 600))}</figcaption>` : ""}</figure>` : ""}
+${image ? `<figure class="public-news-image"><img src="${escapeHTML(image)}" alt="${escapeHTML(title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">${text(article.image_credit, 600) ? `<figcaption class="pn-image-credit"><span data-i18n-ar="الصورة: " data-i18n-en="Image: ">${l.en ? "Image: " : "الصورة: "}</span>${escapeHTML(text(article.image_credit, 600))}</figcaption>` : ""}</figure>` : ""}
 ${readingSummary ? `<aside class="pn-reading-context"><h3 data-ai-reading>${l.reading}</h3><p dir="auto">${escapeHTML(readingSummary)}</p><small data-ai-notice>${l.aiNotice}</small></aside>` : ""}
 <p class="public-news-disclosure">${isOriginal ? (l.en ? "Published by the WRLDLINE newsroom." : "نشرته هيئة تحرير WRLDLINE.") : l.disclosure}</p>
 <details class="pn-reading-evidence"><summary>${l.en ? "Verification record and references" : "سجل التحقق وروابط الأدلة"}</summary>${verificationNoteMarkup()}${originalSources.length ? `<ul class="pn-source-list">${originalSources.map(item => `<li><a href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(item.name)} ↗</a></li>`).join("")}</ul>` : ""}<div id="articleTrust" data-article-id="${article.id}"></div><noscript><p>${l.en ? "See the original source above for the documents and links available without JavaScript." : "راجع المصدر أعلاه للاطلاع على الروابط والوثائق المتاحة دون جافاسكريبت."}</p></noscript></details></section>
