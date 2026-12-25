@@ -14,3 +14,5 @@ html.wl-auth-required,html.wl-auth-required body{background:#07111e!important}
 .wl-auth-gate__secondary:hover{border-color:#d8b56e;color:#f0d493}
 .wl-auth-gate small{color:#8296aa;font-size:11px}
 @media(max-width:560px){.wl-auth-gate{padding:24px}.wl-auth-gate::before{inset:12px;border-radius:22px}.wl-auth-gate h1{font-size:28px}.wl-auth-gate p{font-size:13px}.wl-auth-gate__actions{width:100%}.wl-auth-gate__actions a{width:100%}}
+
+.wl-auth-gate[dir="ltr"]{direction:ltr}
