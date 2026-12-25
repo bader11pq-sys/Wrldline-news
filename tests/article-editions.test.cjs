@@ -20,10 +20,20 @@ test("reads only the existing public projection and keeps entire human-reviewed 
   assert.equal(result.editorialEdition, true);
 });
 
-test("rejects machine origin, review absence, incorrect language, wrong UUID and unavailable RPC", async () => {
+test("accepts a reviewed translation of any origin and rejects one without the review", async () => {
+  // A published machine-origin translation that carries a recorded human review is
+  // usable: the trust RPC only projects reviewed_translation for rows with a reviewer,
+  // a review time and a note, so the origin does not decide eligibility.
+  const machine = await editions.load(id, "en", undefined, async () => send({ id, reviewed_translation: { ...picked, translation_source: "machine_draft" } }));
+  assert.equal(machine.title, picked.title);
+  assert.equal(machine.editorialEdition, false);
+  // A wire item may carry a headline and no body, and still gets its edition.
+  const headlineOnly = await editions.load(id, "en", undefined, async () => send({ id, reviewed_translation: { ...picked, summary: " " } }));
+  assert.equal(headlineOnly.title, picked.title);
+  assert.equal(headlineOnly.body, "");
+  assert.equal(headlineOnly.complete, false);
   for (const v of [
-    null, { ...picked, translation_source: "machine_draft" }, { ...picked, reviewed_at: null },
-    { ...picked, reviewed_at: "2999-01-01T00:00:00Z" }, { ...picked, summary: " " }, { ...picked, lang: "ar" }
+    null, { ...picked, reviewed_at: null }, { ...picked, reviewed_at: "2999-01-01T00:00:00Z" }, { ...picked, lang: "ar" }
   ]) assert.equal(await editions.load(id, "en", undefined, async () => send({ id, reviewed_translation: v })), null);
   assert.equal(await editions.load(id, "en", undefined, async () => send(null)), null);
   await assert.rejects(editions.load(id, "en", undefined, async () => send({ id: "wrong", reviewed_translation: picked })));
