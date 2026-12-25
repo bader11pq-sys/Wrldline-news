@@ -3,6 +3,8 @@ const { readFileSync, writeFileSync, mkdirSync, readdirSync } = require("node:fs
 const { join } = require("node:path");
 
 const ROOT = join(__dirname, "..");
+// Same pin as scripts/reader-pin.mjs: the reader URL moves when the reader changes.
+const readerStamp = require("node:crypto").createHash("sha256").update(readFileSync(join(ROOT, "wl-i18n.js"))).digest("hex").slice(0, 10);
 const ORIGIN = "https://al-ghaib.us.ci";
 const STATUS = {
   documented: ["موثّق", "وثيقة أو سجل قابل للمراجعة يثبت هذه المعلومة في حدود محددة."],
@@ -95,7 +97,7 @@ function frame(title, description, filename, content, opts = {}) {
   <link rel="stylesheet" href="../human-news.css?v=premium-1">
   <script src="../rights-cases.js?v=premium-1" defer></script>
   <title>${escaped(title)} | WRLDLINE News</title>
-  <script src="../wl-i18n.js" data-i18n-packs="core"></script>
+  <script src="../wl-i18n.js?v=${readerStamp}" data-i18n-packs="core"></script>
 </head>
 <body class="hn-cases">
   <a class="rd-skip" href="#caseMain">تجاوز إلى المحتوى</a>

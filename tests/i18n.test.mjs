@@ -33,6 +33,6 @@ test("every English pack entry is Arabic to non-Arabic and packs carry no duplic
 test("public pages load the bilingual reader before page scripts", () => {
   for (const page of ["index.html", "history.html", "country.html", "daily-briefing.html", "sections.html"]) {
     const html = readFileSync(new URL(`../${page}`, import.meta.url), "utf8");
-    assert.match(html, /<script src="wl-i18n\.js" data-i18n-packs="[a-z ]+"/, page);
+    assert.match(html, /<script src="wl-i18n\.js(?:\?v=[a-z0-9]+)?" data-i18n-packs="[a-z ]+"/, page);
   }
 });

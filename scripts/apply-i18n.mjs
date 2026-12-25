@@ -1,8 +1,8 @@
 /* Adds the bilingual reader (wl-i18n.js) to every public HTML page with the packs it needs. */
 import fs from "node:fs";
-import crypto from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { readerStamp } from "./reader-pin.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const INTERNAL = new Set(["admin.html", "batch-import.html"]);
@@ -11,7 +11,7 @@ export function publicPages() {
   const nested = ["dossier", "originals", "rights-cases"].flatMap(d => fs.existsSync(path.join(ROOT, d)) ? fs.readdirSync(path.join(ROOT, d)).filter(f => f.endsWith(".html")).map(f => `${d}/${f}`) : []);
   return [...top, ...nested].sort();
 }
-const readerStamp = crypto.createHash("sha256").update(fs.readFileSync(path.join(ROOT, "wl-i18n.js"))).digest("hex").slice(0, 10);
+
 export function tagFor(file, html) {
   const packs = ["core"];
   if (/history-(data|studies-data)\.js/.test(html) || /^history|^country\.html$/.test(path.basename(file))) packs.push("history");

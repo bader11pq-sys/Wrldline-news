@@ -12,6 +12,7 @@
  * - Nothing is invented: missing data is omitted, not filled with placeholders.
  */
 import fs from "node:fs";
+import { readerStamp } from "./reader-pin.mjs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { catalogScript, validateEventDesk, writeEdition } from "./front-page.mjs";
@@ -330,7 +331,7 @@ function pageShell({ title, description, canonical, body, jsonLd, extraHead = ""
 ${extraHead}
 <script type="application/ld+json">${jsonLd}</script>
   <link rel="stylesheet" href="/quality.css?v=quality-2">
-  <script src="../wl-i18n.js" data-i18n-packs="core"></script>
+  <script src="../wl-i18n.js?v=${readerStamp}" data-i18n-packs="core"></script>
 </head>
 <body class="dossier-page ${bodyClass}">
 <a class="skip-link" href="#main">تجاوز إلى المحتوى</a>
