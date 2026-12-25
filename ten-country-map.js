@@ -172,6 +172,9 @@
   const fmtDate = (v) => { const d = new Date(v); return Number.isNaN(d.getTime()) ? "" :
     new Intl.DateTimeFormat(lang === "en" ? "en-GB" : "ar-SA-u-ca-gregory", { dateStyle: "medium", timeStyle: "short" }).format(d); };
   const catName = (c) => (CATEGORIES[c] ? CATEGORIES[c][lang] : c || "");
+  // The headline a map point or its list row carries: the English edition in
+  // English mode when one exists, the Arabic headline otherwise.
+  const storyTitle = (a) => (lang === "en" && a.title_en ? String(a.title_en) : String(a.title || ""));
 
   function storyCard(a) {
     const card = el("article", null, "ten-cm-card");
@@ -295,7 +298,7 @@
         const g = document.createElementNS(svgNS, "g");
         g.setAttribute("class", "ten-cm-point ten-cm-point--" + (a.category || "other"));
         g.setAttribute("tabindex", "0"); g.setAttribute("role", "button");
-        g.setAttribute("aria-label", a.title);
+        g.setAttribute("aria-label", storyTitle(a));
         const c = document.createElementNS(svgNS, "circle");
         c.setAttribute("cx", x + (i % 3 - 1) * 7); c.setAttribute("cy", y + (Math.floor(i / 3) % 3 - 1) * 7); c.setAttribute("r", 8);
         const label = document.createElementNS(svgNS, "text");
@@ -311,7 +314,7 @@
       const list = el("ul", null, "ten-cm-maplist");
       shown.forEach(({ a, place }) => {
         const li = el("li");
-        const b = el("button", (lang === "en" ? (place.labelEn || place.labelAr) : place.labelAr) + " — " + a.title);
+        const b = el("button", (lang === "en" ? (place.labelEn || place.labelAr) : place.labelAr) + " — " + storyTitle(a));
         b.type = "button"; b.addEventListener("click", () => { cardHost.textContent = ""; cardHost.append(storyCard(a)); });
         li.append(b); list.append(li);
       });
