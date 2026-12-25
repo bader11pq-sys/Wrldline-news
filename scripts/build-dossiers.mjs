@@ -12,6 +12,7 @@
  * - Nothing is invented: missing data is omitted, not filled with placeholders.
  */
 import fs from "node:fs";
+import { readerStamp } from "./reader-pin.mjs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { catalogScript, validateEventDesk, writeEdition } from "./front-page.mjs";
@@ -330,7 +331,7 @@ function pageShell({ title, description, canonical, body, jsonLd, extraHead = ""
 ${extraHead}
 <script type="application/ld+json">${jsonLd}</script>
   <link rel="stylesheet" href="/quality.css?v=quality-2">
-  <script src="../wl-i18n.js" data-i18n-packs="core"></script>
+  <script src="../wl-i18n.js?v=${readerStamp}" data-i18n-packs="core"></script>
 </head>
 <body class="dossier-page ${bodyClass}">
 <a class="skip-link" href="#main">تجاوز إلى المحتوى</a>
@@ -654,6 +655,27 @@ function renderIndexJson(list) {
   }, null, 2) + "\n";
 }
 
+
+/**
+ * The article page links a headline to its event file, and the Worker cannot
+ * read repository files at runtime. This emits the same index it serves, so
+ * slugs, short titles and keywords have one source of truth.
+ */
+function renderWorkerIndex(list) {
+  const rows = list
+    .filter((d) => d && d.slug && d.status !== "archived")
+    .map((d) => ({
+      slug: d.slug,
+      shortTitle: d.shortTitle || d.title || d.slug,
+      title: d.title || d.shortTitle || d.slug,
+      keywords: Array.isArray(d.keywords) ? d.keywords.filter(Boolean) : [],
+      updatedAt: d.updatedAt || "",
+    }));
+  return `/* GENERATED FILE - do not edit. Source: content/dossiers/*.json
+ * Regenerate with: node scripts/build-dossiers.mjs */
+export const DOSSIERS = ${JSON.stringify(rows, null, 2)};
+`;
+}
 
 const SUITE_PAGES = [
   ["/dossier/watchlist.html", "ما نراقبه"],
@@ -1045,6 +1067,7 @@ function build({ quiet = false } = {}) {
   for (const d of list) fs.writeFileSync(path.join(OUT_DIR, `${d.slug}.html`), renderDossier(d, now, eventDesk), "utf8");
   fs.writeFileSync(path.join(OUT_DIR, "index.html"), withKnowledge(renderIndex(list, now), "dossier/index.html"), "utf8");
   fs.writeFileSync(path.join(OUT_DIR, "index.json"), renderIndexJson(list), "utf8");
+  fs.writeFileSync(path.join(ROOT, "cloudflare", "workers", "wrldline-public", "dossiers.generated.js"), renderWorkerIndex(list), "utf8");
   fs.writeFileSync(path.join(OUT_DIR, "feed.xml"), renderFeed(list), "utf8");
   fs.writeFileSync(path.join(OUT_DIR, "sitemap.xml"), renderSitemap(list), "utf8");
   fs.writeFileSync(path.join(OUT_DIR, "watchlist.html"), withKnowledge(renderWatchlist(list, watch, now), "dossier/watchlist.html"), "utf8");

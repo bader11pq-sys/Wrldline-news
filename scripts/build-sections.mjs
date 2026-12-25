@@ -4,6 +4,7 @@
  * the language switch is progressive enhancement.
  */
 import { createRequire } from "node:module";
+import { readerStamp } from "./reader-pin.mjs";
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
@@ -85,7 +86,7 @@ const html = `<!doctype html>
   <title>أقسام الصحيفة | WRLDLINE News</title>
   <link rel="stylesheet" href="sections.css?v=20261129-4">
   <link rel="stylesheet" href="/quality.css?v=quality-2">
-  <script src="wl-i18n.js" data-i18n-packs="core" data-i18n-delegate></script>
+  <script src="wl-i18n.js?v=${readerStamp}" data-i18n-packs="core" data-i18n-delegate></script>
 </head>
 <body class="sections-page">
   <a class="sec-skip" href="#sectionsMain">${bi("تجاوز إلى المحتوى", "Skip to content")}</a>

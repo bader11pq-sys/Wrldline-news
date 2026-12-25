@@ -21,12 +21,13 @@
     .za-site-header a:hover, .za-site-header a:focus-visible { text-decoration: underline; }
   </style>
   <link rel="stylesheet" href="/quality.css?v=quality-2">
-  <script src="wl-i18n.js" data-i18n-packs="core history"></script>
+  <script src="wl-i18n.js?v=1c6c072a4b" data-i18n-packs="core history"></script>
 </head>
 <body>
 <header class="za-site-header" aria-label="تنقل الأطلس"><a href="/history.html">الموسوعة التاريخية</a><a href="/history-explore.html">أطلس الحضارات</a><a href="/history-studies.html">الدراسات</a><a href="/history-library.html">المكتبة</a></header>
 <style>.za{--za-bg:#080f1b;--za-panel:#101d2f;--za-ink:#f3efe6;--za-mut:#93a3b7;--za-line:#26394f;--za-gold:#d6b06a;direction:rtl;background:var(--za-bg);color:var(--za-ink);font-family:"IBM Plex Sans Arabic","Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:18px;box-sizing:border-box}
 .za *{box-sizing:border-box}
+.za-visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 .za button,.za input{font:inherit;color:inherit;background:var(--za-panel);border:1px solid var(--za-line);border-radius:10px;padding:8px 14px}
 .za button{cursor:pointer}.za button:focus-visible,.za input:focus-visible,.za canvas:focus-visible{outline:2px solid var(--za-gold);outline-offset:2px}
 .za-top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
@@ -61,6 +62,8 @@
 .za [hidden]{display:none}
 :root{color-scheme:dark}body{margin:0;background:#080f1b}.za{max-width:1100px;margin:0 auto;border-radius:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}</style>
 <p style="max-width:1100px;margin:0 auto;padding:10px 16px;background:#080f1b;color:#d6b06a;font:600 14px system-ui,sans-serif;text-align:right"><a href="/history-explore.html" style="color:#d6b06a;text-decoration:none">← العودة إلى أطلس الحضارات في WRLDLINE</a></p>
+<main id="atlasMain">
+<h1 class="za-visually-hidden">أطلس الخريطة الزمنية: الدول والإمبراطوريات عبر التاريخ</h1>
 <section class="za" id="timeAtlas" data-base="atlas-data/" data-i18n-skip lang="ar" dir="rtl">
   <div class="za-top">
     <div class="za-year" aria-live="polite">…</div>
@@ -78,6 +81,7 @@
   <div class="za-card"></div>
   <p class="za-note"><span id="zaNote"></span><a href="https://github.com/aourednik/historical-basemaps" target="_blank" rel="noopener" dir="ltr">historical-basemaps · André Ourednik</a> · <a href="atlas-data/LICENSE.txt" target="_blank" rel="noopener">GPL-3.0</a></p>
 </section>
+</main>
 <script>
 (()=>{
 const root=document.getElementById('timeAtlas');if(!root)return;
