@@ -28,7 +28,8 @@
       "d": [
         "مادة تجيب عن سؤال لماذا أو كيف بدل ماذا حدث.",
         "A piece answering why or how rather than what happened."
-      ]
+      ],
+      "id": "explainer"
     },
     {
       "t": [
@@ -38,7 +39,8 @@
       "d": [
         "صعوبة تخيل الخبير لما لا يعرفه القارئ، فيكتب بغموض دون قصد.",
         "An expert's difficulty imagining what readers do not know, causing unintended obscurity."
-      ]
+      ],
+      "id": "curse-of-knowledge"
     },
     {
       "t": [
@@ -48,7 +50,8 @@
       "d": [
         "ربط المفهوم الجديد بشيء مألوف، مثل تشبيه التضخم بتقلص قيمة النقود في الجيب.",
         "Linking a new idea to something familiar, such as inflation as money shrinking in your pocket."
-      ]
+      ],
+      "id": "analogy"
     },
     {
       "t": [
@@ -58,7 +61,8 @@
       "d": [
         "كتابة بجمل قصيرة وكلمات شائعة دون إخلال بالمعنى.",
         "Writing in short sentences and common words without losing meaning."
-      ]
+      ],
+      "id": "plain-language"
     },
     {
       "t": [
@@ -68,7 +72,8 @@
       "d": [
         "تقريب الأرقام لتسهيل الفهم مع الحفاظ على دقتها النسبية.",
         "Rounding figures for clarity while keeping relative accuracy."
-      ]
+      ],
+      "id": "rounded-numbers"
     },
     {
       "t": [
@@ -78,7 +83,8 @@
       "d": [
         "تقديم الفكرة الأساسية أولًا ثم طبقات أعمق لمن يريد.",
         "Giving the core idea first, then deeper layers for those who want them."
-      ]
+      ],
+      "id": "layered-depth"
     }
   ],
   "timeline": [
@@ -145,7 +151,8 @@
       "f": [
         "التبسيط الجيد يتطلب فهمًا أعمق، وأصعب الكتابة أبسطها.",
         "Good simplification needs deeper understanding; the simplest writing is the hardest."
-      ]
+      ],
+      "id": "simplifying-means-being-shallow"
     },
     {
       "m": [
@@ -155,7 +162,8 @@
       "f": [
         "المصطلح مفيد حين يُشرح، وإلا أصبح حاجزًا أمام الفهم.",
         "Jargon helps when explained; otherwise it blocks understanding."
-      ]
+      ],
+      "id": "technical-jargon-makes-explanations-more-precise"
     }
   ],
   "faq": [
@@ -167,7 +175,8 @@
       "a": [
         "عند تغير الأرقام أو ظهور معلومات جديدة، مع ذكر تاريخ التحديث.",
         "When figures change or new information emerges, with the update date shown."
-      ]
+      ],
+      "id": "how-often-are-explainers-updated"
     },
     {
       "q": [
@@ -177,7 +186,8 @@
       "a": [
         "لا، هي مدخل يحيلك إلى المصادر عند الحاجة.",
         "No. They are an entry point that refers you to sources when needed."
-      ]
+      ],
+      "id": "do-explainers-replace-specialist-sources"
     }
   ],
   "refs": [
@@ -248,5 +258,6 @@
         "Reading paths"
       ]
     }
-  ]
+  ],
+  "itemLinks": true
 }
