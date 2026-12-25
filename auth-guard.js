@@ -45,6 +45,7 @@
       el = document.createElement("section");
       el.id = "wrldlineAuthGate";
       el.className = "wl-auth-gate";
+      el.setAttribute("dir", "rtl");
       el.setAttribute("role", "dialog");
       el.setAttribute("aria-modal", "true");
       el.innerHTML = '<div class="wl-auth-gate__orb" aria-hidden="true">W</div>' +

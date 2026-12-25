@@ -44,3 +44,13 @@ body{margin:0;background:var(--wl-paper,#f4f6f9);color:var(--wl-ink,#102039);fon
 @media(max-width:820px){.ask-grid{grid-template-columns:1fr}}
 @media(max-width:600px){.ask-wrap{padding:26px 14px 50px}.ask-card{padding:18px}.ask-brand{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Dark reading theme: same saved choice as the rest of the site (theme.js). */
+:root[data-theme="dark"]{color-scheme:dark;--wl-paper:#0e1825;--wl-ink:#eef2f6;--wl-muted:#b6c3cf;--wl-line:#354559;--wl-card:#182536;--wl-shadow:0 18px 48px rgba(0,0,0,.45)}
+[data-theme="dark"] body{background:var(--wl-paper);color:var(--wl-ink)}
+[data-theme="dark"] .ask-eyebrow{color:#e7c58d}
+[data-theme="dark"] .ask-hero p,[data-theme="dark"] .ask-card p{color:#b6c3cf}
+[data-theme="dark"] .ask-card{background:#182536;border-color:#354559}
+[data-theme="dark"] .ask-form textarea,[data-theme="dark"] .ask-form select,[data-theme="dark"] .ask-form input[type="email"]{background:#0e1825;color:#eef2f6;border-color:#354559}
+[data-theme="dark"] .ask-submit{background:#e7c58d;color:#101925}
+[data-theme="dark"] .ask-submit:hover{background:#f0d39e}
