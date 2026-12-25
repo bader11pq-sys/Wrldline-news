@@ -27,8 +27,13 @@ const englishFacts = raw => {
 /** @param {Record<string, unknown>} article */
 export function englishTranslation(article) {
   const list = Array.isArray(article?.article_translations) ? article.article_translations : [];
+  // A published translation is usable once a human review is recorded, whatever
+  // its origin. The public trust RPC projects reviewed_translation only for rows
+  // that carry a reviewer, a review time and a review note, so reviewed_at is the
+  // signal that the review exists; editorial provenance stays the preferred case.
   return list.find(row => row && row.lang === "en" && row.translation_status === "published"
-    && row.translation_source === "editorial" && has(row.title) && has(row.summary)) || null;
+    && (row.translation_source === "editorial" || has(row.reviewed_at))
+    && has(row.title)) || null;
 }
 
 /** @param {Record<string, unknown>} article */

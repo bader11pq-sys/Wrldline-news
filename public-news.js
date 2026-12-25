@@ -183,7 +183,7 @@
   }
   const prose = import("/reader-prose.js?v=20261123-reading-order");
   const body = import("/public-article-body.js?v=20261122-longread2");
-  const editions = import("/article-editions.js?v=20261123-reading-order");
+  const editions = import("/article-editions.js?v=20261225-reviewed-en");
   void Promise.all([import("/taxonomy.js"), import("/editorial-display.js?v=20261122-metadata")]).then(localize).catch(() => {});
   Promise.all([prose, body, editions]).then(() => {
     const api = window.WLArticleEditions, explicit = api.requested(location.href);
