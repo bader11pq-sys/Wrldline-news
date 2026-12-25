@@ -52,7 +52,7 @@
     if (article && article.id !== id) throw new Error("Invalid edition response");
     const row = article?.reviewed_translation;
     if (!row || row.lang !== lang || !reviewed(row)) return null;
-    const body = String(row.summary || "");
+    const body = String(row.summary || "").trim();
     if (body.length > 1000000) throw new Error("Edition exceeds the reading limit");
     return { lang, title: row.title, body, complete: body.trim().length > 0, editorialEdition: row.translation_source === "editorial" };
   }
