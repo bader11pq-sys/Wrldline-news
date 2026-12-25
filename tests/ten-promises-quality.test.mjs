@@ -78,7 +78,7 @@ test('promises logic: filtering and counts by status', () => {
 test('quality page: noindex, unlisted, existing sign-in gate, honest limits', async () => {
   const html = await read('quality.html');
   assert.match(html, /<meta name="robots" content="noindex,nofollow">/);
-  assert.match(html, /src="auth-guard\.js"/);
+  assert.match(html, /src="auth-guard\.js(?:\?v=[a-z0-9-]+)?"/);
   assert.match(html, /src="quality\.js"/);
   assert.match(html, /أعداد مجمعة من أخبار منشورة/);
   assert.match(html, /تتحقق خادمياً من دور الحساب/);
