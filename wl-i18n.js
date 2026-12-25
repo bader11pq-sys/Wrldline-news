@@ -10,7 +10,7 @@
   var AR = /[\u0600-\u06FF]/;
   var me = document.currentScript;
   var base = me && me.src ? me.src.replace(/wl-i18n\.js(?:\?.*)?$/, "") : "";
-  var PACK_VERSION = "20dea87e1a";
+  var PACK_VERSION = "9edd6620d7";
   var delegate = Boolean(me && me.hasAttribute("data-i18n-delegate"));
   var requested = (me && me.getAttribute("data-i18n-packs") || "core").split(/\s+/).filter(Boolean);
   var params = new URLSearchParams(location.search);
