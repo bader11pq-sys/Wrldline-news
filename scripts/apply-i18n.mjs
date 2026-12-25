@@ -2,6 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { readerStamp } from "./reader-pin.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const INTERNAL = new Set(["admin.html", "batch-import.html"]);
@@ -10,13 +11,14 @@ export function publicPages() {
   const nested = ["dossier", "originals", "rights-cases"].flatMap(d => fs.existsSync(path.join(ROOT, d)) ? fs.readdirSync(path.join(ROOT, d)).filter(f => f.endsWith(".html")).map(f => `${d}/${f}`) : []);
   return [...top, ...nested].sort();
 }
+
 export function tagFor(file, html) {
   const packs = ["core"];
   if (/history-(data|studies-data)\.js/.test(html) || /^history|^country\.html$/.test(path.basename(file))) packs.push("history");
   if (/newsroom-data/.test(html)) packs.push("newsroom");
   const prefix = file.includes("/") ? "../" : "";
   const delegate = /src="[^"]*language\.js/.test(html) ? " data-i18n-delegate" : "";
-  return `<script src="${prefix}wl-i18n.js" data-i18n-packs="${packs.join(" ")}"${delegate}></script>`;
+  return `<script src="${prefix}wl-i18n.js?v=${readerStamp}" data-i18n-packs="${packs.join(" ")}"${delegate}></script>`;
 }
 const TAG = /\n?\s*<script src="(?:\.\.\/)?wl-i18n\.js[^"]*"[^>]*><\/script>/;
 export function applyToHtml(file, html) {
