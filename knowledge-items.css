@@ -1,0 +1,61 @@
+/* Knowledge item links, pilot page only (/explainers).
+   Loaded only by a document that opts in with itemLinks, so no other page
+   inherits these rules and no shared stylesheet has to change. */
+
+.wk-concept[id],
+.wk-myth[id],
+.wk-qa[id] { scroll-margin-top: 148px; }
+
+@media (max-width: 640px) {
+  .wk-concept[id],
+  .wk-myth[id],
+  .wk-qa[id] { scroll-margin-top: 96px; }
+}
+
+/* Where a shared link landed. */
+.wk-concept[id]:target,
+.wk-myth[id]:target,
+.wk-qa[id]:target {
+  outline: 2px solid var(--wk-accent, #c8a04a);
+  outline-offset: 6px;
+  border-radius: 8px;
+}
+
+/* The item's own link control: quiet until hovered or focused, never hidden
+   from the keyboard, and big enough to hit on a phone. */
+.wk-item-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  min-height: 28px;
+  margin-inline-start: 6px;
+  padding: 0 6px;
+  border: 1px solid currentColor;
+  border-radius: 7px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1;
+  opacity: .45;
+  cursor: pointer;
+  vertical-align: middle;
+}
+.wk-item-link:hover,
+.wk-item-link:focus-visible { opacity: 1; }
+.wk-item-link:focus-visible { outline: 2px solid var(--wk-accent, #c8a04a); outline-offset: 2px; }
+.wk-item-link[data-copied="1"] { opacity: 1; border-color: var(--wk-accent, #c8a04a); color: var(--wk-accent, #c8a04a); }
+
+/* The announcement for screen readers; the visual state is the button itself. */
+.wk-item-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
