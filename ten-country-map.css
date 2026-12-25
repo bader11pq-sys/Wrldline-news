@@ -13,6 +13,7 @@
 .ten-cm-card h3 a:hover { text-decoration: underline; }
 .ten-cm-meta { margin: 0; color: #8a6d1c; font-size: .9rem; font-weight: 600; }
 .ten-cm-summary { margin: .25rem 0 0; color: #2c3a52; }
+.ten-cm-pending { display: inline-block; margin-inline-start: .4rem; font-size: .7rem; font-weight: 700; letter-spacing: .02em; color: #8a6a2f; border: 1px solid #d9c9a6; border-radius: 6px; padding: 0 .35rem; vertical-align: middle; }
 .ten-cm-filters { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0; }
 .ten-cm-filters button { padding: .45rem 1rem; border: 1px solid #0a1628; border-radius: 999px; background: transparent; color: #0a1628; font: inherit; font-weight: 600; cursor: pointer; }
 .ten-cm-filters button[aria-pressed="true"] { background: #0a1628; color: #f3d27a; }

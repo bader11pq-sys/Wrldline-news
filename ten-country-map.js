@@ -181,9 +181,17 @@
     meta.textContent = [a.is_breaking ? t("عاجل","Breaking") : "", catName(a.category),
       (lang === "en" ? gradeEn : gradeAr)[a.verification] || "",
       a.event_country || a.country, fmtDate(a.published_at)].filter(Boolean).join(" · ");
-    const h = el("h3"); const link = el("a", a.title); link.href = "/news/" + a.id; h.append(link);
+    // English mode uses the English edition the article page already renders.
+    // A story without one keeps its Arabic headline and says so, rather than
+    // showing Arabic silently inside an English page.
+    const titleEn = lang === "en" ? String(a.title_en || "") : "";
+    const summaryEn = lang === "en" ? String(a.summary_en || "") : "";
+    const pendingEn = lang === "en" && !titleEn;
+    const h = el("h3"); const link = el("a", titleEn || a.title); link.href = "/news/" + a.id; h.append(link);
+    if (pendingEn) h.append(el("span", t("النسخة الإنجليزية قيد الإعداد", "English edition pending"), "ten-cm-pending"));
     card.append(meta, h);
-    if (a.summary) card.append(el("p", String(a.summary).slice(0, 220), "ten-cm-summary"));
+    const body = summaryEn || a.summary;
+    if (body) card.append(el("p", String(body).slice(0, 220), "ten-cm-summary"));
     if (a.correction_note) {
       const corr = el("p", null, "ten-cm-correction");
       corr.append(el("strong", t("تصحيح منشور: ", "Published correction: ")));
