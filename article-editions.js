@@ -24,10 +24,11 @@
       ? code : (/\p{Script=Arabic}/u.test(title || "") ? "ar" : "en");
   };
   const direction = lang => /^(ar|fa|he|ur|ps|sd)(-|$)/i.test(lang) ? "rtl" : "ltr";
-  // The public trust RPC only projects published translations with a human reviewer and note.
-  const reviewed = row => row?.translation_source === "editorial"
-    && typeof row.reviewed_at === "string" && Number.isFinite(Date.parse(row.reviewed_at)) && Date.parse(row.reviewed_at) <= Date.now()
-    && !!row.title?.trim() && !!row.summary?.trim();
+  // The public trust RPC only projects published translations with a human reviewer,
+  // a review time and a note, so reviewed_at is the gate; origin does not decide it.
+  // A wire item may have a headline and no body, and still gets its English edition.
+  const reviewed = row => typeof row.reviewed_at === "string" && Number.isFinite(Date.parse(row.reviewed_at))
+    && Date.parse(row.reviewed_at) <= Date.now() && !!row.title?.trim();
   function stored() { try { return locale(localStorage.getItem(preference)); } catch { return ""; } }
   function remember(lang) { try { localStorage.setItem(preference, lang); } catch {} }
   function link(value, lang) {
@@ -51,8 +52,9 @@
     if (article && article.id !== id) throw new Error("Invalid edition response");
     const row = article?.reviewed_translation;
     if (!row || row.lang !== lang || !reviewed(row)) return null;
-    if (row.summary.length > 1000000) throw new Error("Edition exceeds the reading limit");
-    return { lang, title: row.title, body: row.summary, complete: true, editorialEdition: true };
+    const body = String(row.summary || "").trim();
+    if (body.length > 1000000) throw new Error("Edition exceeds the reading limit");
+    return { lang, title: row.title, body, complete: body.trim().length > 0, editorialEdition: row.translation_source === "editorial" };
   }
   function mount({ host, lead, tools, heading, id, title, body, lang, uiLang, preferred, editorial, published = true,
     clip = false, onView, onSelect, signal: parentSignal }) {

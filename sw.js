@@ -14,8 +14,8 @@ self.addEventListener("install", event => {
       "/history-app.js?v=atlas-studies-1", "/history-studies-data.js?v=atlas-studies-1", "/site-sections.js?v=20261221-files1", "/site-nav.js?v=20261221-files1");
     const articleShell = ["reader-prose.js", "homepage-polish.css"].map(file=>"/"+file+"?v=20261122-longread1");
     articleShell.push("/script.js?v=20261122-longread2", "/public-article-body.js?v=20261122-longread2");
-    articleShell.push("/newsroom.css?v=20261122-reading2", "/public-news.css?v=20261115-1", "/public-news.js?v=20261115-1");
-    articleShell.push(...["article-editions.js","script.js","language.js","homepage-polish.css"].map(file=>"/"+file+"?v=20261122-bilingual"));
+    articleShell.push("/newsroom.css?v=20261122-reading2", "/public-news.css?v=20261115-1", "/public-news.js?v=20261225-reviewed-en");
+    articleShell.push(...["article-editions.js","script.js","language.js","homepage-polish.css"].map(file=>"/"+file+"?v=20261225-reviewed-en"));
     const coverageShell = ["/editorial-launch.css?v=20261122-coverage", "/language.js?v=20261122-coverage", "/dossier.css?v=20261129-polish"];
     const shortsShell = ["/shorts.css", "/shorts.js", "/shorts-soundtrack.js"].map(file => file + "?v=20261122-soundtrack");
     // Music stays on demand rather than downloading with the site shell.
@@ -30,7 +30,7 @@ self.addEventListener("install", event => {
     const firstVisitShell = ["/assets/brand/wrldline-symbol-small.webp", "/source-directory.css?v=1",
       ...["home.bundle.css","script.js","home.js","newsroom-edition.js","event-desk.js","coverage-gap.js","analytics.js","intelligence-sources.js"].map(file => "/" + file + "?v=20261123-reader-start")];
     const prioritiesShell = [...["home.bundle.css","script.js","editorial-desk.css","language.js","wl-modern.js","site-shell.js"].map(file => "/" + file + "?v=20261123-editorial-priorities"),
-      ...["reader-prose.js","article-editions.js","public-news.js","public-news.css"].map(file => "/" + file + "?v=20261123-reading-order")];
+      ...["reader-prose.js","article-editions.js","public-news.js","public-news.css"].map(file => "/" + file + "?v=20261225-reviewed-en")];
     const publicShell = [...SHELL_URLS.filter(url => url !== "/newsletter.html" && !url.endsWith(".mp3")), ...readerShell, ...metadataShell, ...editionShell, ...monitorShell, ...readingShell, ...articleShell, ...coverageShell, ...shortsShell, ...eventShell, ...feedStatusShell, ...standardsShell, ...analysisShell, ...rightsShell, ...firstVisitShell, ...prioritiesShell, "/notification-config.js", "/notification-client.js", "/site-editor.js?v=20261129-simple-composer", "/site-editor.css?v=20261129-simple-composer"];
     await Promise.allSettled(publicShell.map(async url => {
       try { const response = await fetch(new Request(url, { cache: "reload" })); if (response.ok) await cache.put(url, response); } catch {}
