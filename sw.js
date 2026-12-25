@@ -14,7 +14,7 @@ self.addEventListener("install", event => {
       "/history-app.js?v=atlas-studies-1", "/history-studies-data.js?v=atlas-studies-1", "/site-sections.js?v=20261221-files1", "/site-nav.js?v=20261221-files1");
     const articleShell = ["reader-prose.js", "homepage-polish.css"].map(file=>"/"+file+"?v=20261122-longread1");
     articleShell.push("/script.js?v=20261122-longread2", "/public-article-body.js?v=20261122-longread2");
-    articleShell.push("/newsroom.css?v=20261122-reading2", "/public-news.css?v=20261115-1", "/public-news.js?v=20261115-1");
+    articleShell.push("/newsroom.css?v=20261122-reading2", "/public-news.css?v=20261115-1", "/public-news.js?v=20261225-reviewed-en");
     articleShell.push(...["article-editions.js","script.js","language.js","homepage-polish.css"].map(file=>"/"+file+"?v=20261225-reviewed-en"));
     const coverageShell = ["/editorial-launch.css?v=20261122-coverage", "/language.js?v=20261122-coverage", "/dossier.css?v=20261129-polish"];
     const shortsShell = ["/shorts.css", "/shorts.js", "/shorts-soundtrack.js"].map(file => file + "?v=20261122-soundtrack");
