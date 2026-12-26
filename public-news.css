@@ -23,6 +23,22 @@
 .public-news-actions button:hover,.public-news-actions a:hover{background:var(--surface-2)}
 .public-news-actions button:disabled{opacity:.6}
 .public-news-status{display:block;min-height:1.8em;font-size:13px;color:var(--muted)}
+/* Reader feedback: one anonymous answer per article per browser. Two 44px targets
+   side by side on a phone, a single row once there is room, logical properties so
+   the Arabic and English editions share one rule set. */
+.pn-feedback{margin-block:22px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+.pn-feedback-q{margin:0 0 12px;font-size:.95rem;font-weight:700;color:var(--ink);line-height:1.6}
+.pn-feedback-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pn-feedback-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-block-size:44px;padding:10px 14px;border:1px solid var(--line-strong);border-radius:var(--radius-xs);background:var(--surface);color:var(--gold-strong);font:inherit;font-size:13px;line-height:1.4;cursor:pointer}
+.pn-feedback-btn:hover{background:var(--surface-2)}
+.pn-feedback-btn[aria-pressed="true"]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.pn-feedback-btn:disabled{cursor:default;opacity:.6}
+.pn-feedback-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.pn-feedback-btn svg{inline-size:16px;block-size:16px;flex:none}
+.pn-feedback-thanks{margin:10px 0 0;font-size:13px;color:var(--muted)}
+.pn-feedback-thanks[hidden]{display:none}
+.pn-feedback[data-state="done"] .pn-feedback-btns{display:none}
+@media (min-width:520px){.pn-feedback-btns{display:flex;gap:12px}.pn-feedback-btn{min-inline-size:9.5rem}}
 .public-news-footer{border-top:1px solid var(--line);padding:24px 0;font-size:12px;color:var(--muted)}
 .public-news-list{margin-top:24px}
 .public-news-list li{padding-block:26px;border-top:1px solid var(--line)}

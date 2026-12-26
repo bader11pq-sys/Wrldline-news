@@ -49,6 +49,48 @@
     report.dataset.articleCorrection = "";
     actions.append(report);
   }
+  // Reader feedback: one anonymous answer per article per browser. The vote sends
+  // the article id, the answer and the edition only; nothing identifies the reader.
+  const feedback = article.querySelector("[data-article-feedback]");
+  if (feedback && id) {
+    const endpoint = "https://vmaxbnogmmfyrcucapnq.supabase.co/functions/v1/article-feedback";
+    const publishable = "sb_publishable_D3c88u75_LcEN460Y3Jcpw__EfqUnBx";
+    const storeKey = "wrldline:feedback:" + id;
+    const buttons = [...feedback.querySelectorAll("[data-feedback-vote]")];
+    const thanks = feedback.querySelector("[data-feedback-thanks]");
+    const settle = () => { feedback.dataset.state = "done"; if (thanks) thanks.hidden = false; };
+    let stored = null;
+    try { stored = localStorage.getItem(storeKey); } catch { /* storage disabled */ }
+    if (stored === "useful" || stored === "not_useful") {
+      const chosen = buttons.find(button => button.dataset.feedbackVote === stored);
+      if (chosen) chosen.setAttribute("aria-pressed", "true");
+      settle();
+    }
+    for (const button of buttons) {
+      button.addEventListener("click", async () => {
+        const vote = button.dataset.feedbackVote;
+        if (feedback.dataset.state === "done" || (vote !== "useful" && vote !== "not_useful")) return;
+        buttons.forEach(item => { item.disabled = true; });
+        try {
+          const response = await fetch(endpoint, {
+            method: "POST",
+            headers: { apikey: publishable, "Content-Type": "application/json" },
+            body: JSON.stringify({ article_id: id, vote, locale: lang }),
+            credentials: "omit",
+            referrerPolicy: "no-referrer",
+            signal: AbortSignal.timeout(10000)
+          });
+          if (!response.ok) throw new Error("feedback_failed");
+          try { localStorage.setItem(storeKey, vote); } catch { /* storage disabled */ }
+          button.setAttribute("aria-pressed", "true");
+          settle();
+        } catch {
+          buttons.forEach(item => { item.disabled = false; });
+          if (newsStatus) newsStatus.textContent = text("تعذّر تسجيل رأيك. حاول مرة أخرى.", "Could not record your answer. Please try again.");
+        }
+      });
+    }
+  }
   const trail = document.querySelector(".public-news-breadcrumb"), kicker = article.querySelector("[data-kicker-label]");
   const country = kicker?.dataset.kickerCountry || "";
   const chrome = [
