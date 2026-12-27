@@ -129,7 +129,14 @@
     ["[data-verification-note] > h3, .pn-verification-note > h3", "ملاحظة التحقق", "Verification note"],
     ["#publicNewsShare", "مشاركة الخبر", "Share story"],
     ["#publicNewsCopy", "نسخ رابط الخبر", "Copy article link"],
+    [".pn-gate-note", "لا يظهر الخبر لمجرد وصوله إلى قاعدة البيانات؛ تمر كل مادة ببوابة نشر تتحقق من اللغة ومكانة المصدر والموضوع وصلته المدعومة بالمنطقة.", "Every story passes a publication gate before it appears: language, source standing, topic and a supported link to the region. Reaching the database is not enough to be published."],
+    [".pn-related > h2", "تابع الموضوع", "Follow this story"],
   ];
+  // The desk byline is a name carried in the story's own data, not a label, so
+  // only the desk's own name has an English form; every other author name is
+  // left exactly as the desk entered it.
+  const DESK_NAME = { ar: "غرفة تحرير وردلاين نيوز", en: "WRLDLINE News editorial desk" };
+  const byline = value => value.trim() === DESK_NAME.ar ? value.replace(DESK_NAME.ar, DESK_NAME.en) : value;
   const prefixes = [
     ["تاريخ النشر: ", "Published: "], ["الكاتب: ", "By: "], ["المصدر الأصلي: ", "Original source: "]
   ];
@@ -177,7 +184,7 @@
       const sectionNode = trail?.querySelector("[data-breadcrumb-section]");
       if (sectionNode) sectionNode.textContent = category;
     }
-    for (const { node, match, suffix } of meta) node.textContent = text(...match) + suffix;
+    for (const { node, match, suffix } of meta) node.textContent = text(...match) + byline(suffix);
     for (const time of article.querySelectorAll("time[datetime]")) {
       const date = new Date(time.dateTime);
       if (Number.isFinite(+date)) time.textContent = new Intl.DateTimeFormat(lang, { dateStyle: "long", timeStyle: "short", timeZone: "UTC" }).format(date) + " UTC";
@@ -237,6 +244,9 @@
     const api = window.WLArticleEditions, explicit = api.requested(location.href);
     const preferred = explicit || api.stored() || api.locale(sourceLang);
     if (preferred) lang = preferred;
+    // A shared English link must leave the reader in English on the next page
+    // too, so an explicitly requested edition becomes the stored choice.
+    if (explicit && explicit !== api.stored()) api.remember(explicit);
     localize();
     if (api.locale(sourceLang) !== lang) document.dispatchEvent(new CustomEvent("wrldline:language", { detail: { lang } }));
     control = api.mount({
