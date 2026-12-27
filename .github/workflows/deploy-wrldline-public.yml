@@ -115,18 +115,41 @@ jobs:
           if [ -z "$url" ]; then echo "::error::wrangler did not report a workers.dev URL"; exit 1; fi
           echo "preview_url=$url" >> "$GITHUB_OUTPUT"
           echo "Preview: $url"
+      # A fresh Worker deployment takes a few seconds to replace the previous one at
+      # every edge, so the first read after `wrangler deploy` can still show the old
+      # commit. This used to fail the run on that first read (#59, #62, #65 all went
+      # red with the deploy itself fine). The read is retried inside a bounded budget
+      # instead; only a preview that never reports the commit fails.
       - name: Verify the preview reports this commit
         env:
           PREVIEW_URL: ${{ steps.deploy.outputs.preview_url }}
           EXPECTED: ${{ steps.meta.outputs.commit }}
+          RETRY_SECONDS: '120'
+          RETRY_INTERVAL: '10'
         run: |
           set -euo pipefail
-          version="$(curl --fail --silent --show-error "$PREVIEW_URL/__version")"
-          echo "$version"
-          commit="$(printf '%s' "$version" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).commit))')"
-          env_name="$(printf '%s' "$version" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).environment))')"
-          test "$commit" = "$EXPECTED" || { echo "::error::preview reports $commit, expected $EXPECTED"; exit 1; }
-          test "$env_name" = "preview" || { echo "::error::preview reports environment '$env_name'"; exit 1; }
+          deadline=$(( $(date +%s) + RETRY_SECONDS ))
+          attempt=1
+          while :; do
+            version="$(curl --fail --silent --show-error "$PREVIEW_URL/__version" || true)"
+            commit="$(printf '%s' "$version" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{console.log(JSON.parse(s).commit||"")}catch{console.log("")}})' 2>/dev/null || true)"
+            env_name="$(printf '%s' "$version" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{console.log(JSON.parse(s).environment||"")}catch{console.log("")}})' 2>/dev/null || true)"
+            if [ "$commit" = "$EXPECTED" ] && [ "$env_name" = "preview" ]; then
+              echo "preview reports $commit (environment $env_name) after ${attempt} attempt(s)"
+              echo "$version"
+              exit 0
+            fi
+            now=$(date +%s)
+            if [ "$now" -ge "$deadline" ]; then
+              echo "$version"
+              test "$commit" = "$EXPECTED" || { echo "::error::preview still reports ${commit:-nothing}, expected $EXPECTED after ${attempt} attempts over ${RETRY_SECONDS}s"; exit 1; }
+              echo "::error::preview reports environment '${env_name}', expected preview"; exit 1
+            fi
+            wait=$(( deadline - now )); [ "$wait" -gt "$RETRY_INTERVAL" ] && wait=$RETRY_INTERVAL
+            echo "attempt ${attempt}: preview reports ${commit:-nothing} (environment ${env_name:-unknown}), retrying in ${wait}s"
+            sleep "$wait"
+            attempt=$(( attempt + 1 ))
+          done
       - name: Preview smoke checks
         env:
           PREVIEW_URL: ${{ steps.deploy.outputs.preview_url }}
