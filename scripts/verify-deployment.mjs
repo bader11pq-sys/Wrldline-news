@@ -32,6 +32,14 @@ const EXPECT_SHA = value('expect-sha');
 const EXPECT_WORKER = value('expect-worker-sha');
 const STRICT = flag('strict');
 const JSON_OUT = flag('json');
+// A promote lands the Worker seconds before the edge finishes propagating it, and
+// Pages can still be building the same commit. Those checks are true a minute
+// later and false for the first few seconds, which used to turn every deploy red
+// after it had actually succeeded. So the checks are re-run inside a bounded
+// budget: any failure that clears on a later attempt is reported as having taken
+// that long, and only a failure that survives the whole budget fails the run.
+const RETRY_SECONDS = Number(value('retry-seconds', 180));
+const RETRY_INTERVAL = Number(value('retry-interval', 15));
 const TOKEN = process.env.GITHUB_TOKEN || '';
 
 const STATIC_FILES = [
@@ -65,7 +73,8 @@ async function ghJson(pathname) {
 
 const sha256 = buffer => createHash('sha256').update(buffer).digest('hex');
 
-async function main() {
+async function runChecks() {
+  results.length = 0;
   // 1. The release commit under test.
   let mainSha = EXPECT_SHA;
   if (!mainSha) {
@@ -207,6 +216,10 @@ async function main() {
     record('worker route /__version', false, error.message);
   }
 
+  return { mainSha, pagesSha, worker };
+}
+
+function report({ mainSha, pagesSha, worker }) {
   // 7. Verdict.
   const failures = results.filter(r => !r.ok);
   const summary = {
@@ -230,7 +243,27 @@ async function main() {
     console.log(failures.length ? `\n${failures.length} check(s) failed` : '\nall checks passed');
   }
 
-  if (STRICT && failures.length) process.exitCode = 1;
+  return failures.length;
+}
+
+async function main() {
+  const deadline = Date.now() + Math.max(0, RETRY_SECONDS) * 1000;
+  let facts = await runChecks();
+  let failures = results.filter(r => !r.ok).length;
+  let attempt = 1;
+  while (failures && Date.now() < deadline) {
+    const wait = Math.min(RETRY_INTERVAL, Math.ceil((deadline - Date.now()) / 1000));
+    if (wait <= 0) break;
+    console.log(`attempt ${attempt}: ${failures} check(s) failing, retrying in ${wait}s (budget ${RETRY_SECONDS}s)`);
+    for (const r of results.filter(x => !x.ok)) console.log(`  still failing: ${r.name} — ${r.detail}`);
+    await new Promise(resolve => setTimeout(resolve, wait * 1000));
+    facts = await runChecks();
+    failures = results.filter(r => !r.ok).length;
+    attempt += 1;
+  }
+  if (attempt > 1) console.log(`settled after ${attempt} attempts`);
+  const remaining = report(facts);
+  if (STRICT && remaining) process.exitCode = 1;
 }
 
 main().catch(error => {
