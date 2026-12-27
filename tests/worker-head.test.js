@@ -57,22 +57,35 @@ function hreflangs(html) {
   return [...html.matchAll(/<link rel="alternate" hreflang="([a-z-]+)" href="([^"]+)"/g)].map(m => [m[1], m[2]]);
 }
 
-test('article pages declare no language alternates, because they are Arabic-only', async () => {
-  // Any query string on an article URL is 308-redirected to the clean canonical,
-  // so ?lang=en never renders an English article. Advertising an alternate that
-  // redirects back would be worse than declaring none.
+test('article pages declare no language alternates yet, because an English article URL is not advertised', async () => {
+  // A lone ?lang=en renders the English edition for readers, but the article
+  // head still declares no hreflang alternate: declaring one would put an
+  // English URL into the search surface for stories that may have no reviewed
+  // English edition. The canonical stays the clean Arabic URL.
   const { html } = await get(`/news/${ARTICLE_ID}`);
   assert.equal(hreflangs(html).length, 0);
   const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)[1];
   assert.equal(canonical, `https://al-ghaib.us.ci/news/${ARTICLE_ID}`);
 });
 
-test('an article URL with a query string redirects to the canonical form', async () => {
+test('a lone ?lang=en renders the article in the English edition instead of redirecting', async () => {
+  const { response, html } = await get(`/news/${ARTICLE_ID}?lang=en`);
+  assert.equal(response.status, 200);
+  assert.match(html, /<html lang="en" dir="ltr"/);
+  assert.match(html, /<p class="pn-gate-note">Every story passes a publication gate/);
+  assert.match(html, /"name":"WRLDLINE NEWS editorial desk"/);
+  const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)[1];
+  assert.equal(canonical, `https://al-ghaib.us.ci/news/${ARTICLE_ID}`);
+});
+
+test('?lang=ar and any other query string redirect to the canonical article form', async () => {
   const worker = await workerWith([article]);
-  const response = await worker.fetch(new Request(`https://al-ghaib.us.ci/news/${ARTICLE_ID}?lang=en`), ENV);
-  assert.equal(response.status, 308);
-  assert.equal(response.headers.get('location'), `https://al-ghaib.us.ci/news/${ARTICLE_ID}`);
-  assert.equal(response.headers.get('cache-control'), 'no-store');
+  for (const search of ['?lang=ar', '?utm_source=x', '?lang=en&utm_source=x']) {
+    const response = await worker.fetch(new Request(`https://al-ghaib.us.ci/news/${ARTICLE_ID}${search}`), ENV);
+    assert.equal(response.status, 308, search);
+    assert.equal(response.headers.get('location'), `https://al-ghaib.us.ci/news/${ARTICLE_ID}`, search);
+    assert.equal(response.headers.get('cache-control'), 'no-store', search);
+  }
 });
 
 test('the English news index declares the same alternates as the Arabic one', async () => {
