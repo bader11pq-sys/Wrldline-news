@@ -305,10 +305,12 @@ function trustSummary(article, record, lang, now) {
 
 /* Arabic and English editions of the same Worker page. Only pages that actually
    render an English edition declare alternates: section pages and the news
-   index. Article pages are Arabic-only by design (any query string on an
-   article URL is 308-redirected to the clean canonical), so declaring an
-   English alternate there would advertise a URL that redirects straight back —
-   worse for search engines than declaring nothing. */
+   index. An article URL now honors a lone ?lang=en, so an English reader gets
+   English chrome and the reviewed English edition when one exists; the story
+   itself keeps its own language. No English alternate is declared for article
+   pages yet, because that would put an English URL into the search surface for
+   stories that have no reviewed English edition. Every other query string on an
+   article URL is still 308-redirected to the clean canonical. */
 /** @param {string} target canonical path, optionally with a query string */
 function alternates(target) {
   const base = target.split("?")[0];
@@ -341,7 +343,7 @@ ${schema ? `<meta property="article:published_time" content="${escapeHTML(schema
 <link rel="alternate" type="application/rss+xml" title="WRLDLINE NEWS RSS" href="${PUBLIC_ORIGIN}/rss.xml"><link rel="alternate" type="application/atom+xml" title="WRLDLINE NEWS Atom" href="${PUBLIC_ORIGIN}/atom.xml">
 ${!noindex ? '<script src="/analytics-config.js?v=20261115-1" defer></script><script src="/analytics.js?v=20261115-1" defer></script>' : ""}
 ${!noindex ? '<script src="/site-editor.js?v=20261129-simple-composer" defer></script>' : ""}
-${enhance ? '<link rel="stylesheet" href="/article-trust.css?v=20261219-readerfix"><link rel="stylesheet" href="/wrldline-r6-stage2.css?v=r6s2"><script src="/share.js?v=20261115-canonical" defer></script><script src="/public-news.js?v=20261227-feedback1" defer></script><script src="/verification-grade.js?v=20261220-trustedsource-a11y" defer></script><script src="/article-trust.js?v=20261220-trustedsource" defer></script>' : ""}`;  const html = `<!doctype html><html lang="${escapeHTML(lang)}" dir="${direction}" data-theme="light"><head>${head}</head><body class="wl-public-news">
+${enhance ? '<link rel="stylesheet" href="/article-trust.css?v=20261219-readerfix"><link rel="stylesheet" href="/wrldline-r6-stage2.css?v=r6s2"><script src="/share.js?v=20261115-canonical" defer></script><script src="/public-news.js?v=20261227-feedback2" defer></script><script src="/verification-grade.js?v=20261220-trustedsource-a11y" defer></script><script src="/article-trust.js?v=20261220-trustedsource" defer></script>' : ""}`;  const html = `<!doctype html><html lang="${escapeHTML(lang)}" dir="${direction}" data-theme="light"><head>${head}</head><body class="wl-public-news">
 <a class="skip-link" href="#mainContent">${l.en ? "Skip to content" : "تجاوز إلى المحتوى"}</a>
 <header class="wl-header public-news-header"><div class="wl-container wl-masthead"><a class="wl-brand" href="/" aria-label="WRLDLINE NEWS"><span class="wl-brand-mark" aria-hidden="true">W</span><span class="wl-brand-copy"><strong>WRLDLINE</strong><small>GLOBAL NEWS NETWORK</small></span></a><div class="pn-head-actions"><button class="wl-icon-btn" id="themeButton" type="button" aria-label="${l.en ? "Switch to dark theme" : "التبديل إلى المظهر الداكن"}" data-label-dark="${l.en ? "Switch to dark theme" : "التبديل إلى المظهر الداكن"}" data-label-light="${l.en ? "Switch to light theme" : "التبديل إلى المظهر الفاتح"}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></button><a class="wl-account" href="/account.html">${l.en ? "My account" : "حسابي"}</a></div>
 <nav class="wl-container public-news-nav" aria-label="${l.en ? "News navigation" : "تصفح الأخبار"}">${registryNav(l, currentPath)}</nav></header>
@@ -466,8 +468,10 @@ export function splitLead(value) {
 }
 
 /** @param {PublicArticle} article @param {Date} now @param {Record<string, unknown> | null} [trust] @param {PublicArticle[]} [related] */
-export function renderArticle(article, now, trust = null, related = []) {
-  const lang = language(article.lang || article.source_language), l = labels(lang);
+export function renderArticle(article, now, trust = null, related = [], readerLang = "") {
+  // The reader's edition language decides the chrome and the trust panel; the
+  // story's own text and title keep the language they were published in.
+  const lang = language(readerLang || article.lang || article.source_language), l = labels(lang);
   const title = text(article.title, 1000) || (l.en ? "Published news" : "خبر منشور");
   const summary = text(article.summary), description = (summary || title).replace(/\s+/g, " ").slice(0, 160);
   const canonical = articleURL(article.id), image = safeURL(article.image_url), original = source(article), by = authors(article.author);
@@ -887,12 +891,19 @@ export function createWorker({ fetchImpl = globalThis.fetch.bind(globalThis), no
         if (!article || article.id !== id) return finish(errorPage(404));
         // A withdrawn story must stop being indexable and stop being served.
         if (article.audience_lane === "excluded" || article.audience_lane === "leisure") return finish(errorPage(410));
-        if (match[2] || match[1] !== id || url.search) return finish(new Response(null, { status: 308, headers: { Location: articleURL(id), "Cache-Control": "no-store" } }));
+        // A reader can ask for the English edition with a lone ?lang=en; that
+        // one parameter is honored rather than redirected away. Every other
+        // query string, a trailing slash and a case-mismatched id still go to
+        // the clean canonical, and ?lang=ar is the canonical itself.
+        const asked = url.searchParams.get("lang");
+        const onlyLang = [...url.searchParams.keys()].length === 1 && (asked === "en" || asked === "ar");
+        if (match[2] || match[1] !== id || (url.search && !onlyLang) || (onlyLang && asked === "ar")) return finish(new Response(null, { status: 308, headers: { Location: articleURL(id), "Cache-Control": "no-store" } }));
+        const readerLang = asked === "en" ? "en" : "";
         // The three optional panels are independent: fetch them together so the
         // reader waits once, not three times. Each may fail without taking the
         // published summary down with it.
         const trustPromise = env.PUBLIC_TRUST_ENABLED === "true"
-          ? rpc("get_public_article_trust", { p_article_id: id, p_lang: language(article.lang) }, 1, true).catch(() => null)
+          ? rpc("get_public_article_trust", { p_article_id: id, p_lang: readerLang || language(article.lang) }, 1, true).catch(() => null)
           : Promise.resolve(null);
         const intelligencePromise = rpc("public_news_article_intelligence", { p_id: id }, 1)
           .then(/** @param {Record<string, unknown>[]} rows */ rows => (rows[0] && rows[0].id === id ? rows[0] : null))
@@ -901,7 +912,7 @@ export function createWorker({ fetchImpl = globalThis.fetch.bind(globalThis), no
           .then(/** @param {Record<string, unknown>[]} rows */ rows => rows.map(row => projectArticle(row, clock)).filter(/** @returns {a is PublicArticle} */ a => Boolean(a && a.id !== id)))
           .catch(() => []);
         const [trust, intelligence, related] = await Promise.all([trustPromise, intelligencePromise, relatedPromise]);
-        return finish(renderArticle(intelligence ? { ...article, ...intelligence } : article, clock, trust, topicRelated(article, related)));
+        return finish(renderArticle(intelligence ? { ...article, ...intelligence } : article, clock, trust, topicRelated(article, related), readerLang));
       }
       if (path === "/news-sitemap.xml") {
         // Dedicated projection: 1000 identifiers without article bodies. Asking
