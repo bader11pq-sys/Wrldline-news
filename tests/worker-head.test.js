@@ -24,12 +24,15 @@ const ENV = {
   DEPLOYED_AT: '2026-11-26T09:15:00Z'
 };
 
-function workerWith(rows) {
+function workerWith(rows, options = {}) {
   return modulePromise.then(mod => mod.createWorker({
     now: () => NOW,
     fetchImpl: async (url) => {
       const name = new URL(String(url)).pathname.split('/').at(-1);
-      const payload = name === 'public_news_article' ? rows : [];
+      const payload = name === 'public_news_article' ? rows
+        : name === 'get_public_article_trust' ? (options.trust || [])
+        : name === 'public_news_sitemap_recent' ? (options.sitemap || [])
+        : [];
       return new Response(JSON.stringify(payload), { status: 200, headers: { 'Content-Type': 'application/json' } });
     }
   }));
@@ -86,6 +89,34 @@ test('?lang=ar and any other query string redirect to the canonical article form
     assert.equal(response.headers.get('location'), `https://al-ghaib.us.ci/news/${ARTICLE_ID}`, search);
     assert.equal(response.headers.get('cache-control'), 'no-store', search);
   }
+});
+
+test('an article declares the English alternate only when a reviewed English edition exists', async () => {
+  // Option (a): the English URL is advertised only where a reader following it
+  // would actually get an English edition. Arabic stays canonical either way.
+  const plain = await get(`/news/${ARTICLE_ID}`);
+  assert.equal(hreflangs(plain.html).length, 0, 'no edition, no alternate');
+
+  const worker = await workerWith([article], {
+    // The trust projection is fetched as a scalar: a single object, not a row list.
+    trust: { id: ARTICLE_ID, reviewed_translation: { lang: 'en', title: 'A published English edition', summary: 'English summary.' } }
+  });
+  const response = await worker.fetch(new Request(`https://al-ghaib.us.ci/news/${ARTICLE_ID}`), { ...ENV, PUBLIC_TRUST_ENABLED: 'true' });
+  const html = await response.text();
+  const map = Object.fromEntries(hreflangs(html));
+  assert.equal(map.ar, `https://al-ghaib.us.ci/news/${ARTICLE_ID}`);
+  assert.equal(map.en, `https://al-ghaib.us.ci/news/${ARTICLE_ID}?lang=en`);
+  assert.equal(map['x-default'], `https://al-ghaib.us.ci/news/${ARTICLE_ID}`);
+});
+
+test('the news sitemap declares the English alternate only for stories with an edition', async () => {
+  const withEdition = { ...article, has_english: true };
+  const without = { ...article, id: '00000000-0000-4000-8000-000000000008', has_english: false };
+  const worker = await workerWith([], { sitemap: [withEdition, without] });
+  const response = await worker.fetch(new Request('https://al-ghaib.us.ci/news-sitemap.xml'), ENV);
+  const xml = await response.text();
+  assert.match(xml, new RegExp(`<loc>https://al-ghaib.us.ci/news/${withEdition.id}</loc><xhtml:link rel="alternate" hreflang="en" href="https://al-ghaib.us.ci/news/${withEdition.id}\\?lang=en"/>`));
+  assert.ok(!xml.includes(`${without.id}?lang=en`), 'no alternate for a story without an edition');
 });
 
 test('the English news index declares the same alternates as the Arabic one', async () => {
