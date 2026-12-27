@@ -76,6 +76,11 @@ test('a lone ?lang=en renders the article in the English edition instead of redi
   assert.equal(response.status, 200);
   assert.match(html, /<html lang="en" dir="ltr"/);
   assert.match(html, /<p class="pn-gate-note">Every story passes a publication gate/);
+  // The reader's edition language drives the chrome, but the page must still say
+  // which language the story itself is in: the client's edition loader reads this
+  // attribute, and without it an English arrival makes it treat the Arabic story
+  // as English and never paint the reviewed edition.
+  assert.match(html, /data-source-language="ar"/);
   assert.match(html, /"name":"WRLDLINE NEWS editorial desk"/);
   const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)[1];
   assert.equal(canonical, `https://al-ghaib.us.ci/news/${ARTICLE_ID}`);
