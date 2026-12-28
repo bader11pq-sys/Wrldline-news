@@ -2,6 +2,26 @@
   "editedOn": "2026-12-28",
   "picks": [
     {
+      "url": "/news/8132851f-d58f-433a-8dda-48fc3dedb1c7",
+      "type": "original",
+      "source": {
+        "ar": "WRLDLINE NEWS",
+        "en": "WRLDLINE NEWS"
+      },
+      "desk": {
+        "ar": "عالم",
+        "en": "World"
+      },
+      "title": {
+        "ar": "ترامب يعلن ضربة أميركية «دقيقة» على هافانا ويحذر كوبا من رد «أشد بكثير»… وهافانا تطالب باحترام سيادتها",
+        "en": "Trump announces a “precision strike” on Havana, warns Cuba of a “far harsher” response; Havana demands respect for its sovereignty"
+      },
+      "deck": {
+        "ar": "ترامب يعلن أن الجيش الأميركي والقيادة الجنوبية شنّا «ضربة دقيقة» على كوبا دمّرت منشأة عسكرية وحوض بناء سفن في ميناء هافانا حيث كانت تُصنع مسيّرات هجومية، ويحذر من هجوم «أشد بكثير» إذا ردت هافانا، التي تطالب باحترام سيادتها وتصف الضربة بانتهاك القانون الدولي.",
+        "en": "President Donald Trump said in a post on Truth Social early on Monday that the US armed forces and Southern Command, on his direction, carried out a “precision strike against Cuba to eliminate its offensive drone and missile program”, saying it “destroyed the military…"
+      }
+    },
+    {
       "url": "/news/52ea06fb-6fb9-41fa-9d11-f17dce1da5b1",
       "type": "original",
       "source": {
@@ -78,27 +98,7 @@
       },
       "deck": {
         "ar": "«أكسيوس» ينشر رسالة مؤرخة في 5 ديسمبر من فانس وبيسنت إلى إيران تقترح محادثات مباشرة «خلال أيام» بلا وسطاء ولا تخفيف مسبق للعقوبات، و«فارس» تقول إن طهران «تجاهلت» الرسالة، وإيران تعلن إسقاط مسيّرة أميركية جنوبي قشم وترامب يقول إن المحادثات غير المباشرة مستمرة.",
-        "en": "Axios has published a copy of a written message Vice President JD Vance and Treasury Secretary Scott Bessent sent to Iran earlier this month proposing direct talks \"within days\" in order \"to avoid escalation\", in what appears to be a last-ditch attempt by President…"
-      }
-    },
-    {
-      "url": "/news/8fa70e07-e4d5-4bcb-b13e-a27088553a99",
-      "type": "original",
-      "source": {
-        "ar": "WRLDLINE NEWS",
-        "en": "WRLDLINE NEWS"
-      },
-      "desk": {
-        "ar": "سياسة",
-        "en": "Politics"
-      },
-      "title": {
-        "ar": "تعز: الجيش يرصد 14 صاروخاً باليستياً ومسيرات في 24 ساعة… ويعلن 1023 عملية وتحييد 509",
-        "en": "Taiz: army tracks 14 ballistic missiles and drones in 24 hours; announces 1,023 operations, 509 neutralised"
-      },
-      "deck": {
-        "ar": "قال المتحدث باسم القوات المسلحة اليمنية ماجد النزيلي الأحد إن الحوثيين أطلقوا 14 صاروخاً باليستياً ومسيرات انتحارية نحو تعز في 24 ساعة وسقط أحدها في سوق مفرق شرعب، وإن قواته نفذت 1023 عملية استهداف في 7 جبهات أسفرت عن تحييد 509 وتدمير أو إعطاب 176 وسيلة ومعدة.",
-        "en": "Fourteen missiles toward city, thousand operations response: Taiz measured military numbers, pays civilians.  Operations per Nuzaili: 161 air strikes, 785 artillery, 20 drones, 25 rockets, 32 sniping; Taiz axis 86 strikes, about 265 neutralised, eastern attack broken."
+        "en": "UPDATE (28 December 2026): Tehran has now formally acknowledged receiving the US message, saying its response was clear as soon as the mediators conveyed it and that its written proposal remains on the table."
       }
     }
   ]
