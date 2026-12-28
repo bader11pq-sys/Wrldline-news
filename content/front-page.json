@@ -2,6 +2,66 @@
   "editedOn": "2026-12-28",
   "picks": [
     {
+      "url": "/news/c875e152-5b2d-4697-8da3-efaac4c486fd",
+      "type": "original",
+      "source": {
+        "ar": "WRLDLINE NEWS",
+        "en": "WRLDLINE NEWS"
+      },
+      "desk": {
+        "ar": "أمن ودفاع",
+        "en": "Security and defence"
+      },
+      "title": {
+        "ar": "مقتل اللواء حمدي شكري قائد المنطقة العسكرية الرابعة في معارك تعز… والرئاسة تمنحه وسام الشجاعة وترقّيه إلى فريق أول",
+        "en": "Major General Hamdi Shukri, commander of Yemen’s Fourth Military Region, killed in the fighting for Taiz as the Presidency awards him the Medal…"
+      },
+      "deck": {
+        "ar": "الرئاسة اليمنية تعلن مقتل اللواء حمدي شكري قائد المنطقة العسكرية الرابعة وقائد الفرقة الثانية عمالقة خلال قيادته معركة كسر الحصار عن تعز، ورئيس مجلس القيادة يمنحه وسام الشجاعة ويرقّيه إلى فريق أول، والحوثيون يقولون إنهم استهدفوه بعد «رصد وتتبع».",
+        "en": "Yemen’s Presidency announced on Monday that Major General Hamdi Shukri, commander of the Fourth Military Region and commander of the Second Division of the Giants Brigades, was killed while leading the battle to break the siege of Taiz governorate against Ansar Allah…"
+      }
+    },
+    {
+      "url": "/news/33f5ff3e-9888-47b8-bb85-f6c6deb530d8",
+      "type": "original",
+      "source": {
+        "ar": "WRLDLINE NEWS",
+        "en": "WRLDLINE NEWS"
+      },
+      "desk": {
+        "ar": "الحقوق والحريات",
+        "en": "Rights and freedoms"
+      },
+      "title": {
+        "ar": "شبكة أطباء السودان: وفاة أكثر من 69 معتقلاً في سجن دقريس بنيالا خلال أسبوع… ومطالبات بتحقيق مستقل",
+        "en": "Sudan Doctors Network reports more than 69 detainees dead in a week at Daqreis prison in Nyala and demands an independent investigation"
+      },
+      "deck": {
+        "ar": "شبكة أطباء السودان تعلن وفاة أكثر من 69 معتقلاً في سجن دقريس الخاضع لقوات الدعم السريع بنيالا بين 21 و27 ديسمبر وسط تفشٍّ للإسهالات المائية الحادة، وتطالب بتحقيق مستقل وبإدخال فرق طبية، فيما لم تعلّق قوات الدعم السريع.",
+        "en": "Sudan’s Doctors Network said on Monday that more than 69 detainees had died inside Daqreis prison, which is controlled by the Rapid Support Forces in the city of Nyala, the capital of South Darfur state, between 21 and 27 December, and said the deaths came amid an…"
+      }
+    },
+    {
+      "url": "/news/ea48ed69-dbea-4bd8-8c5f-4aa29e9a26a7",
+      "type": "original",
+      "source": {
+        "ar": "WRLDLINE NEWS",
+        "en": "WRLDLINE NEWS"
+      },
+      "desk": {
+        "ar": "سياسة",
+        "en": "Politics"
+      },
+      "title": {
+        "ar": "الخرطوم تصنف إثيوبيا «دولة معتدية» وأديس أبابا تدعو للحوار… والاتحاد الإفريقي يطالب بوقف فوري للعدائيات قبل جلسة مجلس الأمن",
+        "en": "Khartoum brands Ethiopia an “aggressor state” as Addis Ababa calls for dialogue and the African Union demands an immediate halt to hostilities…"
+      },
+      "deck": {
+        "ar": "إثيوبيا تدعو إلى تسوية الخلافات مع السودان بالحوار بعد إعلان الخرطوم أنها «دولة معتدية» واستدعاء سفيرها، ورئيس مفوضية الاتحاد الإفريقي يطالب بوقف فوري للأعمال العدائية، ومجلس الأمن يعقد جلسة طارئة مساء الاثنين بناءً على طلب السودان.",
+        "en": "Ethiopia called on Monday for settling its differences with Sudan through dialogue and negotiations and affirmed respect for the sovereignty of neighbouring states, a day after Khartoum declared Ethiopia an “aggressor state” and recalled its ambassador from Addis…"
+      }
+    },
+    {
       "url": "/news/8132851f-d58f-433a-8dda-48fc3dedb1c7",
       "type": "original",
       "source": {
@@ -18,7 +78,7 @@
       },
       "deck": {
         "ar": "ترامب يعلن أن الجيش الأميركي والقيادة الجنوبية شنّا «ضربة دقيقة» على كوبا دمّرت منشأة عسكرية وحوض بناء سفن في ميناء هافانا حيث كانت تُصنع مسيّرات هجومية، ويحذر من هجوم «أشد بكثير» إذا ردت هافانا، التي تطالب باحترام سيادتها وتصف الضربة بانتهاك القانون الدولي.",
-        "en": "President Donald Trump said in a post on Truth Social early on Monday that the US armed forces and Southern Command, on his direction, carried out a “precision strike against Cuba to eliminate its offensive drone and missile program”, saying it “destroyed the military…"
+        "en": "UPDATE (28 December 2026): President Miguel Diaz-Canel said the US strike was “limited”, injured one person and left the armed forces in “full combat readiness”, and warned Washington is trying to drag Americans into a new war."
       }
     },
     {
@@ -39,66 +99,6 @@
       "deck": {
         "ar": "هيئة عمليات التجارة البحرية البريطانية تقول إن ناقلة أصيبت بمقذوف مجهول على بعد 18 ميلاً شمال شرق خصب والطاقم بخير، والجيش الإيراني يعلن عبر «تسنيم» احتراق ثلاث ناقلات «مخالفة» بألغام بحرية شرقي هرمز، ومركز المعلومات البحري المشترك يحصي 251 حادثة منذ مارس و16 سفينة…",
         "en": "Britain’s UK Maritime Trade Operations (UKMTO) said a tanker was struck by an unknown projectile while transiting the Strait of Hormuz, 18 nautical miles north-east of Khasab in Oman, at 19:02 GMT on Sunday evening, adding that the vessel’s master reported the impact,…"
-      }
-    },
-    {
-      "url": "/news/1e82591c-82a1-44f5-8970-e432a658a098",
-      "type": "original",
-      "source": {
-        "ar": "WRLDLINE NEWS",
-        "en": "WRLDLINE NEWS"
-      },
-      "desk": {
-        "ar": "الحقوق والحريات",
-        "en": "Rights and freedoms"
-      },
-      "title": {
-        "ar": "غزة ترفع التأهب القصوى لمنخفض يستمر حتى الأربعاء… 22 وفاة من البرد و120 ألف خيمة متضررة",
-        "en": "Gaza raises its highest winter alert as a new depression runs to Wednesday: 22 dead from cold and 120,000 tents damaged"
-      },
-      "deck": {
-        "ar": "لجنة طوارئ الشتاء في غزة ترفع التأهب القصوى وتفعّل غرف الطوارئ على مدار الساعة لمنخفض يبدأ الاثنين ويستمر حتى الأربعاء برياح تصل هباتها إلى 60 كيلومتراً في الساعة، وسط 2.15 مليون نازح في نحو 230 ألف خيمة مهترئة، وحصيلة 22 وفاة من البرد و120 ألف خيمة تضررت منذ نوفمبر.",
-        "en": "Gaza’s winter emergency committee has raised its maximum state of alert and put emergency rooms on 24-hour duty ahead of a new weather depression that begins on Monday and runs until Wednesday, with gusts reaching 60 km/h and rain starting on Monday afternoon and…"
-      }
-    },
-    {
-      "url": "/news/9d8af456-921c-491b-903d-71d8573be4ef",
-      "type": "original",
-      "source": {
-        "ar": "WRLDLINE NEWS",
-        "en": "WRLDLINE NEWS"
-      },
-      "desk": {
-        "ar": "سياسة",
-        "en": "Politics"
-      },
-      "title": {
-        "ar": "ثلاثة انفجارات تهز حي ماضي بالضاحية الجنوبية… إسرائيل تنفي أي غارة ونائب في حزب الله يقول إن مصنع أحذية مصدرها",
-        "en": "Three explosions rock Hay Madi in Beirut’s southern suburbs; Israel denies any strike and a Hezbollah MP blames a shoe factory"
-      },
-      "deck": {
-        "ar": "ثلاثة انفجارات في حي ماضي بالضاحية الجنوبية لبيروت فجر الاثنين أشعلت حرائق وأجبرت سكاناً على النزوح، ومصدران أمنيان لبنانيان قالا لرويترز إنها بدت هجوماً إسرائيلياً، بينما نفى الجيش الإسرائيلي ببيان وصفه مراسل «كان» بأنه غير اعتيادي تنفيذ أي هجوم، ونائب في حزب الله…",
-        "en": "Three successive explosions, seconds apart, shook the Hay Madi neighbourhood of Beirut’s southern suburbs at about 1:20 am local time on Monday, near the al-Kadhim complex, setting a multi-storey building and several cars on fire and sending up a plume of smoke…"
-      }
-    },
-    {
-      "url": "/news/cc9fec44-351b-4d44-bc94-5dec054abf43",
-      "type": "original",
-      "source": {
-        "ar": "WRLDLINE NEWS",
-        "en": "WRLDLINE NEWS"
-      },
-      "desk": {
-        "ar": "سياسة",
-        "en": "Politics"
-      },
-      "title": {
-        "ar": "رسالة من فانس وبيسنت تقترح محادثات مباشرة مع إيران «خلال أيام»… وطهران تعلن إسقاط مسيّرة أميركية",
-        "en": "Vance and Bessent letter proposed direct talks with Iran \"within days\"; Tehran announces it downed a US drone"
-      },
-      "deck": {
-        "ar": "«أكسيوس» ينشر رسالة مؤرخة في 5 ديسمبر من فانس وبيسنت إلى إيران تقترح محادثات مباشرة «خلال أيام» بلا وسطاء ولا تخفيف مسبق للعقوبات، و«فارس» تقول إن طهران «تجاهلت» الرسالة، وإيران تعلن إسقاط مسيّرة أميركية جنوبي قشم وترامب يقول إن المحادثات غير المباشرة مستمرة.",
-        "en": "UPDATE (28 December 2026): Tehran has now formally acknowledged receiving the US message, saying its response was clear as soon as the mediators conveyed it and that its written proposal remains on the table."
       }
     }
   ]
