@@ -35,34 +35,40 @@ The optional translation guard expects the established columns `id`, `article_id
 
 A reader sees the English edition of a story through `article-editions.js`, which
 asks `get_public_article_trust` for the story on every page load with
-`cache: "no-store"` and paints the returned `reviewed_translation`. Nothing is
-cached between the database and the reader: the article page is served
-`no-store` with `cf-cache-status: BYPASS`, the RPC is a POST, and the service
-worker is network-first and reaches for its cache only when the network fails.
+`cache: "no-store"` and paints the returned `reviewed_translation`. Nothing sits
+between the database and the reader: the article page is served `no-store` with
+`cf-cache-status: BYPASS`, the RPC is a POST, and the service worker is
+network-first and reaches for its cache only when the network fails. The edition
+is shown only when the RPC returns a translation that is `published`, carries a
+`reviewed_at` in the past and a non-empty `human_review_note`; anything less and
+the page shows the original text instead of an edition.
 
-Two things follow, and both have been mistaken for a rendering lag.
+Three things have been read as a rendering lag, and none of them is a cache to
+purge:
 
-1. **The edition appears when the translation row is written, not when the story
-   is updated.** A publish pipeline that updates the article row first and the
-   translation row second leaves a window, seconds to minutes, in which the page
-   still shows the previous edition, because the previous edition is what is
-   currently published and reviewed. On 2026-12-28 the gap was 32 seconds on
-   story ea48ed69 (article row 22:51:20, translation row 22:51:52) and 2 minutes
-   21 seconds on story 9d8af456 (16:58:14 and 17:00:35). Verify the English page
-   after the translation row is written, or compare the translation's
-   `reviewed_at` with the article's last change and treat the edition as current
-   only when the review is later.
-2. **A page loaded before an update keeps the edition it fetched.** The edition
-   request is memoised for the life of the page, so a reader who loaded the story
-   before the update, and then clicks the language button on that same page, sees
-   the older edition until the page is reloaded. A fresh load, or a reload, gets
-   the current one.
+1. **Reload before checking.** The edition request is memoised for the life of
+   the page. A page loaded before the update, with the language button clicked on
+   that same page, keeps the edition it fetched at load. Reload first, then
+   select the edition.
+2. **Search for the published wording, not a paraphrase.** A check on 29 December
+   looked for "closed session" in a story whose published edition says "behind
+   closed doors", and concluded the page was stale while it was current. Copy the
+   phrase from the stored edition, or compare the whole title, rather than
+   searching for a phrase written from memory.
+3. **An empty status from a publish click means nothing landed.** On 28 December
+   the first publish click on a story returned an empty status and wrote nothing;
+   the retry is what published it. Treat an empty status as a failed publish:
+   retry it, then confirm the row changed. The admin publish action returning an
+   empty status without writing is a known defect in the desk UI, not a signal
+   that the publish worked.
 
-Neither of these is a cache to purge. When a story does look stale after the
-translation row and a reload, check the three gates the public RPC applies:
-`translation_status = 'published'`, a non-null `reviewed_at` in the past, and a
-non-empty `human_review_note`. Any one missing and the page shows the original
-text instead of an edition, which reads as "the update did not arrive".
+One real timing property matters when a pipeline publishes an article and its
+translation: the edition appears when the **translation row** is written, not
+when the article row is. A job that updates the article first and the translation
+second leaves a window in which the page still shows the previous edition,
+because the previous edition is what is currently published and reviewed. That
+window was 32 seconds on story ea48ed69 and 2 minutes 21 seconds on story
+9d8af456. It is a property of the write order, not a fault.
 
 ## What a text edit does to a grade
 
