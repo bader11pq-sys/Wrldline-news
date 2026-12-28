@@ -68,6 +68,10 @@ jobs:
           trap 'rm -f "$identity"' EXIT
           printf '%s\n' "$AGE_IDENTITY" >"$identity"
           python scripts/restore-drill.py --backup "$RUNNER_TEMP/wrldline-backup.age" --identity "$identity" --require-real
+      - name: Migration register drift check
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: python scripts/check-migration-register.py
       - name: Retain encrypted artifact only, even when restore flags an incompatibility
         if: always()
         uses: actions/upload-artifact@v4
@@ -75,7 +79,9 @@ jobs:
           name: encrypted-wrldline-logical-backup-${{ github.run_id }}
           path: ${{ runner.temp }}/wrldline-backup.age
           if-no-files-found: ignore
-          retention-days: 7
+          # A backup that expires before the next one is taken is not a backup:
+          # the export runs weekly, so the artifact outlives at least three cycles.
+          retention-days: 30
           include-hidden-files: false
       - name: Remove encryption identity and encrypted runner file
         if: always()
