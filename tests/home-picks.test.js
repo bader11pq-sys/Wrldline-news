@@ -7,6 +7,10 @@ const page = (block) => `<!doctype html><html><body>${block}</body></html>`;
 const STALE = `<!-- FRONT_PAGE_START -->
 <section id="heroLayout" class="front-edition" data-language-managed><h2>old picks</h2></section>
         <!-- FRONT_PAGE_END -->`;
+const FRESH = `<!-- FRONT_PAGE_START -->
+<section id="heroLayout" class="front-edition" data-language-managed><h2>today's edition</h2>
+    <span><time datetime="2026-12-28" dir="ltr">2026-12-28</time></span></section>
+        <!-- FRONT_PAGE_END -->`;
 const CURATED = `<!-- FRONT_PAGE_START -->
 <section id="heroLayout" class="front-edition" data-language-managed data-curated="true"><h2>chosen by hand</h2></section>
         <!-- FRONT_PAGE_END -->`;
@@ -53,6 +57,15 @@ test("the homepage block is filled from the newest originals", async () => {
   assert.match(body, /Headline 1/, "the reviewed English edition reaches the card");
   assert.match(body, /Short summary 1\./, "the summary is a whole sentence");
   assert.equal(seen.filter((url) => url === RPC).length, 1);
+});
+
+test("an edition from today is left exactly as it is", async () => {
+  const { worker, seen } = workerFor(page(FRESH));
+  const response = await worker.fetch(home(), env);
+  const body = await response.text();
+  assert.match(body, /today's edition/);
+  assert.equal(response.headers.get("X-Wrldline-Picks"), null);
+  assert.equal(seen.includes(RPC), false, "a current edition costs no feed call");
 });
 
 test("a curated block is left exactly as it is", async () => {
