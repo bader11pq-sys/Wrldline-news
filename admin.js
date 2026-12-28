@@ -168,8 +168,18 @@ async function loadTranslationReview(){
 async function setTranslationStatus(id,status){
  const note=prompt(status==="published"?t("اكتب ما راجعته بشريًا بعد مقارنة النص بالمصدر:","Describe your human review after comparing against the source:"):t("سبب رفض الترجمة:","Reason for rejection:"));
  if(!note?.trim())return;
+ // The review RPC returns void, so an empty response proves nothing. Confirm the
+ // row changed before telling the editor the edition is published: a click that
+ // lands nothing must read as a failure, not as a maybe.
  const {error}=await db.rpc("review_article_translation",{p_translation_id:id,p_decision:status,p_note:note.trim()});
  if(error){message(t("تعذر تحديث الترجمة: ","Could not update translation: ")+error.message);return;}
+ const landed=await db.from("article_translations").select("translation_status,reviewed_at,article:articles(id)").eq("id",id).maybeSingle();
+ const row=landed.data||{};
+ const recorded=!landed.error&&row.translation_status===status&&(status!=="published"||!!row.reviewed_at);
+ if(!recorded){
+  message(t("لم تُسجّل المراجعة: لم تتغيّر نسخة الترجمة في قاعدة البيانات. لم يُنشر شيء، أعد المحاولة.","The review was not recorded: the translation row did not change. Nothing was published; try again."));
+  await loadTranslationReview();return;
+ }
  message(status==="published"?t("نُشرت الترجمة بعد المراجعة.","Translation published after review."):t("رُفضت الترجمة.","Translation rejected."));
  await loadTranslationReview();
 }
@@ -422,6 +432,7 @@ $("articleForm").addEventListener("submit",async e=>{
    const query=id?db.from("articles").update(payload).eq("id",id).eq("editorial_status",previous?.editorial_status||"draft").select("id").single():db.from("articles").insert({...payload,lang:originalLang,source_language:originalLang,published_at:new Date().toISOString()}).select("id").single();
    const result=await query;
    if(result.error)throw result.error;
+   if(!result.data?.id)throw new Error(t("لم تؤكد قاعدة البيانات حفظ الخبر","The database did not confirm the save"));
    saveCompleted=true;
    message(status==="published"?"تم نشر الخبر.":status==="draft"?"حُفظت المسودة الخاصة.":"حُفظ الخبر دون نشره.");
    workspace?.clearSaved();resetForm();
