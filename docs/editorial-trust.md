@@ -31,6 +31,39 @@ If the existing `article_translations` table is present, this migration adds `hu
 
 The optional translation guard expects the established columns `id`, `article_id`, `lang`, `title`, `summary`, `translation_status`, `translation_source`, `reviewed_at`, `reviewed_by`, `published_at` in the existing table. Validate those before applying. The module does not create a parallel guessed translation table. The admin review list shows recorded article text and a source link for comparison; if the stored article itself is translated, compare against the actual external source, not just the stored article.
 
+## When an English edition becomes visible
+
+A reader sees the English edition of a story through `article-editions.js`, which
+asks `get_public_article_trust` for the story on every page load with
+`cache: "no-store"` and paints the returned `reviewed_translation`. Nothing is
+cached between the database and the reader: the article page is served
+`no-store` with `cf-cache-status: BYPASS`, the RPC is a POST, and the service
+worker is network-first and reaches for its cache only when the network fails.
+
+Two things follow, and both have been mistaken for a rendering lag.
+
+1. **The edition appears when the translation row is written, not when the story
+   is updated.** A publish pipeline that updates the article row first and the
+   translation row second leaves a window, seconds to minutes, in which the page
+   still shows the previous edition, because the previous edition is what is
+   currently published and reviewed. On 2026-12-28 the gap was 32 seconds on
+   story ea48ed69 (article row 22:51:20, translation row 22:51:52) and 2 minutes
+   21 seconds on story 9d8af456 (16:58:14 and 17:00:35). Verify the English page
+   after the translation row is written, or compare the translation's
+   `reviewed_at` with the article's last change and treat the edition as current
+   only when the review is later.
+2. **A page loaded before an update keeps the edition it fetched.** The edition
+   request is memoised for the life of the page, so a reader who loaded the story
+   before the update, and then clicks the language button on that same page, sees
+   the older edition until the page is reloaded. A fresh load, or a reload, gets
+   the current one.
+
+Neither of these is a cache to purge. When a story does look stale after the
+translation row and a reload, check the three gates the public RPC applies:
+`translation_status = 'published'`, a non-null `reviewed_at` in the past, and a
+non-empty `human_review_note`. Any one missing and the page shows the original
+text instead of an edition, which reads as "the update did not arrive".
+
 ## What a text edit does to a grade
 
 `private.trust_article_guard` treats a change to `title`, `summary`, `lang`,
