@@ -40,6 +40,49 @@ newsroom chose these five by hand. The refresh script then does nothing at all,
 scheduled or manual. Remove the flag when the selection should go back to
 following the newest originals.
 
+## Why the four-hourly schedule is not enough
+
+GitHub drops most of this account's scheduled slots. On 2026-12-28, the day the
+job landed, its two slots (08:25 and 12:25 UTC) both went unfired: the workflow
+had four runs and every one of them was started by hand. It is not this
+workflow's file, its permissions or a repository setting. The hourly drafts
+workflow in the same repository recorded scheduled runs at 21:56, 01:57 and
+09:27 UTC across a day and a half, three runs where there should have been about
+fifteen, at irregular times. GitHub's status page showed Actions operational
+throughout and the repository still allows all actions.
+
+So the schedule stays, but it is treated as a bonus, and the picks are kept
+current by two other paths:
+
+1. **After a publish.** Any workflow that publishes stories should end with a
+   dispatch of the refresh, so the picks follow the newsroom rather than a clock.
+   The step needs `permissions: actions: write` on that workflow:
+
+   ```yaml
+     - name: Ask for a homepage picks refresh
+       env:
+         GH_TOKEN: ${{ github.token }}
+       run: gh workflow run refresh-front-picks.yml --ref main
+   ```
+
+   No personal access token is involved: the run's own token may dispatch another
+   workflow once the workflow declares `actions: write`. Today no repository
+   workflow publishes stories (publishing goes to Supabase from the desk and the
+   monitor), so this path is ready for whichever workflow takes that job first.
+2. **The staleness check.** The duty agent runs the check every four hours and
+   acts only when it is stale:
+
+   ```
+   git fetch origin main && git reset --hard origin/main
+   node scripts/front-page-refresh.mjs --check
+   ```
+
+   Exit 0 with `front page: already current` means nothing to do. Exit 1 with
+   `front page: stale` means the newest originals have moved past the edition,
+   and the duty agent dispatches the workflow, approves its runs and merges the
+   PR as described above. This path catches everything that publishes outside a
+   workflow, which is all of today's publishing.
+
 ## When it breaks
 
 The job exits quietly when the edition is current, so a green run does not prove
