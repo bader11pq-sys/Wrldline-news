@@ -2,47 +2,7 @@
   "editedOn": "2026-12-28",
   "picks": [
     {
-      "url": "/news/c875e152-5b2d-4697-8da3-efaac4c486fd",
-      "type": "original",
-      "source": {
-        "ar": "WRLDLINE NEWS",
-        "en": "WRLDLINE NEWS"
-      },
-      "desk": {
-        "ar": "أمن ودفاع",
-        "en": "Security and defence"
-      },
-      "title": {
-        "ar": "مقتل اللواء حمدي شكري قائد المنطقة العسكرية الرابعة في معارك تعز… والرئاسة تمنحه وسام الشجاعة وترقّيه إلى فريق أول",
-        "en": "Major General Hamdi Shukri, commander of Yemen’s Fourth Military Region, killed in the fighting for Taiz as the Presidency awards him the Medal…"
-      },
-      "deck": {
-        "ar": "الرئاسة اليمنية تعلن مقتل اللواء حمدي شكري قائد المنطقة العسكرية الرابعة وقائد الفرقة الثانية عمالقة خلال قيادته معركة كسر الحصار عن تعز، ورئيس مجلس القيادة يمنحه وسام الشجاعة ويرقّيه إلى فريق أول، والحوثيون يقولون إنهم استهدفوه بعد «رصد وتتبع».",
-        "en": "Yemen’s Presidency announced on Monday that Major General Hamdi Shukri, commander of the Fourth Military Region and commander of the Second Division of the Giants Brigades, was killed while leading the battle to break the siege of Taiz governorate against Ansar Allah…"
-      }
-    },
-    {
-      "url": "/news/33f5ff3e-9888-47b8-bb85-f6c6deb530d8",
-      "type": "original",
-      "source": {
-        "ar": "WRLDLINE NEWS",
-        "en": "WRLDLINE NEWS"
-      },
-      "desk": {
-        "ar": "الحقوق والحريات",
-        "en": "Rights and freedoms"
-      },
-      "title": {
-        "ar": "شبكة أطباء السودان: وفاة أكثر من 69 معتقلاً في سجن دقريس بنيالا خلال أسبوع… ومطالبات بتحقيق مستقل",
-        "en": "Sudan Doctors Network reports more than 69 detainees dead in a week at Daqreis prison in Nyala and demands an independent investigation"
-      },
-      "deck": {
-        "ar": "شبكة أطباء السودان تعلن وفاة أكثر من 69 معتقلاً في سجن دقريس الخاضع لقوات الدعم السريع بنيالا بين 21 و27 ديسمبر وسط تفشٍّ للإسهالات المائية الحادة، وتطالب بتحقيق مستقل وبإدخال فرق طبية، فيما لم تعلّق قوات الدعم السريع.",
-        "en": "Sudan’s Doctors Network said on Monday that more than 69 detainees had died inside Daqreis prison, which is controlled by the Rapid Support Forces in the city of Nyala, the capital of South Darfur state, between 21 and 27 December, and said the deaths came amid an…"
-      }
-    },
-    {
-      "url": "/news/ea48ed69-dbea-4bd8-8c5f-4aa29e9a26a7",
+      "url": "/news/38a8ba96-e06c-442a-9723-8a4da5d76243",
       "type": "original",
       "source": {
         "ar": "WRLDLINE NEWS",
@@ -53,52 +13,92 @@
         "en": "Politics"
       },
       "title": {
-        "ar": "الخرطوم تصنف إثيوبيا «دولة معتدية» وأديس أبابا تدعو للحوار… والاتحاد الإفريقي يطالب بوقف فوري للعدائيات قبل جلسة مجلس الأمن",
-        "en": "Khartoum brands Ethiopia an “aggressor state” as Addis Ababa calls for dialogue and the African Union demands an immediate halt to hostilities…"
+        "ar": "خطة طوارئ لاستخدام مطار دمشق إذا تعطّل مطار بيروت… وخلاف على شكلها القانوني",
+        "en": "Contingency plan to use Damascus airport if Beirut airport disrupted, with dispute over its legal form"
       },
       "deck": {
-        "ar": "إثيوبيا تدعو إلى تسوية الخلافات مع السودان بالحوار بعد إعلان الخرطوم أنها «دولة معتدية» واستدعاء سفيرها، ورئيس مفوضية الاتحاد الإفريقي يطالب بوقف فوري للأعمال العدائية، ومجلس الأمن يعقد جلسة طارئة مساء الاثنين بناءً على طلب السودان.",
-        "en": "Ethiopia called on Monday for settling its differences with Sudan through dialogue and negotiations and affirmed respect for the sovereignty of neighbouring states, a day after Khartoum declared Ethiopia an “aggressor state” and recalled its ambassador from Addis…"
+        "ar": "أعلن رئيس هيئة الطيران المدني السوري عمر الحصري الاثنين اتفاقاً مع لبنان على خطة طوارئ تتيح استخدام مطار دمشق عند تعطّل مطار بيروت، بعد توقف رحلات الأحد نحو ست ساعات وتأثر أكثر من 30 رحلة.",
+        "en": "Syrian civil aviation chief Omar al-Husri announced on Monday an agreement with Lebanon on a contingency plan allowing use of Damascus International Airport if Beirut Rafic Hariri Airport is disrupted, after Hezbollah protests closed airport roads on Sunday."
       }
     },
     {
-      "url": "/news/8132851f-d58f-433a-8dda-48fc3dedb1c7",
+      "url": "/news/7ce01675-88e6-4109-9a9c-281198d1f392",
       "type": "original",
       "source": {
         "ar": "WRLDLINE NEWS",
         "en": "WRLDLINE NEWS"
       },
       "desk": {
-        "ar": "عالم",
-        "en": "World"
+        "ar": "سياسة",
+        "en": "Politics"
       },
       "title": {
-        "ar": "ترامب يعلن ضربة أميركية «دقيقة» على هافانا ويحذر كوبا من رد «أشد بكثير»… وهافانا تطالب باحترام سيادتها",
-        "en": "Trump announces a “precision strike” on Havana, warns Cuba of a “far harsher” response; Havana demands respect for its sovereignty"
+        "ar": "إيران ترفض محادثات مباشرة مع واشنطن: لا تفاوض قبل رفع العقوبات وإنهاء الحصار البحري",
+        "en": "Iran rejects direct talks with Washington: no negotiation before sanctions lifted and naval blockade ended"
       },
       "deck": {
-        "ar": "ترامب يعلن أن الجيش الأميركي والقيادة الجنوبية شنّا «ضربة دقيقة» على كوبا دمّرت منشأة عسكرية وحوض بناء سفن في ميناء هافانا حيث كانت تُصنع مسيّرات هجومية، ويحذر من هجوم «أشد بكثير» إذا ردت هافانا، التي تطالب باحترام سيادتها وتصف الضربة بانتهاك القانون الدولي.",
-        "en": "UPDATE (28 December 2026): President Miguel Diaz-Canel said the US strike was “limited”, injured one person and left the armed forces in “full combat readiness”, and warned Washington is trying to drag Americans into a new war."
+        "ar": "أكد المتحدث باسم الخارجية الإيرانية إسماعيل بقائي الاثنين أن طهران تلقت رسالة أميركية قبل نحو ثلاثة أسابيع تقترح محادثات مباشرة، ورفضها ما لم تُرفع العقوبات وينته الحصار البحري والحرب على كل الجبهات.",
+        "en": "Iranian Foreign Ministry spokesman Esmaeil Baghaei confirmed on Monday that Tehran received a message from US officials about three weeks ago proposing direct talks, and said Iran will not negotiate unless its demands are met."
       }
     },
     {
-      "url": "/news/52ea06fb-6fb9-41fa-9d11-f17dce1da5b1",
+      "url": "/news/d569aeef-359b-4f45-be6e-7e8912f99676",
       "type": "original",
       "source": {
         "ar": "WRLDLINE NEWS",
         "en": "WRLDLINE NEWS"
       },
       "desk": {
-        "ar": "أمن ودفاع",
-        "en": "Security and defence"
+        "ar": "سياسة",
+        "en": "Politics"
       },
       "title": {
-        "ar": "ناقلة تُصاب بمقذوف مجهول قرب هرمز وطهران تعلن احتراق ثلاث ناقلات بالألغام… و16 سفينة استُهدفت منذ أول ديسمبر",
-        "en": "Tanker hit by unknown projectile near Hormuz as Iran reports three more burning on mines; 16 vessels struck since 1 December"
+        "ar": "الشيباني: سوريا «بعيدة جداً» عن اتفاقات أبراهام… ودمشق تربط أي بحث بانسحاب إسرائيل",
+        "en": "Shaibani: Syria nowhere near Abraham Accords, Damascus ties any discussion to Israeli withdrawal"
       },
       "deck": {
-        "ar": "هيئة عمليات التجارة البحرية البريطانية تقول إن ناقلة أصيبت بمقذوف مجهول على بعد 18 ميلاً شمال شرق خصب والطاقم بخير، والجيش الإيراني يعلن عبر «تسنيم» احتراق ثلاث ناقلات «مخالفة» بألغام بحرية شرقي هرمز، ومركز المعلومات البحري المشترك يحصي 251 حادثة منذ مارس و16 سفينة…",
-        "en": "Britain’s UK Maritime Trade Operations (UKMTO) said a tanker was struck by an unknown projectile while transiting the Strait of Hormuz, 18 nautical miles north-east of Khasab in Oman, at 19:02 GMT on Sunday evening, adding that the vessel’s master reported the impact,…"
+        "ar": "قال وزير الخارجية السوري أسعد الشيباني الاثنين في دمشق إن سوريا ليست قريبة من بحث الانضمام إلى اتفاقات أبراهام، رداً على دفع أميركي لتطبيع العلاقات مع إسرائيل.",
+        "en": "Syrian Foreign Minister Asaad al-Shaibani said on Monday in Damascus, at a joint press conference with Egyptian counterpart Badr Abdelatty, that Syria is nowhere near discussing joining the Abraham Accords or normalizing relations with Israel."
+      }
+    },
+    {
+      "url": "/news/914efd56-ae75-4b3e-a902-d4c9c03fbafd",
+      "type": "original",
+      "source": {
+        "ar": "WRLDLINE NEWS",
+        "en": "WRLDLINE NEWS"
+      },
+      "desk": {
+        "ar": "الحقوق والحريات",
+        "en": "Rights and freedoms"
+      },
+      "title": {
+        "ar": "عسير: السعودية تنفذ حكم القتل تعزيراً بـ4 إثيوبيين أدينوا بتهريب الحشيش",
+        "en": "Asir: Saudi Arabia executes 4 Ethiopians convicted of smuggling hashish"
+      },
+      "deck": {
+        "ar": "أعلنت وزارة الداخلية السعودية الاثنين 28 ديسمبر تنفيذ حكم القتل تعزيراً في منطقة عسير بـ4 رجال إثيوبيي الجنسية بعد إدانتهم بتهريب الحشيش إلى المملكة، وقالت إن الحكم أصبح نهائياً بعد الاستئناف وتأييد المحكمة العليا وصدر أمر ملكي بإنفاذه.",
+        "en": "4 foreign men were executed on Monday in Asir in a drug case involving no killing: that is the heart of the rights debate over the death penalty in Saudi Arabia."
+      }
+    },
+    {
+      "url": "/news/b5e7fb31-bae2-46b7-a1d1-39ec313fd7b1",
+      "type": "original",
+      "source": {
+        "ar": "WRLDLINE NEWS",
+        "en": "WRLDLINE NEWS"
+      },
+      "desk": {
+        "ar": "تقنية",
+        "en": "Technology"
+      },
+      "title": {
+        "ar": "السعودية تصدر سياسة «الذكاء الاصطناعي أولاً» للجهات العامة… أولوية مشروطة بالقيمة لا استخدام في كل شيء",
+        "en": "Saudi Arabia issues 'AI First' policy for public entities; priority conditioned on value, not use in everything"
+      },
+      "deck": {
+        "ar": "أصدرت الهيئة السعودية للبيانات والذكاء الاصطناعي «سدايا» بالاشتراك مع هيئة الحكومة الرقمية سياسة «الذكاء الاصطناعي أولاً» للجهات العامة، أُعلنت الاثنين، تجعل الذكاء الاصطناعي خياراً ذا أولوية عند تطوير الأعمال والخدمات متى ثبتت ملاءمته وجدواه وقيمته القابلة للقياس،…",
+        "en": "'AI First' does not mean AI in everything: that is the core of the policy Saudi Arabia issued for public entities and announced on Monday."
       }
     }
   ]
