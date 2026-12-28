@@ -2,7 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createWorker, resetHomePicksCache } from "../cloudflare/workers/wrldline-public/worker.js";
 
-const RPC = "https://vmaxbnogmmfyrcucapnq.supabase.co/rest/v1/rpc/public_home_news_recent_v3";
+const RPC_PATH = "/rest/v1/rpc/public_home_news_recent_v3";
+const isFeedCall = (url) => { try { return new URL(url).pathname === RPC_PATH; } catch { return false; } };
 const page = (block) => `<!doctype html><html><body>${block}</body></html>`;
 const STALE = `<!-- FRONT_PAGE_START -->
 <section id="heroLayout" class="front-edition" data-language-managed><h2>old picks</h2></section>
@@ -32,7 +33,7 @@ function workerFor(html, { rows = [row(1), row(2), row(3), row(4), row(5)], rpcO
   const fetchImpl = async (input) => {
     const url = typeof input === "string" ? input : input.url;
     seen.push(url);
-    if (url === RPC) {
+    if (isFeedCall(url)) {
       return rpcOk
         ? new Response(JSON.stringify(rows), { status: 200, headers: { "Content-Type": "application/json" } })
         : new Response("nope", { status: 500 });
@@ -56,7 +57,7 @@ test("the homepage block is filled from the newest originals", async () => {
   assert.match(body, /00000001-1111-4111-8111-111111111111/);
   assert.match(body, /Headline 1/, "the reviewed English edition reaches the card");
   assert.match(body, /Short summary 1\./, "the summary is a whole sentence");
-  assert.equal(seen.filter((url) => url === RPC).length, 1);
+  assert.equal(seen.filter(isFeedCall).length, 1);
 });
 
 test("an edition from today is left exactly as it is", async () => {
@@ -65,7 +66,7 @@ test("an edition from today is left exactly as it is", async () => {
   const body = await response.text();
   assert.match(body, /today's edition/);
   assert.equal(response.headers.get("X-Wrldline-Picks"), null);
-  assert.equal(seen.includes(RPC), false, "a current edition costs no feed call");
+  assert.equal(seen.some(isFeedCall), false, "a current edition costs no feed call");
 });
 
 test("a curated block is left exactly as it is", async () => {
@@ -74,7 +75,7 @@ test("a curated block is left exactly as it is", async () => {
   const body = await response.text();
   assert.match(body, /chosen by hand/);
   assert.equal(response.headers.get("X-Wrldline-Picks"), null);
-  assert.equal(seen.includes(RPC), false, "a curated block costs no feed call");
+  assert.equal(seen.some(isFeedCall), false, "a curated block costs no feed call");
 });
 
 test("a failing feed leaves the static block in place", async () => {
@@ -90,5 +91,5 @@ test("other paths are proxied untouched", async () => {
   const { worker, seen } = workerFor(page(STALE));
   const response = await worker.fetch(new Request("https://al-ghaib.us.ci/about.html"), env);
   assert.match(await response.text(), /old picks/);
-  assert.equal(seen.includes(RPC), false);
+  assert.equal(seen.some(isFeedCall), false);
 });
