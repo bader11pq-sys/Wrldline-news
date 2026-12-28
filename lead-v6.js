@@ -4,7 +4,24 @@
    breaking strip already shows a published breaking item. */
 (function () {
   "use strict";
-  function lang() { return document.documentElement.lang === "en" ? "en" : "ar"; }
+  // The label follows the interface language, not the language of the article
+  // painted inside the card, so a card can never show an English label on an
+  // Arabic page or the other way round.
+  function lang() {
+    var ui = window.wrldlineLang;
+    if (ui === "en" || ui === "ar") return ui;
+    return document.documentElement.lang === "en" ? "en" : "ar";
+  }
+  // A group heading above the card already names it ("الخبر الرئيسي" /
+  // "Top story"). Painting a second copy inside the card bar read as a
+  // duplicate, so the in-card word only appears when nothing above names it.
+  function namedAbove(card) {
+    var heads = document.querySelectorAll(".wl-front-group-heading");
+    for (var i = 0; i < heads.length; i++) {
+      if (heads[i].compareDocumentPosition(card) & Node.DOCUMENT_POSITION_FOLLOWING) return true;
+    }
+    return false;
+  }
   function t(ar, en) { return lang() === "en" ? en : ar; }
   function breakingText() {
     var strip = document.getElementById("breakingStrip");
@@ -61,10 +78,11 @@
     var word = document.createElement("span");
     word.className = "lead-v6-word";
     word.textContent = t("الخبر الرئيسي", "Top story");
+    var named = namedAbove(card);
     var clock = document.createElement("span");
     clock.className = "lead-v6-clock";
     clock.textContent = "--:--";
-    top.appendChild(word);
+    if (!named) top.appendChild(word);
     top.appendChild(clock);
     card.insertBefore(top, card.firstChild);
     var media = card.querySelector(":scope > img, :scope > video, :scope > .image-placeholder");
