@@ -31,6 +31,48 @@ If the existing `article_translations` table is present, this migration adds `hu
 
 The optional translation guard expects the established columns `id`, `article_id`, `lang`, `title`, `summary`, `translation_status`, `translation_source`, `reviewed_at`, `reviewed_by`, `published_at` in the existing table. Validate those before applying. The module does not create a parallel guessed translation table. The admin review list shows recorded article text and a source link for comparison; if the stored article itself is translated, compare against the actual external source, not just the stored article.
 
+## What a text edit does to a grade
+
+`private.trust_article_guard` treats a change to `title`, `summary`, `lang`,
+`source_language`, `source_url`, `agency_narrative`, `agency_statement_url`,
+`agency_account_url` or `trust_source_excerpt` as a material edit. When the write
+does not come from an editor session, that same statement sets
+`trust_needs_review = true` and `editorial_trust_status = 'unconfirmed'`, forces
+`verification` to `'unconfirmed'` when it was a confirmed grade, clears
+`trust_reviewed_at` and `trust_reviewed_by`, and marks a translated edition's
+human review as pending.
+
+This is deliberate: a story whose text moved has not been re-read by the person
+who graded it. Three consequences are worth knowing before anyone edits published
+text:
+
+1. A fix made straight against the database, such as removing a sentence,
+   swapping a source or correcting a summary, silently drops the badge to
+   «غير مؤكد» on the next render, even when the fix made the story more accurate.
+   The article page reads `editorial_trust_status`, so the badge changes without
+   anyone touching a grade.
+2. The story reopens in the desk's trust panel. That is the intended prompt for a
+   re-grade, not a fault.
+3. Writing the old grade back by hand is not the repair. It records a review that
+   did not happen, and it means disabling a safeguard to get past the guard. The
+   repair is an editor re-grading the story, which stamps who decided and when.
+
+How to edit published text, in order of preference:
+
+- Edit from the editor session (`admin.html`). The editor identity keeps the
+  grade and the review timestamp intact.
+- If the text has to be changed directly, make the change, then tell the desk
+  which story reopened and what changed, and let an editor re-grade it with the
+  credibility switch. Expect the badge to read «غير مؤكد» until they do.
+- Never disable `trust_article_guard`, and never restore a grade by writing the
+  columns back.
+
+Worked example, 2026-12-28: a clause naming an outlet that had no link on the
+page was removed from the body of story 61399ea7 at the desk's request. The edit
+flipped the story from «مصادر متعددة» to `unconfirmed` in the same statement. The
+grade was then written back by hand, which is the wrong repair for the reason
+above; the desk re-grades after any direct edit.
+
 ## Append-only, sanitized audit
 
 `article_change_log` is created when absent, or extended in place when present. Existing rows, snapshots, and prior corrections remain intact and private. Only its article FK is removed so deleting a story does not cascade-delete the history. Old public policies/grants on the evidence, claims, and audit tables are replaced with editor/admin policies. Log writers are triggers only; authenticated editors have SELECT but no INSERT/UPDATE/DELETE. BEFORE UPDATE/DELETE/TRUNCATE guards also reject privileged mutations unless an administrator deliberately disables the safeguards outside this module.
