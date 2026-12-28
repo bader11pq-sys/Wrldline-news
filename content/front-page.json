@@ -2,6 +2,26 @@
   "editedOn": "2026-12-28",
   "picks": [
     {
+      "url": "/news/52ea06fb-6fb9-41fa-9d11-f17dce1da5b1",
+      "type": "original",
+      "source": {
+        "ar": "WRLDLINE NEWS",
+        "en": "WRLDLINE NEWS"
+      },
+      "desk": {
+        "ar": "أمن ودفاع",
+        "en": "Security and defence"
+      },
+      "title": {
+        "ar": "ناقلة تُصاب بمقذوف مجهول قرب هرمز وطهران تعلن احتراق ثلاث ناقلات بالألغام… و16 سفينة استُهدفت منذ أول ديسمبر",
+        "en": "Tanker hit by unknown projectile near Hormuz as Iran reports three more burning on mines; 16 vessels struck since 1 December"
+      },
+      "deck": {
+        "ar": "هيئة عمليات التجارة البحرية البريطانية تقول إن ناقلة أصيبت بمقذوف مجهول على بعد 18 ميلاً شمال شرق خصب والطاقم بخير، والجيش الإيراني يعلن عبر «تسنيم» احتراق ثلاث ناقلات «مخالفة» بألغام بحرية شرقي هرمز، ومركز المعلومات البحري المشترك يحصي 251 حادثة منذ مارس و16 سفينة…",
+        "en": "Britain’s UK Maritime Trade Operations (UKMTO) said a tanker was struck by an unknown projectile while transiting the Strait of Hormuz, 18 nautical miles north-east of Khasab in Oman, at 19:02 GMT on Sunday evening, adding that the vessel’s master reported the impact,…"
+      }
+    },
+    {
       "url": "/news/1e82591c-82a1-44f5-8970-e432a658a098",
       "type": "original",
       "source": {
@@ -79,26 +99,6 @@
       "deck": {
         "ar": "قال المتحدث باسم القوات المسلحة اليمنية ماجد النزيلي الأحد إن الحوثيين أطلقوا 14 صاروخاً باليستياً ومسيرات انتحارية نحو تعز في 24 ساعة وسقط أحدها في سوق مفرق شرعب، وإن قواته نفذت 1023 عملية استهداف في 7 جبهات أسفرت عن تحييد 509 وتدمير أو إعطاب 176 وسيلة ومعدة.",
         "en": "Fourteen missiles toward city, thousand operations response: Taiz measured military numbers, pays civilians.  Operations per Nuzaili: 161 air strikes, 785 artillery, 20 drones, 25 rockets, 32 sniping; Taiz axis 86 strikes, about 265 neutralised, eastern attack broken."
-      }
-    },
-    {
-      "url": "/news/abec0ffd-b40f-4283-9a6f-3e42ad48b83d",
-      "type": "original",
-      "source": {
-        "ar": "WRLDLINE NEWS",
-        "en": "WRLDLINE NEWS"
-      },
-      "desk": {
-        "ar": "تقنية",
-        "en": "Technology"
-      },
-      "title": {
-        "ar": "اليابان تختبر ذكاء اصطناعياً في استشارات الانتحار… بشرط إخبار المستخدم ومراقبة بشرية وتدخل عاجل",
-        "en": "Japan tests AI in suicide counselling; user informed, human monitoring, urgent intervention required"
-      },
-      "deck": {
-        "ar": "تخطط وزارة الصحة اليابانية مشروعاً تجريبياً من السنة المالية 2027 في أبريل لاستكشاف الذكاء الاصطناعي في استشارات التواصل الاجتماعي لمن لديهم هموم شخصية، مع ارتفاع الانتحار بين الشباب وتلاميذ المدارس.",
-        "en": "Machine listening all night may save, may harm: Japan tests with human eyes open.  Selected private organisations receive financial support several fiscal years, some Line and Facebook services already use AI beside human counsellors."
       }
     }
   ]
