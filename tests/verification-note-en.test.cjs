@@ -37,7 +37,7 @@ const adminJs = read("admin.js");
 assert.match(adminJs, /\$\("verificationNoteEn"\)\.value=a\.verification_note_en\|\|""/, "panel loads the English note");
 assert.match(adminJs, /verification_note_en:\$\("verificationNoteEn"\)\.value\.trim\(\)\|\|null/, "panel saves the English note");
 assert.match(adminJs, /verification_note,verification_note_en/, "panel selects the English note column");
-assert.match(read("admin.html"), /admin\.js\?v=20261222-extrasload/, "admin.js cache-busted past the unwired build and the composer round-trip fixes");
+assert.match(read("admin.html"), /admin\.js\?v=20261229-publishconfirm/, "admin.js cache-busted past the unwired build, the composer round-trip fixes and the publish-confirmation guard");
 console.log("verification-note-en wiring: ok");
 
 // Composer round-trip: a re-save must never write null into a NOT NULL column,
