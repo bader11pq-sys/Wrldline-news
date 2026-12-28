@@ -820,6 +820,14 @@ ${cards}
 }
 /** Test hook: forget the cached homepage picks. */
 export function resetHomePicksCache() { homePicksCache = { at: 0, markup: "" }; }
+/** @param {string} block @param {Date} clock */
+function homeEditionIsStale(block, clock) {
+  const stamped = block.match(/<time[^>]*datetime="(\d{4}-\d{2}-\d{2})"/i);
+  if (!stamped) return true;
+  const edition = Date.parse(`${stamped[1]}T00:00:00Z`);
+  if (!Number.isFinite(edition)) return true;
+  return clock.getTime() - edition > 24 * 60 * 60 * 1000;
+}
 /** @param {WorkerEnv} env @param {typeof fetch} fetchImpl @param {Date} clock */
 async function homePicksMarkup(env, fetchImpl, clock) {
   if (Date.now() - homePicksCache.at < HOME_PICKS_TTL_MS && homePicksCache.markup) return homePicksCache.markup;
@@ -878,7 +886,10 @@ export function createWorker({ fetchImpl = globalThis.fetch.bind(globalThis), no
       const start = html.indexOf(HOME_PICKS_START), end = html.indexOf(HOME_PICKS_END);
       if (start < 0 || end < start) return new Response(html, origin);
       const block = html.slice(start + HOME_PICKS_START.length, end);
-      if (/data-curated="true"/.test(block)) return new Response(html, origin);
+      // A block the newsroom curated is served as committed, and so is an
+      // edition from today: their hand outranks the automatic five. Only an
+      // aged edition is replaced.
+      if (/data-curated="true"/.test(block) || !homeEditionIsStale(block, now())) return new Response(html, origin);
       const markup = await homePicksMarkup(env, fetchImpl, now());
       if (!markup) return new Response(html, origin);
       const headers = new Headers(origin.headers);
