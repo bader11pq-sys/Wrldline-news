@@ -2,26 +2,6 @@
   "editedOn": "2026-12-29",
   "picks": [
     {
-      "url": "/news/c5570fa9-a280-4400-a970-d7dce5723810",
-      "type": "original",
-      "source": {
-        "ar": "WRLDLINE NEWS",
-        "en": "WRLDLINE NEWS"
-      },
-      "desk": {
-        "ar": "عالم",
-        "en": "World"
-      },
-      "title": {
-        "ar": "ترامب يعلن تبادل 1400 أسير بين موسكو وكييف يومي 30 و31 ديسمبر وهدنة تبدأ ليلة رأس السنة",
-        "en": "Trump announces a 1,400-prisoner exchange between Moscow and Kyiv on 30 and 31 December and a truce from New Year’s Eve"
-      },
-      "deck": {
-        "ar": "ترامب يعلن تبادل 1400 أسير بين روسيا وأوكرانيا بواقع 700 لكل جانب يومي 30 و31 ديسمبر في بيلاروسيا، وهدنة تبدأ 31 ديسمبر الساعة 12:01 بتوقيت موسكو، في مرحلة أخيرة من عملية تبادل 3400 أسير، وميدينسكي يؤكد.",
-        "en": "President Donald Trump announced on Tuesday that Russia and Ukraine will exchange 1,400 prisoners of war, 700 from each side, on 30 and 31 December in Belarus, in the final stage of the largest prisoner exchange of the war, and said a truce between the two countries…"
-      }
-    },
-    {
       "url": "/news/35f00f55-360e-46ea-a1ae-5fd6d1a33e32",
       "type": "original",
       "source": {
@@ -99,6 +79,26 @@
       "deck": {
         "ar": "شددت وزارة الداخلية السعودية الاثنين على أن أي وافد لا يغادر بعد انتهاء تأشيرة دخوله يواجه غرامة حتى 50 ألف ريال وسجناً حتى ستة أشهر وترحيلاً، ودعت للإبلاغ عن مخالفات الإقامة والعمل وأمن الحدود على 911 في مكة والمدينة والرياض والشرقية و999 في بقية المناطق.",
         "en": "Saudi Ministry of Interior stressed on Monday any expatriate who fails to leave after entry visa expires will face a fine up to 50,000 riyals, imprisonment up to six months and deportation."
+      }
+    },
+    {
+      "url": "/news/ded21856-dc68-40c1-85e4-ea0b73d5821c",
+      "type": "original",
+      "source": {
+        "ar": "WRLDLINE NEWS",
+        "en": "WRLDLINE NEWS"
+      },
+      "desk": {
+        "ar": "الحقوق والحريات",
+        "en": "Rights and freedoms"
+      },
+      "title": {
+        "ar": "الصليب الأحمر يوصل شحنة طبية ثانية إلى تعز لثلاثة مستشفيات وتسع منشآت صحية",
+        "en": "Red Cross delivers second medical shipment to Taiz for three hospitals and nine facilities"
+      },
+      "deck": {
+        "ar": "أعلنت اللجنة الدولية للصليب الأحمر الثلاثاء توصيل إمدادات طبية أساسية، بينها مواد جراحية، إلى مدينة تعز المحاصرة لدعم ثلاثة مستشفيات وتسع منشآت صحية أخرى تعاني نقصاً حاداً، وهي شحنتها الطبية الثانية إلى المدينة منذ نوفمبر.",
+        "en": "The International Committee of the Red Cross said on Tuesday it delivered essential medical supplies, including surgical materials, to Taiz city to help three hospitals and nine other health facilities address acute shortages, its second medical shipment to reach the…"
       }
     }
   ]
