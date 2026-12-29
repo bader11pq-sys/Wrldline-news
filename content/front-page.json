@@ -2,6 +2,26 @@
   "editedOn": "2026-12-29",
   "picks": [
     {
+      "url": "/news/e922b6fc-3679-4aca-bf6c-4442104f644c",
+      "type": "original",
+      "source": {
+        "ar": "WRLDLINE NEWS",
+        "en": "WRLDLINE NEWS"
+      },
+      "desk": {
+        "ar": "سياسة",
+        "en": "Politics"
+      },
+      "title": {
+        "ar": "جامعة الدول العربية تطرح مبادرة لوقف النزاعات في رمضان: هدنة من 8 فبراير وخمسة ملفات بينها غزة والسودان وإيران",
+        "en": "Arab League proposes a Ramadan conflicts initiative: a truce from 8 February across five files including Gaza, Sudan and Iran"
+      },
+      "deck": {
+        "ar": "الأمين العام لجامعة الدول العربية نبيل فهمي يطرح مبادرة لوقف النزاعات في الوطن العربي ومحيطه خلال رمضان: هدنة قابلة للتمديد من 8 فبراير 2027، وتسهيل المساعدات، ومفاوضات من 10 فبراير، وتشمل فلسطين والسودان واليمن وسوريا ولبنان والنزاع مع إيران.",
+        "en": "Arab League Secretary-General Nabil Fahmy put forward on Tuesday a regional humanitarian, security and political initiative to address conflicts in the Arab world and its regional surroundings during Ramadan, built on a ceasefire starting on 8 February 2027 and…"
+      }
+    },
+    {
       "url": "/news/cb707834-a8af-485c-88af-1b9ca07e3550",
       "type": "original",
       "source": {
@@ -79,26 +99,6 @@
       "deck": {
         "ar": "كوبا تطلب اجتماعين طارئين لمجلس الأمن والجمعية العامة بعد الضربة الأميركية، ومندوبها ينفي أي محادثات مع واشنطن، وروسيا والصين تطلبان جلسة طارئة للمجلس تعقد الثلاثاء في العاشرة صباحاً بتوقيت نيويورك، وترامب يقول إن الضربة حققت أهدافها ويحذر من رد.",
         "en": "Update (29 December 2026): Cuban Foreign Minister Bruno Rodriguez announced that Cuba is severing diplomatic relations with Washington and denied any talks with the US administration, in a separate WRLDLINE report, “Cuba severs diplomatic relations with Washington”."
-      }
-    },
-    {
-      "url": "/news/369757c1-94c0-4664-9549-0b26c007db89",
-      "type": "original",
-      "source": {
-        "ar": "WRLDLINE NEWS",
-        "en": "WRLDLINE NEWS"
-      },
-      "desk": {
-        "ar": "رياضة",
-        "en": "Sport"
-      },
-      "title": {
-        "ar": "قمة الرياضة العالمية تفتتح في دبي وتكشف مؤشر المدن الرياضية: 50 مدينة و22 مؤشراً",
-        "en": "World Sports Summit opens in Dubai and unveils sports cities index: 50 cities and 22 indicators"
-      },
-      "deck": {
-        "ar": "افتتحت الاثنين في دبي النسخة الثانية من قمة الرياضة العالمية بمشاركة أكثر من 2000 من نجوم الرياضة وصناع القرار والمستثمرين، وكُشف في يومها الأول عن مؤشر المدن الرياضية العالمي الأول الذي يغطي 50 مدينة بـ22 مؤشراً. 3 مليار درهم في الناتج المحلي.",
-        "en": "The second edition of the World Sports Summit opened on Monday at Madinat Jumeirah Arena in Dubai, running 28 and 29 December under the theme Uniting the World Through Sports, organised by Dubai Sports Council under patronage of Sheikh Hamdan bin Mohammed bin Rashid."
       }
     }
   ]
