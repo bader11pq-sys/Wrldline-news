@@ -2,6 +2,26 @@
   "editedOn": "2026-12-29",
   "picks": [
     {
+      "url": "/news/8a26eb1b-03aa-45ca-b288-52bcfe0d221c",
+      "type": "original",
+      "source": {
+        "ar": "WRLDLINE NEWS",
+        "en": "WRLDLINE NEWS"
+      },
+      "desk": {
+        "ar": "أمن ودفاع",
+        "en": "Security and defence"
+      },
+      "title": {
+        "ar": "انفجارات في ناقلات بهرمز: طهران تعلن اصطدام خمس سفن بألغام وترامب يتحدث عن «سيطرة كاملة» على المضيق",
+        "en": "Explosions on tankers in Hormuz: Tehran says five vessels hit mines as Trump speaks of “total control” of the strait"
+      },
+      "deck": {
+        "ar": "الحرس الثوري الإيراني يعلن انفجار ثلاث ناقلات بألغام بحرية غربي هرمز وشمالي خصب، والهيئة البريطانية تتحدث عن ناقلتين أصابتهما مقذوفات مجهولة وإصابة أحد أفراد الطاقم، وترامب يقول إن واشنطن تفرض «سيطرة كاملة» على المضيق.",
+        "en": "Iran’s Revolutionary Guards announced on Tuesday that three oil tankers exploded after hitting naval mines west of the Strait of Hormuz and north of the Omani port of Khasab, hours after Britain’s UK Maritime Trade Operations (UKMTO) reported two tankers struck by…"
+      }
+    },
+    {
       "url": "/news/56bf55d8-f900-4de4-bd00-6407d64014e4",
       "type": "original",
       "source": {
@@ -79,26 +99,6 @@
       "deck": {
         "ar": "أجلت القوات المسلحة الأردنية الاثنين الدفعة الحادية والأربعين من الأطفال المرضى في قطاع غزة ضمن مبادرة الممر الطبي الأردني: 18 طفلاً مريضاً يرافقهم 18 من ذويهم إلى مستشفيات أردنية.",
         "en": "Jordanian armed forces evacuated on Monday the forty-first batch of sick children in Gaza Strip under the Jordanian medical corridor initiative, transferring 18 sick children accompanied by 18 relatives to Jordanian hospitals for treatment, according to Jordan News…"
-      }
-    },
-    {
-      "url": "/news/03e6d4cf-f94f-4a22-845f-88a447dd599b",
-      "type": "original",
-      "source": {
-        "ar": "WRLDLINE NEWS",
-        "en": "WRLDLINE NEWS"
-      },
-      "desk": {
-        "ar": "سياسة",
-        "en": "Politics"
-      },
-      "title": {
-        "ar": "وزارة الصحة في غزة: حصيلة الشهداء تبلغ 75 ألفاً منذ بدء الحرب… و1850 قتيلاً منذ سريان وقف إطلاق النار",
-        "en": "Gaza Health Ministry says the death toll has reached 75,000 since the war began, with 1,850 killed since the ceasefire took effect"
-      },
-      "deck": {
-        "ar": "وزارة الصحة في غزة تعلن وصول حصيلة الشهداء الذين وثّقتهم منذ أكتوبر 2023 إلى 75 ألفاً بعد مقتل الممرض أنور أبو ريالة برصاص إسرائيلي شمال غربي المدينة، والمصابين إلى 176 ألفاً و810، مع 1850 قتيلاً منذ سريان وقف إطلاق النار في أكتوبر 2025.",
-        "en": "Gaza’s Health Ministry said on Monday that the number of dead it has documented since the war began in October 2023 has reached 75,000, after the death of nurse Anwar Nahed Abu Riala, shot by Israeli forces in the al-Sudaniya area northwest of Gaza City, according to…"
       }
     }
   ]
