@@ -2,6 +2,26 @@
   "editedOn": "2026-12-29",
   "picks": [
     {
+      "url": "/news/cb707834-a8af-485c-88af-1b9ca07e3550",
+      "type": "original",
+      "source": {
+        "ar": "WRLDLINE NEWS",
+        "en": "WRLDLINE NEWS"
+      },
+      "desk": {
+        "ar": "اقتصاد",
+        "en": "Economy"
+      },
+      "title": {
+        "ar": "«ناقلات» القطرية: إصابة ناقلة الغاز «بو سمرة» بأجسام مجهولة في هرمز دون إصابات بين الطاقم",
+        "en": "Nakilat says its LNG carrier Bu Samra was struck by unidentified objects in Hormuz with no crew injuries"
+      },
+      "deck": {
+        "ar": "شركة «ناقلات» القطرية تعلن إصابة ناقلتها للغاز المسال «بو سمرة» بعدة أجسام مجهولة في مضيف هرمز يوم 28 ديسمبر دون إصابات بين الطاقم، مع أضرار بالسفينة وتقييم جارٍ لأي تأثير بيئي، في ثاني حادثة من نوعها لناقلة قطرية بعد «الشمال».",
+        "en": "Qatar Gas Transport Company (Nakilat) said on Tuesday that its liquefied natural gas carrier Bu Samra was struck by several unidentified objects while sailing in the Strait of Hormuz on Monday 28 December, and confirmed that none of its crew was injured, according to…"
+      }
+    },
+    {
       "url": "/news/8a26eb1b-03aa-45ca-b288-52bcfe0d221c",
       "type": "original",
       "source": {
@@ -79,26 +99,6 @@
       "deck": {
         "ar": "افتتحت الاثنين في دبي النسخة الثانية من قمة الرياضة العالمية بمشاركة أكثر من 2000 من نجوم الرياضة وصناع القرار والمستثمرين، وكُشف في يومها الأول عن مؤشر المدن الرياضية العالمي الأول الذي يغطي 50 مدينة بـ22 مؤشراً. 3 مليار درهم في الناتج المحلي.",
         "en": "The second edition of the World Sports Summit opened on Monday at Madinat Jumeirah Arena in Dubai, running 28 and 29 December under the theme Uniting the World Through Sports, organised by Dubai Sports Council under patronage of Sheikh Hamdan bin Mohammed bin Rashid."
-      }
-    },
-    {
-      "url": "/news/419fc2c9-9296-4fe6-9d1d-cda011030950",
-      "type": "original",
-      "source": {
-        "ar": "WRLDLINE NEWS",
-        "en": "WRLDLINE NEWS"
-      },
-      "desk": {
-        "ar": "مجتمع",
-        "en": "Society"
-      },
-      "title": {
-        "ar": "الأردن يجلي الدفعة 41 من أطفال غزة المرضى: 18 طفلاً و18 مرافقاً إلى مستشفياته",
-        "en": "Jordan evacuates 41st batch of Gaza sick children: 18 children and 18 companions to its hospitals"
-      },
-      "deck": {
-        "ar": "أجلت القوات المسلحة الأردنية الاثنين الدفعة الحادية والأربعين من الأطفال المرضى في قطاع غزة ضمن مبادرة الممر الطبي الأردني: 18 طفلاً مريضاً يرافقهم 18 من ذويهم إلى مستشفيات أردنية.",
-        "en": "Jordanian armed forces evacuated on Monday the forty-first batch of sick children in Gaza Strip under the Jordanian medical corridor initiative, transferring 18 sick children accompanied by 18 relatives to Jordanian hospitals for treatment, according to Jordan News…"
       }
     }
   ]
