@@ -2,6 +2,26 @@
   "editedOn": "2026-12-30",
   "picks": [
     {
+      "url": "/news/327a0bcc-228a-4fc8-a3bc-bb44801889c4",
+      "type": "original",
+      "source": {
+        "ar": "WRLDLINE NEWS",
+        "en": "WRLDLINE NEWS"
+      },
+      "desk": {
+        "ar": "أمن ودفاع",
+        "en": "Security and defence"
+      },
+      "title": {
+        "ar": "مقذوف مجهول يصيب ناقلة في مصفاة جازان… والحوثيون يعلنون أربع عمليات على منشآت سعودية ومطار أبها",
+        "en": "Unidentified projectile hits tanker at Saudi Aramco’s Jazan refinery as Houthis claim four operations, including Abha airport"
+      },
+      "deck": {
+        "ar": "هيئة بحرية بريطانية تقول إن مقذوفاً مجهولاً أصاب ناقلة في مصفاة أرامكو بجازان وأن الطاقم بخير، والدفاع المدني السعودي يعلن انتهاء «الخطر» دون تحديده، والحوثيون يعلنون أربع عمليات على منشآت طاقة ومطار أبها دون تأكيد سعودي، ويطالبون بإخلاء سبعة موانئ على البحر الأحمر.",
+        "en": "An unidentified projectile struck a tanker at a Saudi Aramco refinery in Jazan on Wednesday, the British maritime agency UKMTO said, adding that the crew was safe and no environmental impact had been identified, according to Reuters and BBC Arabic."
+      }
+    },
+    {
       "url": "/news/41c5cbd1-e45a-4753-b587-391061215efc",
       "type": "original",
       "source": {
@@ -79,26 +99,6 @@
       "deck": {
         "ar": "أعلنت روساتوم الاثنين دخول الوحدة الأولى في محطة أكويو النووية بمرسين مرحلة التشغيل الفيزيائي وبدء مناولة وقود نووي فعلي بعد فحص أول تجميعات الوقود ووضعها في حاوية نقل، قبل تحميلها في المفاعل.",
         "en": "Russian state nuclear corporation Rosatom said on Monday Unit 1 of Akkuyu Nuclear Power Plant in Mersin entered physical startup stage, with initial operations involving actual nuclear fuel under way at Turkey first nuclear plant."
-      }
-    },
-    {
-      "url": "/news/2db4e3a2-5204-49af-bc37-267b934750e2",
-      "type": "original",
-      "source": {
-        "ar": "WRLDLINE NEWS",
-        "en": "WRLDLINE NEWS"
-      },
-      "desk": {
-        "ar": "اقتصاد",
-        "en": "Economy"
-      },
-      "title": {
-        "ar": "أسهم الهند تغلق منخفضة مع برنت قرب 91 دولاراً والروبية عند 93.60 مقابل الدولار",
-        "en": "India Sensex and Nifty close lower as Brent near 91 dollars and rupee at 93.60"
-      },
-      "deck": {
-        "ar": "أغلق مؤشر سينسكس الهندي منخفضاً 0.41% عند 82,181.98 نقطة ونيفتي منخفضاً 0.46% عند 25,274.85 الثلاثاء، مع تداول برنت مرتفعاً نحو 0.9% قرب 91 دولاراً وضغط عوائد الخزانة الأميركية على الروبية التي أغلقت عند 93.60 مقابل الدولار، بحسب هندو بزنس لاين.",
-        "en": "85, Hindu BusinessLine reported. 95 dollars. 60 against the dollar amid equity falls and rising US Treasury yields.  India is a large oil importer, and each extra dollar in Brent pressures its currency and inflation together."
       }
     }
   ]
