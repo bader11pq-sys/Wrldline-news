@@ -152,7 +152,7 @@ test("all current browser article and embedded translation projections fit safe 
  const main=read("script.js");
   assert.match(main,/\/rest\/v1\/rpc\/public_home_news_recent/,"script.js must use the public homepage RPC");
   assert.match(read("newsroom.js"),/\/rest\/v1\/rpc\/public_home_news_recent/,"newsroom.js must use the public homepage RPC");
-  const publicRpc=read("supabase/migrations/20261115070000_public_home_news_rpc.sql");
+  const publicRpc=read("supabase/migrations/20261115072000_public_home_news_rpc.sql");
   const projection=publicRpc.match(/returns table\s*\(([\s\S]*?)\)\s*language sql/i)?.[1];
   assert.ok(projection,"public homepage RPC has an explicit return projection");
   for(const privateColumn of ["received_at","ai_confidence","verification_source_count","verification_note","exclusive_reason","exclusive_confidence","trust_review_note","trust_reviewed_by","human_translation_note","human_translation_reviewed_by"]) {

@@ -133,7 +133,7 @@ test("NewsData handler persists through a disposable SQL URL constraint and the 
     values ('https://publisher.example.test/legacy', 'legacy', 'legacy', 'Fixture', now()-interval '3 days', 'published')`);
   for (const name of [
     "20261114043000_separate_newsdata_missed_stories",
-    "20261121120000_public_home_news_recent_v3",
+    "20261121121000_public_home_news_recent_v3",
   ]) await db.exec(migration(name));
 
   const now = Date.now();
