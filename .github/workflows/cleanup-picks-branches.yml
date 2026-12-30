@@ -1,0 +1,63 @@
+name: Clean up merged picks branches
+
+# Why this workflow exists
+# -----------------------
+# Every homepage refresh opens a picks/<timestamp> PR, and the branch survives the merge:
+# there were 20 of them on origin when this was written, and the count only grows. The
+# repository's "automatically delete head branches" setting does not cover these, because
+# the bot PRs are merged by auto-merge.
+#
+# This deletes only branches that are (a) under picks/ and (b) the head of a merged pull
+# request. Anything else is left alone: an unmerged branch, a branch with no PR, or a
+# branch with an open PR is never touched.
+
+on:
+  schedule:
+    - cron: '43 3 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'List what would be deleted without deleting anything'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: read
+
+concurrency:
+  group: cleanup-picks-branches
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    name: Delete merged picks branches
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Delete merged picks/* branches
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          deleted=0
+          kept=0
+          while read -r branch; do
+            [ -z "$branch" ] && continue
+            merged=$(gh pr list --repo "$REPO" --head "$branch" --state merged --json number --jq 'length')
+            if [ "$merged" -gt 0 ]; then
+              if [ "$DRY_RUN" = "true" ]; then
+                echo "would delete $branch (merged PR)"
+              else
+                gh api -X DELETE "repos/$REPO/git/refs/heads/$branch" >/dev/null
+                echo "deleted $branch"
+              fi
+              deleted=$((deleted + 1))
+            else
+              echo "kept $branch (no merged PR)"
+              kept=$((kept + 1))
+            fi
+          done < <(gh api --paginate "repos/$REPO/branches?per_page=100" --jq '.[].name' | grep -E '^picks/' || true)
+          echo "merged picks branches handled: $deleted, left alone: $kept"
