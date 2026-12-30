@@ -27,7 +27,7 @@ test("homepage and newsroom use the restricted public feed RPC", () => {
 });
 
 test("public feed migration does not grant anonymous table access", () => {
-  const migration = read("supabase/migrations/20261115070000_public_home_news_rpc.sql");
+  const migration = read("supabase/migrations/20261115072000_public_home_news_rpc.sql");
   assert.match(migration, /security definer\s+set search_path = pg_catalog/i);
   assert.match(migration, /grant execute on function[\s\S]*?to anon, authenticated/i);
   assert.doesNotMatch(migration, /grant\s+select\s+on\s+public\.articles\s+to\s+anon/i);
@@ -36,7 +36,7 @@ test("public feed migration does not grant anonymous table access", () => {
 test("homepage and newsroom consume the enriched v3 feed and expose verification metadata", () => {
   const homepage = read("script.js");
   const newsroom = read("newsroom.js");
-  const migration = read("supabase/migrations/20261121120000_public_home_news_recent_v3.sql");
+  const migration = read("supabase/migrations/20261121121000_public_home_news_recent_v3.sql");
   assert.ok(homepage.includes("/rest/v1/rpc/public_home_news_recent_v3"));
   assert.ok(newsroom.includes("/rest/v1/rpc/public_home_news_recent_v3"));
   assert.match(homepage, /ai_reader_impact/);
@@ -68,7 +68,7 @@ test("most-read module is backed by published article views and a minimum distin
 
 test("WRLDLINE Shorts uses the allowlisted public news RPC instead of direct articles SELECT", () => {
   const shorts = read("shorts.js");
-  const migration = read("supabase/migrations/20261121120000_public_home_news_recent_v3.sql");
+  const migration = read("supabase/migrations/20261121121000_public_home_news_recent_v3.sql");
   assert.match(shorts, /\/rest\/v1\/rpc\/public_home_news_recent_v3/);
   assert.match(shorts, /method:"POST"/);
   assert.match(shorts, /p_limit:limit/);
