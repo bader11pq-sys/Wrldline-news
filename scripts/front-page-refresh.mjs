@@ -103,7 +103,7 @@ async function main() {
   const picks = await fetchPicks();
   const next = { ...raw, editedOn: new Date().toISOString().slice(0, 10), picks };
   const currentUrls = (raw.picks || []).map((pick) => pick.url).join(",");
-  if (next.editedOn === raw.editedOn && currentUrls === picks.map((pick) => pick.url).join(",")) {
+  if (currentUrls === picks.map((pick) => pick.url).join(",")) {
     console.log("front page: already current");
     return;
   }
