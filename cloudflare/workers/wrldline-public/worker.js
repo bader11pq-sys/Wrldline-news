@@ -515,7 +515,7 @@ export function renderArticle(article, now, trust = null, related = [], readerLa
   if (section && sectionLabel) trail.push({ "@type": "ListItem", position: 2, name: sectionLabel, item: `${PUBLIC_ORIGIN}/section/${section.slug}` });
   trail.push({ "@type": "ListItem", position: trail.length + 1, name: title, item: canonical });
   schema.breadcrumb = { "@type": "BreadcrumbList", itemListElement: trail };
-  const correctionEn = text(article.correction_note_en, 4000); if (l.en && !correctionEn) l.correction = "تصحيح منشور"; const correction = l.en && correctionEn ? correctionEn : text(article.correction_note, 4000);
+  const correctionEn = text(article.correction_note_en, 4000); const correction = l.en && correctionEn ? correctionEn : text(article.correction_note, 4000);
    const { lead, details } = splitLead(summary);
   const readingSummary = text(article.ai_summary, 1200), impact = text(article.ai_reader_impact, 900), watch = text(article.ai_watch_next, 900);
   const whyAr = text(article.ten_why_it_matters_ar, 1200), whyEn = text(article.ten_why_it_matters_en, 1200);
