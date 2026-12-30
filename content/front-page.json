@@ -2,6 +2,26 @@
   "editedOn": "2026-12-30",
   "picks": [
     {
+      "url": "/news/53a44103-3ff0-46cd-9558-3cd2a4b6b5a2",
+      "type": "original",
+      "source": {
+        "ar": "WRLDLINE NEWS",
+        "en": "WRLDLINE NEWS"
+      },
+      "desk": {
+        "ar": "سياسة",
+        "en": "Politics"
+      },
+      "title": {
+        "ar": "إطلاق نار على دورية إسرائيلية في ريف درعا… وروايات متضاربة عن إصابة مدني وحصار الدورية",
+        "en": "Israeli patrol fired on in Daraa countryside, with conflicting accounts of a wounded civilian and a surrounded patrol"
+      },
+      "deck": {
+        "ar": "الجيش الإسرائيلي يقول إن قوة له تعرضت لإطلاق نار في «منطقة التأمين» جنوبي سوريا دون إصابات، والمرصد السوري يقول إن دورية من ثماني سيارات دخلت قرية عابدين لاعتقال شاب فحاصرها الأهالي وأُصيب مدني، وسط تضارب حول مصير المصاب ومصير الدورية.",
+        "en": "The Israeli military said on Wednesday evening that its forces came under fire during “military activity” in what it calls a “defensive security zone” in southern Syria, with no injuries to its troops, while Syrian sources reported a clash and a civilian wounded in…"
+      }
+    },
+    {
       "url": "/news/05393db7-b675-478e-8fb4-ff4fc70092d4",
       "type": "original",
       "source": {
@@ -79,26 +99,6 @@
       "deck": {
         "ar": "أغلقت معظم بورصات الخليج الأربعاء على ارتفاع محدود رغم مخاطر الشحن وهبوط برنت إلى 87.45 دولاراً، فصعدت السعودية 0.2 بالمئة إلى 9,765.54 ودبي 0.2 بالمئة والبحرين 0.60 بالمئة، فيما تراجعت قطر 0.81 بالمئة إلى 10,505.31 والكويت 0.08 بالمئة.",
         "en": "Most Gulf stock markets closed modestly higher on Wednesday, as investors balanced gains in major bank and energy shares against Houthi strikes on Saudi Arabia and risks threatening regional shipping. 18 points. 4 percent."
-      }
-    },
-    {
-      "url": "/news/e93d6f48-9cad-4faf-bfea-73c56321f30f",
-      "type": "original",
-      "source": {
-        "ar": "WRLDLINE NEWS",
-        "en": "WRLDLINE NEWS"
-      },
-      "desk": {
-        "ar": "الحقوق والحريات",
-        "en": "Rights and freedoms"
-      },
-      "title": {
-        "ar": "أولي: الأورومتوسطي يطالب بمراجعة سجن الأكاديمية المصرية بسمة فرحات عامين في السعودية على منشورات غزة 2023",
-        "en": "Preliminary: Euro-Med Monitor demands review of Egyptian academic Basma Farhat two-year Saudi prison sentence over 2023 Gaza posts"
-      },
-      "deck": {
-        "ar": "طالب المرصد الأورومتوسطي بمراجعة عاجلة لحكم ابتدائي بسجن الأكاديمية المصرية بسمة فرحات عامين وغرامة 20,000 ريال في السعودية، بعد احتجازها منذ أكتوبر 2026 على خلفية منشور فيسبوك عام 2023 تضامناً مع أطفال غزة بحسب أسرتها، دون نشر لائحة الاتهام أو الحكم.",
-        "en": "Euro-Med Human Rights Monitor expressed grave concern over a Saudi first-instance judgment imprisoning Egyptian academic Dr Basma Medhat Farhat for 2 years, fining her 20,000 riyals and confiscating her phone, over what available information indicates was expression…"
       }
     }
   ]
