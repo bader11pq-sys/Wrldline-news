@@ -36,3 +36,24 @@ test("migrations: the files that share the 2026-11-14 ingestion window are disti
   const versions = day.map(prefix);
   assert.equal(new Set(versions).size, versions.length, "2026-11-14 migrations collide on a version");
 });
+
+
+test("migrations: the accepted-historical list is well formed", () => {
+  const file = path.join(dir, "accepted-historical.txt");
+  assert.ok(fs.existsSync(file), "supabase/migrations/accepted-historical.txt is missing");
+  const entries = fs
+    .readFileSync(file, "utf8")
+    .split("\n")
+    .map((line) => line.trim())
+    .filter((line) => line && !line.startsWith("#"));
+  assert.ok(entries.length > 0, "the accepted-historical list should name the pre-repository versions");
+  for (const entry of entries) {
+    assert.match(entry, /^\d{8,14}$/, entry + " is not a version");
+  }
+  assert.equal(new Set(entries).size, entries.length, "the accepted-historical list repeats a version");
+  assert.deepEqual(entries, [...entries].sort(), "the accepted-historical list is not sorted");
+  const inRepo = new Set(files.map(prefix));
+  for (const entry of entries) {
+    assert.ok(!inRepo.has(entry), entry + " is accepted as historical but exists in the repository");
+  }
+});
