@@ -1,0 +1,62 @@
+name: Migrations register check
+
+# Why this workflow exists
+# -----------------------
+# Production migrations are applied by hand in the Supabase SQL dashboard, because
+# staging-migrations.yml is staging-only by design. Nothing wrote the version back, so the
+# register drifted from the repository: 20261126030000 was applied, then a later migration
+# revoked its grant, and the desk lost the dated-updates widget without anyone noticing.
+#
+# This check compares the register with supabase/migrations and opens one issue when they
+# disagree. Versions listed in supabase/migrations/accepted-historical.txt are ignored, so
+# the pre-repository history never raises an issue.
+
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: migrations-register-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Register versus repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Compare the register with the repository
+        id: drift
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          set +e
+          node scripts/migrations-register-check.mjs . > register-report.txt 2>&1
+          echo "status=$?" >> "$GITHUB_OUTPUT"
+          cat register-report.txt
+      - name: Open or update the drift issue
+        if: steps.drift.outputs.status != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Migrations register drift"
+          body_file=register-report.txt
+          existing=$(gh issue list --state open --search "in:title "$title"" --json number --jq '.[0].number')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body-file "$body_file"
+          else
+            gh issue create --title "$title" --body-file "$body_file"
+          fi
+      - name: Fail when there is drift
+        if: steps.drift.outputs.status != '0'
+        run: exit 1
