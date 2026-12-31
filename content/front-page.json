@@ -2,6 +2,26 @@
   "editedOn": "2026-12-31",
   "picks": [
     {
+      "url": "/news/90dba290-ef6b-409c-96f8-c555f576425b",
+      "type": "original",
+      "source": {
+        "ar": "WRLDLINE NEWS",
+        "en": "WRLDLINE NEWS"
+      },
+      "desk": {
+        "ar": "أمن ودفاع",
+        "en": "Security and defence"
+      },
+      "title": {
+        "ar": "الدفاع الجوي السعودي يعترض صاروخاً باليستياً باتجاه منطقة الرياض… والحوثيون طالبوا بإخلاء برج المجدول",
+        "en": "Saudi air defence intercepts ballistic missile aimed at Riyadh after Houthis told residents to evacuate Majdoul Tower"
+      },
+      "deck": {
+        "ar": "التحالف بقيادة السعودية يعلن أن الدفاع الجوي اعترض ودمّر صاروخاً باليستياً حوثياً باتجاه منطقة الرياض، والدفاع المدني يعلن زوال الخطر بعد إنذار مبكر، والحوثيون كانوا قد طالبوا بإخلاء برج المجدول ووصفوه بأنه هدف مشروع، دون إعلان أضرار أو إصابات.",
+        "en": "The spokesman for the Saudi-led coalition supporting Yemen’s legitimate government, Maj Gen Turki al-Maliki, said air defence “intercepted and destroyed a ballistic missile launched by the Houthi terrorist militia towards the Riyadh region”, according to the Saudi…"
+      }
+    },
+    {
       "url": "/news/3d3f48c0-a538-4cc7-b32c-2d16b6f804dc",
       "type": "original",
       "source": {
@@ -79,26 +99,6 @@
       "deck": {
         "ar": "ارتفعت حصيلة انهيار مبنى من 4 طوابق في ليفركوزن بعد انفجار فجر الاثنين إلى 8 قتلى بينهم طفلة في 7 من عمرها، وأنهى الإنقاذ بحثه الأربعاء فيما تحقق الشرطة مع ساكن في 56 من عمره للاشتباه بانفجار متعمد وهو بحالة حرجة ولم يُستجوب بعد.",
         "en": "Rescue workers ended their search on Wednesday in the rubble of a 4-storey residential building that collapsed in Leverkusen, western Germany, after an explosion early Monday, recovering the body of the last missing person to raise the toll to 8 dead including a…"
-      }
-    },
-    {
-      "url": "/news/ca469d1b-74a8-40cb-a29c-a20ab3f6c179",
-      "type": "original",
-      "source": {
-        "ar": "WRLDLINE NEWS",
-        "en": "WRLDLINE NEWS"
-      },
-      "desk": {
-        "ar": "اقتصاد",
-        "en": "Economy"
-      },
-      "title": {
-        "ar": "إدارة الطيران الأميركية تمدد قيود الطيران فوق شرق كوبا حتى 1 يناير وشركات تلغي رحلات هافانا",
-        "en": "FAA extends eastern Cuba flight restrictions through January 1 as airlines cancel Havana flights"
-      },
-      "deck": {
-        "ar": "مددت إدارة الطيران الأميركية قيود الطيران فوق شرق كوبا حتى 14:00 بتوقيت شرق الولايات المتحدة في 1 يناير لمخاطر النشاط العسكري، فيما علقت ساوث ويست ودلتا وأميركان رحلات هافانا حتى 1 يناير، بعد إلغاء 65 بالمئة من رحلات وصول هافانا و75 بالمئة من مغادرتها الثلاثاء.",
-        "en": "The US Federal Aviation Administration extended on Wednesday its remaining flight restrictions over parts of eastern Cuba through 14:00 Eastern Time on Friday, January 1, citing continued safety risks associated with ongoing military activity."
       }
     }
   ]
