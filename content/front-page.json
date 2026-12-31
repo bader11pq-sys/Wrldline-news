@@ -2,6 +2,26 @@
   "editedOn": "2026-12-31",
   "picks": [
     {
+      "url": "/news/2475b3c0-a850-4f4d-8939-b30c2eb6d241",
+      "type": "original",
+      "source": {
+        "ar": "WRLDLINE NEWS",
+        "en": "WRLDLINE NEWS"
+      },
+      "desk": {
+        "ar": "أمن ودفاع",
+        "en": "Security and defence"
+      },
+      "title": {
+        "ar": "حريق في سفينة نقل سيارات قبالة الفجيرة بعد إصابتها بمقذوف… ونحو 3 آلاف سيارة صينية على متنها",
+        "en": "Fire aboard a car carrier off Fujairah after it was hit by a projectile, with about 3,000 Chinese cars on board"
+      },
+      "deck": {
+        "ar": "هيئة عمليات التجارة البحرية البريطانية تعلن إصابة سفينة لنقل السيارات بمقذوف مجهول واندلاع حريق على متنها قبالة الفجيرة، ومحللون يعرّفونها بأنها الناقلة «واي تي فيكتوري» التي تحمل نحو ثلاثة آلاف سيارة صينية، دون إعلان مسؤولية أو حصيلة للطاقم.",
+        "en": "A vehicle carrier was struck by an unidentified projectile and caught fire off the coast of Fujairah in the UAE on Wednesday, according to the British maritime agency UKMTO, as reported by The Maritime Executive, Asharq Business, Anadolu and Al-Arabiya English."
+      }
+    },
+    {
       "url": "/news/53919d1c-1c00-4c16-9fba-e3a4e520761d",
       "type": "original",
       "source": {
@@ -79,26 +99,6 @@
       "deck": {
         "ar": "الجيش الإسرائيلي يقول إن قوة له تعرضت لإطلاق نار في «منطقة التأمين» جنوبي سوريا دون إصابات، والمرصد السوري يقول إن دورية من ثماني سيارات دخلت قرية عابدين لاعتقال شاب فحاصرها الأهالي وأُصيب مدني، وسط تضارب حول مصير المصاب ومصير الدورية.",
         "en": "The Israeli military said on Wednesday evening that its forces came under fire during “military activity” in what it calls a “defensive security zone” in southern Syria, with no injuries to its troops, while Syrian sources reported a clash and a civilian wounded in…"
-      }
-    },
-    {
-      "url": "/news/05393db7-b675-478e-8fb4-ff4fc70092d4",
-      "type": "original",
-      "source": {
-        "ar": "WRLDLINE NEWS",
-        "en": "WRLDLINE NEWS"
-      },
-      "desk": {
-        "ar": "مجتمع",
-        "en": "Society"
-      },
-      "title": {
-        "ar": "كوريا الجنوبية تنهي 2026 دون إرسال طفل واحد للتبني بالخارج أول مرة منذ 7 عقود",
-        "en": "South Korea ends 2026 without sending a single child abroad for adoption, first time in seven decades"
-      },
-      "deck": {
-        "ar": "تنهي كوريا الجنوبية 2026 دون إرسال طفل واحد للتبني بالخارج لغير الأقارب أول مرة منذ 7 عقود، بعد إرسال نحو 200,000 طفل منذ حرب 1950-1953، وانخفاض الموافقات إلى 24 في 2025، مع خطة إنهاء البرنامج بحلول 2029 ونية إبقاء العدد صفراً قبلها.",
-        "en": "South Korea is set to end 2026 without sending a single child abroad for adoption, a first in 7 decades, government officials said on Tuesday, as it moves to shut down a foreign adoption programme tarnished by widespread fraud and wrongful family separations."
       }
     }
   ]
