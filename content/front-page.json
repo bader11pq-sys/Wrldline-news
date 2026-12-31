@@ -1,6 +1,26 @@
 {
-  "editedOn": "2026-12-30",
+  "editedOn": "2026-12-31",
   "picks": [
+    {
+      "url": "/news/3d3f48c0-a538-4cc7-b32c-2d16b6f804dc",
+      "type": "original",
+      "source": {
+        "ar": "WRLDLINE NEWS",
+        "en": "WRLDLINE NEWS"
+      },
+      "desk": {
+        "ar": "الحقوق والحريات",
+        "en": "Rights and freedoms"
+      },
+      "title": {
+        "ar": "مقتل مصور الجزيرة الطيب حسن في هجوم مسيّرات على فندق بالقضارف شرقي السودان",
+        "en": "Al Jazeera cameraman Eltayib Hassan killed in drone attack on a hotel in Gadarif, eastern Sudan"
+      },
+      "deck": {
+        "ar": "مصور الجزيرة الطيب حسن يُقتل بهجوم مسيّرات على فندق الربوة في القضارف شرقي السودان، والجزيرة تقول إن مسيّرة استهدفت غرفته مباشرة وإن زملاءه حاولوا إخراجه قبل ضربة ثانية، ومصادر عسكرية سودانية تنسب المسيّرات للدعم السريع التي لم تعلق.",
+        "en": "Al Jazeera cameraman Eltayib Hassan was killed when drones struck the Al-Rabwa hotel in the city of Gadarif in eastern Sudan, according to Al Jazeera Arabic, Al Jazeera English and the Sudanese outlet Al-Rai Al-Sudani."
+      }
+    },
     {
       "url": "/news/53a44103-3ff0-46cd-9558-3cd2a4b6b5a2",
       "type": "original",
@@ -79,26 +99,6 @@
       "deck": {
         "ar": "مددت إدارة الطيران الأميركية قيود الطيران فوق شرق كوبا حتى 14:00 بتوقيت شرق الولايات المتحدة في 1 يناير لمخاطر النشاط العسكري، فيما علقت ساوث ويست ودلتا وأميركان رحلات هافانا حتى 1 يناير، بعد إلغاء 65 بالمئة من رحلات وصول هافانا و75 بالمئة من مغادرتها الثلاثاء.",
         "en": "The US Federal Aviation Administration extended on Wednesday its remaining flight restrictions over parts of eastern Cuba through 14:00 Eastern Time on Friday, January 1, citing continued safety risks associated with ongoing military activity."
-      }
-    },
-    {
-      "url": "/news/eee73af2-3e49-4be4-b53a-35254f952a58",
-      "type": "original",
-      "source": {
-        "ar": "WRLDLINE NEWS",
-        "en": "WRLDLINE NEWS"
-      },
-      "desk": {
-        "ar": "اقتصاد",
-        "en": "Economy"
-      },
-      "title": {
-        "ar": "بورصات الخليج تغلق على ارتفاع محدود الأربعاء وقطر وحدها تتراجع 0.8 بالمئة وسط مخاطر الشحن",
-        "en": "Gulf bourses close modestly higher Wednesday, Qatar alone down 0.8 percent amid shipping risks"
-      },
-      "deck": {
-        "ar": "أغلقت معظم بورصات الخليج الأربعاء على ارتفاع محدود رغم مخاطر الشحن وهبوط برنت إلى 87.45 دولاراً، فصعدت السعودية 0.2 بالمئة إلى 9,765.54 ودبي 0.2 بالمئة والبحرين 0.60 بالمئة، فيما تراجعت قطر 0.81 بالمئة إلى 10,505.31 والكويت 0.08 بالمئة.",
-        "en": "Most Gulf stock markets closed modestly higher on Wednesday, as investors balanced gains in major bank and energy shares against Houthi strikes on Saudi Arabia and risks threatening regional shipping. 18 points. 4 percent."
       }
     }
   ]
