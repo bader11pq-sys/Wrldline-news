@@ -2,6 +2,26 @@
   "editedOn": "2026-12-31",
   "picks": [
     {
+      "url": "/news/769a1315-2cfb-4f39-b8d3-0706369dfc42",
+      "type": "original",
+      "source": {
+        "ar": "WRLDLINE NEWS",
+        "en": "WRLDLINE NEWS"
+      },
+      "desk": {
+        "ar": "عالم",
+        "en": "World"
+      },
+      "title": {
+        "ar": "أكثر من 65 قتيلاً في انهيار جليدي دفن قرية في كشمير الخاضعة للهند",
+        "en": "More than 65 killed as an avalanche buries a village in Indian-administered Kashmir"
+      },
+      "deck": {
+        "ar": "انهيار جليدي يدفن قرية غوند غول الشيخ في وادي غوريز بكشمير الخاضعة للهند: وزير اتحادي يقول إن أكثر من 65 شخصاً قُتلوا، والشرطة تعلن انتشال 28 جثة و«القرية بأكملها مدفونة»، وحصيلة رسمية أولية بـ31 قتيلاً و25 مفقوداً، والإنقاذ يعوقه الثلج وانقطاع الطرق.",
+        "en": "More than 65 people have been killed by an avalanche that buried the village of Gund Gul Sheikh in the Gurez valley of Bandipora district in Indian-administered Kashmir, near the Line of Control, after days of heavy snowfall, according to The Guardian, BBC News and Al…"
+      }
+    },
+    {
       "url": "/news/9a925941-c20f-42e6-99c3-2d13b11872c6",
       "type": "original",
       "source": {
@@ -79,26 +99,6 @@
       "deck": {
         "ar": "تقييم لوكالة الاستخبارات المركزية الأميركية يقول إن المسيّرات الكوبية لا تستطيع الوصول إلى البر الأميركي، وإن هافانا لم تطوّر بعد قدرات بعيدة المدى، ما يثير تساؤلات حول مبررات ضربات ترامب على برنامج المسيّرات، وفق «سي إن إن» و«سي بي إس».",
         "en": "A recent CIA assessment concluded that drones made in Cuba cannot reach the United States mainland, and that some officials inside the Cuban government were wary of trying to develop long-range drones, according to three sources familiar with it quoted by CNN and…"
-      }
-    },
-    {
-      "url": "/news/90dba290-ef6b-409c-96f8-c555f576425b",
-      "type": "original",
-      "source": {
-        "ar": "WRLDLINE NEWS",
-        "en": "WRLDLINE NEWS"
-      },
-      "desk": {
-        "ar": "أمن ودفاع",
-        "en": "Security and defence"
-      },
-      "title": {
-        "ar": "الدفاع الجوي السعودي يعترض صاروخاً باليستياً باتجاه منطقة الرياض… والحوثيون طالبوا بإخلاء برج المجدول",
-        "en": "Saudi air defence intercepts ballistic missile aimed at Riyadh after Houthis told residents to evacuate Majdoul Tower"
-      },
-      "deck": {
-        "ar": "التحالف بقيادة السعودية يعلن أن الدفاع الجوي اعترض ودمّر صاروخاً باليستياً حوثياً باتجاه منطقة الرياض، والدفاع المدني يعلن زوال الخطر بعد إنذار مبكر، والحوثيون كانوا قد طالبوا بإخلاء برج المجدول ووصفوه بأنه هدف مشروع، دون إعلان أضرار أو إصابات.",
-        "en": "The spokesman for the Saudi-led coalition supporting Yemen’s legitimate government, Maj Gen Turki al-Maliki, said air defence “intercepted and destroyed a ballistic missile launched by the Houthi terrorist militia towards the Riyadh region”, according to the Saudi…"
       }
     }
   ]
