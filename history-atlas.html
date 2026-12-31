@@ -88,7 +88,7 @@ const root=document.getElementById('timeAtlas');if(!root)return;
 const $=s=>root.querySelector(s);
 const base=root.dataset.base||'atlas-data/';
 const cv=$('canvas'),labels=$('.za-labels'),slider=$('#zaRange'),card=$('.za-card'),q=$('#zaSearch'),results=$('.za-results'),status=$('#zaStatus'),mapCount=$('#zaMapCount');
-const ERAS=[['العالم القديم','Ancient',-3000,'#b58b45'],['العصر الكلاسيكي','Classical',-500,'#a65b40'],['العصور الوسطى','Medieval',500,'#468a8f'],['بدايات العصر الحديث','Early modern',1492,'#5b67ad'],['العصر الحديث','Modern',1800,'#82569f']];
+const ERAS=[['ما قبل التاريخ','Prehistory',-123000,'#7a6b52'],['العالم القديم','Ancient',-3000,'#b58b45'],['العصر الكلاسيكي','Classical',-500,'#a65b40'],['العصور الوسطى','Medieval',500,'#468a8f'],['بدايات العصر الحديث','Early modern',1492,'#5b67ad'],['العصر الحديث','Modern',1800,'#82569f']];
 let en=document.documentElement.lang==='en';
 const S={
  search:['ابحث عن دولة أو إمبراطورية','Search a state or empire'],prev:['السابق','Previous'],next:['التالي','Next'],play:['تشغيل','Play'],pause:['إيقاف','Pause'],
