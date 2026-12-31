@@ -2,6 +2,26 @@
   "editedOn": "2026-12-31",
   "picks": [
     {
+      "url": "/news/e985f083-2a7e-4ae5-9908-685520736daf",
+      "type": "original",
+      "source": {
+        "ar": "WRLDLINE NEWS",
+        "en": "WRLDLINE NEWS"
+      },
+      "desk": {
+        "ar": "سياسة",
+        "en": "Politics"
+      },
+      "title": {
+        "ar": "اليونيفيل تطوي ولايتها بعد 48 عاماً في لبنان… وانسحاب تدريجي يبدأ غداً",
+        "en": "UNIFIL ends its mandate after 48 years in Lebanon as a yearlong withdrawal begins"
+      },
+      "deck": {
+        "ar": "ولاية اليونيفيل تنتهي بعد 48 عاماً في لبنان، وانسحاب تدريجي يبدأ في 1 يناير 2027 ويكتمل خلال عام: القرار 2844 يجيز مهام انتقالية بينها إزالة الألغام ودعم البحرية اللبنانية، ومجلس الأمن يتوقع أن يقرر في مارس مستقبل الدعم الدولي للبنان، والأمين العام يحذر من أن الهجمات…",
+        "en": "The mandate of the UN Interim Force in Lebanon (UNIFIL) expires on Thursday after nearly 48 years since its establishment, and its phased withdrawal begins on 1 January 2027, to be completed within one year, according to the mission and the United Nations."
+      }
+    },
+    {
       "url": "/news/34a55940-b699-4a69-bf4e-34bbcf6c5cb8",
       "type": "original",
       "source": {
@@ -79,26 +99,6 @@
       "deck": {
         "ar": "أغلقت مسقط 2026 مرتفعة أكثر من 28% ودبي 14.9%، بينما خسرت 4 بورصات خليجية من 7 سنوياً بقيادة البحرين بنحو 12% والسعودية 6.76%، بحسب أرقام إغلاق 31 ديسمبر.",
         "en": "4% to 10,234 points, according to closing figures reported by Erem Business. 8%, and Bahrain at 1,811 points down about 12%, the worst in the Gulf."
-      }
-    },
-    {
-      "url": "/news/5b1d6e09-796b-4148-beb7-9d9175f31b14",
-      "type": "original",
-      "source": {
-        "ar": "WRLDLINE NEWS",
-        "en": "WRLDLINE NEWS"
-      },
-      "desk": {
-        "ar": "اقتصاد",
-        "en": "Economy"
-      },
-      "title": {
-        "ar": "النفط يقفز أكثر من 5% في آخر جلسات 2026 وبرنت عند 89.02 دولاراً وسط مخاوف ضربات على إيران",
-        "en": "Oil jumps more than 5% in final 2026 sessions with Brent at 89.02 dollars amid Iran strike fears"
-      },
-      "deck": {
-        "ar": "ارتفع برنت 5.57% إلى 89.02 دولاراً وغرب تكساس 5.74% إلى 80.74 دولاراً في قراءة داخل جلسة 31 ديسمبر 2026، متجهين لأقوى مكاسب سنوية منذ 2021 وسط مخاوف ضربات أميركية على إيران.",
-        "en": "74 dollars. 3%, according to Reuters.  Both benchmarks head for their strongest annual gains since 2021, Brent by more than 40% in 2026 and WTI by more than 30%."
       }
     }
   ]
