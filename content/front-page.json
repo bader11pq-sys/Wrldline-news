@@ -2,6 +2,46 @@
   "editedOn": "2026-12-31",
   "picks": [
     {
+      "url": "/news/9a925941-c20f-42e6-99c3-2d13b11872c6",
+      "type": "original",
+      "source": {
+        "ar": "WRLDLINE NEWS",
+        "en": "WRLDLINE NEWS"
+      },
+      "desk": {
+        "ar": "الحقوق والحريات",
+        "en": "Rights and freedoms"
+      },
+      "title": {
+        "ar": "4400 قتيل ومفقود في البحر خلال 2026… نحو 90 شخصاً كل أسبوع",
+        "en": "4,400 dead or missing at sea in 2026, about 90 people every week"
+      },
+      "deck": {
+        "ar": "المفوضية السامية لشؤون اللاجئين: 4400 شخص على الأقل سُجّلوا أمواتاً أو مفقودين على ستة مسارات بحرية في 2026، نحو 90 أسبوعياً، بينهم 2233 على مسارات المتوسط بارتفاع 15%، والمسار الأوسط يبقى الأخطر بـ1133 حالة، و820 معظمهم من الروهينغا في جنوب وجنوب شرق آسيا.",
+        "en": "At least 4,400 people were reported dead or missing in 2026 across six major maritime routes worldwide, the UN Refugee Agency said, roughly 90 people a week, warning that the figures are minimum estimates and that the true toll is likely higher."
+      }
+    },
+    {
+      "url": "/news/ad821439-5eb9-4d0b-93cb-63bc3d618e9b",
+      "type": "original",
+      "source": {
+        "ar": "WRLDLINE NEWS",
+        "en": "WRLDLINE NEWS"
+      },
+      "desk": {
+        "ar": "سياسة",
+        "en": "Politics"
+      },
+      "title": {
+        "ar": "ترامب يدرس استئناف ضربات واسعة على إيران… وطهران: «مستعدون للحرب أكثر من أي وقت»",
+        "en": "Trump weighs resuming large-scale strikes on Iran as Tehran says it is “ready for war, more ready than ever”"
+      },
+      "deck": {
+        "ar": "«أكسيوس» و«نيويورك تايمز»: ترامب بحث مع فريقه للأمن القومي استئناف عمليات قتالية واسعة في إيران ولم يحسم قراره، بينما يقول عراقجي إن طهران «مستعدة للحرب أكثر من أي وقت» ويحذر من تهديد للمنطقة كلها، والجيش الإيراني يعلن احتراق سبع ناقلات بألغام في هرمز في رواية لم…",
+        "en": "Axios and The New York Times reported on Wednesday that President Donald Trump discussed with his national security team at his Mar-a-Lago residence in Florida the possibility of resuming major combat operations in Iran in the coming days, and that he has not yet made…"
+      }
+    },
+    {
       "url": "/news/2475b3c0-a850-4f4d-8939-b30c2eb6d241",
       "type": "original",
       "source": {
@@ -59,46 +99,6 @@
       "deck": {
         "ar": "التحالف بقيادة السعودية يعلن أن الدفاع الجوي اعترض ودمّر صاروخاً باليستياً حوثياً باتجاه منطقة الرياض، والدفاع المدني يعلن زوال الخطر بعد إنذار مبكر، والحوثيون كانوا قد طالبوا بإخلاء برج المجدول ووصفوه بأنه هدف مشروع، دون إعلان أضرار أو إصابات.",
         "en": "The spokesman for the Saudi-led coalition supporting Yemen’s legitimate government, Maj Gen Turki al-Maliki, said air defence “intercepted and destroyed a ballistic missile launched by the Houthi terrorist militia towards the Riyadh region”, according to the Saudi…"
-      }
-    },
-    {
-      "url": "/news/3d3f48c0-a538-4cc7-b32c-2d16b6f804dc",
-      "type": "original",
-      "source": {
-        "ar": "WRLDLINE NEWS",
-        "en": "WRLDLINE NEWS"
-      },
-      "desk": {
-        "ar": "الحقوق والحريات",
-        "en": "Rights and freedoms"
-      },
-      "title": {
-        "ar": "مقتل مصور الجزيرة الطيب حسن في هجوم مسيّرات على فندق بالقضارف شرقي السودان",
-        "en": "Al Jazeera cameraman Eltayib Hassan killed in drone attack on a hotel in Gadarif, eastern Sudan"
-      },
-      "deck": {
-        "ar": "مصور الجزيرة الطيب حسن يُقتل بهجوم مسيّرات على فندق الربوة في القضارف شرقي السودان، والجزيرة تقول إن مسيّرة استهدفت غرفته مباشرة وإن زملاءه حاولوا إخراجه قبل ضربة ثانية، ومصادر عسكرية سودانية تنسب المسيّرات للدعم السريع التي لم تعلق.",
-        "en": "Al Jazeera cameraman Eltayib Hassan was killed when drones struck the Al-Rabwa hotel in the city of Gadarif in eastern Sudan, according to Al Jazeera Arabic, Al Jazeera English and the Sudanese outlet Al-Rai Al-Sudani."
-      }
-    },
-    {
-      "url": "/news/53a44103-3ff0-46cd-9558-3cd2a4b6b5a2",
-      "type": "original",
-      "source": {
-        "ar": "WRLDLINE NEWS",
-        "en": "WRLDLINE NEWS"
-      },
-      "desk": {
-        "ar": "سياسة",
-        "en": "Politics"
-      },
-      "title": {
-        "ar": "إطلاق نار على دورية إسرائيلية في ريف درعا… وروايات متضاربة عن إصابة مدني وحصار الدورية",
-        "en": "Israeli patrol fired on in Daraa countryside, with conflicting accounts of a wounded civilian and a surrounded patrol"
-      },
-      "deck": {
-        "ar": "الجيش الإسرائيلي يقول إن قوة له تعرضت لإطلاق نار في «منطقة التأمين» جنوبي سوريا دون إصابات، والمرصد السوري يقول إن دورية من ثماني سيارات دخلت قرية عابدين لاعتقال شاب فحاصرها الأهالي وأُصيب مدني، وسط تضارب حول مصير المصاب ومصير الدورية.",
-        "en": "The Israeli military said on Wednesday evening that its forces came under fire during “military activity” in what it calls a “defensive security zone” in southern Syria, with no injuries to its troops, while Syrian sources reported a clash and a civilian wounded in…"
       }
     }
   ]
