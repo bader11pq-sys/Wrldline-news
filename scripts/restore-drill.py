@@ -9,6 +9,7 @@ import uuid
 from pathlib import Path
 from backup_common import fingerprints, inspect_local, psql, run, sql_literal, start_container, stop_container, validate_manifest
 
+SYSTEM_SCHEMAS = {"pg_catalog", "information_schema", "pg_toast"}
 
 def restore_drill(backup, identity, require_real=False, *, progress=None):
     # Progress is opt-in from the synthetic runner, never enabled by backup metadata.
@@ -48,10 +49,34 @@ def restore_drill(backup, identity, require_real=False, *, progress=None):
                 role_name = '"' + role['name'].replace('"','""') + '"'
                 psql(name, f"create role {role_name} nologin {'bypassrls' if role['bypassrls'] else 'nobypassrls'};")
             stage("restore_extensions")
+            unavailable = []
             for extension in manifest["extensions"]:
+                # Postgres refuses to create a system schema ("unacceptable schema
+                # name pg_catalog"), and pg_cron is installed into pg_catalog on the
+                # source project. Its own tables live in the cron schema, which this
+                # export never carried, so the drill recreates the extension only
+                # where a schema of ours holds it.
+                if extension["schema"] in SYSTEM_SCHEMAS:
+                    continue
                 schema = '"' + extension['schema'].replace('"','""') + '"'
                 ext = '"' + extension['name'].replace('"','""') + '"'
-                psql(name, f"create schema if not exists {schema}; create extension if not exists {ext} with schema {schema} version {sql_literal(extension['version'])};")
+                statement = f"create schema if not exists {schema}; create extension if not exists {ext} with schema {schema} version {sql_literal(extension['version'])};"
+                try:
+                    psql(name, statement)
+                except subprocess.CalledProcessError as error:
+                    message = (error.stderr or b"").decode("utf-8", "replace")
+                    # The stock Postgres image does not ship the provider's own
+                    # extensions (pg_net, supabase_vault, pg_cron, pg_graphql...).
+                    # The provider recreates them on a new project, none of the
+                    # dumped schemas depends on them, and the drill's checks read
+                    # only public/private/auth/storage. An extension the image
+                    # cannot install is recorded, not fatal; any other error is.
+                    if "is not available" in message:
+                        unavailable.append(extension["name"])
+                        continue
+                    raise
+            if unavailable:
+                print("extensions the restore image does not ship (provider-managed): " + ", ".join(sorted(unavailable)))
             stage("restore_archive")
             # Schema-filtered pg_dump includes CREATE SCHEMA public; initdb already
             # created it. Clean ONLY this throwaway target, then replay every archive
