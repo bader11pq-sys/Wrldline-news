@@ -58,7 +58,7 @@
   }
   function mount({ host, lead, tools, heading, id, title, body, lang, uiLang, preferred, editorial, published = true,
     clip = false, onView, onSelect, signal: parentSignal }) {
-    const doc = host.ownerDocument, source = { lang: originalLanguage(lang, title), title, body, complete: false };
+    const doc = host.ownerDocument, source = { lang: originalLanguage(lang, title), title, body, complete: !clip };
     const sourceKey = locale(source.lang) || "original";
     const tasks = new Map(), ready = new Map(), abort = new AbortController();
     if (parentSignal?.aborted) abort.abort();
