@@ -122,7 +122,8 @@ def restore_drill(backup, identity, require_real=False, *, progress=None):
                     digests = {field: hashlib.sha256(
                         json.dumps(value, sort_keys=True, separators=(",", ":")).encode()).hexdigest()[:12]
                         for field, value in sorted(definition.items())}
-                    detail.append({"object": key, "expected_hash": expected.get(key), "field_digests": digests})
+                    detail.append({"object": key, "expected_hash": expected.get(key), "field_digests": digests,
+                                   "constraints": definition.get("constraints")})
                 raise ValueError("Schema/RLS/policy/ACL/constraint/function/index/trigger comparison failed; "
                                  + f"{len(differing)} differing object(s): " + (", ".join(differing[:12]) or "none")
                                  + " | detail: " + json.dumps(detail, ensure_ascii=False)[:1500])
