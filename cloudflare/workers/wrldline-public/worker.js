@@ -13,6 +13,10 @@ const MAX_INDEX_PAGES = 50000;
 const PUBLIC_FIELDS = ["id", "title", "summary", "image_url", "author", "lang", "has_english", "category", "country", "event_country", "source_language", "source_name", "source_url", "url", "sources", "image_credit", "published_at", "is_breaking", "verification", "correction_note", "corrected_at", "audience_lane", "content_type", "received_at", "gate_reason", "verification_note", "verification_note_en", "title_en", "ten_why_it_matters_ar", "ten_why_it_matters_en", "ten_what_next_ar", "ten_what_next_en"];
 const SOURCE_LABELS = {"arabnews.com":"Arab News","aa.com.tr":"Anadolu Agency","skynewsarabia.com":"Sky News Arabia","aljazeera.net":"Al Jazeera","aljazeera.com":"Al Jazeera","alarabiya.net":"Al Arabiya","reuters.com":"Reuters","apnews.com":"Associated Press","bbc.com":"BBC News","bbc.co.uk":"BBC News","france24.com":"France 24","dw.com":"DW","almodon.com":"Al-Modon","jamaicaobserver.com":"Jamaica Observer","nature.com":"Nature","siasat.com":"The Siasat Daily","al-madina.com":"Al-Madina","akhbaar24.com":"Akhbaar24","aawsat.com":"Asharq Al-Awsat","alriyadh.com":"Al Riyadh","okaz.com.sa":"Okaz","spa.gov.sa":"Saudi Press Agency","kuna.net.kw":"KUNA","wam.ae":"WAM","cnn.com":"CNN","nytimes.com":"The New York Times","theguardian.com":"The Guardian","washingtonpost.com":"The Washington Post","cnbc.com":"CNBC","bloomberg.com":"Bloomberg","ft.com":"Financial Times","gulfnews.com":"Gulf News","jpost.com":"The Jerusalem Post","moneycontrol.com":"Moneycontrol","themalaysianreserve.com":"The Malaysian Reserve","amnesty.org":"Amnesty International","dawn.com":"Dawn","wsj.com":"The Wall Street Journal","sabq.org":"Sabq","asharq.com":"Asharq News","ynet.co.il":"Ynet","tntsports.co.uk":"TNT Sports","skysports.com":"Sky Sports","ohchr.org":"OHCHR","who.int":"World Health Organization","un.org":"United Nations","almonitor.com":"Al-Monitor","middleeasteye.net":"Middle East Eye","haaretz.com":"Haaretz","timesofisrael.com":"The Times of Israel","thenationalnews.com":"The National","khaleejtimes.com":"Khaleej Times","scmp.com":"South China Morning Post","straitstimes.com":"The Straits Times","channelnewsasia.com":"CNA","lemonde.fr":"Le Monde","elpais.com":"El País","spiegel.de":"Der Spiegel","tass.com":"TASS","kyivindependent.com":"The Kyiv Independent","xinhuanet.com":"Xinhua","japantimes.co.jp":"The Japan Times","koreaherald.com":"The Korea Herald","yonhapnews.co.kr":"Yonhap News Agency","dailysabah.com":"Daily Sabah","tehrantimes.com":"Tehran Times","presstv.ir":"Press TV","irna.ir":"IRNA","sana.sy":"SANA","petra.gov.jo":"Petra","wafa.ps":"WAFA","ahram.org.eg":"Ahram Online","moroccoworldnews.com":"Morocco World News","allafrica.com":"AllAfrica","news24.com":"News24","premiumtimesng.com":"Premium Times","independent.co.uk":"The Independent","telegraph.co.uk":"The Telegraph","politico.com":"Politico","axios.com":"Axios","thehill.com":"The Hill","npr.org":"NPR","usatoday.com":"USA Today","latimes.com":"Los Angeles Times"};
 PUBLIC_FIELDS.push("correction_note_en");
+/* The desk signs Arabic originals «هيئة التحرير» and English ones WRLDLINE NEWS.
+   A byline from the desk is not an external source: it must not be presented to
+   the reader as someone else's text. */
+const DESK_BYLINE = /^(?:WRLDLINE(?: NEWS)?|هيئة التحرير|غرفة تحرير وردلاين نيوز|WRLDLINE News editorial desk)$/iu;
 
 /* Wires a «مؤكد من مصدر موثوق» grade may name: top-tier independent agencies
    only, mirroring TRUSTED_WIRES in verification-grade.js. The grade is only
@@ -254,7 +258,7 @@ function sectionOf(article) {
 function typeBadge(article, lang) {
   const l = labels(lang);
   const kind = text(article.content_type, 40).toLowerCase();
-  const isOriginal = kind === "original" || text(article.source_name, 120) === "WRLDLINE NEWS";
+  const isOriginal = kind === "original" || DESK_BYLINE.test(text(article.source_name, 120));
   if (isOriginal) return `<span class="pn-badge pn-badge--original" data-i18n-ar="من تحرير WRLDLINE" data-i18n-en="From the WRLDLINE desk">${l.editorial}</span>`;
   if (article.audience_lane === "world") return `<span class="pn-badge pn-badge--world" data-i18n-ar="دولي مختار" data-i18n-en="Vetted world">${l.en ? "Vetted world" : "دولي مختار"}</span>`;
   return `<span class="pn-badge" data-i18n-ar="ملخص منسوب" data-i18n-en="Attributed summary">${l.en ? "Attributed summary" : "ملخص منسوب"}</span>`;
@@ -496,7 +500,7 @@ export function renderArticle(article, now, trust = null, related = [], readerLa
   const rawCategory = text(article.category, 120);
   // "uncategorized" is a database placeholder, not a section a reader can visit.
   const sectionLabel = section ? (l.en ? section.en : section.ar) : (/^(?:uncategorized|unknown|other|غير مصنف)$/iu.test(rawCategory) ? "" : rawCategory);
-  const isOriginal = text(article.content_type, 40).toLowerCase() === "original" || text(article.source_name, 120) === "WRLDLINE NEWS";
+  const isOriginal = text(article.content_type, 40).toLowerCase() === "original" || DESK_BYLINE.test(text(article.source_name, 120));
   /** @type {Record<string, unknown>} */
   const schema = {
     "@context": "https://schema.org", "@type": "NewsArticle", "@id": `${canonical}#article`,
