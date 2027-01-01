@@ -78,7 +78,13 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except Exception:
-        # libpq errors can reveal a host/user/URL: don't send raw errors to Actions logs.
-        print("Backup failed; inspect credentials/tooling privately. No plaintext artifact was saved.", file=__import__('sys').stderr)
+    except Exception as error:
+        # libpq errors can reveal a host/user/URL: redact before anything reaches Actions logs.
+        import re as _re
+        import sys as _sys
+        detail = f"{type(error).__name__}: {error}"
+        detail = _re.sub(r"postgres(?:ql)?://\S+", "postgresql://[redacted]", detail)
+        detail = _re.sub(r"(?i)(password\s*=\s*)\S+", r"\1[redacted]", detail)
+        print("Backup failed; inspect credentials/tooling privately. No plaintext artifact was saved.", file=_sys.stderr)
+        print(f"Diagnostic (redacted): {detail[:300]}", file=_sys.stderr)
         raise SystemExit(1)
