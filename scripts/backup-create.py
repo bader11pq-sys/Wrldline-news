@@ -9,7 +9,7 @@ import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlparse
-from backup_common import IMAGE, SCHEMAS, fingerprints, forbid_repository_output, metadata_sql, public_schema_acl, run, validate_manifest
+from backup_common import IMAGE, SCHEMAS, STRUCTURE_SEARCH_PATH, fingerprints, forbid_repository_output, metadata_sql, public_schema_acl, run, validate_manifest
 
 
 def create_backup(output, recipient, label="production_read_only_backup"):
@@ -35,6 +35,9 @@ def create_backup(output, recipient, label="production_read_only_backup"):
         # One REPEATABLE READ snapshot covers exact row counts and pg_dump.
         with psycopg.connect(url, autocommit=False) as conn:
             conn.execute("set transaction isolation level repeatable read read only")
+            # Same search_path the drill reads with, so index and constraint text
+            # hashes identically on both sides (pg_trgm lives in `extensions`).
+            conn.execute("set local search_path to " + STRUCTURE_SEARCH_PATH)
             metadata = conn.execute(metadata_sql()).fetchone()[0]
             counts = {}
             for schema, table in metadata["tables"]:
