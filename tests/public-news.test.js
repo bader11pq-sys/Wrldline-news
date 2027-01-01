@@ -420,3 +420,11 @@ test('English related block shows the reviewed English headline and marks Arabic
   assert.ok(!arBlock.includes('Tanker hit near the Strait of Hormuz'));
   assert.ok(!arBlock.includes('pn-related-note'));
 });
+
+test('a story bylined with the desk name is presented as ours, not as an external source', async () => {
+  const desk = article(4, { category: 'world', title: 'انفجارات في طهران وتفعيل الدفاعات الجوية', source_name: 'هيئة التحرير', content_type: 'news' });
+  const html = await (await get(await workerFor(fixture([desk])), '/news/' + desk.id)).text();
+  assert.ok(html.includes('pn-badge--original'), 'the desk byline carries the from-the-desk badge');
+  assert.ok(html.includes('data-primary-source="true"'), 'the story is its own primary source');
+  assert.ok(!/هيئة التحرير<\/a>/.test(html), 'the desk byline is not listed as an outside source link');
+});

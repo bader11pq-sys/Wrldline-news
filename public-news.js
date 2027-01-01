@@ -16,7 +16,7 @@
     [...el.querySelectorAll(":scope > :is(p,h3), :scope > ul > li")].map(row =>
       (row.tagName === "H3" ? "### " : row.tagName === "LI" ? "• " : "") + row.textContent)
   ).join("\n");
-  const editorial = /^WRLDLINE(?: NEWS)?$/i.test((article.dataset.shareSource || "").trim());
+  const editorial = /^(?:WRLDLINE(?: NEWS)?|هيئة التحرير|غرفة تحرير وردلاين نيوز|WRLDLINE News editorial desk)$/iu.test((article.dataset.shareSource || "").trim());
   const disclosure = article.querySelector(".public-news-disclosure");
   const missingLead = article.querySelector("[data-reading-missing]");
   const trust = document.getElementById("articleTrust");
