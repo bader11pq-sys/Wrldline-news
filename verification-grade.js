@@ -117,6 +117,37 @@
     }
     return null;
   }
+  /* Reprints and aggregators republish another outlet's copy: a link from one
+     of them is the same report, not a second independent source. Social and
+     syndication feeds are never a source in their own right. */
+  var REPRINT_HOSTS = [
+    "msn.com", "yahoo.com", "aol.com", "flipboard.com", "apple.news", "news.google.com",
+    "newsbreak.com", "smartnews.com", "feedburner.com", "feedproxy.google.com", "ground.news",
+    "inkl.com", "newsnow.co.uk", "blogspot.com", "wordpress.com", "medium.com", "linkedin.com",
+    "facebook.com", "x.com", "twitter.com", "t.me", "reddit.com", "threads.net", "news.yahoo.com"
+  ];
+  /* Registrable-domain suffixes that carry two labels (co.uk, com.au, ...). */
+  var MULTI_LABEL_SUFFIXES = [
+    "co.uk", "org.uk", "ac.uk", "com.au", "net.au", "co.il", "com.sa", "com.eg", "com.br",
+    "co.jp", "co.in", "com.tr", "co.ke", "com.ng", "com.my", "com.sg", "com.hk", "com.tw",
+    "co.kr", "com.mx", "com.ar", "com.co", "com.ua", "co.za", "com.ph", "com.vn", "co.id",
+    "com.bd", "com.lb", "com.jo", "com.kw", "com.qa", "com.om", "com.bh", "co.ae", "com.pk"
+  ];
+  /* One publisher, one key: edition.cnn.com and cnn.com are the same newsroom,
+     and a reprint host is nobody's independent confirmation ("" means: ignore). */
+  function publisherKey(host) {
+    var h = String(host || "").toLowerCase().replace(/\.$/, "");
+    if (!h) return "";
+    for (var i = 0; i < REPRINT_HOSTS.length; i++) {
+      var r = REPRINT_HOSTS[i];
+      if (h === r || h.slice(-(r.length + 1)) === "." + r) return "";
+    }
+    var parts = h.split(".");
+    if (parts.length <= 2) return h;
+    var tail2 = parts.slice(-2).join(".");
+    if (MULTI_LABEL_SUFFIXES.indexOf(tail2) !== -1 && parts.length >= 3) return parts.slice(-3).join(".");
+    return tail2;
+  }
   function recordedHosts(article, raw) {
     var hosts = [];
     function add(u) { var h = hostOf(u); if (h && hosts.indexOf(h) === -1) hosts.push(h); }
@@ -162,7 +193,10 @@
     // resurrect the badge (Perplexity audit, 2026-12-18).
     var documentedDomains = {};
     function noteUrl(u) {
-      try { var h = new URL(String(u || "")).hostname.replace(/^www\./, ""); if (h) documentedDomains[h] = 1; } catch (e) {}
+      try {
+        var key = publisherKey(new URL(String(u || "")).hostname);
+        if (key) documentedDomains[key] = 1;
+      } catch (e) {}
     }
     [a.sources, raw.sources].forEach(function (rows) {
       if (Array.isArray(rows)) rows.forEach(function (r) { noteUrl(Array.isArray(r) ? r[1] : r && (r.url || r.source_url || r.href || r.link)); });
@@ -226,5 +260,5 @@
     };
   }
 
-  return { grade: grade, GRADES: GRADES, TRUSTED_WIRES: TRUSTED_WIRES, TRUSTED_SOURCE_DEGREE_LIVE: TRUSTED_SOURCE_DEGREE_LIVE };
+  return { grade: grade, GRADES: GRADES, TRUSTED_WIRES: TRUSTED_WIRES, TRUSTED_SOURCE_DEGREE_LIVE: TRUSTED_SOURCE_DEGREE_LIVE, publisherKey: publisherKey };
 });

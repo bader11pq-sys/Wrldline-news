@@ -29,7 +29,7 @@ function fixture(records = [article()], overrides = {}) {
     // Narrow archive projection: lane filter plus the database's publication order.
     if (name === 'public_news_list') return json(eligible().filter(a => args.p_lane === 'all' || a.audience_lane === args.p_lane).filter(a => !args.p_before || Date.parse(a.published_at) <= Date.parse(args.p_before)).sort((a, b) => b.published_at.localeCompare(a.published_at) || a.id.localeCompare(b.id)).slice(args.p_offset, args.p_offset + args.p_limit).map(a => ({ id: a.id, title: a.title, summary: a.summary, image_url: a.image_url || null, lang: a.lang, category: a.category, source_name: a.source_name, source_url: a.source_url, url: a.url || null, published_at: a.published_at, content_type: a.content_type || null, audience_lane: a.audience_lane || null })));
     if (name === 'public_news_sitemap_recent') return json(eligible().filter(a => Date.parse(a.published_at) >= NOW.getTime() - args.p_hours * 3600000).sort((a, b) => b.published_at.localeCompare(a.published_at) || a.id.localeCompare(b.id)).slice(0, args.p_limit).map(a => ({ id: a.id, title: a.title, lang: a.lang, published_at: a.published_at })));
-    if (name === 'public_related_articles') return json(eligible().filter(a => a.id !== args.p_id && a.category === (eligible().find(x => x.id === args.p_id) || {}).category).slice(0, args.p_limit).map(a => ({ id: a.id, title: a.title, published_at: a.published_at, category: a.category, source_name: a.source_name, audience_lane: a.audience_lane || null })));
+    if (name === 'public_related_articles') return json(eligible().filter(a => a.id !== args.p_id && a.category === (eligible().find(x => x.id === args.p_id) || {}).category).slice(0, args.p_limit).map(a => ({ id: a.id, title: a.title, published_at: a.published_at, category: a.category, source_name: a.source_name, audience_lane: a.audience_lane || null, title_en: a.title_en || null })));
     if (name === 'public_news_sitemap_index') return json(boundaries().filter(p => !args.p_page || p.page === args.p_page).slice(args.p_offset, args.p_offset + 1000));
     if (name === 'public_news_sitemap') return json(sorted().filter(a => !args.p_after || a.id > args.p_after).slice(0, 1000).map(a => ({ id: a.id, published_at: a.published_at, corrected_at: a.corrected_at || null })));
     throw new Error('Unexpected RPC: ' + name);
@@ -402,4 +402,21 @@ test('a guessed section slug redirects to the section that covers it', async () 
   }
   const unknown = await get(worker, '/section/astrology', { headers: { Accept: 'text/html' } });
   assert.equal(unknown.status, 404, 'an unknown slug is still a 404');
+});
+
+test('English related block shows the reviewed English headline and marks Arabic-only stories', async () => {
+  const a = article(1, { category: 'world', title: 'ناقلة تصاب بمقذوف قرب مضيق هرمز تطورات' });
+  const withEn = article(2, { category: 'world', title: 'إصابة ناقلة قرب مضيق هرمز', title_en: 'Tanker hit near the Strait of Hormuz' });
+  const arabicOnly = article(3, { category: 'world', title: 'الناقلات في مضيق هرمز' });
+  const f = fixture([a, withEn, arabicOnly]);
+  const html = await (await get(await workerFor(f), '/news/' + a.id + '?lang=en')).text();
+  const block = html.slice(html.indexOf('class="pn-related"'));
+  assert.ok(block.includes('Tanker hit near the Strait of Hormuz'), 'English headline from the reviewed translation');
+  assert.ok(/<li lang="en" dir="ltr"><a href="[^"]+">Tanker hit near the Strait of Hormuz/.test(block));
+  assert.ok(/<li lang="ar" dir="rtl">/.test(block), 'Arabic-only story is marked as Arabic and right-to-left');
+  assert.ok(block.includes('Stories without an English edition are published in Arabic.'));
+  const arHtml = await (await get(await workerFor(f), '/news/' + a.id)).text();
+  const arBlock = arHtml.slice(arHtml.indexOf('class="pn-related"'));
+  assert.ok(!arBlock.includes('Tanker hit near the Strait of Hormuz'));
+  assert.ok(!arBlock.includes('pn-related-note'));
 });
