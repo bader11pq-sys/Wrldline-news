@@ -102,7 +102,13 @@ def restore_drill(backup, identity, require_real=False, *, progress=None):
             stage("restore_structure")
             actual = fingerprints(metadata["structure"])
             if actual != manifest["structure_hashes"]:
-                raise ValueError("Schema/RLS/policy/ACL/constraint/function/index/trigger comparison failed")
+                # Name the objects that differ: a bare "comparison failed" cannot be
+                # diagnosed from a virtualised CI log, and the keys are object names
+                # (schema.table, schema.function(...)), never row values.
+                differing = sorted(key for key in set(actual) | set(manifest["structure_hashes"])
+                                   if actual.get(key) != manifest["structure_hashes"].get(key))
+                raise ValueError("Schema/RLS/policy/ACL/constraint/function/index/trigger comparison failed; "
+                                 + f"{len(differing)} differing object(s): " + (", ".join(differing[:12]) or "none"))
             result = {"ok": True, "kind": manifest["kind"], "restored_tables": len(counts),
                       "restored_rows": sum(counts.values()), "structural_objects_verified": len(actual),
                       "checks": ["row_counts", "columns", "rls", "policies", "grants", "constraints", "functions", "indexes", "triggers"],
