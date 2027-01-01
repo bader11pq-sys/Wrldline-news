@@ -63,6 +63,12 @@ def create_backup(output, recipient, label="production_read_only_backup"):
                        "--env", "PGPASSWORD", "--env", "PGDATABASE", "--env", "PGSSLMODE", IMAGE,
                        "pg_dump", "--format=custom", "--snapshot=" + snapshot]
             command += ["--schema=" + schema for schema in SCHEMAS]
+            # pg_cron is installed in pg_catalog on this project, so pg_dump emits
+            # CREATE SCHEMA pg_catalog and every restore refuses it ("unacceptable
+            # schema name"). Its own tables live in the cron schema, which this
+            # export never included, so excluding the extension loses nothing we
+            # restore and keeps the dump restorable.
+            command += ["--exclude-extension=pg_cron"]
             with (tmp / "database.dump").open("wb") as dump:
                 # stderr must survive: pg_dump's own message is the only useful diagnostic here.
                 completed = subprocess.run(command, env=env, stdout=dump, stderr=subprocess.PIPE)
