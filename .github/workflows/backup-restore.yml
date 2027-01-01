@@ -50,6 +50,10 @@ jobs:
           python -m pip install 'psycopg[binary]==3.2.13'
           sudo apt-get update -qq
           sudo apt-get install --yes --no-install-recommends age
+      - name: Pull the dump image so pull noise never masks a dump error
+        env:
+          DR_POSTGRES_IMAGE: ${{ vars.DR_POSTGRES_IMAGE || 'postgres:17.6-bookworm' }}
+        run: docker pull "$DR_POSTGRES_IMAGE"
       - name: Read-only consistent export encrypted outside checkout
         env:
           DATABASE_URL: "postgresql://${{ vars.SUPABASE_DB_USER }}:${{ secrets.SUPABASE_DB_PASSWORD }}@${{ vars.SUPABASE_DB_HOST }}:5432/postgres?sslmode=require"
