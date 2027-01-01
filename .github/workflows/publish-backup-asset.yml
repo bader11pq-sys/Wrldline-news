@@ -1,0 +1,36 @@
+name: publish-backup-asset
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Backup drill run id whose artifact should be published
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      RUN_ID: ${{ inputs.run_id }}
+    steps:
+      - name: Download artifact from the drill run
+        run: |
+          set -euo pipefail
+          NAME=$(gh api "/repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/artifacts" --jq '.artifacts[0].name')
+          echo "artifact: $NAME"
+          mkdir -p out
+          gh run download "$RUN_ID" -n "$NAME" -D out
+          find out -type f -printf '%p %s\n'
+      - name: Publish to rolling release
+        run: |
+          set -euo pipefail
+          gh release view db-backup-latest >/dev/null 2>&1 || gh release create db-backup-latest --title "WRLDLINE encrypted DB backup (rolling)" --notes "Age-encrypted logical backup. Published only to seed the offsite copy; removed after upload."
+          F=$(find out -type f | head -1)
+          gh release upload db-backup-latest "$F" --clobber
+          gh release view db-backup-latest --json assets --jq '.assets[] | "\(.name) \(.size) \(.url)"'
