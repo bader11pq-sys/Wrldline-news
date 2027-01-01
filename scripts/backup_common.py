@@ -87,16 +87,19 @@ def sql_literal(value):
     return "'" + value.replace("'", "''") + "'"
 
 
+# One search_path wherever the structure is read. pg_get_indexdef and
+# pg_get_constraintdef qualify an object unless its schema is on the path, and the
+# provider keeps pg_trgm in `extensions`: the same trigram index on articles,
+# article_translations and ten_live_events hashed differently on the source and in
+# the drill until both sides read with the same path. Callers must apply it.
+STRUCTURE_SEARCH_PATH = "public, private, auth, storage, extensions"
+
+
 def metadata_sql(schemas=SCHEMAS):
     chosen = ",".join(sql_literal(s) for s in schemas)
     # No row values or secret-bearing function definitions leave the encrypted bundle.
     # Structure is hashed, preserving exact policies/constraints/functions/ACLs.
-    # One search_path on both sides: pg_get_indexdef/pg_get_constraintdef qualify an
-    # object unless its schema is on the path, so the provider's `extensions` schema
-    # (pg_trgm operator classes on title indexes) made identical tables hash
-    # differently on the source and in the drill. Same path, same text.
     return f"""
-set search_path to public, private, auth, storage, extensions;
 with tables as (
  select c.oid,n.nspname,c.relname,c.relrowsecurity,c.relforcerowsecurity,c.relacl,c.relowner
  from pg_class c join pg_namespace n on n.oid=c.relnamespace
@@ -137,7 +140,7 @@ def psql(container, sql, database="postgres"):
 
 
 def inspect_local(container, schemas=SCHEMAS):
-    metadata = json.loads(psql(container, metadata_sql(schemas)))
+    metadata = json.loads(psql(container, f"set search_path to {STRUCTURE_SEARCH_PATH}; " + metadata_sql(schemas)))
     counts = {}
     for schema, table in metadata["tables"]:
         relation = '"' + schema.replace('"','""') + '"."' + table.replace('"','""') + '"'
