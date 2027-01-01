@@ -92,7 +92,11 @@ def sql_literal(value):
 # provider keeps pg_trgm in `extensions`: the same trigram index on articles,
 # article_translations and ten_live_events hashed differently on the source and in
 # the drill until both sides read with the same path. Callers must apply it.
-STRUCTURE_SEARCH_PATH = "public, private, auth, storage, extensions"
+# It must match the SOURCE session's effective path, not the list of schemas being
+# dumped: pg_get_expr qualifies a function only when its schema is off the path, so
+# adding auth/storage here made policies and triggers that call auth.uid() render
+# unqualified in the drill and qualified on the source.
+STRUCTURE_SEARCH_PATH = "public, extensions"
 
 
 def metadata_sql(schemas=SCHEMAS):
