@@ -54,7 +54,11 @@ def create_backup(output, recipient, label="production_read_only_backup"):
                        "pg_dump", "--format=custom", "--snapshot=" + snapshot]
             command += ["--schema=" + schema for schema in SCHEMAS]
             with (tmp / "database.dump").open("wb") as dump:
-                run(command, env=env, stdout=dump)
+                # stderr must survive: pg_dump's own message is the only useful diagnostic here.
+                completed = subprocess.run(command, env=env, stdout=dump, stderr=subprocess.PIPE)
+                if completed.returncode != 0:
+                    message = completed.stderr.decode("utf-8", "replace").strip()
+                    raise RuntimeError(f"pg_dump exit {completed.returncode}: {message[-800:] or 'no stderr'}")
             conn.rollback()  # export performed no production writes
         with tarfile.open(tmp / "bundle.tar", "w") as archive:
             archive.add(tmp / "manifest.json", arcname="manifest.json")
