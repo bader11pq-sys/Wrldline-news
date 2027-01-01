@@ -2,6 +2,26 @@
   "editedOn": "2027-01-01",
   "picks": [
     {
+      "url": "/news/de7657fc-ef46-42e6-9b8b-4f1d1c78cde9",
+      "type": "original",
+      "source": {
+        "ar": "WRLDLINE NEWS",
+        "en": "WRLDLINE NEWS"
+      },
+      "desk": {
+        "ar": "عالم",
+        "en": "World"
+      },
+      "title": {
+        "ar": "عشرة قتلى بينهم أطفال ونساء في غزة في أول أيام 2027… و«حماس» تدين",
+        "en": "Ten killed in Gaza, including children and women, on the first day of 2027"
+      },
+      "deck": {
+        "ar": "مصادر طبية فلسطينية: عشرة قتلى بينهم طفلان وامرأتان في قصف إسرائيلي على مدينة غزة ودير البلح في أول أيام 2027، بينهم سبعة في قصف منزل عائلة الخليلي بحي التفاح، والدفاع المدني ينسحب من الموقع بسبب استمرار القصف، و«حماس» تدين.",
+        "en": "At least ten Palestinians, including two children and two women, were killed and others wounded by Israeli fire in Gaza City and Deir al-Balah since dawn on Friday, the first day of the new year, according to Palestinian medical sources cited by Al Jazeera, Anadolu…"
+      }
+    },
+    {
       "url": "/news/7525c2df-49c4-47ae-97a1-55a4ee964de2",
       "type": "original",
       "source": {
@@ -79,26 +99,6 @@
       "deck": {
         "ar": "ولاية اليونيفيل تنتهي بعد 48 عاماً في لبنان، وانسحاب تدريجي يبدأ في 1 يناير 2027 ويكتمل خلال عام: القرار 2844 يجيز مهام انتقالية بينها إزالة الألغام ودعم البحرية اللبنانية، ومجلس الأمن يتوقع أن يقرر في مارس مستقبل الدعم الدولي للبنان، والأمين العام يحذر من أن الهجمات…",
         "en": "The mandate of the UN Interim Force in Lebanon (UNIFIL) expires on Thursday after nearly 48 years since its establishment, and its phased withdrawal begins on 1 January 2027, to be completed within one year, according to the mission and the United Nations."
-      }
-    },
-    {
-      "url": "/news/34a55940-b699-4a69-bf4e-34bbcf6c5cb8",
-      "type": "original",
-      "source": {
-        "ar": "WRLDLINE NEWS",
-        "en": "WRLDLINE NEWS"
-      },
-      "desk": {
-        "ar": "علوم",
-        "en": "Science"
-      },
-      "title": {
-        "ar": "آيس‌كيوب يجد دليلاً على انبعاث نيوترينو من 11 نواة مجرة نشطة ساطعة بالأشعة السينية",
-        "en": "IceCube finds evidence of neutrino emission from 11 X-ray bright active galaxies"
-      },
-      "deck": {
-        "ar": "أعلن تعاون آيس‌كيوب دليلاً بدلالة 3.3 سيغما على انبعاث نيوترينو من مجموعة 11 نواة مجرة نشطة ساطعة بالأشعة السينية، من بيانات 13.1 سنة، مع تأكيد أن مزيداً من البيانات لازم.",
-        "en": "The IceCube Neutrino Observatory team at Amundsen Scott station at the South Pole found evidence of astrophysical neutrino emission from a group of 11 sources, X-ray bright active galactic nuclei, according to news published on December 31, 2026 based on an IceCube…"
       }
     }
   ]
