@@ -176,6 +176,7 @@
 .pn-related a{color:var(--ink);font-size:14.5px;line-height:1.65;text-decoration:none}
 .pn-related a:hover{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
 .pn-related small{color:var(--muted);font-size:11.5px}
+.pn-related-note{color:var(--muted);font-size:12px;margin:0 0 10px}
 
 @media(max-width:560px){
   .pn-card{padding-block:18px}

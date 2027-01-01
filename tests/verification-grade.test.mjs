@@ -76,3 +76,35 @@ test("every surface calls the one grade function, none re-derives labels", () =>
   assert.ok(read("index.html").indexOf("verification-grade.js") < read("index.html").indexOf("article-ten.js"));
   assert.ok(read("shorts.html").indexOf("verification-grade.js") < read("shorts.html").indexOf("shorts.js"));
 });
+
+test("a reprint is not a second source: syndication hosts and same-publisher subdomains", () => {
+  const reprint = {
+    verification: "unconfirmed",
+    sources: [["Reuters", "https://www.reuters.com/world/story-1"], ["MSN", "https://www.msn.com/en-us/news/story-1"]]
+  };
+  // The MSN copy is the same report: one documented publisher, «مصدر واحد».
+  assert.equal(gradeApi.grade(reprint, "ar").state, "single");
+  assert.equal(gradeApi.grade(reprint, "ar").sourceCount, 1);
+  // Same newsroom on two hostnames is still one source.
+  const subdomains = {
+    verification: "unconfirmed",
+    sources: [["CNN", "https://edition.cnn.com/a"], ["CNN", "https://www.cnn.com/b"]]
+  };
+  assert.equal(gradeApi.grade(subdomains, "ar").state, "single");
+  // Two genuinely different publishers still grade «مصادر متعددة».
+  const crossed = {
+    verification: "unconfirmed",
+    sources: [["Reuters", "https://www.reuters.com/world/story-1"], ["AP", "https://apnews.com/article/story-1"]]
+  };
+  assert.equal(gradeApi.grade(crossed, "ar").state, "multi");
+  assert.equal(gradeApi.grade(crossed, "ar").sourceCount, 2);
+  // A two-label public suffix keeps its registrable domain.
+  assert.equal(gradeApi.grade({
+    verification: "unconfirmed",
+    sources: [["BBC", "https://www.bbc.co.uk/news/a"], ["BBC", "https://news.bbc.co.uk/b"]]
+  }, "ar").sourceCount, 1);
+  // Only a reprint host and nothing else: no documented publisher at all.
+  assert.equal(gradeApi.grade({ verification: "unconfirmed", sources: [["Yahoo", "https://news.yahoo.com/x"]] }, "ar").state, "unconfirmed");
+  assert.equal(gradeApi.publisherKey("edition.cnn.com"), "cnn.com");
+  assert.equal(gradeApi.publisherKey("news.yahoo.com"), "");
+});
