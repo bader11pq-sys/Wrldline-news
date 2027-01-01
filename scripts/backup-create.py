@@ -8,7 +8,7 @@ import tarfile
 import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, unquote, urlparse
 from backup_common import IMAGE, SCHEMAS, fingerprints, forbid_repository_output, metadata_sql, public_schema_acl, run, validate_manifest
 
 
@@ -49,8 +49,18 @@ def create_backup(output, recipient, label="production_read_only_backup"):
                         "limitations": ["Application-schema logical backup, not provider/PITR backup", "Storage rows do not include bucket object bytes", "External extensions/services/secrets require separate recovery"]}
             validate_manifest(manifest)
             (tmp / "manifest.json").write_text(json.dumps(manifest, sort_keys=True))
-            env = {**os.environ, "PGDATABASE": url}
-            command = ["docker", "run", "--rm", "--network", "host", "--env", "PGDATABASE", IMAGE,
+            # libpq reads host/user/password/database from separate variables, never a whole URI,
+            # so the connection string is split here and the password stays in the environment only.
+            env = {**os.environ,
+                   "PGHOST": parsed.hostname or "",
+                   "PGPORT": str(parsed.port or 5432),
+                   "PGUSER": unquote(parsed.username or ""),
+                   "PGPASSWORD": unquote(parsed.password or ""),
+                   "PGDATABASE": (parsed.path or "/postgres").lstrip("/") or "postgres",
+                   "PGSSLMODE": parse_qs(parsed.query).get("sslmode", ["require"])[0]}
+            command = ["docker", "run", "--rm", "--network", "host",
+                       "--env", "PGHOST", "--env", "PGPORT", "--env", "PGUSER",
+                       "--env", "PGPASSWORD", "--env", "PGDATABASE", "--env", "PGSSLMODE", IMAGE,
                        "pg_dump", "--format=custom", "--snapshot=" + snapshot]
             command += ["--schema=" + schema for schema in SCHEMAS]
             with (tmp / "database.dump").open("wb") as dump:
