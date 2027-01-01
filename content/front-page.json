@@ -1,6 +1,46 @@
 {
-  "editedOn": "2026-12-31",
+  "editedOn": "2027-01-01",
   "picks": [
+    {
+      "url": "/news/27d1b627-24a5-427e-8795-f020d0209974",
+      "type": "original",
+      "source": {
+        "ar": "WRLDLINE NEWS",
+        "en": "WRLDLINE NEWS"
+      },
+      "desk": {
+        "ar": "أمن ودفاع",
+        "en": "Security and defence"
+      },
+      "title": {
+        "ar": "18 جندياً باكستانياً قتلوا بهجوم مسيّرات على موقع للجيش في بلوشستان",
+        "en": "18 Pakistani soldiers killed in a drone attack on an army post in Balochistan"
+      },
+      "deck": {
+        "ar": "الجيش الباكستاني: 18 جندياً قتلوا في هجوم بمسيّرات مسلحة على موقع حدودي في منطقة نوشكي ببلوشستان، و23 مسلحاً قتلوا في المنطقة و22 في عمليات بخيبر بختونخوا، وإعلان مقتل 4813 مسلحاً خلال 2026 بزيادة 85% عن العام السابق.",
+        "en": "Eighteen Pakistani soldiers were killed when militants using drones attacked an army post near the Afghan border in the Noshki district of south-western Balochistan on Thursday, one of the deadliest assaults on the security forces in recent years, according to a…"
+      }
+    },
+    {
+      "url": "/news/55df46c1-e938-44e0-9ff5-a2ae00280d40",
+      "type": "original",
+      "source": {
+        "ar": "WRLDLINE NEWS",
+        "en": "WRLDLINE NEWS"
+      },
+      "desk": {
+        "ar": "عالم",
+        "en": "World"
+      },
+      "title": {
+        "ar": "23 قتيلاً بانقلاب حافلة سياحية على طريق جليدي في أرضروم… وكانت في رحلة إلى تبليسي",
+        "en": "23 killed as a tour coach bound for Tbilisi rolls off an icy road in Erzurum"
+      },
+      "deck": {
+        "ar": "حافلة سياحية تقل 48 شخصاً من ديار بكر إلى تبليسي تنقلب في منحدر جبلي بطريق أرضروم-تورتوم بسبب الجليد: 23 قتيلاً و26 مصاباً بينهم سبعة على أجهزة التنفس، وقرار بوضع السائق تحت المراقبة القضائية، والرئيس التركي يعد بتحقيق شامل.",
+        "en": "Twenty-three people were killed and 26 injured when a tour coach carrying travellers from Diyarbakir to the Georgian capital Tbilisi for the New Year skidded off a mountain road and rolled down a slope in Turkey’s eastern Erzurum province in the early hours of…"
+      }
+    },
     {
       "url": "/news/e985f083-2a7e-4ae5-9908-685520736daf",
       "type": "original",
@@ -59,46 +99,6 @@
       "deck": {
         "ar": "ربطت سلطات صحية محلية 37 وفاة على الأقل بحر شديد في خوخوي وسالتا شمال غرب الأرجنتين خلال أسبوع عيد الميلاد، 34 منها في خوخوي مقابل متوسط 6 إلى 10 في سنوات سابقة.",
         "en": "Local health authorities in two north-west Argentine provinces linked at least 37 deaths to a severe end-of-year heatwave, according to news published on December 31, 2026."
-      }
-    },
-    {
-      "url": "/news/aa286e77-7c1b-4074-b244-f99ddc7a0ae5",
-      "type": "original",
-      "source": {
-        "ar": "WRLDLINE NEWS",
-        "en": "WRLDLINE NEWS"
-      },
-      "desk": {
-        "ar": "صحة",
-        "en": "Health"
-      },
-      "title": {
-        "ar": "الصحة العالمية: أجسام مضادة لميرس لدى مخالط في أورومتشي والحصيلة المؤكدة ثابتة عند 3",
-        "en": "WHO: MERS antibodies in Urumqi household contact as confirmed toll stays at 3"
-      },
-      "deck": {
-        "ar": "قالت منظمة الصحة العالمية في 31 ديسمبر 2026 إن أجساماً مضادة لميرس رُصدت لدى مخالط أسري في أورومتشي قيد التحقيق، بينما بقيت الحصيلة المؤكدة 3 إصابات ووفاة واحدة دون إصابات ثانوية بين 367 مخالطاً.",
-        "en": "The World Health Organization on December 31, 2026 updated its disease outbreak news on three laboratory-confirmed Middle East Respiratory Syndrome MERS cases in Urumqi, Xinjiang, including one death, with no change in number."
-      }
-    },
-    {
-      "url": "/news/b6db1e00-c2ab-4964-aff0-f316287cab6c",
-      "type": "original",
-      "source": {
-        "ar": "WRLDLINE NEWS",
-        "en": "WRLDLINE NEWS"
-      },
-      "desk": {
-        "ar": "اقتصاد",
-        "en": "Economy"
-      },
-      "title": {
-        "ar": "بورصات الخليج تودع 2026: مسقط ودبي في الصدارة و4 أسواق من 7 على خسائر سنوية",
-        "en": "Gulf bourses end 2026: Muscat and Dubai lead as 4 of 7 markets post annual losses"
-      },
-      "deck": {
-        "ar": "أغلقت مسقط 2026 مرتفعة أكثر من 28% ودبي 14.9%، بينما خسرت 4 بورصات خليجية من 7 سنوياً بقيادة البحرين بنحو 12% والسعودية 6.76%، بحسب أرقام إغلاق 31 ديسمبر.",
-        "en": "4% to 10,234 points, according to closing figures reported by Erem Business. 8%, and Bahrain at 1,811 points down about 12%, the worst in the Gulf."
       }
     }
   ]
