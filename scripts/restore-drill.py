@@ -112,8 +112,12 @@ def restore_drill(backup, identity, require_real=False, *, progress=None):
                 # still leaves the actual difference to guesswork.
                 expected = manifest["structure_hashes"]
                 detail = []
-                for key in differing[:3]:
-                    detail.append({"object": key, "actual": actual.get(key), "expected": expected.get(key)})
+                for key in differing[:2]:
+                    # The drill's own definition of the object: names, types,
+                    # constraints, policies and expressions. Never row values.
+                    detail.append({"object": key,
+                                   "expected_hash": expected.get(key),
+                                   "drill_definition": metadata["structure"].get(key)})
                 raise ValueError("Schema/RLS/policy/ACL/constraint/function/index/trigger comparison failed; "
                                  + f"{len(differing)} differing object(s): " + (", ".join(differing[:12]) or "none")
                                  + " | detail: " + json.dumps(detail, ensure_ascii=False)[:1500])
