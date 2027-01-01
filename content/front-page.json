@@ -2,103 +2,103 @@
   "editedOn": "2027-01-01",
   "picks": [
     {
-      "url": "/news/2125bfe8-5e1d-4093-ae56-c6c3c667b0ea",
+      "url": "/news/b381bdbc-3643-42ee-b732-9647c6076d5b",
       "type": "original",
       "source": {
         "ar": "WRLDLINE NEWS",
         "en": "WRLDLINE NEWS"
       },
       "desk": {
-        "ar": "أمن ودفاع",
-        "en": "Security and defence"
+        "ar": "سياسة",
+        "en": "Politics"
       },
       "title": {
-        "ar": "غارة على سكن عمال مصنع أسمنت عمران… الحوثيون يعلنون مقتل عشرة وإصابة 15 والتحالف لم يعلق",
-        "en": "Strike on workers’ housing at Amran cement factory: Houthis report 10 dead and 15 wounded, coalition silent"
+        "ar": "الجيش اللبناني: إصابة 24 عسكرياً بينهم اثنان بحالة خطرة في احتجاجات بيروت ليلة رأس السنة وقنبلة في الحمرا",
+        "en": "Lebanese army: 24 personnel injured, two seriously, in Beirut New Year's Eve protests and Hamra grenade attack"
       },
       "deck": {
-        "ar": "وكالة «سبأ» الحوثية: غارة لطائرات «العدوان السعودي» على سكن عمال مصنع أسمنت عمران فجر الجمعة أوقعت عشرة قتلى و15 جريحاً في حصيلة أولية، والسكن يضم 12 أسرة، والتحالف لم يعلق، ولم تؤكد الغارة أو الحصيلة بشكل مستقل، مع أرقام لاحقة متفاوتة بين 11 و28.",
-        "en": "Saba, the news agency run by the Houthi movement, said Saudi aircraft struck the residential quarters of workers at the Amran Cement Factory and their families in Amran province in northern Yemen at dawn on Friday, killing ten people and wounding 15 in a preliminary…"
+        "ar": "24 مصاباً من الجيش والقوى الأمنية بينهم اثنان بحالة خطرة في احتجاجات بيروت ليلة رأس السنة، وقوى الأمن تفصّل 16 إصابة في صفوفها بثلاث مناطق.",
+        "en": "The Lebanese army said on Friday that 24 of its personnel and security forces members were injured, two seriously, in protests in Beirut and its surroundings on Thursday evening, December 31, involving attacks with military weapons and a hand grenade thrown on Bliss…"
       }
     },
     {
-      "url": "/news/beeba426-228d-44c8-9fb8-10ce2da371a7",
+      "url": "/news/73a1bbe3-f6d8-4cd6-863e-c6d67ce116a5",
       "type": "original",
       "source": {
         "ar": "WRLDLINE NEWS",
         "en": "WRLDLINE NEWS"
       },
       "desk": {
-        "ar": "أمن ودفاع",
-        "en": "Security and defence"
+        "ar": "سياسة",
+        "en": "Politics"
       },
       "title": {
-        "ar": "السودان يعلن إثيوبيا «دولة معتدية»… والبرهان يقول إن الهجمات انطلقت من أراضيها وأديس أبابا تنفي",
-        "en": "Sudan calls Ethiopia an «aggressor state» as Burhan says the attacks came from its territory and Addis Ababa denies it"
+        "ar": "أولي: إيران تقول إن 4 ناقلات انفجرت بألغام حول مضيق هرمز و3 بحارة مفقودون من ناقلة الخميس",
+        "en": "Preliminary: Iran says 4 tankers exploded on mines around Hormuz, 3 seafarers missing from Thursday tanker"
       },
       "deck": {
-        "ar": "البرهان يقول إن هجمات كرمك وقيسان والقلابات انطلقت من داخل الأراضي الإثيوبية وإن السودان يملك أدلة، والحكومة السودانية تعلن إثيوبيا «دولة معتدية» وتدعو لعقوبات، وأديس أبابا تنفي نفياً قاطعاً وتؤكد أنها لم تطلق «مسيّرة واحدة» نحو السودان، والمنظمة الدولية للهجرة تسجل…",
-        "en": "Sudan’s Sovereignty Council chairman Abdel Fattah al-Burhan said in a speech marking the 71st anniversary of Sudan’s independence that the recent attacks on Kurmuk and Geissan in Blue Nile state and Gallabat in Gedaref state «were launched from inside Ethiopian…"
+        "ar": "إيران تقول إن 4 ناقلات انفجرت بألغام حول هرمز دون تأكيد مستقل، و3 بحارة مفقودون من ناقلة أصيبت الخميس بينهم هنديان.",
+        "en": "Iranian naval forces said four oil tankers exploded after hitting mines around the Strait of Hormuz, three east of the strait and one north of Oman's Ghanam Island, Al Jazeera reported on Friday, with no independent confirmation yet from ship owners or navigation…"
       }
     },
     {
-      "url": "/news/de7657fc-ef46-42e6-9b8b-4f1d1c78cde9",
+      "url": "/news/370e1fa0-96c4-4749-a492-030ca7c4ff3c",
       "type": "original",
       "source": {
         "ar": "WRLDLINE NEWS",
         "en": "WRLDLINE NEWS"
       },
       "desk": {
-        "ar": "عالم",
-        "en": "World"
+        "ar": "سياسة",
+        "en": "Politics"
       },
       "title": {
-        "ar": "عشرة قتلى بينهم أطفال ونساء في غزة في أول أيام 2027… و«حماس» تدين",
-        "en": "Ten killed in Gaza, including children and women, on the first day of 2027"
+        "ar": "اليونيفيل تبدأ انسحابها المنظم من جنوب لبنان بعد انتهاء ولايتها، على أن يكتمل بنهاية 2027",
+        "en": "UNIFIL begins orderly withdrawal from southern Lebanon after mandate ends, to be completed by end of 2027"
       },
       "deck": {
-        "ar": "مصادر طبية فلسطينية: عشرة قتلى بينهم طفلان وامرأتان في قصف إسرائيلي على مدينة غزة ودير البلح في أول أيام 2027، بينهم سبعة في قصف منزل عائلة الخليلي بحي التفاح، والدفاع المدني ينسحب من الموقع بسبب استمرار القصف، و«حماس» تدين.",
-        "en": "At least ten Palestinians, including two children and two women, were killed and others wounded by Israeli fire in Gaza City and Deir al-Balah since dawn on Friday, the first day of the new year, according to Palestinian medical sources cited by Al Jazeera, Anadolu…"
+        "ar": "اليونيفيل بدأت انسحاباً مرحلياً من جنوب لبنان يكتمل بنهاية 2027، مع 4 مهام محدودة خلاله، بعد انتهاء ولاية استمرت منذ 1978.",
+        "en": "The United Nations Interim Force in Lebanon (UNIFIL) began its phased withdrawal from the south on Friday after its mandate ended on Thursday, to be completed by the end of 2027, the force said, ending a mission that began in 1978 as a buffer between Israel and Lebanon."
       }
     },
     {
-      "url": "/news/7525c2df-49c4-47ae-97a1-55a4ee964de2",
+      "url": "/news/b479eceb-b159-4cde-85ad-018ff2e18f4e",
       "type": "original",
       "source": {
         "ar": "WRLDLINE NEWS",
         "en": "WRLDLINE NEWS"
       },
       "desk": {
-        "ar": "أمن ودفاع",
-        "en": "Security and defence"
+        "ar": "سياسة",
+        "en": "Politics"
       },
       "title": {
-        "ar": "انفجار بمقذوف مجهول يصيب ناقلة قبالة صحار… ثالث حادث بحري في عمان خلال أسبوع",
-        "en": "Explosion from an unknown projectile hits a tanker off Sohar, the third shipping incident off Oman in a week"
+        "ar": "طهران تستضيف الأحد وزراء خارجية السعودية وقطر ومصر وتركيا وباكستان لبحث أمن المنطقة وسط تهديد ضربات أميركية",
+        "en": "Tehran hosts Saudi, Qatari, Egyptian, Turkish and Pakistani foreign ministers on Sunday for regional security talks amid US strike threats"
       },
       "deck": {
-        "ar": "هيئة عمليات التجارة البحرية البريطانية: ناقلة أبلغت عن انفجار بمقذوف مجهول على جانبها الأيسر على بعد تسعة أميال بحرية شمال صحار في عمان، دون إصابات ومع أضرار غير معروفة، في ثالث حادث بحري قبالة عمان خلال أسبوع، ودون إعلان مسؤولية.",
-        "en": "A tanker reported an explosion from an unknown projectile on its port side nine nautical miles (about 17km) north of the city of Sohar in Oman at 22:56 GMT on Thursday, according to the UK Maritime Trade Operations centre (UKMTO), as reported by Anadolu, Dawn and Gulf…"
+        "ar": "وزراء خارجية السعودية وقطر ومصر وتركيا وباكستان متوقعون في طهران الأحد 3 يناير لبحث أمن المنطقة، وبقائي لم يؤكد الموعد رسمياً واكتفى بمطلع الأسبوع المقبل.",
+        "en": "Tehran will host the foreign ministers of Saudi Arabia, Qatar, Egypt, Turkiye and Pakistan with their Iranian counterpart on Sunday, January 3, to discuss regional security, Iranian state TV reported, while Foreign Ministry spokesman Esmail Baghaei did not specify a…"
       }
     },
     {
-      "url": "/news/27d1b627-24a5-427e-8795-f020d0209974",
+      "url": "/news/7bc6ae22-75cc-4e8c-a984-3a2df9d614fa",
       "type": "original",
       "source": {
         "ar": "WRLDLINE NEWS",
         "en": "WRLDLINE NEWS"
       },
       "desk": {
-        "ar": "أمن ودفاع",
-        "en": "Security and defence"
+        "ar": "سياسة",
+        "en": "Politics"
       },
       "title": {
-        "ar": "18 جندياً باكستانياً قتلوا بهجوم مسيّرات على موقع للجيش في بلوشستان",
-        "en": "18 Pakistani soldiers killed in a drone attack on an army post in Balochistan"
+        "ar": "أولي: غارات إسرائيلية تقتل 20 فلسطينياً مع بدء 2027 بينهم 7 من عائلة واحدة بحسب مسؤولي مستشفيات غزة",
+        "en": "Preliminary: Israeli strikes kill 20 Palestinians as 2027 begins, including 7 from one family, Gaza hospital officials say"
       },
       "deck": {
-        "ar": "الجيش الباكستاني: 18 جندياً قتلوا في هجوم بمسيّرات مسلحة على موقع حدودي في منطقة نوشكي ببلوشستان، و23 مسلحاً قتلوا في المنطقة و22 في عمليات بخيبر بختونخوا، وإعلان مقتل 4813 مسلحاً خلال 2026 بزيادة 85% عن العام السابق.",
-        "en": "Eighteen Pakistani soldiers were killed when militants using drones attacked an army post near the Afghan border in the Noshki district of south-western Balochistan on Thursday, one of the deadliest assaults on the security forces in recent years, according to a…"
+        "ar": "20 قتيلاً على الأقل في غزة مع بدء 2027 بينهم 7 من عائلة الخليلي، بحسب مسؤولي مستشفيات، ومصدر عسكري إسرائيلي يتحدث عن 4 غارات منذ منتصف الليل دون تفاصيل عن غارة العائلة.",
+        "en": "Israeli strikes killed at least 20 Palestinians in the Gaza Strip as 2027 began, including seven members of one family, Palestinian hospital officials told CNN, in the highest daily toll since Israeli Prime Minister Gadi Eisenkot took office three weeks ago. m."
       }
     }
   ]
