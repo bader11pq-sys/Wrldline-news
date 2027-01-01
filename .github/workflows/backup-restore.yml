@@ -52,7 +52,7 @@ jobs:
           sudo apt-get install --yes --no-install-recommends age
       - name: Read-only consistent export encrypted outside checkout
         env:
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          DATABASE_URL: "postgresql://${{ vars.SUPABASE_DB_USER }}:${{ secrets.SUPABASE_DB_PASSWORD }}@${{ vars.SUPABASE_DB_HOST }}:5432/postgres?sslmode=require"
           AGE_RECIPIENT: ${{ secrets.BACKUP_AGE_RECIPIENT }}
           DR_POSTGRES_IMAGE: ${{ vars.DR_POSTGRES_IMAGE || 'postgres:17.6-bookworm' }}
         run: python scripts/backup-create.py --output "$RUNNER_TEMP/wrldline-backup.age"
@@ -70,7 +70,7 @@ jobs:
           python scripts/restore-drill.py --backup "$RUNNER_TEMP/wrldline-backup.age" --identity "$identity" --require-real
       - name: Migration register drift check
         env:
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          DATABASE_URL: "postgresql://${{ vars.SUPABASE_DB_USER }}:${{ secrets.SUPABASE_DB_PASSWORD }}@${{ vars.SUPABASE_DB_HOST }}:5432/postgres?sslmode=require"
         run: python scripts/check-migration-register.py
       - name: Retain encrypted artifact only, even when restore flags an incompatibility
         if: always()
