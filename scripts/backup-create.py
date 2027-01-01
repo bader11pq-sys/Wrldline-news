@@ -83,6 +83,11 @@ if __name__ == "__main__":
         import re as _re
         import sys as _sys
         detail = f"{type(error).__name__}: {error}"
+        stderr = getattr(error, "stderr", None)
+        if stderr:
+            if isinstance(stderr, bytes):
+                stderr = stderr.decode("utf-8", "replace")
+            detail += " | stderr: " + str(stderr).strip()[-500:]
         detail = _re.sub(r"postgres(?:ql)?://\S+", "postgresql://[redacted]", detail)
         detail = _re.sub(r"(?i)(password\s*=\s*)\S+", r"\1[redacted]", detail)
         print("Backup failed; inspect credentials/tooling privately. No plaintext artifact was saved.", file=_sys.stderr)
