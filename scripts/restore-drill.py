@@ -107,8 +107,16 @@ def restore_drill(backup, identity, require_real=False, *, progress=None):
                 # (schema.table, schema.function(...)), never row values.
                 differing = sorted(key for key in set(actual) | set(manifest["structure_hashes"])
                                    if actual.get(key) != manifest["structure_hashes"].get(key))
+                # The definitions themselves, for the first few keys: names, types,
+                # constraints and expressions, never row values. A bare key name
+                # still leaves the actual difference to guesswork.
+                expected = manifest["structure_hashes"]
+                detail = []
+                for key in differing[:3]:
+                    detail.append({"object": key, "actual": actual.get(key), "expected": expected.get(key)})
                 raise ValueError("Schema/RLS/policy/ACL/constraint/function/index/trigger comparison failed; "
-                                 + f"{len(differing)} differing object(s): " + (", ".join(differing[:12]) or "none"))
+                                 + f"{len(differing)} differing object(s): " + (", ".join(differing[:12]) or "none")
+                                 + " | detail: " + json.dumps(detail, ensure_ascii=False)[:1500])
             result = {"ok": True, "kind": manifest["kind"], "restored_tables": len(counts),
                       "restored_rows": sum(counts.values()), "structural_objects_verified": len(actual),
                       "checks": ["row_counts", "columns", "rls", "policies", "grants", "constraints", "functions", "indexes", "triggers"],
