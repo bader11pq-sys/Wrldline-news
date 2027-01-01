@@ -136,4 +136,6 @@ if __name__ == '__main__':
         detail = _re.sub(r"(?i)(password\s*=\s*)\S+", r"\1[redacted]", detail)
         print("Restore drill failed; target was disposable, production was not touched. Review tooling/extensions privately.", file=_sys.stderr)
         print(f"Diagnostic (redacted): {detail[:400]}", file=_sys.stderr)
+        # Also as an annotation: step logs are virtualised in the UI, annotations are readable.
+        print(f"::error title=restore drill::{' '.join(detail[:400].splitlines())}")
         raise SystemExit(1)
