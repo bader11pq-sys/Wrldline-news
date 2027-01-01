@@ -91,7 +91,12 @@ def metadata_sql(schemas=SCHEMAS):
     chosen = ",".join(sql_literal(s) for s in schemas)
     # No row values or secret-bearing function definitions leave the encrypted bundle.
     # Structure is hashed, preserving exact policies/constraints/functions/ACLs.
+    # One search_path on both sides: pg_get_indexdef/pg_get_constraintdef qualify an
+    # object unless its schema is on the path, so the provider's `extensions` schema
+    # (pg_trgm operator classes on title indexes) made identical tables hash
+    # differently on the source and in the drill. Same path, same text.
     return f"""
+set search_path to public, private, auth, storage, extensions;
 with tables as (
  select c.oid,n.nspname,c.relname,c.relrowsecurity,c.relforcerowsecurity,c.relacl,c.relowner
  from pg_class c join pg_namespace n on n.oid=c.relnamespace
