@@ -2,6 +2,26 @@
   "editedOn": "2027-01-01",
   "picks": [
     {
+      "url": "/news/7525c2df-49c4-47ae-97a1-55a4ee964de2",
+      "type": "original",
+      "source": {
+        "ar": "WRLDLINE NEWS",
+        "en": "WRLDLINE NEWS"
+      },
+      "desk": {
+        "ar": "أمن ودفاع",
+        "en": "Security and defence"
+      },
+      "title": {
+        "ar": "انفجار بمقذوف مجهول يصيب ناقلة قبالة صحار… ثالث حادث بحري في عمان خلال أسبوع",
+        "en": "Explosion from an unknown projectile hits a tanker off Sohar, the third shipping incident off Oman in a week"
+      },
+      "deck": {
+        "ar": "هيئة عمليات التجارة البحرية البريطانية: ناقلة أبلغت عن انفجار بمقذوف مجهول على جانبها الأيسر على بعد تسعة أميال بحرية شمال صحار في عمان، دون إصابات ومع أضرار غير معروفة، في ثالث حادث بحري قبالة عمان خلال أسبوع، ودون إعلان مسؤولية.",
+        "en": "A tanker reported an explosion from an unknown projectile on its port side nine nautical miles (about 17km) north of the city of Sohar in Oman at 22:56 GMT on Thursday, according to the UK Maritime Trade Operations centre (UKMTO), as reported by Anadolu, Dawn and Gulf…"
+      }
+    },
+    {
       "url": "/news/27d1b627-24a5-427e-8795-f020d0209974",
       "type": "original",
       "source": {
@@ -79,26 +99,6 @@
       "deck": {
         "ar": "أعلن تعاون آيس‌كيوب دليلاً بدلالة 3.3 سيغما على انبعاث نيوترينو من مجموعة 11 نواة مجرة نشطة ساطعة بالأشعة السينية، من بيانات 13.1 سنة، مع تأكيد أن مزيداً من البيانات لازم.",
         "en": "The IceCube Neutrino Observatory team at Amundsen Scott station at the South Pole found evidence of astrophysical neutrino emission from a group of 11 sources, X-ray bright active galactic nuclei, according to news published on December 31, 2026 based on an IceCube…"
-      }
-    },
-    {
-      "url": "/news/0fb2a504-9b0b-4988-8a3c-fff6dced86cb",
-      "type": "original",
-      "source": {
-        "ar": "WRLDLINE NEWS",
-        "en": "WRLDLINE NEWS"
-      },
-      "desk": {
-        "ar": "بيئة",
-        "en": "Environment"
-      },
-      "title": {
-        "ar": "37 وفاة مرتبطة بحر شديد في شمال غرب الأرجنتين خلال أسبوع عيد الميلاد",
-        "en": "37 extreme heat deaths in north-west Argentina over Christmas week"
-      },
-      "deck": {
-        "ar": "ربطت سلطات صحية محلية 37 وفاة على الأقل بحر شديد في خوخوي وسالتا شمال غرب الأرجنتين خلال أسبوع عيد الميلاد، 34 منها في خوخوي مقابل متوسط 6 إلى 10 في سنوات سابقة.",
-        "en": "Local health authorities in two north-west Argentine provinces linked at least 37 deaths to a severe end-of-year heatwave, according to news published on December 31, 2026."
       }
     }
   ]
