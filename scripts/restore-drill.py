@@ -9,6 +9,7 @@ import uuid
 from pathlib import Path
 from backup_common import fingerprints, inspect_local, psql, run, sql_literal, start_container, stop_container, validate_manifest
 
+SYSTEM_SCHEMAS = {"pg_catalog", "information_schema", "pg_toast"}
 
 def restore_drill(backup, identity, require_real=False, *, progress=None):
     # Progress is opt-in from the synthetic runner, never enabled by backup metadata.
@@ -49,6 +50,13 @@ def restore_drill(backup, identity, require_real=False, *, progress=None):
                 psql(name, f"create role {role_name} nologin {'bypassrls' if role['bypassrls'] else 'nobypassrls'};")
             stage("restore_extensions")
             for extension in manifest["extensions"]:
+                # Postgres refuses to create a system schema ("unacceptable schema
+                # name pg_catalog"), and pg_cron is installed into pg_catalog on the
+                # source project. Its own tables live in the cron schema, which this
+                # export never carried, so the drill recreates the extension only
+                # where a schema of ours holds it.
+                if extension["schema"] in SYSTEM_SCHEMAS:
+                    continue
                 schema = '"' + extension['schema'].replace('"','""') + '"'
                 ext = '"' + extension['name'].replace('"','""') + '"'
                 psql(name, f"create schema if not exists {schema}; create extension if not exists {ext} with schema {schema} version {sql_literal(extension['version'])};")
