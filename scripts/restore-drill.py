@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import os
 import subprocess
 import tarfile
 import tempfile
@@ -124,6 +125,16 @@ def restore_drill(backup, identity, require_real=False, *, progress=None):
                         for field, value in sorted(definition.items())}
                     detail.append({"object": key, "expected_hash": expected.get(key), "field_digests": digests,
                                    "constraints": definition.get("constraints")})
+                # Annotations are clipped in the UI, so the full detail also goes to
+                # the job summary, which renders in full on the run page.
+                summary = os.environ.get("GITHUB_STEP_SUMMARY")
+                if summary:
+                    try:
+                        with open(summary, "a", encoding="utf-8") as handle:
+                            handle.write("\n### Restore drill structure mismatch\n\n```json\n"
+                                         + json.dumps(detail, indent=1, ensure_ascii=False)[:20000] + "\n```\n")
+                    except OSError:
+                        pass
                 raise ValueError("Schema/RLS/policy/ACL/constraint/function/index/trigger comparison failed; "
                                  + f"{len(differing)} differing object(s): " + (", ".join(differing[:12]) or "none")
                                  + " | detail: " + json.dumps(detail, ensure_ascii=False)[:1500])
