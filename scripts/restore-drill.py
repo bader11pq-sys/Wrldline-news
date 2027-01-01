@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Decrypt and validate a backup in throwaway local Docker; production targets impossible."""
 import argparse
+import hashlib
 import json
 import subprocess
 import tarfile
@@ -113,11 +114,15 @@ def restore_drill(backup, identity, require_real=False, *, progress=None):
                 expected = manifest["structure_hashes"]
                 detail = []
                 for key in differing[:2]:
-                    # The drill's own definition of the object: names, types,
-                    # constraints, policies and expressions. Never row values.
-                    detail.append({"object": key,
-                                   "expected_hash": expected.get(key),
-                                   "drill_definition": metadata["structure"].get(key)})
+                    # Per-field digests, not the whole definition: an annotation is
+                    # truncated, and a short digest per field names the differing
+                    # part (rls, acl, columns, constraints, policies, indexes,
+                    # triggers) in one run. Digests only, never row values.
+                    definition = metadata["structure"].get(key) or {}
+                    digests = {field: hashlib.sha256(
+                        json.dumps(value, sort_keys=True, separators=(",", ":")).encode()).hexdigest()[:12]
+                        for field, value in sorted(definition.items())}
+                    detail.append({"object": key, "expected_hash": expected.get(key), "field_digests": digests})
                 raise ValueError("Schema/RLS/policy/ACL/constraint/function/index/trigger comparison failed; "
                                  + f"{len(differing)} differing object(s): " + (", ".join(differing[:12]) or "none")
                                  + " | detail: " + json.dumps(detail, ensure_ascii=False)[:1500])
