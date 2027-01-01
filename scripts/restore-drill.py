@@ -122,6 +122,18 @@ def main():
 if __name__ == '__main__':
     try:
         main()
-    except Exception:
-        print("Restore drill failed; target was disposable, production was not touched. Review tooling/extensions privately.", file=__import__('sys').stderr)
+    except Exception as error:
+        # Keep the failure diagnosable without leaking a connection string into Actions logs.
+        import re as _re
+        import sys as _sys
+        detail = f"{type(error).__name__}: {error}"
+        stderr = getattr(error, "stderr", None)
+        if stderr:
+            if isinstance(stderr, bytes):
+                stderr = stderr.decode("utf-8", "replace")
+            detail += " | stderr: " + str(stderr).strip()[-500:]
+        detail = _re.sub(r"postgres(?:ql)?://\S+", "postgresql://[redacted]", detail)
+        detail = _re.sub(r"(?i)(password\s*=\s*)\S+", r"\1[redacted]", detail)
+        print("Restore drill failed; target was disposable, production was not touched. Review tooling/extensions privately.", file=_sys.stderr)
+        print(f"Diagnostic (redacted): {detail[:400]}", file=_sys.stderr)
         raise SystemExit(1)
