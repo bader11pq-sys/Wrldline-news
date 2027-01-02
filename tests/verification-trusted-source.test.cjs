@@ -29,7 +29,8 @@ test("a subdomain of a listed wire still counts", () => {
 test("trusted_source without a listed wire link never claims a trusted source", () => {
   const g = grade({ verification: "trusted_source", sources: [["Sudan Tribune", "https://sudantribune.com/article/1"]] }, "ar");
   assert.notEqual(g.state, "trusted_source");
-  assert.equal(g.state, "single");
+  // One recorded link is a count, not a grade (Badr, 2026-12-23).
+  assert.equal(g.state, "unconfirmed");
   assert.equal(g.source, "");
 });
 
@@ -54,11 +55,14 @@ test("retraction and correction keep their own labels", () => {
   assert.equal(grade({ verification: "corrected", sources: reuters }, "ar").label, "مصحّح");
 });
 
-test("legacy computed grades are unchanged", () => {
+test("counts never grade a story; only the desk does", () => {
   const twoDomains = [["A", "https://a.example/x"], ["B", "https://b.example/y"]];
-  assert.equal(grade({ verification: "unconfirmed", sources: twoDomains }, "ar").state, "multi");
-  assert.equal(grade({ verification: "unconfirmed", sources: [["A", "https://a.example/x"]] }, "ar").state, "single");
+  // Badr, 2026-12-23: public documented sources alone do not raise the badge,
+  // and a corroborating link is not a separate source.
+  assert.equal(grade({ verification: "unconfirmed", sources: twoDomains }, "ar").state, "unconfirmed");
+  assert.equal(grade({ verification: "unconfirmed", sources: [["A", "https://a.example/x"]] }, "ar").state, "unconfirmed");
   assert.equal(grade({ verification: "single", sources: twoDomains }, "ar").state, "single");
+  assert.equal(grade({ verification: "multi", sources: twoDomains }, "ar").state, "multi");
   assert.equal(grade({}, "ar").state, "unconfirmed");
 });
 

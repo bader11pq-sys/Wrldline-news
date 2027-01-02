@@ -15,6 +15,11 @@ const PUBLIC_NEWS_RPC = WRLDLINE_PUBLIC_NEWS_API+"/rest/v1/rpc/public_home_news_
 // rows forced a scan and intermittently hit the database statement timeout.
 const BREAKING_FEED_RPC = WRLDLINE_PUBLIC_NEWS_API+"/rest/v1/rpc/public_breaking_feed";
 const BREAKING_TICKER_MS = 5*60*1000;
+// A breaking label lasts 15 minutes, then the story is an ordinary story
+// (Badr, 2026-12-22). The homepage already drops older alerts; the badge on a
+// story page has to use the same window or a forgotten flag shows «عاجل» for a
+// day, which is what the 24-hour label gate used to allow.
+const BREAKING_LABEL_MS = 15*60*1000;
 const BREAKING_SECTION_MS = 15*60*1000;
 const EXCLUSIVE_FEED_RPC = WRLDLINE_PUBLIC_NEWS_API+"/rest/v1/rpc/public_exclusive_feed";
 // Full-archive search: every published story, ranked server-side. The
@@ -87,9 +92,33 @@ function contentBadgeMarkup(a){
  const kind=eventDesk?.kind(a)||contentTypeOf(a);
  return '<span class="content-badge content-'+kind+'">'+escapeHTML(eventDesk?.label(kind,state.lang)||contentKindLabel(kind))+'</span>';
 }
+function breakingLabelLive(a,now){
+ const t=Date.parse(a?.published_at||"");
+ if(!Number.isFinite(t))return false;
+ const age=(now||Date.now())-t;
+ return age>=0&&age<BREAKING_LABEL_MS;
+}
+function breakingLabelRemainingMs(a,now){
+ const t=Date.parse(a?.published_at||"");
+ if(!Number.isFinite(t))return null;
+ const left=t+BREAKING_LABEL_MS-(now||Date.now());
+ return left>0?left:0;
+}
+// A story left open across the fifteen-minute mark drops its label without a
+// reload: one bounded timer per open story, cleared when another opens.
+let breakingBadgeTimer=0;
+function scheduleBreakingBadgeExpiry(host,a){
+ clearTimeout(breakingBadgeTimer);
+ const left=breakingLabelRemainingMs(a);
+ if(!left||!host||!host.querySelector(".breaking-badge"))return;
+ breakingBadgeTimer=setTimeout(()=>{
+  const badge=host.querySelector(".breaking-badge");
+  if(badge&&!breakingLabelLive(a))badge.remove();
+ },left+1000);
+}
 function typeBadgesMarkup(a){
  let html="";
- if(a.isBreaking)html+='<span class="breaking-badge">'+ui("عاجل","Breaking")+'</span>';
+ if(a.isBreaking&&breakingLabelLive(a))html+='<span class="breaking-badge">'+ui("عاجل","Breaking")+'</span>';
  html+=contentBadgeMarkup(a);
  if(/^WRLDLINE NEWS$/i.test(a.raw?.source_name||"")){
   // The one verification grade (verification-grade.js) — same name and
@@ -736,7 +765,7 @@ function updateReaderLabels(){
  const strings={
   clearEditionFilters:ui("مسح التصفية","Clear filters"),
   feedRefreshButton:ui("تحديث الأخبار","Refresh news"),
-  searchScope:ui("البحث في أرشيف WRLDLINE الكامل، بالعربية والإنجليزية.","Search the full WRLDLINE archive, in Arabic and English.")
+  searchScope:ui("ابحث في الأرشيف الكامل، بالعربية وبالنسخ الإنجليزية المنشورة.","Search the full archive, in Arabic and in published English editions.")
  };
  Object.assign(strings,{
   missedNewsHeading:ui("أخبار فاتتك","Missed stories"),
@@ -1192,6 +1221,7 @@ function openArticle(id,updateUrl=true,returnFocus,article=null){
    formatter.renderInto(prose,copy.details,{...options,headingLevel:3});
   }else{lead.classList.add("is-plain");lead.dir="auto";lead.textContent=a.summary;}
  }
+ scheduleBreakingBadgeExpiry(host,a);
  document.getElementById("modalClose").addEventListener("click",closeArticle);
  document.getElementById("readerTextSize").addEventListener("click",event=>{
   const selected=host.classList.toggle("reader-text-large");

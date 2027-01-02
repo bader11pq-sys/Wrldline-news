@@ -25,8 +25,8 @@ test("two crossed sources: «مصادر متعددة», neither confirmed nor un
   assert.equal(g.label, "مصادر متعددة");
   assert.equal(g.color, "#2563eb");
   assert.equal(gradeApi.grade(trump, "en").label, "Multiple sources");
-  // Count alone (no verification value) grades the same.
-  assert.equal(gradeApi.grade({ editorial_trust_status: "unconfirmed", verification_source_count: 2 }).state, "multi");
+  // The count alone never grades anything (Badr, 2026-12-23).
+  assert.equal(gradeApi.grade({ editorial_trust_status: "unconfirmed", verification_source_count: 2 }).state, "unconfirmed");
   // The verification box agrees, word for word.
   const box = tenApi.verificationModel(trump, "ar");
   assert.equal(box.state, "multi");
@@ -48,15 +48,48 @@ test("honest grades: explicit lower grade beats stale count, official statement 
   // source_count of 2-3 must not resurrect «مصادر متعددة» anywhere.
   assert.equal(gradeApi.grade({ verification: "single", verification_source_count: 3 }).state, "single");
   assert.equal(gradeApi.grade({ verification: "preliminary", verification_source_count: 2 }).state, "preliminary");
-  // "unconfirmed" is the default value, so recorded sources speak over it.
-  assert.equal(gradeApi.grade({ verification: "unconfirmed", verification_source_count: 2 }).state, "multi");
-  assert.equal(gradeApi.grade({ verification: "unconfirmed", verification_source_count: 1 }).state, "single");
+  // A recorded count is display only: it never speaks over the desk's grade.
+  assert.equal(gradeApi.grade({ verification: "unconfirmed", verification_source_count: 2 }).state, "unconfirmed");
+  assert.equal(gradeApi.grade({ verification: "unconfirmed", verification_source_count: 1 }).state, "unconfirmed");
   assert.equal(gradeApi.grade({ verification: "single" }).label, "مصدر واحد");
   // Documented official statement (one source, the authority itself).
   assert.equal(gradeApi.grade({ verification: "official_confirmed", verification_source_count: 1 }).state, "confirmed");
   // War-room feed carries only the verification text: states survive.
   assert.equal(gradeApi.grade({ verification: "multi" }).state, "multi");
   assert.equal(gradeApi.grade({ verification: "preliminary" }).state, "preliminary");
+});
+
+test("documented sources alone never raise the badge (Badr, 2026-12-23)", () => {
+  // His answer to the grade question: public documented sources by themselves
+  // do not raise the badge, and a corroborating link is not a second source.
+  const twoDomains = {
+    verification: "unconfirmed", editorial_trust_status: "unconfirmed",
+    sources: [
+      { name: "الجزيرة نت", url: "https://www.aljazeera.net/news/2026/12/23/a" },
+      { name: "أسوشيتد برس", url: "https://apnews.com/article/b" }
+    ]
+  };
+  assert.equal(gradeApi.grade(twoDomains, "ar").state, "unconfirmed");
+  assert.equal(gradeApi.grade(twoDomains, "ar").label, "غير مؤكد");
+  // The count is still reported for the panels that state how many were read.
+  assert.equal(gradeApi.grade(twoDomains, "ar").sourceCount, 2);
+  // One documented source is not a badge either.
+  assert.equal(gradeApi.grade({
+    verification: "unconfirmed",
+    sources: [{ name: "رويترز", url: "https://www.reuters.com/world/x" }]
+  }, "ar").state, "unconfirmed");
+  // The same domain cited twice is one source, not two.
+  const sameDomain = {
+    verification: "unconfirmed",
+    sources: [
+      { name: "الجزيرة نت", url: "https://www.aljazeera.net/a" },
+      { name: "الجزيرة نت", url: "https://www.aljazeera.net/b" }
+    ]
+  };
+  assert.equal(gradeApi.grade(sameDomain, "ar").sourceCount, 1);
+  assert.equal(gradeApi.grade(sameDomain, "ar").state, "unconfirmed");
+  // A desk grade still speaks: multi recorded by the desk stays multi.
+  assert.equal(gradeApi.grade({ verification: "multi", sources: twoDomains.sources }).state, "multi");
 });
 
 test("every surface calls the one grade function, none re-derives labels", () => {

@@ -147,7 +147,8 @@ test("context: mergeContext applies recorded values and rejects other ids", () =
     source_name: "WRLDLINE NEWS", source_url: "https://example.com/a"
   });
   assert.equal(api.whyModel(merged, "ar").hasAny, true);
-  assert.match(api.verificationModel(merged, "ar").text, /^مصادر متعددة · 3 مصدر مستقل/);
+  // The count is stated, the grade stays the desk's (Badr, 2026-12-23).
+  assert.match(api.verificationModel(merged, "ar").text, /^غير مؤكد · 3 مصدر مستقل/);
   assert.equal(merged.title, "عنوان");
   assert.equal(article.verification_source_count, 0); // original untouched
 
