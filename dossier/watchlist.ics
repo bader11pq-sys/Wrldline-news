@@ -8,7 +8,7 @@ X-WR-CALDESC:مواعيد ومؤشرات من ملفات الأحداث الحي
 X-WR-TIMEZONE:Asia/Riyadh
 BEGIN:VEVENT
 UID:bab-al-mandab-2026-watch-2@wrldline
-DTSTAMP:20261122T205621Z
+DTSTAMP:20270102T001500Z
 DTSTART;VALUE=DATE:20261125
 DTEND;VALUE=DATE:20261126
 SUMMARY:[تقديري] خدمة MSC الجديدة بين شمال الهند والبحر الأحمر
@@ -19,7 +19,7 @@ X-WRLDLINE-APPROXIMATE:TRUE
 END:VEVENT
 BEGIN:VEVENT
 UID:opec-plus-december-2026-watch-0@wrldline
-DTSTAMP:20261122T205621Z
+DTSTAMP:20270102T001500Z
 DTSTART;VALUE=DATE:20261129
 DTEND;VALUE=DATE:20261130
 SUMMARY:اجتماع الدول السبع والاجتماع الوزاري الأوسع لأوبك+
@@ -29,7 +29,7 @@ CATEGORIES:الطاقة\,الاقتصاد\,الأسواق\,التجارة
 END:VEVENT
 BEGIN:VEVENT
 UID:opec-plus-december-2026-watch-1@wrldline
-DTSTAMP:20261122T205621Z
+DTSTAMP:20270102T001500Z
 DTSTART;VALUE=DATE:20261201
 DTEND;VALUE=DATE:20261202
 SUMMARY:[تقديري] علاوات أرامكو لشهر يناير
@@ -39,25 +39,35 @@ CATEGORIES:الطاقة\,الاقتصاد\,الأسواق\,التجارة
 X-WRLDLINE-APPROXIMATE:TRUE
 END:VEVENT
 BEGIN:VEVENT
-UID:opec-plus-december-2026-watch-2@wrldline
-DTSTAMP:20261122T205621Z
-DTSTART;VALUE=DATE:20261215
-DTEND;VALUE=DATE:20261216
-SUMMARY:[تقديري] تقرير أوبك الشهري وتقرير وكالة الطاقة الدولية
-DESCRIPTION:يوفران تقديرات الطلب والمعروض التي تفسر قرارات العلاوات.\nالموعد كما ورد في الملف: منتصف ديسمبر\nالملف: https://al-ghaib.us.ci/dossier/opec-plus-december-2026.html
-URL:https://al-ghaib.us.ci/dossier/opec-plus-december-2026.html#watch
-CATEGORIES:الطاقة\,الاقتصاد\,الأسواق\,التجارة
-X-WRLDLINE-APPROXIMATE:TRUE
-END:VEVENT
-BEGIN:VEVENT
 UID:qatarenergy-lng-2026-watch-1@wrldline
-DTSTAMP:20261122T205621Z
+DTSTAMP:20270102T001500Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:[تقديري] بدء إنتاج مشروع Golden Pass الأمريكي
 DESCRIPTION:يحدد متى تتحول العقود الأمريكية إلى كميات فعلية.\nالموعد كما ورد في الملف: 2027 وفق تقارير\nالملف: https://al-ghaib.us.ci/dossier/qatarenergy-lng-2026.html
 URL:https://al-ghaib.us.ci/dossier/qatarenergy-lng-2026.html#watch
 CATEGORIES:الطاقة\,الغاز\,التجارة\,الأسواق
+X-WRLDLINE-APPROXIMATE:TRUE
+END:VEVENT
+BEGIN:VEVENT
+UID:iran-us-israel-escalation-2027-watch-2@wrldline
+DTSTAMP:20270102T001500Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:هل يُعقد اجتماع وزراء الخارجية في طهران الأحد كما أُعلن
+DESCRIPTION:الاجتماع كان مقرراً قبل الضربات، واستمراره أو إلغاؤه مؤشر على مسار التهدئة.\nالموعد كما ورد في الملف: الأحد 4 يناير 2027\nالملف: https://al-ghaib.us.ci/dossier/iran-us-israel-escalation-2027.html
+URL:https://al-ghaib.us.ci/dossier/iran-us-israel-escalation-2027.html#watch
+CATEGORIES:الأمن\,الطاقة
+END:VEVENT
+BEGIN:VEVENT
+UID:opec-plus-december-2026-watch-2@wrldline
+DTSTAMP:20270102T001500Z
+DTSTART;VALUE=DATE:20271215
+DTEND;VALUE=DATE:20271216
+SUMMARY:[تقديري] تقرير أوبك الشهري وتقرير وكالة الطاقة الدولية
+DESCRIPTION:يوفران تقديرات الطلب والمعروض التي تفسر قرارات العلاوات.\nالموعد كما ورد في الملف: منتصف ديسمبر\nالملف: https://al-ghaib.us.ci/dossier/opec-plus-december-2026.html
+URL:https://al-ghaib.us.ci/dossier/opec-plus-december-2026.html#watch
+CATEGORIES:الطاقة\,الاقتصاد\,الأسواق\,التجارة
 X-WRLDLINE-APPROXIMATE:TRUE
 END:VEVENT
 END:VCALENDAR
