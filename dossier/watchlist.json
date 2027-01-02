@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-11-22T20:56:21.000Z",
-  "count": 18,
+  "updatedAt": "2027-01-02T00:15:00.000Z",
+  "count": 21,
   "items": [
     {
       "id": "bab-al-mandab-2026-watch-2",
@@ -61,25 +61,6 @@
       "url": "/dossier/opec-plus-december-2026.html#watch"
     },
     {
-      "id": "opec-plus-december-2026-watch-2",
-      "dossier": "opec-plus-december-2026",
-      "dossierTitle": "أوبك+ ديسمبر",
-      "status": "monitoring",
-      "sectors": [
-        "الطاقة",
-        "الاقتصاد",
-        "الأسواق",
-        "التجارة"
-      ],
-      "what": "تقرير أوبك الشهري وتقرير وكالة الطاقة الدولية",
-      "when": "منتصف ديسمبر",
-      "why": "يوفران تقديرات الطلب والمعروض التي تفسر قرارات العلاوات.",
-      "timing": "dated",
-      "date": "2026-12-15",
-      "approximate": true,
-      "url": "/dossier/opec-plus-december-2026.html#watch"
-    },
-    {
       "id": "qatarenergy-lng-2026-watch-1",
       "dossier": "qatarenergy-lng-2026",
       "dossierTitle": "غاز قطر",
@@ -97,6 +78,42 @@
       "date": "2027-01-01",
       "approximate": true,
       "url": "/dossier/qatarenergy-lng-2026.html#watch"
+    },
+    {
+      "id": "iran-us-israel-escalation-2027-watch-2",
+      "dossier": "iran-us-israel-escalation-2027",
+      "dossierTitle": "التصعيد على إيران",
+      "status": "active",
+      "sectors": [
+        "الأمن",
+        "الطاقة"
+      ],
+      "what": "هل يُعقد اجتماع وزراء الخارجية في طهران الأحد كما أُعلن",
+      "when": "الأحد 4 يناير 2027",
+      "why": "الاجتماع كان مقرراً قبل الضربات، واستمراره أو إلغاؤه مؤشر على مسار التهدئة.",
+      "timing": "dated",
+      "date": "2027-01-04",
+      "approximate": false,
+      "url": "/dossier/iran-us-israel-escalation-2027.html#watch"
+    },
+    {
+      "id": "opec-plus-december-2026-watch-2",
+      "dossier": "opec-plus-december-2026",
+      "dossierTitle": "أوبك+ ديسمبر",
+      "status": "monitoring",
+      "sectors": [
+        "الطاقة",
+        "الاقتصاد",
+        "الأسواق",
+        "التجارة"
+      ],
+      "what": "تقرير أوبك الشهري وتقرير وكالة الطاقة الدولية",
+      "when": "منتصف ديسمبر",
+      "why": "يوفران تقديرات الطلب والمعروض التي تفسر قرارات العلاوات.",
+      "timing": "dated",
+      "date": "2027-12-15",
+      "approximate": true,
+      "url": "/dossier/opec-plus-december-2026.html#watch"
     },
     {
       "id": "hormuz-closure-2026-watch-0",
@@ -314,6 +331,40 @@
       "date": null,
       "approximate": false,
       "url": "/dossier/hormuz-closure-2026.html#watch"
+    },
+    {
+      "id": "iran-us-israel-escalation-2027-watch-0",
+      "dossier": "iran-us-israel-escalation-2027",
+      "dossierTitle": "التصعيد على إيران",
+      "status": "active",
+      "sectors": [
+        "الأمن",
+        "الطاقة"
+      ],
+      "what": "حصيلة الضحايا وأي تأكيد رسمي إيراني مستقل بنتائج الضربات",
+      "when": "خلال الساعات القادمة",
+      "why": "لا جهة أعلنت حصيلة حتى الآن، وأي رقم سيأتي أولاً من مصدر إيراني أو من الجانب الأميركي والإسرائيلي.",
+      "timing": "undated",
+      "date": null,
+      "approximate": false,
+      "url": "/dossier/iran-us-israel-escalation-2027.html#watch"
+    },
+    {
+      "id": "iran-us-israel-escalation-2027-watch-1",
+      "dossier": "iran-us-israel-escalation-2027",
+      "dossierTitle": "التصعيد على إيران",
+      "status": "active",
+      "sectors": [
+        "الأمن",
+        "الطاقة"
+      ],
+      "what": "استمرار الرد الصاروخي من عدمه، ومدى اتساعه",
+      "when": "الليلة وصباح 2 يناير",
+      "why": "التلفزيون الرسمي الإيراني تحدث عن «دور جديد»، والجيش الإسرائيلي أعلن رصد إطلاق واحد على الأقل.",
+      "timing": "undated",
+      "date": null,
+      "approximate": false,
+      "url": "/dossier/iran-us-israel-escalation-2027.html#watch"
     },
     {
       "id": "bab-al-mandab-2026-watch-3",
