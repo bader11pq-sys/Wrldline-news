@@ -344,6 +344,7 @@
     { path: "dossier/hormuz-closure-2026.html", reason: "Event dossier article, reached from dossier/index.html." },
     { path: "dossier/opec-plus-december-2026.html", reason: "Event dossier article, reached from dossier/index.html." },
     { path: "dossier/qatarenergy-lng-2026.html", reason: "Event dossier article, reached from dossier/index.html." },
+    { path: "dossier/iran-us-israel-escalation-2027.html", reason: "Event dossier article, reached from dossier/index.html." },
     { path: "originals/saudi-ports-2025.html", reason: "Single data-analysis article, not a subsection; reached from economy.html related links, dossier/index.html and the sitemap." },
     { path: "originals/index.html", reason: "Permanent redirect to /section/economy; the former Originals desk was retired 2026-12-17 and its story remains reachable from the economy dashboards page, dossiers and search/sitemap, not as a section branch." },
     { path: "404.html", reason: "Static not-found page with its own home link; not a destination in the data or reference directory." },
