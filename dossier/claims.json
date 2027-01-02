@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-11-22T20:56:21.000Z",
-  "count": 29,
+  "updatedAt": "2027-01-02T00:15:00.000Z",
+  "count": 30,
   "claims": [
     {
       "id": "hormuz-closure-2026-unverified-0",
@@ -213,6 +213,20 @@
           "url": "https://www.gcc-sg.org/en/MediaCenter/News/Pages/news-2026-11-13-2.aspx"
         }
       ]
+    },
+    {
+      "id": "iran-us-israel-escalation-2027-unverified-0",
+      "type": "unverified",
+      "text": "لا حصيلة ضحايا معلنة من أي جهة حتى إنشاء هذا الملف، ولا تأكيد رسمي إيراني مستقل بنتائج الضربات.",
+      "sourceRefs": [],
+      "dossier": "iran-us-israel-escalation-2027",
+      "dossierTitle": "التصعيد على إيران",
+      "sectors": [
+        "الأمن",
+        "الطاقة"
+      ],
+      "url": "/dossier/iran-us-israel-escalation-2027.html#balance",
+      "sources": []
     },
     {
       "id": "bab-al-mandab-2026-unverified-0",

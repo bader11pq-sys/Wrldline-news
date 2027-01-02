@@ -17,6 +17,7 @@ const ANCHORS = {
   "bab-al-mandab-2026": ["باب المندب", "Bab al-Mandab", "البحر الأحمر"],
   "opec-plus-december-2026": ["أوبك", "OPEC", "OSP", "حصة الإنتاج"],
   "qatarenergy-lng-2026": ["قطر للطاقة", "QatarEnergy", "غاز مسال", "LNG", "North Field"],
+  "iran-us-israel-escalation-2027": ["ضربات", "صواريخ", "باليستية", "الحرس الثوري", "أصفهان", "مشهد", "خامنئي"],
 };
 
 function normalize(value) {
