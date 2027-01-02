@@ -1,0 +1,312 @@
+{
+  "slug": "iran-us-israel-escalation-2027",
+  "title": "التصعيد الأميركي الإسرائيلي على إيران — 2 يناير 2027",
+  "shortTitle": "التصعيد على إيران",
+  "kicker": "ملف حدث حي · الأمن والصراع",
+  "status": "active",
+  "priority": 90,
+  "statusNote": "ضربات أميركية إسرائيلية معلنة على إيران ليلة 1-2 يناير 2027، وردّ صاروخي إيراني نحو إسرائيل، بلا حصيلة معلنة بعد.",
+  "summary": "ليلة 1-2 يناير 2027 تحوّل التصعيد مع إيران من تقارير انفجارات في مشهد وطهران إلى إعلان الرئيس الأميركي دونالد ترامب ضربات مشتركة أميركية وإسرائيلية على أهداف في إيران، ثم إطلاق صواريخ باليستية من إيران قال الجيش الإسرائيلي إنه رصدها. يتابع هذا الملف ما نُشر في غرفة التحرير، وما تؤكده المصادر، وما لم يتأكد بعد.",
+  "location": "إيران وإسرائيل والمنطقة",
+  "startedAt": "2027-01-01T19:03:00Z",
+  "createdAt": "2027-01-02T00:12:00Z",
+  "updatedAt": "2027-01-02T00:15:00Z",
+  "tags": [
+    "إيران",
+    "إسرائيل",
+    "الولايات المتحدة",
+    "الأمن",
+    "النفط"
+  ],
+  "sectors": [
+    "الأمن",
+    "الطاقة"
+  ],
+  "keywords": [
+    "إيران",
+    "إسرائيل",
+    "طهران",
+    "مشهد",
+    "خامنئي",
+    "صواريخ",
+    "ضربات"
+  ],
+  "facts": [
+    {
+      "label": "طبيعة الضربة",
+      "value": "ضربات مشتركة أميركية وإسرائيلية على أهداف في إيران أعلنها الرئيس الأميركي دونالد ترامب.",
+      "sourceRefs": [
+        "ap-joint",
+        "axios-strikes"
+      ]
+    },
+    {
+      "label": "الرد الإيراني",
+      "value": "إطلاق صواريخ باليستية من إيران، وقال الجيش الإسرائيلي إنه رصد الإطلاق، ونقلت انتخابات عن التلفزيون الرسمي الإيراني بدء «دور جديد» من الرد الصاروخي.",
+      "sourceRefs": [
+        "toi-idf",
+        "irib-response"
+      ]
+    },
+    {
+      "label": "أين بدأت الليلة",
+      "value": "ثلاثة انفجارات في مشهد، ثم انفجارات في طهران مع تفعيل الدفاعات الجوية، قبل إعلان الضربات.",
+      "sourceRefs": [
+        "shahrara",
+        "entekhab-mashhad",
+        "mehr-tehran"
+      ]
+    }
+  ],
+  "parties": [
+    {
+      "name": "إيران",
+      "role": "الحكومة والدفاعات الجوية والقوات المسلحة؛ أعلنت عبر التلفزيون الرسمي بدء رد صاروخي."
+    },
+    {
+      "name": "الولايات المتحدة",
+      "role": "إدارة الرئيس دونالد ترامب، التي أعلنت الضربات المشتركة على إيران."
+    },
+    {
+      "name": "إسرائيل",
+      "role": "الجيش الإسرائيلي، الذي أعلن رصد إطلاق الصواريخ من إيران ومشاركته في الضربات."
+    },
+    {
+      "name": "دول إقليمية",
+      "role": "السعودية وتركيا ومصر وباكستان وقطر وإيران: وزراء خارجيتها كانوا مقررين في اجتماع طهران الأحد."
+    }
+  ],
+  "whatChanged": [
+    {
+      "at": "2027-01-01T23:06:00Z",
+      "text": "تحوّل التصعيد من تقارير انفجارات غير معلنة السبب إلى إعلان ضربات مشتركة أميركية وإسرائيلية على إيران.",
+      "sourceRefs": [
+        "ap-joint",
+        "axios-strikes"
+      ]
+    },
+    {
+      "at": "2027-01-01T23:39:00Z",
+      "text": "أضيف عنصر جديد: إطلاق صواريخ باليستية من إيران نحو إسرائيل.",
+      "sourceRefs": [
+        "toi-idf",
+        "irib-response"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "at": "2027-01-01T19:03:00Z",
+      "kind": "statement",
+      "verification": "reported",
+      "text": "بريطانيا تسحب موظفيها من إيران مؤقتاً وتشغّل سفارتها في طهران عن بُعد، قبل أيام من اجتماع إقليمي في العاصمة.",
+      "sourceRefs": [
+        "toi-uk"
+      ]
+    },
+    {
+      "at": "2027-01-01T20:08:00Z",
+      "kind": "official",
+      "verification": "verified",
+      "text": "إيران توافق على استضافة وزراء خارجية ست دول الأحد لبحث أمن المنطقة.",
+      "sourceRefs": [
+        "cgtn-fm",
+        "aljazeera-fm"
+      ]
+    },
+    {
+      "at": "2027-01-01T22:33:00Z",
+      "kind": "event",
+      "verification": "reported",
+      "text": "ثلاثة انفجارات تُسمع في مشهد، ووسائل إعلام إيرانية تقول إن مصدرها غير مؤكد رسمياً.",
+      "sourceRefs": [
+        "shahrara",
+        "entekhab-mashhad",
+        "mehr-mashhad"
+      ]
+    },
+    {
+      "at": "2027-01-01T22:48:00Z",
+      "kind": "event",
+      "verification": "reported",
+      "text": "انفجارات في طهران وتفعيل الدفاعات الجوية في مناطق من العاصمة.",
+      "sourceRefs": [
+        "mehr-tehran"
+      ]
+    },
+    {
+      "at": "2027-01-01T23:06:00Z",
+      "kind": "statement",
+      "verification": "verified",
+      "text": "ترامب يعلن ضربات مشتركة أميركية وإسرائيلية على إيران.",
+      "sourceRefs": [
+        "ap-joint",
+        "axios-strikes"
+      ]
+    },
+    {
+      "at": "2027-01-01T23:39:00Z",
+      "kind": "event",
+      "verification": "reported",
+      "text": "إيران تطلق صواريخ باليستية، والجيش الإسرائيلي يقول إنه رصد الإطلاق، والتلفزيون الرسمي الإيراني يتحدث عن «دور جديد» من الرد.",
+      "sourceRefs": [
+        "toi-idf",
+        "irib-response",
+        "iranintl-live"
+      ]
+    }
+  ],
+  "narratives": {
+    "agreements": [],
+    "differences": [],
+    "unverified": [
+      {
+        "text": "لا حصيلة ضحايا معلنة من أي جهة حتى إنشاء هذا الملف، ولا تأكيد رسمي إيراني مستقل بنتائج الضربات.",
+        "sourceRefs": []
+      }
+    ]
+  },
+  "context": [
+    {
+      "heading": "كيف وصلنا إلى هذه الليلة",
+      "paragraphs": [
+        "سبقت الضربات ساعات من الإشارات: سحب بريطاني مؤقت لموظفيها من طهران، وتكهنات علنية بضربة أميركية وشيكة، واجتماع إقليمي مقرر في العاصمة الإيرانية يوم الأحد.",
+        "ثم تتابعت الليلة بترتيب واضح: انفجارات في مشهد أولاً، ثم انفجارات في طهران مع تفعيل الدفاعات الجوية، ثم إعلان ترامب ضربات مشتركة أميركية وإسرائيلية، ثم إطلاق صواريخ باليستية من إيران."
+      ],
+      "sourceRefs": [
+        "toi-uk",
+        "cgtn-fm",
+        "shahrara",
+        "mehr-tehran",
+        "ap-joint",
+        "toi-idf"
+      ]
+    }
+  ],
+  "impact": {
+    "actual": [],
+    "potential": []
+  },
+  "watchNext": [
+    {
+      "what": "حصيلة الضحايا وأي تأكيد رسمي إيراني مستقل بنتائج الضربات",
+      "when": "خلال الساعات القادمة",
+      "why": "لا جهة أعلنت حصيلة حتى الآن، وأي رقم سيأتي أولاً من مصدر إيراني أو من الجانب الأميركي والإسرائيلي."
+    },
+    {
+      "what": "استمرار الرد الصاروخي من عدمه، ومدى اتساعه",
+      "when": "الليلة وصباح 2 يناير",
+      "why": "التلفزيون الرسمي الإيراني تحدث عن «دور جديد»، والجيش الإسرائيلي أعلن رصد إطلاق واحد على الأقل."
+    },
+    {
+      "what": "هل يُعقد اجتماع وزراء الخارجية في طهران الأحد كما أُعلن",
+      "when": "الأحد 4 يناير 2027",
+      "why": "الاجتماع كان مقرراً قبل الضربات، واستمراره أو إلغاؤه مؤشر على مسار التهدئة."
+    }
+  ],
+  "sources": [
+    {
+      "id": "ap-joint",
+      "publisher": "Associated Press",
+      "title": "Trump says US and Israel have launched joint campaign against Iran",
+      "url": "https://apnews.com/article/iran-us-strikes-explosions-3bc20ac4ffa4604c708d16c3c0dfce1a",
+      "accessedAt": "2027-01-02T00:15:00Z",
+      "kind": "wire"
+    },
+    {
+      "id": "axios-strikes",
+      "publisher": "Axios",
+      "title": "U.S. and Israel launch major strikes against Iran",
+      "url": "https://www.axios.com/2027/01/01/us-strikes-iran-major-combat",
+      "accessedAt": "2027-01-02T00:15:00Z",
+      "kind": "outlet"
+    },
+    {
+      "id": "toi-idf",
+      "publisher": "The Times of Israel",
+      "title": "IDF says it identified ballistic missile launch from Iran",
+      "url": "https://www.timesofisrael.com/liveblog_entry/idf-says-it-identified-ballistic-missile-launch-from-iran-sirens-expected-in-central-israel/",
+      "accessedAt": "2027-01-02T00:15:00Z",
+      "kind": "outlet"
+    },
+    {
+      "id": "irib-response",
+      "publisher": "Entekhab, citing IRIB",
+      "title": "صداوسیما: دور جدید پاسخ موشکی ایران آغاز شد",
+      "url": "https://www.entekhab.ir/fa/news/955473/",
+      "accessedAt": "2027-01-02T00:15:00Z",
+      "kind": "official"
+    },
+    {
+      "id": "iranintl-live",
+      "publisher": "Iran International",
+      "title": "Trump confirms US strikes on Iran (live)",
+      "url": "https://www.iranintl.com/en/liveblog/202612267802",
+      "accessedAt": "2027-01-02T00:15:00Z",
+      "kind": "outlet"
+    },
+    {
+      "id": "mehr-tehran",
+      "publisher": "Mehr News Agency",
+      "title": "شنیده شدن صدای انفجار در تهران و مناطقی از کشور",
+      "url": "https://www.mehrnews.com/news/7060892/",
+      "accessedAt": "2027-01-02T00:15:00Z",
+      "kind": "wire"
+    },
+    {
+      "id": "mehr-mashhad",
+      "publisher": "Mehr News Agency",
+      "title": "انفجار در محله مسکونی جوادیه مشهد",
+      "url": "https://www.mehrnews.com/news/7060913/",
+      "accessedAt": "2027-01-02T00:15:00Z",
+      "kind": "wire"
+    },
+    {
+      "id": "entekhab-mashhad",
+      "publisher": "Entekhab, citing Fars",
+      "title": "صدای ۳ انفجار در مشهد شنیده شد",
+      "url": "https://www.entekhab.ir/fa/news/955458/",
+      "accessedAt": "2027-01-02T00:15:00Z",
+      "kind": "outlet"
+    },
+    {
+      "id": "shahrara",
+      "publisher": "Shahrara News",
+      "title": "انفجار در خیابان طبرسی جنوبی مشهد",
+      "url": "https://shahraranews.ir/fa/news/470678/",
+      "accessedAt": "2027-01-02T00:15:00Z",
+      "kind": "outlet"
+    },
+    {
+      "id": "toi-uk",
+      "publisher": "The Times of Israel",
+      "title": "UK temporarily pulls diplomats out of Iran amid speculation of imminent US strike",
+      "url": "https://www.timesofisrael.com/liveblog_entry/uk-temporarily-pulls-diplomats-out-of-iran-amid-speculation-of-imminent-us-strike/",
+      "accessedAt": "2027-01-02T00:15:00Z",
+      "kind": "outlet"
+    },
+    {
+      "id": "cgtn-fm",
+      "publisher": "CGTN",
+      "title": "نص إعلان الخارجية الإيرانية عن الاجتماع",
+      "url": "https://news.cgtn.com/news/2027-01-01/news-1TluIMFJ24o/p.html",
+      "accessedAt": "2027-01-02T00:15:00Z",
+      "kind": "outlet"
+    },
+    {
+      "id": "aljazeera-fm",
+      "publisher": "Al Jazeera Net",
+      "title": "تصريحات المتحدث باسم الخارجية الإيرانية عن اجتماع طهران",
+      "url": "https://www.aljazeera.com/news/2027/1/1/iran-to-host-foreign-ministers-of-five-nations-for-regional-security-talks",
+      "accessedAt": "2027-01-02T00:15:00Z",
+      "kind": "outlet"
+    }
+  ],
+  "updates": [
+    {
+      "at": "2027-01-02T00:15:00Z",
+      "version": "1.0",
+      "note": "أُنشئ الملف من تغطية غرفة التحرير لليلة 1-2 يناير 2027 ومن الروابط المسجلة على تلك الأخبار."
+    }
+  ]
+}
