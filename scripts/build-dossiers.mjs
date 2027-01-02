@@ -1064,21 +1064,24 @@ function build({ quiet = false } = {}) {
   const eventDesk = validateEventDesk(JSON.parse(fs.readFileSync(path.join(ROOT, "content/event-desk.json"), "utf8")), list);
   writeEdition(ROOT, eventDesk);
   fs.mkdirSync(OUT_DIR, { recursive: true });
-  for (const d of list) fs.writeFileSync(path.join(OUT_DIR, `${d.slug}.html`), renderDossier(d, now, eventDesk), "utf8");
-  fs.writeFileSync(path.join(OUT_DIR, "index.html"), withKnowledge(renderIndex(list, now), "dossier/index.html"), "utf8");
-  fs.writeFileSync(path.join(OUT_DIR, "index.json"), renderIndexJson(list), "utf8");
-  fs.writeFileSync(path.join(ROOT, "cloudflare", "workers", "wrldline-public", "dossiers.generated.js"), renderWorkerIndex(list), "utf8");
-  fs.writeFileSync(path.join(OUT_DIR, "feed.xml"), renderFeed(list), "utf8");
-  fs.writeFileSync(path.join(OUT_DIR, "sitemap.xml"), renderSitemap(list), "utf8");
-  fs.writeFileSync(path.join(OUT_DIR, "watchlist.html"), withKnowledge(renderWatchlist(list, watch, now), "dossier/watchlist.html"), "utf8");
-  fs.writeFileSync(path.join(OUT_DIR, "claims.html"), withKnowledge(renderClaims(list, claims, now), "dossier/claims.html"), "utf8");
-  fs.writeFileSync(path.join(OUT_DIR, "impact.html"), withKnowledge(renderImpact(list, impacts, now), "dossier/impact.html"), "utf8");
-  fs.writeFileSync(path.join(OUT_DIR, "digest.html"), withKnowledge(renderDigest(list, now), "dossier/digest.html"), "utf8");
-  fs.writeFileSync(path.join(OUT_DIR, "review.html"), renderReview(list, now), "utf8");
-  fs.writeFileSync(path.join(OUT_DIR, "watchlist.json"), renderWatchlistJson(watch, now), "utf8");
-  fs.writeFileSync(path.join(OUT_DIR, "claims.json"), renderClaimsJson(claims, now), "utf8");
-  fs.writeFileSync(path.join(OUT_DIR, "impact.json"), renderImpactJson(impacts, now), "utf8");
-  fs.writeFileSync(path.join(OUT_DIR, "watchlist.ics"), renderIcs(watch, now), "utf8");
+  // Generated files end with a newline, so a checked-in build matches a fresh one
+  // byte for byte no matter which editor touched it last.
+  const writeGenerated = (file, content) => fs.writeFileSync(file, content.endsWith("\n") ? content : content + "\n", "utf8");
+  for (const d of list) writeGenerated(path.join(OUT_DIR, `${d.slug}.html`), renderDossier(d, now, eventDesk), "utf8");
+  writeGenerated(path.join(OUT_DIR, "index.html"), withKnowledge(renderIndex(list, now), "dossier/index.html"), "utf8");
+  writeGenerated(path.join(OUT_DIR, "index.json"), renderIndexJson(list), "utf8");
+  writeGenerated(path.join(ROOT, "cloudflare", "workers", "wrldline-public", "dossiers.generated.js"), renderWorkerIndex(list), "utf8");
+  writeGenerated(path.join(OUT_DIR, "feed.xml"), renderFeed(list), "utf8");
+  writeGenerated(path.join(OUT_DIR, "sitemap.xml"), renderSitemap(list), "utf8");
+  writeGenerated(path.join(OUT_DIR, "watchlist.html"), withKnowledge(renderWatchlist(list, watch, now), "dossier/watchlist.html"), "utf8");
+  writeGenerated(path.join(OUT_DIR, "claims.html"), withKnowledge(renderClaims(list, claims, now), "dossier/claims.html"), "utf8");
+  writeGenerated(path.join(OUT_DIR, "impact.html"), withKnowledge(renderImpact(list, impacts, now), "dossier/impact.html"), "utf8");
+  writeGenerated(path.join(OUT_DIR, "digest.html"), withKnowledge(renderDigest(list, now), "dossier/digest.html"), "utf8");
+  writeGenerated(path.join(OUT_DIR, "review.html"), renderReview(list, now), "utf8");
+  writeGenerated(path.join(OUT_DIR, "watchlist.json"), renderWatchlistJson(watch, now), "utf8");
+  writeGenerated(path.join(OUT_DIR, "claims.json"), renderClaimsJson(claims, now), "utf8");
+  writeGenerated(path.join(OUT_DIR, "impact.json"), renderImpactJson(impacts, now), "utf8");
+  writeGenerated(path.join(OUT_DIR, "watchlist.ics"), renderIcs(watch, now), "utf8");
   updateRootSitemap(list);
   if (!quiet) {
     console.log(`Built ${list.length} dossiers:`);
